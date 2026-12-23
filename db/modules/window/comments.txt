@@ -64,7 +64,7 @@ CC:C67C head Lets them go down again; waits until they have come up. In: X as in
 CC:C67C head A, X, Y and, as it runs game frames, the scratch cells 7E:0002-005F.
 CC:C6CB head Draws the large portraits once a frame and moves them by two lines, and the status bar by one, as portraitFlags
 CC:C6CB head say. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr, 7E:0012-0019.
-CC:CCF5 head Address of a text of the scripts. In: A = 3 * number of the text (offset in TextTable, D1:D000), 16-bit A and
+CC:CCF5 head Address of a text of the scripts. In: A = 3 * number of the text (offset in TextDirectory), 16-bit A and
 CC:CCF5 head index. Out: textPtr. A packed text (bit 23 of the entry) is unpacked to textBuffer first. Entry: bits 0-14
 CC:CCF5 head address without bit 15 (the texts lie in the lower halves), bits 15-22 bank - $C0. Clobbers A, X, Y, sourcePtr.
 CC:CD33 head Text_Find that unpacks to the next of eight buffers of $50 bytes (messageBuffers), so that texts of the message

@@ -1,0 +1,8 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A place of a choice in a text, made by the codes $8A and $8B.
+struct ChoiceMark size=$4
+  $00 1 penY           # pixels in the window
+  $01 1 penX
+  $02 2 letter         # $80 hand to the left, $81 hand to the right
+end
