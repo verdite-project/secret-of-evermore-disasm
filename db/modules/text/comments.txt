@@ -2,18 +2,18 @@
 CC:9DAF head Selects a font. In: X = its address in bank $C4 (layout: docs/formats/text.md), 16-bit A and index, DB = $80. Sets
 CC:9DAF head fontAddr, glyphWidths, glyphData, fontHeight, fontColumns, glyphBytes. Clobbers A, X.
 CC:9DE7 head Sets the 16 tabulators to x = 15, 31 ... 255. In: 16-bit index. Out: 16-bit A. Clobbers A, X.
-CC:9DFA head Text_Print letter by letter. Nothing calls it.
+CC:9DFA head Text_Print letter by letter; the same arguments. Nothing calls it. 16-bit A and index, DB with the PPU
+CC:9DFA head registers. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:9E03 head Prints a text into a window, line by line, and comes back at its end. In: Y = open Window, textPtr = text that
-CC:9E03 head ends with 0, 16-bit A and index, DB = $80. Out: Y as before; the pen stands behind the last letter. Lets the
-CC:9E03 head game run a frame (CE:E41E) at pauses, when it waits for a button and, letter by letter, behind every second
-CC:9E03 head letter. A full window waits for a button and is cleared; not when the screen is off.
+CC:9E03 head ends with 0, 16-bit A and index, DB = $80. Out: Y = the Window again; the pen stands behind the last letter.
+CC:9E03 head Lets the game run a frame (CE:E41E) at pauses, when it waits for a button and, letter by letter, behind every
+CC:9E03 head second letter. A full window waits for a button and is cleared; not when the screen is off.
 CC:9E03 head
 CC:9E03 head Three steps for each line. TextMeasure_* walks over a word and adds up its width; a word that would go over the
 CC:9E03 head margin ends the line. TextCopy_* copies it to textLine and puts other texts and numbers in: the place in the
 CC:9E03 head outer text goes to the stack, Window::textDepth counts. TextLine_* draws the finished line. Each step has a
 CC:9E03 head table for the codes from $80 on. Cells: 7E:0002 width of the blanks in front of the word, 7E:000A of the word,
-CC:9E03 head 7E:000C of the line, 7E:0012 the code. Clobbers A, X, currentWindow, textPtr, textLine, the scratch cells
-CC:9E03 head 7E:0002-005F.
+CC:9E03 head 7E:000C of the line, 7E:0012 the code. Clobbers A, X, currentWindow, textLine, the scratch cells 7E:0002-005F.
 CC:9E25 head The width of a line starts at 0 for centred and right text, else at the pen.
 CC:9E44 head Next word. Y = 0: place in the text from textPtr; X = place in textLine.
 CC:9E49 head Next letter of the word that is measured; X on the stack.
@@ -21,11 +21,13 @@ CC:9E62 head Code $80: goes over the number behind it.
 CC:9E68 head Code $8A: adds the width of the letter $80.
 CC:9E8A head Code $8B: adds the width of the letter $81; one pixel less than TextMeasure_ChoiceLeft in bold text.
 CC:9EA3 head A letter; a new line, a blank and a tabulator end the word.
-CC:9EFA head Index 2 * (code - $80). For most codes the word ends: text may be put in, so its width is not known. 0 = no routine,
-CC:9EFA head the game would crash.
+CC:9EFA head Index 2 * (code - $80). For most codes the word ends: text may be put in, so its width is not known. 0 = no
+CC:9EFA head routine, the game would crash. In: Y = Window, X on the stack = place in the word, 16-bit A and index, DB = $80.
+CC:9EFA head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:9F4E head The word goes to the next line when it does not fit and is not longer than a whole line. With TEXT_NO_WRAP it stays.
 CC:9F74 head Copies the word to textLine, X = place there.
-CC:9F8F head Index 2 * (code - $80); 0 = no routine, the game would crash.
+CC:9F8F head Index 2 * (code - $80); 0 = no routine, the game would crash. In: Y = Window, X on the stack = place in
+CC:9F8F head textLine, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:9FE3 head Codes $A1-$A8: puts a number of textNumbers in as text with commas. The outer text goes on afterwards.
 CC:A01D head Code $80: copies the two bytes behind it too.
 CC:A032 head Code $81: puts boyName in.
@@ -46,10 +48,14 @@ CC:A12E head A letter: a new line ends the line, a blank the word. A 0 goes back
 CC:A17F head The line is complete: puts the pen where a centred or right line starts and draws textLine. In: Y = Window, 7E:000C =
 CC:A17F head width of the line.
 CC:A1AA head Next letter or code of textLine; X = its place.
-CC:A1CB head Index 2 * (code - $80); 0 = no routine, the game would crash. TextCopy_* does what is missing here.
+CC:A1CB head Index 2 * (code - $80); 0 = no routine, the game would crash. TextCopy_* does what is missing here. In: Y =
+CC:A1CB head Window, X on the stack = place in textLine, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells
+CC:A1CB head 7E:0002-005F.
 CC:A21F head Code $80: waits; the number behind it is 2 * frames + $8001. A button ends it.
 CC:A253 head Codes $85 and $A9: waits for a button; the mark for more text blinks in the frame.
-CC:A29A head The same with one frame in front of the mark. Nothing leads here.
+CC:A25D head The mark changes every 16 frames until a button of PAD_TEXT_NEXT is pressed; then the text goes on.
+CC:A29A head The same with one frame in front of the mark. Nothing leads here. 16-bit A and index, DB with the PPU registers.
+CC:A29A head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:A2B8 head Code $86: waits for a button as TextLine_WaitButton, then clears the window; the rest of the text starts there.
 CC:A303 head Code $87: clears the window at once.
 CC:A30B head The other codes: Text_PutChar does them.
@@ -60,8 +66,11 @@ CC:A3AF head Puts one letter into a window at the pen and moves the pen, or does
 CC:A3AF head code, 0 = nothing, Y = Window, 16-bit A and index, DB = $80. Out: Y as before. Clobbers A, X,
 CC:A3AF head currentWindow, the scratch cells 7E:0002-005F. Letters end at $83; the pictures $80 to $83 can be
 CC:A3AF head drawn like this, but not in a text.
-CC:A3C7 head Index 2 * (code - $80); 0 = no routine, the game would crash.
-CC:A41C head Code $85: waits for a button without a mark. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CC:A3C7 head Index 2 * (code - $80); 0 = no routine, the game would crash. In: as Text_PutChar, 16-bit A and index, DB = $80.
+CC:A3C7 head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CC:A41B head Codes without effect here.
+CC:A41C head Code $85: waits for a button without a mark. 16-bit A and index, DB with low RAM. Clobbers A, the scratch cells
+CC:A41C head 7E:0002-005F.
 CC:A436 head Code $8A: notes a place of the choice (choiceMarks) with the hand that points left, and leaves room for it.
 CC:A472 head Code $8B: the same with the hand that points right. Choice_Run draws the hands.
 CC:A4AE head Code $8E: letters have a shadow.
@@ -74,14 +83,25 @@ CC:A4EA head Code $96: letter by letter.
 CC:A4F4 head Code $97: all at once.
 CC:A4FE head Draws a letter at the pen and moves the pen; also a new line, a tabulator and a blank. A letter that does not fit
 CC:A4FE head into the window is not drawn. In and clobbers: as Text_PutChar.
-CC:A591 head Puts the pen at the left margin, one line below the upper edge. Nothing calls it.
+CC:A591 head Puts the pen of the Window Y at the left margin, one line below the upper edge. Nothing calls it. 16-bit A and
+CC:A591 head index, DB with low RAM. Clobbers A.
 CC:A5A2 head Draws a letter of the font into the pixels of a window (7F, columns of 8 pixels, 2 bits a pixel) and queues the
 CC:A5A2 head columns it touched for VRAM. In: A = letter, xArg, yArg = place in the window, pixels, Y = Window, 16-bit A and index,
 CC:A5A2 head DB = $80. Out: A = 7E:0008 = width, Y as before. Letter in colour 1, shadow in colour 2 on the line below, one
 CC:A5A2 head pixel to the right; TEXT_SWAP_COLORS changes them, with TEXT_COLOR3 the letter has colour 3. Clobbers X,
 CC:A5A2 head 7E:0002-0012, 7E:0032, 7E:0042, sourcePtr, vramArg.
 CC:A60C head Next line of the letter. X = its address, Y = place in 7F, 7E:0032 lines left, 7E:0042 columns done * 8. DB = $7F.
-CC:A619 head Index 2 * (x & 7). The high byte becomes the part in this column, the low byte that in the next one.
+CC:A619 head Index 2 * (x & 7). The high byte becomes the part in this column, the low byte that in the next one. In: 16-bit
+CC:A619 head A and index, Y = place in 7F. They go on in Glyph_DrawLine. Clobbers A, X, Y, 7E:000A-0012, 7E:0032, 7E:0042,
+CC:A619 head sourcePtr, vramArg.
+CC:A62B head x & 7 = 0: only this column.
+CC:A62E head One pixel to the right.
+CC:A632 head Two pixels.
+CC:A637 head Three pixels.
+CC:A638 head Four pixels.
+CC:A639 head Five pixels.
+CC:A63A head Six pixels.
+CC:A63B head Seven pixels.
 CC:A63C head Draws the line that stands in A: 7E:000F, 7E:000E letter in this and the next column, 7E:0011, 7E:0010 its shadow.
 CC:A7C6 head Lets the player choose one of the marks that a text has made (choiceMarks). In: A = mark to start with, Y =
 CC:A7C6 head Window, 16-bit A and index, DB = $80. Up and left, down and right move the hand and wrap, B takes, Y gives up. Out:
@@ -92,9 +112,28 @@ CC:A928 head Takes a letter away: puts the fill of the window back where it stoo
 CC:A928 head Window, 16-bit A and index, DB = $80. Out: A = width, Y as before; for a blank only A = Window::blankWidth. Clobbers
 CC:A928 head X, 7E:0002, 7E:0006-0012, 7E:0016, 7E:0032, 7E:0042, sourcePtr, vramArg.
 CC:A994 head Next line. X = line of the fill tile, Y = place in 7F.
-CC:A99D head Index 2 * (x & 7): bits from the left edge of the letter on, as in GlyphShifts.
+CC:A99D head Index 2 * (x & 7): bits from the left edge of the letter on, as in GlyphShifts. In: as GlyphShifts, 16-bit A and
+CC:A99D head index. They go on in GlyphMask_CutEnd. Clobbers A, X, Y, 7E:000A-000E, 7E:0012, 7E:0032, 7E:0042, sourcePtr,
+CC:A99D head vramArg.
+CC:A9AF head All bits from the edge of the column on.
+CC:A9B2 head One pixel to the right.
+CC:A9B6 head Two pixels.
+CC:A9BB head Three pixels.
+CC:A9BC head Four pixels.
+CC:A9BD head Five pixels.
+CC:A9BE head Six pixels.
+CC:A9BF head Seven pixels.
 CC:A9C0 head In the last column the bits behind the letter stay.
-CC:A9D7 head Index 2 * (end of the letter & 7): the bits behind its right edge.
+CC:A9D7 head Index 2 * (end of the letter & 7): the bits behind its right edge. In: as GlyphShifts, 16-bit A and index. They
+CC:A9D7 head go on in Glyph_EraseLine. Clobbers A, X, Y, 7E:000A-000E, 7E:0012, 7E:0032, 7E:0042, sourcePtr, vramArg.
+CC:A9E9 head All bits from the edge of the column on.
+CC:A9EC head One pixel to the right.
+CC:A9F0 head Two pixels.
+CC:A9F5 head Three pixels.
+CC:A9F6 head Four pixels.
+CC:A9F7 head Five pixels.
+CC:A9F8 head Six pixels.
+CC:A9F9 head Seven pixels.
 CC:A9FA head Takes these bits out of the mask 7E:000E.
 CC:AA01 head Puts the fill tile where the mask is set: 7E:000F in this column, 7E:000E in the next.
 CC:AAFA head x of the first tabulator behind A. In: A = x, 16-bit A and index. Out: A = tabStops[X], X. Clobbers 7E:0012.

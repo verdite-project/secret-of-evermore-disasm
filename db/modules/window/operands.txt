@@ -1,2 +1,17 @@
 # index 2 * number of the word, and the numbers of the short words begin at 1
+CC:AC99 WINDOW_OPEN
+CC:ACBF WINDOW_OPEN
+CC:AD91 WINDOW_NO_FRAME
+CC:ADF0 WINDOW_OPEN
+CC:AEB4 WINDOW_NO_FRAME
+CC:B062 WINDOW_NO_FRAME
+CC:B55E WINDOW_NO_FRAME
+CC:B5A7 WINDOW_NO_FRAME
+CC:C45C messageWindow
+CC:C4E3 messageWindow
+CC:C4EA TEXT_CENTER
+CC:C501 messageWindow
+CC:C54E messageWindow
+CC:C5CF messageWindow
+CC:C5D6 TEXT_CENTER
 CC:CDE9 TextShortWordOffsets-2

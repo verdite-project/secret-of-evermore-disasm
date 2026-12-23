@@ -4,36 +4,41 @@ CC:AB10 head VRAM and is closed; empties the message queue; loads two plain tile
 CC:AB10 head chosen style (Window_LoadFrame), and clears the BG3 map. Only with the screen off. In: 16-bit A and index, DB
 CC:AB10 head with the PPU registers. Clobbers A, X, Y, 7E:0002-000B, 7E:0012, sourcePtr, vramArg.
 CC:AC16 head Loads colours 4-7 and the frame tiles (VRAM $0B80 and $1F40) of the window style windowStyle. In: 16-bit A and
-CC:AC16 head index. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
+CC:AC16 head index, DB with the PPU registers. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 CC:AC5E head Addresses in bank C4 of the frame tiles of the 11 styles, index 2 * style.
 CC:AC74 head Addresses in bank C4 of their four colours.
-CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins,
-CC:AC8A head takes away all textFlags and the marks of a choice (choiceCount). In: Y = Window with position,
-CC:AC8A head size, margins, fill, 16-bit A and index, DB = $80. Does nothing when it is open. Stops HDMA and
-CC:AC8A head waits a frame first when HDMA runs. Clobbers A, X, the scratch cells 7E:0002-005F; Y stays.
+CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins, takes away all
+CC:AC8A head textFlags and the marks of a choice (choiceCount). In: Y = Window with position, size, margins, fill, 16-bit A
+CC:AC8A head and index, DB = $80. Does nothing when it is open. Stops HDMA and waits a frame first when HDMA runs. Clobbers
+CC:AC8A head A, X, the scratch cells 7E:0002-005F, and Y when it waits for this frame.
 CC:ACD0 head Writes the map words of the window into textMap and queues them for VRAM: two rows, then one more after each
 CC:ACD0 head game frame (CE:E41E, if the screen is on), so that the window grows downwards; the frame moves along. A window
-CC:ACD0 head without a frame comes at once. In: Y = Window, 16-bit A and index, DB = $80.
-CC:ADE5 head Closes a window: takes it out of textMap, then removes it from the screen from the bottom up, a
-CC:ADE5 head row for each game frame, the last rows and a window without a frame at once. In: Y = Window; zero
-CC:ADE5 head flag set = do not stop HDMA and wait a frame first; 16-bit A and index, DB = $80. Does nothing
-CC:ADE5 head when it is closed. Clobbers A, X, the scratch cells 7E:0002-005F.
-CC:AF23 head Clears the BG3 map in textMap and queues it for VRAM. In: 16-bit A and index. Clobbers A, X, Y,
-CC:AF23 head 7E:0002-000A, 7E:0012, sourcePtr, vramArg.
+CC:ACD0 head without a frame comes at once. In: Y = Window, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells
+CC:ACD0 head 7E:0002-005F.
+CC:ADE5 head Closes a window: takes it out of textMap, then removes it from the screen from the bottom up, a row for each
+CC:ADE5 head game frame, the last rows and a window without a frame at once. In: Y = Window; zero flag set = do not stop HDMA
+CC:ADE5 head and wait a frame first; 16-bit A and index, DB = $80. Does nothing when it is closed. Clobbers A, X, Y, the
+CC:ADE5 head scratch cells 7E:0002-005F.
+CC:AF23 head Clears the BG3 map in textMap and queues it for VRAM. In: 16-bit A and index, DB with the PPU registers.
+CC:AF23 head Clobbers A, X, Y, 7E:0002-000A, 7E:0012, sourcePtr, vramArg.
 CC:AF2B head Fills the pixels of a window with its fill tile, queues them for VRAM and puts the pen at the margins. In: Y =
-CC:AF2B head Window, 16-bit A and index, DB = $80. Waits a frame after each $800 bytes. Clobbers A, X, 7E:0002, 7E:0006,
-CC:AF2B head 7E:0032, sourcePtr, vramArg, 7E:0004, 7E:0012; Y stays.
+CC:AF2B head Window, 16-bit A and index, DB = $80. Waits a frame after each $800 bytes. Clobbers A, X, 7E:0002-0006, 7E:0012,
+CC:AF2B head 7E:0032, sourcePtr, vramArg, and Y when it waits.
 CC:AFD0 head Queues textMap (28 rows) for VRAM $0800. In: 16-bit A and index. Clobbers A, X, 7E:0012,
 CC:AFD0 head sourcePtr, vramArg.
-CC:AFE6 head Window_FillMapRect with the map word $23FF.
-CC:AFEB head Fills the whole textMap with the empty map word $0FFF. Clobbers A, X, Y, 7E:0002-000A.
+CC:AFE6 head Window_FillMapRect with the map word $23FF. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y,
+CC:AFE6 head 7E:000A.
+CC:AFEB head Fills the whole textMap with the empty map word $0FFF. 16-bit A and index, DB with the PPU registers. Clobbers
+CC:AFEB head A, X, Y, 7E:0002-000A.
 CC:AFFC head Fills a rectangle of textMap with the map word A: 7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows.
 CC:AFFC head The DMA reads the word from the result of the PPU multiplier (A * 1). In: 16-bit A and index, DB = $80. Clobbers
 CC:AFFC head A, X, Y, 7E:000A.
-CC:B05F head Draws the frame unless Window::state says that the window has none. Goes on in Window_DrawFrameRect.
+CC:B05F head Draws the frame of the Window Y unless Window::state says that the window has none. Goes on in
+CC:B05F head Window_DrawFrameRect. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y, 7E:0012, sourcePtr,
+CC:B05F head vramArg.
 CC:B068 head Builds the frame around a rectangle (7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows) in frameBuffer
-CC:B068 head and queues its four sides for VRAM. In: 16-bit A and index, DB = $80, 7E:008E = Window. Clobbers A, X, 7E:0012,
-CC:B068 head sourcePtr, vramArg; Y = 7E:008E.
+CC:B068 head and queues its four sides for VRAM. In: 16-bit A and index, DB = $80, currentWindow = Window. Clobbers A, X, Y,
+CC:B068 head 7E:0012, sourcePtr, vramArg; Y = currentWindow.
 CC:B29E head Next step of a text that scrolls up without end in its window: writes the BG3 offset of each line
 CC:B29E head of the window to the HDMA table 7F:D000. The lines above softScrollSeam have softScrollOffset1,
 CC:B29E head those below softScrollOffset2: the end of the text and its beginning again. In: Y = Window, 16-bit
@@ -41,17 +46,25 @@ CC:B29E head A and index, DB = $80. Clobbers A, X. Nothing calls it.
 CC:B311 head Prepares the scroll: HDMA channel 6 for BG3VOFS and the interrupts that make the edges of the
 CC:B311 head window soft. In: Y = Window, 16-bit A and index, DB = $80. Out: hdmaChannels = $40. Clobbers A, X,
 CC:B311 head Y. Nothing calls it.
-CC:B3B7 head First of eight IRQ hooks, four lines apart: the first four make colour 1 brighter from black to
-CC:B3B7 head white at the upper edge of the window, the others darker again at the lower edge. Each waits for
-CC:B3B7 head the horizontal blank, sets the colour and makes the next one irqHook, the last one the first
-CC:B3B7 head again. In: 8-bit A, 16-bit index. Reached only from Window_StartSoftScroll.
+CC:B3B7 head First of eight IRQ hooks, four lines apart: the first four make colour 1 brighter from black to white at the
+CC:B3B7 head upper edge of the window, the others darker again at the lower edge. Each waits for the horizontal blank, sets
+CC:B3B7 head the colour and makes the next one irqHook, the last one the first again. In: 8-bit A, 16-bit index, DB with the
+CC:B3B7 head PPU registers. Reached only from Window_StartSoftScroll. Clobbers A, X, Y.
+CC:B3EB head Second line of the upper edge. 8-bit A, DB with the PPU registers. Clobbers A, X, Y.
+CC:B41F head Third line of the upper edge. 8-bit A, DB with the PPU registers. Clobbers A, X, Y.
+CC:B453 head White from here on. The next one stands at the lower edge. 8-bit A, DB with the PPU registers. Clobbers A, X, Y.
+CC:B488 head First line of the lower edge. 8-bit A, DB with the PPU registers. Clobbers A, X, Y.
+CC:B4C0 head Second line of the lower edge. 8-bit A, DB with the PPU registers. Clobbers A, X, Y.
+CC:B4F8 head Third line of the lower edge. 8-bit A, DB with the PPU registers. Clobbers A, X, Y.
+CC:B52C head Behind the lower edge: both bytes of the colour from 7E:0000. The next one is Window_SoftEdgeIrq1. 8-bit A, DB
+CC:B52C head with the PPU registers. Clobbers A, X, Y.
 CC:B55B head Puts the mark for more text into the lower right corner of the frame (none if the window has no frame). In: Y =
 CC:B55B head Window, 16-bit A and index, DB = $80. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 CC:B5A4 head Puts the plain frame tile back in its place. In and clobbers: as Window_ShowMoreMark.
-CC:B5ED head Window::state = 0. Nothing calls it.
+CC:B5ED head Window::state = 0 for the Window Y. Nothing calls it. 16-bit A and index, DB with low RAM. Clobbers A.
 CC:C436 head Called once a frame: shows the next text of the message queue in messageWindow, closes it after $78 frames, or
-CC:C436 head $3C when three or more texts wait. In: 16-bit A and index. Does nothing while the queue is held (bit 15 of
-CC:C436 head messageTimer). Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CC:C436 head $3C when three or more texts wait. In: 16-bit A and index, DB with the PPU registers. Does nothing while the
+CC:C436 head queue is held (bit 15 of messageTimer). Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:C4F6 head Closes messageWindow if it shows a message and empties the queue; a hold stays. In: 16-bit A and index. Clobbers
 CC:C4F6 head A, X, Y, the scratch cells 7E:0002-005F.
 CC:C521 head Puts the text at textPtr into the message queue (nine places, no test for a full queue). The text must stay in
@@ -66,18 +79,18 @@ CC:C609 head Afterwards: waits until the status bar has stopped (portraitFlags $
 CC:C609 head and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:C627 head Lets the large portraits come up from below: bit 0 of X the left one (portraitLeft), bit 1 the right one
 CC:C627 head (portraitRight). Waits, running game frames, while one of them is still leaving. In: 16-bit A and index.
-CC:C627 head Clobbers A, X, Y and, as it runs game frames, the scratch cells 7E:0002-005F.
+CC:C627 head Clobbers A, the scratch cells 7E:0002-005F (game frames).
 CC:C67C head Lets them go down again; waits until they have come up. In: X as in Portrait_Show, 16-bit A and index. Clobbers
-CC:C67C head A, X, Y and, as it runs game frames, the scratch cells 7E:0002-005F.
+CC:C67C head A, the scratch cells 7E:0002-005F (game frames).
 CC:C6CB head Draws the large portraits once a frame and moves them by two lines, and the status bar by one, as portraitFlags
 CC:C6CB head say. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr, 7E:0012-0019.
 CC:CCF5 head Address of a text of the scripts. In: A = 3 * number of the text (offset in TextDirectory), 16-bit A and
 CC:CCF5 head index. Out: textPtr. A packed text (bit 23 of the entry) is unpacked to textBuffer first. Entry: bits 0-14
 CC:CCF5 head address without bit 15 (the texts lie in the lower halves), bits 15-22 bank - $C0. Clobbers A, X, Y, sourcePtr.
 CC:CD33 head Text_Find that unpacks to the next of eight buffers of $50 bytes (messageBuffers), so that texts of the message
-CC:CD33 head queue stay.
+CC:CD33 head queue stay. 16-bit A and index. Clobbers A, X, Y, textPtr, sourcePtr.
 CC:CD84 head Unpacks a text. In: textPtr = packed text, Y = target in bank 7F, 16-bit A and index. Out: 16-bit A and index.
 CC:CD84 head Clobbers A, X, Y, textPtr, sourcePtr. A byte below $40: a letter from the first table; $40-$7F: that many bytes
 CC:CD84 head follow as they are; $80-$BF: a pair of letters; $C1-$FF: a word of the short list; $C0 and a byte: a word of the
 CC:CD84 head long list. Ends with the byte 0.
-CC:AC11 head A single rtl; nothing reaches it.
+CC:AC11 head A single rtl; nothing reaches it. Clobbers nothing.

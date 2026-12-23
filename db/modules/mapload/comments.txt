@@ -1,36 +1,95 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 CC:988D head Unpacks a block (docs/formats/packing.md): type byte, size, data. In: packedPtr, unpackPtr, 16-bit A and index.
-CC:988D head The type is not tested: 0, 3 and 7 are there. Clobbers A, X, Y, the scratch cells 7E:0002-0034; type 3 also
-CC:988D head 7F:A000-AFFF.
+CC:988D head The type is not tested: 0, 3 and 7 are there. Clobbers A, X, Y, 7E:0002-0014, 7E:002A-002C, 7E:0034-0036,
+CC:988D head sourcePtr, vramArg; type 3 also 7F:A000-AFFF.
+CC:98A1 head By the type byte of a block. In: A = size, Y = 3; 16-bit A and index, DB with low RAM. Clobbers A, X, Y,
+CC:98A1 head 7E:0002-0014, 7E:002A-002C, 7E:0036, sourcePtr, vramArg.
 CC:98B1 head Type 0: copies the data as they are, in words. In: A = size, Y = 3. packedPtr moves on.
-CC:98C7 head Types 1 and 2 stop the machine: no data have them.
+CC:98C7 head Type 1: stops the machine; no data have it, nor type 2.
+CC:98C8 head Type 2: stops the machine.
 CC:98C9 head Type 3: LZSS. Every unpacked byte also goes into lzssRing; DB is $7F inside.
-CC:98E8 head The end of the data comes here through a pushed address and restores DB.
+CC:98E8 head The end of the data comes here through a pushed address and restores DB. Clobbers nothing.
+CC:98EA head Prepares the ring buffer 7F:A000-AFFF and reads from bit 0 on.
 CC:98FD head One bit: 1 = a byte, 0 = a copy. The bits do not fall on bytes, so there is a reader for each of the 8 places.
 CC:98FD head In: Y = offset in the source, lzssBit = 0 to 8.
 CC:9922 head In: high byte of A = the byte.
+CC:9940 head A flag bit of 0 has come: the next 16 bits are a copy, from bit lzssBit of the byte Y on.
 CC:9954 head The upper 8 of the 16 bits of a copy are in the high byte of A; reads the others.
+CC:996E head A = the word with the low byte of the copy in its upper half: together with lzssCopyHigh to Lzss_Copy.
+CC:9981 head The same when the flag was the last bit of its byte: reads all 16 bits here.
+CC:99C9 head A = copy: upper 12 bits place in the ring buffer + 1, 0 = the end; lower 4 bits length - 2. From $FEE0 on the
+CC:99C9 head source goes on at the beginning of the ring buffer.
 CC:99C9 pre Bits 4-15 = place in the ring, from 1 on; bits 0-3 = length - 2. Near the end of the ring the copy looks for it.
 CC:9A46 head Word mask for the bit 0-15 of a byte pair, highest first.
+CC:9A66 head By 2 * lzssBit, the place of the flag bit in the byte Y (it and those before it are used): the next 8 of the 16
+CC:9A66 head bits of a copy into the high byte of A, for Lzss_TakeHigh. In: 16-bit A and index, DB = $7F. Clobbers A, X, Y,
+CC:9A66 head 7E:0002, 7E:0008-000A, 7E:000E, 7E:0012.
 CC:9A76 head The upper 8 bits of a copy behind the flag bit; the number is the bit where they begin.
+CC:9A7D head Two bits of this byte are used.
+CC:9A85 head Three bits.
+CC:9A8E head Four bits.
+CC:9A98 head Five bits.
+CC:9AA2 head Six bits.
+CC:9AAB head Seven bits.
+CC:9AB3 head The byte begins here.
+CC:9AB8 head By 2 * lzssBit: the last 8 bits of a copy into the high byte of A, for Lzss_TakeLow. In: 16-bit A and index, DB
+CC:9AB8 head = $7F. Clobbers A, X, Y, 7E:0002, 7E:0008-000A, 7E:000E, 7E:0012.
 CC:9ACA head The lower 8 bits of a copy.
+CC:9AD0 head One bit of this byte is used.
+CC:9AD7 head Two bits.
+CC:9ADF head Three bits.
+CC:9AE8 head Four bits.
+CC:9AF2 head Five bits.
+CC:9AFC head Six bits.
+CC:9B05 head Seven bits.
+CC:9B0D head The byte begins here.
+CC:9B12 head By 2 * lzssBit, the place of the flag bit: the byte behind a flag bit of 1 into the high byte of A, for
+CC:9B12 head Lzss_PutByte. In: 16-bit A and index, DB = $7F. Clobbers A, X, Y, 7E:0002, 7E:0008-000A, 7E:000E, 7E:0012.
 CC:9B22 head A byte behind the flag bit.
+CC:9B29 head Two bits of this byte are used.
+CC:9B31 head Three bits.
+CC:9B3A head Four bits.
+CC:9B44 head Five bits.
+CC:9B4E head Six bits.
+CC:9B57 head Seven bits.
+CC:9B5F head The byte begins here.
 CC:9B64 head Type 4: no data have it.
 CC:9B65 head Type 7: the cells of a map, words with the address of the MapBlock, to mapCells; the target is fixed. In:
 CC:9B65 head mapBlocks (also the end of the cells), mapBlocksSize, cutBlockCount, mapRowBytes. While it works the place of
 CC:9B65 head each MapBlock holds the neighbours that stood last below and right of this block: a new one goes to the front,
 CC:9B65 head the other one moves back.
 CC:9BCA head One cell. The next 5 bits choose the code by CellsCodes. In: Y = place in mapCells.
-CC:9BDD head Out: the next bits from bit 15 of A on, at least 9; cellsBit stays. Clobbers X, 7E:000A, 7E:0036.
+CC:9BDD head Out: the next bits from bit 15 of A on, at least 9; they are not counted: only a full byte in cellsBit moves on
+CC:9BDD head to packedPtr. 16-bit A and index. Clobbers X, 7E:000A, 7E:0036.
 CC:9BF3 head Notes the cell just written, A, as the neighbour of the blocks above and left of it, and goes on.
 CC:9C30 head The next block that was not used yet.
 CC:9C55 head What stood last below the block above.
+CC:9C62 head What stood last to the right of the block on the left.
 CC:9C75 head What stood there before it.
+CC:9C88 head What stood there before it.
 CC:9C9B head A block number in cellsNumberBits bits.
 CC:9CEB head In: A = number, Y on the stack.
-CC:9CF7 head By the next five bits.
+CC:9CF7 head By the next five bits. In: Y = place in mapCells, 16-bit A and index, DB = $7F. They end in Cells_Remember.
+CC:9CF7 head Clobbers A, X, Y, 7E:000A-0014, 7E:0036, sourcePtr.
 CC:9D37 head Shifts for Cells_PeekBits.
+CC:9D38 head A * 2.
+CC:9D3A head A * 4.
+CC:9D3D head A * 8.
+CC:9D41 head A * 16.
+CC:9D46 head A * 32.
+CC:9D4C head A * 64.
+CC:9D53 head A * 128.
+CC:9D5B head By 2 * cellsBit: takes the used bits away at the upper end of A. In: 16-bit A. Clobbers A.
 CC:9D6B head Shifts of a number to the right.
+CC:9D6E head 15 bits.
+CC:9D72 head 14 bits.
+CC:9D77 head 13 bits.
+CC:9D7D head 12 bits.
+CC:9D84 head 11 bits.
+CC:9D8C head 10 bits.
+CC:9D95 head 9 bits.
+CC:9D9F head By 2 * (16 - bits of a number): moves the number from the upper end of A to its lower end, for Cells_PutNumber.
+CC:9D9F head In: 16-bit A and index. Clobbers A, X, Y, 7E:000A-0014, 7E:0036, sourcePtr.
 D0:8E80 head Turns the differences of a tile list into numbers: each word at [unpackPtr] gets the one before it added. In: A
 D0:8E80 head = words, 16-bit A and index. Clobbers A, X, Y.
 D0:8E90 head Loads the map mapNumber from the table Maps: script variables of the camera and the players' looks to their
@@ -47,4 +106,4 @@ D0:92C7 head stayed in memory. The camera is placed again around the middle of t
 D0:92C7 head index. Clobbers A, X, Y, the scratch cells 7E:0002-005F, 7F:C300 and what follows.
 D0:934B head Unpacks blocks of four tiles into VRAM one after the other, eight in a row. In: A = number, sourcePtr = their
 D0:934B head numbers in BackgroundTiles, words; vramArg = first place; 16-bit A and index, blanked. Out: vramArg = next
-D0:934B head place. Clobbers A, X, Y and what Tiles_Unpack does.
+D0:934B head place. Clobbers A, X, Y, 7E:0002-0014, 7E:0030.

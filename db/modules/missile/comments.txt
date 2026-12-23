@@ -1,5 +1,5 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-D0:D967 head In: Y = missile; 16-bit A and index, DB = $7E.
+D0:D967 head In: Y = missile; 16-bit A and index, DB = $7E. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 D0:D985 head Entry 0: stops the machine; no kind uses it.
 D0:D986 head Addresses of the first 16 of MissileKinds, for scripts.
 D0:DB9E head A DrawRequest for each missile on the screen. 16-bit A and index, any DB. Clobbers A, X, Y,
@@ -9,8 +9,8 @@ D0:DC35 head Takes the next record for a missile of currentObject. In: 7E:0006 =
 D0:DC35 head yArg (pixels), 7E:004A = height in 1/16 pixel; 16-bit A and index, DB = $7E. Out: Y = record:
 D0:DC35 head power (Attack_GetPower of the thrower when the kind has 0), attackType, animation by his
 D0:DC35 head direction, palette. The positions are still in pixels. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
-D0:DCA4 head currentObject throws a missile: Missile_Allocate and startThrow of the kind. Same arguments.
-D0:DCA4 head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+D0:DCA4 head currentObject throws a missile: Missile_Allocate and startThrow of the kind. Same arguments, 16-bit A and index,
+D0:DCA4 head DB = $7E. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 D0:DCC0 head For scripts: a missile of currentObject toward a place: 7E:0002, 7E:0004 = goal in pixels, 7E:0008 = speed or
 D0:DCC0 head time for startAtGoal; shotPower replaces the power. The rest as above.
 D0:DCE7 head Entry $A: flies to the goal 7E:0002, 7E:0004 with Missile_GetSpeed; step = Missile_StepFalling with zSpeed =
@@ -19,14 +19,27 @@ D0:DD26 head Entry $C: step = Missile_StepLightning; xSpeed, ySpeed keep the goa
 D0:DD2D head Entry 8: hits everything in a box around it, 7E:0002 x 7E:0004 pixels, on all levels, and is gone.
 D0:DD58 head Entry 2: Missile_StartStraight with the attack of the boy.
 D0:DD61 head Entry 4: flies in the direction of the thrower with the speed of the kind.
+D0:DD88 head By direction: xSpeed and ySpeed of a missile. In: A = speed, Y = missile; 16-bit A and index, DB = $7E. Clobbers
+D0:DD88 head A.
 D0:DD98 head A = speed; sets xSpeed and ySpeed.
+D0:DD9C head xSpeed = A, ySpeed = -A.
+D0:DDA7 head Both = -A.
+D0:DDAB head Both = A.
+D0:DDB2 head ySpeed = -A.
+D0:DDB6 head ySpeed = A.
+D0:DDBE head xSpeed = -A.
+D0:DDC2 head xSpeed = A.
 D0:DDCA head Entry $16: flies to where the controlled player is now; the farther he is, the faster.
 D0:DE11 head Entry $18: the same with an even speed.
-D0:DE5E head Runs the step of each missile; currentObject = its owner. 16-bit A and index, DB = $7E. Clobbers A, X, Y,
-D0:DE5E head currentObject.
+D0:DE5E head Runs the step of each missile; currentObject = its owner. 16-bit A and index, DB = $7E. Clobbers A, X, Y, the
+D0:DE5E head scratch cells 7E:0002-005F.
+D0:DE7B head Missile::owner = 0: the record is free.
 D0:DE80 head Entry $1A: Missile_StepStraight, but it hits on the level of the thrower only.
 D0:DE88 head Entry $12: animation, flight, and a hit in a box of 16 x 16 pixels, until the time is over.
+D0:DE8B head On the stack: levelArg for the hit. Counts the time, runs the animation.
 D0:DE9C head Entry $E: the same with a height: zSpeed falls by 1 each frame; it is gone when it comes to the ground.
+D0:DEB5 head 7E:004A = its height. A step by xSpeed, ySpeed, then the hit.
+D0:DEF3 head The time is over: takes the word off the stack and ends in Missile_Remove.
 D0:DEF7 head Entry 6: flies for 256 frames in a flat circle, up to 128 pixels in x and 64 in y from its middle.
 D0:DEF7 head The middle lies away from the thrower, the way begins at him.
 D0:DF44 head Entry $10: 2 of 512 parts of the circle each frame.

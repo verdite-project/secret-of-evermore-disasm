@@ -7,18 +7,20 @@ CF:D05E head 7E:004E-0056, sourcePtr.
 CF:D0A8 head Program of the dog, the same with Player_ControlDog. Without a foe it goes to a place it can sniff at, or sits,
 CF:D0A8 head looks round and rests. With L or R held it always sniffs; without hit points it follows and lies down
 CF:D0A8 head (Dog_Down).
-CF:D133 head Called by nothing.
+CF:D133 head Starts sniffAnim. In: Y = the dog. Called by nothing. 16-bit A and index, DB = $7E. Clobbers A, X.
+CF:D13A head Gives the path back; goes on in Dog_Idle.
 CF:D13E head The dog without a task: sits for 60 to 315 frames, goes in a random direction until something stops it, rests
 CF:D13E head for 10 to 73 frames, sits.
-CF:D1BF head Decides by the length of the path to the partner (7E:004E) whether Y follows it. 16-bit A and
-CF:D1BF head index, DB = $7E. If it does, the caller's return address is dropped: the routine ends the frame of
-CF:D1BF head the object. Clobbers A, X, 7E:0002-0008, 7E:000E, 7E:0012-0016, 7E:0044-0048, 7E:004E-0056.
-CF:D1BF head 
+CF:D1BF head Decides by the length of the path to the partner (7E:004E) whether Y follows it. 16-bit A and index, DB = $7E.
+CF:D1BF head If it does, the caller's return address is dropped: the routine ends the frame of the object. Clobbers A, X, Y,
+CF:D1BF head 7E:0002-0008, 7E:000E, 7E:0012-0016, 7E:004E-0056, levelArg, xArg, yArg.
+CF:D1BF head
 CF:D1BF head Longer than followRunDistance blocks (10, 4 with partnerNear): runs; followStartDistance (8, 3) or
 CF:D1BF head more: walks. It runs down to followStopDistance (3, 1) blocks, walks down to the same; from
 CF:D1BF head followClipDistance (6, 3) on it walks through walls and closer it stops when something is in the
 CF:D1BF head way. A step down or up counts as two blocks.
-CF:D1F6 head Partner_Follow with the four distances set by the caller.
+CF:D1F6 head Partner_Follow with the four distances set by the caller. In: Y = currentObject. 16-bit A and index, DB = $7E.
+CF:D1F6 head Clobbers A, X, Y, 7E:0002-0008, 7E:000E, 7E:0012-0016, 7E:004E-0056, levelArg, xArg, yArg.
 CF:D28C head The dog without hit points: follows at a distance, else lies there. It runs from 13 blocks on,
 CF:D28C head goes through walls from 10, walks from 8 and stops at 4; with partnerNear 4, 3, 3, 1. As a program
 CF:D28C head of the dog.

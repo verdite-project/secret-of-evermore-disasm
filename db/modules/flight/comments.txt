@@ -5,46 +5,60 @@ C0:BC00 head index. The caller sets up the map of the scene again. Clobbers A, X
 C0:BC00 head cells 7E:0002-005F.
 C0:BC7A head Sets the PPU to mode 7 and all cells of the flight to their start values; the start position and the music
 C0:BC7A head depend on flightMode. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, sourcePtr.
-C0:BE09 head Clears the BG3 and sky scroll values, tilt = level. In: any widths. Out: 16-bit A and index.
+C0:BE09 head Clears the BG3 and sky scroll values, tilt = level. In: any widths, DB with the PPU registers. Out: 16-bit A and
+C0:BE09 head index. Clobbers A.
 C0:BE30 head Loads tiles, maps and colours of the world map and the sky, pictures and colours of the small map and the
-C0:BE30 head machine; dims all colours in some modes; starts the colour cycles. In: 16-bit A and index, screen off. Clobbers
-C0:BE30 head A, X, Y, the scratch cells 7E:0002-005F.
+C0:BE30 head machine; dims all colours in some modes; starts the colour cycles. In: 16-bit A and index, DB with the PPU
+C0:BE30 head registers, screen off. Clobbers A, X, Y, 7E:0002-0014, 7E:001E-0020, 7E:002A-002C, 7E:0030, 7E:0034-003C,
+C0:BE30 head sourcePtr, vramArg.
 C0:BF0E head Colours of the falling dog in modes 2 and 3 by storyEra, index 2-10; addresses in bank $90.
-C0:C0B5 head Unpacks PackedPerspective to mapCells. In: 16-bit A and index.
+C0:C0B5 head Unpacks PackedPerspective to mapCells. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0014, 7E:002A-002C,
+C0:C0B5 head 7E:0034-003C, sourcePtr, vramArg.
 C0:C0D0 head Unpacks the three blocks at worldMapPacked one after the other (each has a word with its length in front) to
 C0:C0D0 head 7F:0000 and puts them into VRAM: mode-7 tiles into the high bytes, colours, map into the low bytes. In: 16-bit A
-C0:C0D0 head and index, screen off. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
-C0:C192 head Starts with the view that fits the mode: with horizon for mode 5 and 10 and more, else from above.
+C0:C0D0 head and index, DB with the PPU registers, screen off. Clobbers A, X, Y, 7E:0002-0014, 7E:001E-0020, 7E:002A-002C,
+C0:C0D0 head 7E:0034-003C, sourcePtr, vramArg.
+C0:C15B head The pixels of the ground, $4000 bytes at sourcePtr, into the high bytes of VRAM from 0 on. Any widths, DB with
+C0:C15B head the PPU registers. Clobbers A, X, vramArg.
+C0:C16D head The map of the ground, $4000 bytes at sourcePtr, into the low bytes of VRAM from 0 on. Any widths, DB with the
+C0:C16D head PPU registers. Clobbers A, X, vramArg.
+C0:C17F head All 256 colours at sourcePtr to CGRAM. Any widths, DB with the PPU registers. Clobbers A, X, 7E:0012, vramArg.
+C0:C192 head Starts with the view that fits the mode: with horizon for mode 5 and 10 and more, else from above. 16-bit A and
+C0:C192 head index, DB = $80. Comes back to Flight_Run when the flight is over. Clobbers A, X, Y, the scratch cells
+C0:C192 head 7E:0002-005F.
 C0:C1A2 head The view from above: sets it up, then runs one frame after the other until a step leaves the loop by taking its
 C0:C1A2 head return address off the stack. In: 16-bit A and index, DB = $80. Used for take-off and landing.
 C0:C308 head Position between start and end: flightTime 0 = start, $100 and more = end. In: 16-bit A and index, DB = $80.
 C0:C308 head Clobbers A, X.
-C0:C35E head Flight_InterpolatePosition with flightTime, in mode 4 with flightTime - $100. In: 16-bit A and index. Clobbers
-C0:C35E head A, X.
-C0:C3E2 head descent from flightTime: a parabola with $7E at the times 0 and $200 and 0 at $100. In: 16-bit A and index.
-C0:C3E2 head Clobbers A, 7E:0002.
+C0:C35E head Flight_InterpolatePosition with flightTime, in mode 4 with flightTime - $100. In: 16-bit A and index, DB with
+C0:C35E head the PPU registers. Clobbers A, X.
+C0:C3E2 head descent from flightTime: a parabola with $7E at the times 0 and $200 and 0 at $100. In: 16-bit A and index, DB
+C0:C3E2 head with the PPU registers. Clobbers A, 7E:0002.
 C0:C40A head Music volume from flightTime: up in the first 15 frames, down in the last 15 (of $200, or of $100 from mode 3
-C0:C40A head on). In: 16-bit A and index. Clobbers A, X, Y, 7E:0002.
+C0:C40A head on). In: 16-bit A and index, DB with the PPU registers. Clobbers A, Y, 7E:0002.
 C0:C450 head Brightness from flightTime in the same way, over 32 frames. In: 16-bit A and index. Clobbers A.
 C0:C48D head Turns the machine by A / 256 steps to the right. In: 16-bit A. Out: flightAngle, flightAngleStep. Clobbers A.
 C0:C4A3 head Steering in the view from above: takes padPressed, or makes the input itself in the modes 1-9 (take-off, or a
 C0:C4A3 head flight on a fixed path), and calls the step of each button. In: 16-bit A and index, DB = $80. Clobbers A, X, Y,
-C0:C4A3 head the scratch cells 7E:0002-005F. Leaves the view through the steps.
+C0:C4A3 head 7E:0002-0004. Leaves the view through the steps.
 C0:C600 head Speed up, at most maxSpeed. In: 16-bit A. Clobbers A.
-C0:C61C head Speed down, below 0 backwards, at least minSpeed.
-C0:C638 head turnSpeed down, at least -maxTurnSpeed.
-C0:C659 head turnSpeed up, at most maxTurnSpeed.
-C0:C672 head One step nearer to the ground; at $9F looks for a landing place (Flight_FindLandingPlace).
-C0:C681 head One step higher; at $6F goes over to the view with the horizon if the machine came from there.
+C0:C61C head Speed down, below 0 backwards, at least minSpeed. 16-bit A, DB with low RAM. Clobbers A.
+C0:C638 head turnSpeed down, at least -maxTurnSpeed. 16-bit A, DB with low RAM. Clobbers A.
+C0:C659 head turnSpeed up, at most maxTurnSpeed. 16-bit A, DB with low RAM. Clobbers A.
+C0:C672 head One step nearer to the ground; at $9F looks for a landing place (Flight_FindLandingPlace). 16-bit A and index,
+C0:C672 head DB with low RAM. Clobbers A, X, 7E:0002-0004.
+C0:C681 head One step higher; at $6F goes over to the view with the horizon if the machine came from there. 16-bit A, DB with
+C0:C681 head low RAM. Clobbers A.
 C0:C69E head L or R: goes to the view with the horizon unless descent is $80 or more.
 C0:C6A9 head Fades out and goes on in FlightHorizon_Run; takes the return address of FlightTop_Run's loop off the stack.
 C0:C6BF head Fades out, with the music if flightMode is below 10, and ends the flight.
-C0:C6D2 head Starts the animations for the view from above. In the modes 2 and 3: the boy (7E:683D) and the dog
-C0:C6D2 head (7E:682D, FallingDogAnimations), who fall without a machine. Else the machine (7E:681D), and for
-C0:C6D2 head the second machine its flames (7E:682D). In: 16-bit A and index. Clobbers A, X, Y, the scratch
+C0:C6D2 head Starts the animations for the view from above. In the modes 2 and 3: the boy (flightAnimation3) and the dog
+C0:C6D2 head (flightAnimation2, FallingDogAnimations), who fall without a machine. Else the machine (flightAnimation1), and
+C0:C6D2 head for the second machine its flames (flightAnimation2). In: 16-bit A and index. Clobbers A, X, Y, the scratch
 C0:C6D2 head cells 7E:0002-005F.
 C0:C707 head What the falling dog looks like, by storyEra, index 2-10; addresses in bank $C4.
-C0:C763 head The same for the view with the horizon. The first machine has three parts: wings, engine, funnel.
+C0:C763 head The same for the view with the horizon. The first machine has three parts: wings, engine, funnel. 16-bit A and
+C0:C763 head index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 C0:C7BC head Steps and draws what FlightTop_StartAnimations has started: the machine, or the boy and the dog
 C0:C7BC head who fall. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 C0:C881 head The same for the view with the horizon; the machine floats up and down on a sine. Nothing in the modes 10-19.
@@ -53,45 +67,62 @@ C0:C95B head it up, then runs one frame after the other like FlightTop_Run. In: 
 C0:CAAD head Input of the flights without a player, modes 10, 11 and 20-23: words with a number of frames and the buttons for
 C0:CAAD head them. $FFFF sets x, y (in 8 pixels), descent and angle; $FFFE starts the fade to black; 0 ends.
 C0:CBD1 head Steering in the view with the horizon: padPressed, a script of AutopilotScripts (from mode 10 on), the fixed
-C0:CBD1 head path of mode 4 or the first moments of mode 5. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch
-C0:CBD1 head cells 7E:0002-005F. At the end of a script it reads the address $4000 where the buttons $4000 were meant.
+C0:CBD1 head path of mode 4 or the first moments of mode 5. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002,
+C0:CBD1 head sourcePtr. At the end of a script it reads the address $4000 where the buttons $4000 were meant.
 C0:CD81 head As FlightTop_Accelerate; so are the next three.
-C0:CDF3 head One step nearer to the ground; at $7F goes over to the view from above.
+C0:CD9D head speed goes down by speedStep, not below minSpeed; minSpeed is negative. 16-bit A, DB with low RAM. Clobbers A.
+C0:CDB9 head turnSpeed goes down by turnStep, not below -maxTurnSpeed. 16-bit A, DB with low RAM. Clobbers A.
+C0:CDDA head turnSpeed goes up by turnStep, up to maxTurnSpeed. 16-bit A, DB with low RAM. Clobbers A.
+C0:CDF3 head One step nearer to the ground; at $7F goes over to the view from above. 16-bit A, DB = $80. Clobbers A.
+C0:CE0F head descent goes down by one, not below 0. 16-bit A, DB with low RAM. Clobbers A.
 C0:CE18 head Fades out and goes on in FlightTop_Run; takes the return address of FlightHorizon_Run's loop off the stack.
 C0:CE23 head Fades out, with the music if flightMode is below 10, and ends the flight.
 C0:CE35 head Adds turnSpeed to flightAngle, lets turnSpeed and speed run out when their buttons are not held, and steps the
 C0:CE35 head tilt of the sky. In: 16-bit A and index, DB = $80. Clobbers A, X.
-C0:CE72 head turnSpeed goes to 0 by twice turnStep.
-C0:CE97 head speed goes to 0 by speedStep.
+C0:CE72 head turnSpeed goes to 0 by twice turnStep. 16-bit A, DB with low RAM. Clobbers A.
+C0:CE97 head speed goes to 0 by speedStep. 16-bit A, DB with low RAM. Clobbers A.
 C0:CEB4 head tilt follows the direction held, up to speed * turnSpeed; then Flight_BuildSkyOffsets.
 C0:CEC4 head tilt goes back to 15 (level); then Flight_BuildSkyOffsets.
 C0:CFA9 head Offsets per tile column for the sky in mode 2 from SkyOffsets and skyLift into skyOffsetRows. In: 16-bit A and
 C0:CFA9 head index, DB = $80. Clobbers A, X. The second part means to read the table again but takes bank $B0, so that
 C0:CFA9 head skyOffsetRows + $40 gets bytes of another table; the PPU does not show them.
-C0:D1FF head tilt goes two steps to 15. Nothing calls it.
+C0:D1FF head tilt goes two steps to 15. Nothing calls it. 16-bit A and index, DB = $80. Clobbers A, X.
 C0:D22D head Fills 64 places of the OAM copy with the strip of clouds along the horizon, turned by tilt. In: 16-bit A and
 C0:D22D head index. Clobbers A, X, Y, 7E:0002, 7E:0006.
+C0:D23A head y of the 64 sprites of the horizon from horizonLine and HorizonHeights for tilt. Any widths. Clobbers A, X, Y,
+C0:D23A head 7E:0002, 7E:0006.
+C0:D508 head x of the 64 sprites of the horizon: four rows of 16. 16-bit A and index. Clobbers A, X, Y.
+C0:D524 head 16 sprites from Y on, 16 pixels apart. In: 8-bit A, DB = $7E. Out: Y = behind them. Clobbers A, X.
+C0:D537 head Palettes and size bits of the 64 sprites of the horizon. 16-bit A and index. Clobbers A, X, Y, 7E:0006.
+C0:D58B head Tiles of the 64 sprites of the horizon from HorizonTilesRow1 and the rows behind it for tilt. 16-bit A and
+C0:D58B head index. Clobbers A, X, Y.
 C0:D763 head Moves the sprites of the small map off the screen. In: 16-bit A and index. Clobbers A, Y.
 C0:D786 head Shows the small map if smallMapOn and flightMode is below 10, after the picture has moved aside (viewShift to
 C0:D786 head 28), or hides it. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0005, 7E:0012, 7E:0016, 7E:001A,
 C0:D786 head sourcePtr, vramArg, 7E:0030.
 C0:D7B0 head Places its sprites and the dot for the machine with a second one for the direction, and lets the colour of the
-C0:D7B0 head dot glow. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002, 7E:0004, 7E:0016, 7E:001A, 7E:0030, 7E:0012,
-C0:D7B0 head sourcePtr, vramArg.
-C0:D8AA head matrixA to matrixD for a rotation by viewAngle and the size groundScale. In: 16-bit A and index. Clobbers A, X,
-C0:D8AA head 7E:0001-0008, 7E:0012, 7E:0016-0019.
+C0:D7B0 head dot glow. In: 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y, 7E:0002, 7E:0004, 7E:0016,
+C0:D7B0 head 7E:001A, 7E:0030, 7E:0012, sourcePtr, vramArg.
+C0:D8AA head matrixA to matrixD for a rotation by viewAngle and the size groundScale. In: 16-bit A and index, DB with the PPU
+C0:D8AA head registers. Clobbers A, X, 7E:0001-0008, 7E:0012, 7E:0016-0019.
 C0:D91B head skyOffsetRows to VRAM $6400. In: 16-bit A and index, blanked. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 C0:D934 head Matrix for each line of the ground: 4 bytes for a line in matrixTableAB and matrixTableCD, from
 C0:D934 head PackedPerspective unpacked in mapCells ($200 bytes for each angle 0-$40, a word for each depth), starting at
 C0:D934 head horizonLine; the depth grows by depthStep / 256 a line. In: 16-bit A and index, DB = $80. Clobbers A, X, Y,
 C0:D934 head 7E:0002-000E, 7E:0016. Out: viewAngle.
 C0:D9F5 head Sets up channels 6 and 7 for them: M7A/M7B and M7C/M7D. In: DB = $80. Out: 16-bit A and index. Clobbers A, X.
-C0:DA6B head A (0-$FF) to the angle $00-$40 with the same absolute sine. In: 16-bit A. Clobbers 7E:0016.
+C0:DA6B head A (0-$FF) to the angle $00-$40 with the same absolute sine. In: 16-bit A. Clobbers A, 7E:0016.
 C0:DA9A head Moves the machine by its speed along its angle. In: any widths, DB = $80. Out: 16-bit A and index.
 C0:DA9A head Clobbers A, X, 7E:0016.
-C0:DAA6 head directionX and directionY = sine and cosine of the angle, 0 without speed.
-C0:DACC head Adds them |speed| / 256 times to flightMoveX and flightMoveY; both 0 without speed.
-C0:DB04 head Takes the whole part of flightMoveX/flightMoveY to the position, against the angle if speed is below 0.
+C0:DAA6 head directionX and directionY = sine and cosine of the angle, 0 without speed. 16-bit A and index, DB with low RAM.
+C0:DAA6 head Clobbers A, X.
+C0:DACC head Adds them |speed| / 256 times to flightMoveX and flightMoveY; both 0 without speed. 16-bit A and index, DB with
+C0:DACC head low RAM. Clobbers A, X.
+C0:DB04 head Takes the whole part of flightMoveX/flightMoveY to the position, against the angle if speed is below 0. 16-bit
+C0:DB04 head A, DB with low RAM. Clobbers A, 7E:0016.
+C0:DB36 head Adds the whole pixels (high bytes) of flightMoveX, flightMoveY to flightX, flightY; the ground repeats after
+C0:DB36 head 2048. 16-bit A, DB with low RAM. Clobbers A, 7E:0016.
+C0:DB8D head Leaves only the fraction of flightMoveX, flightMoveY for the next frame. 16-bit A, DB with low RAM. Clobbers A.
 C0:DBB3 head bg1ScrollX/Y and centerX/Y for the position; an odd position is half a pixel and is made up through a shift that
 C0:DBB3 head turns with the picture. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002, 7E:0006, 7E:000A.
 C0:DCE1 head The same for the view with the horizon, in whole pixels.
@@ -100,24 +131,33 @@ C0:DD1C head blanked. Out: 16-bit A and index. Clobbers A, X.
 C0:DD47 head The same for the low bytes.
 C0:DD72 head Brightness down to 1 step by step, one a frame. In: 16-bit A and index. Clobbers A, X, Y.
 C0:DD93 head The same with the volume of the music.
-C0:DDC3 head Brightness down to 0 in steps of 4.
-C0:DE4D head Brightness up from 0 to 15. Nothing calls it.
-C0:DE70 head The same with the horizon sprites. Nothing calls it.
+C0:DDC3 head Brightness down to 0 in steps of 4. 16-bit A, DB with low RAM. Clobbers A, X, Y.
+C0:DDF8 head Brightness down to 1, a step every frame; at once back when it is 0. 16-bit A, DB with low RAM. Clobbers A, X,
+C0:DDF8 head Y.
+C0:DE1B head The same with the volume of the music. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y.
+C0:DE4D head Brightness up from 0 to 15. Nothing calls it. 16-bit A, DB with low RAM. Clobbers A, X, Y.
+C0:DE70 head The same with the horizon sprites. Nothing calls it. 16-bit A and index, DB with low RAM. Clobbers A, X, Y,
+C0:DE70 head 7E:0002, 7E:0006.
 C0:DE96 head One step of the brightness to brightnessGoal (bit 15 = there is a goal). In: 16-bit A. Out: 16-bit A and index.
 C0:DE96 head Clobbers A.
 C0:DEC4 head All values that depend on descent and angle: viewAngle, horizonLine, skyLift, depthStep, skyX, groundScale,
 C0:DEC4 head groundShift. In: 16-bit A and index, DB = $80. Clobbers A, X.
-C0:DF3F head Sets the IRQ on line 5 with Flight_SkyIrq. In: any widths. Clobbers A, X, Y.
-C0:DF51 head IRQ at the top: mode 2 with the sky, then the next IRQ behind the horizon with Flight_GroundIrq. In: 8-bit A.
+C0:DF3F head Sets the IRQ on line 5 with Flight_SkyIrq. In: any widths, DB with the PPU registers. Clobbers A, X, Y.
+C0:DF51 head IRQ at the top: mode 2 with the sky, then the next IRQ behind the horizon with Flight_GroundIrq. In: 8-bit A, DB
+C0:DF51 head with the PPU registers. Clobbers A, X, Y.
 C0:DFB4 head IRQ at the horizon: waits for the blank, mode 7 with the ground, then the next IRQ for Flight_SkyIrq. In: 8-bit
-C0:DFB4 head A.
+C0:DFB4 head A, DB with the PPU registers. Clobbers A, X, Y.
 C0:E002 head landingPlace = number of the entry of LandingPlaces under the machine, or $FFFF. In: 16-bit A and index, DB =
 C0:E002 head $80. Clobbers A, X, 7E:0002, 7E:0004.
 C0:E061 head 5 bytes each: least x and y, greatest x and y in 8 pixels, number; a number with bit 7 set ends the list.
-C0:E07F head Steps the tile animation of Flight_StartTileAnimation. Nothing calls it.
+C0:E07F head Steps the tile animation of Flight_StartTileAnimation. Nothing calls it. 16-bit A and index. Clobbers A, X,
+C0:E07F head sourcePtr, vramArg.
+C0:E08D head X = place of a tile animation: loads its picture and counts its frame length down; then the next picture, at the
+C0:E08D head end of the list the first one. 16-bit A and index, DB = $7E. Clobbers A, sourcePtr, vramArg.
 C0:E0D9 head Notes a tile animation in one of two places at 7E:67F1. In: sourcePtr = list: offset of the pictures, frame
 C0:E0D9 head lengths, 0. The part that would show it is never called. In: 16-bit A and index. Clobbers A, X, Y.
-C0:E141 head Copies two rows of $80 bytes into the high bytes of VRAM. Nothing that runs calls it.
+C0:E141 head Copies two rows of $80 bytes into the high bytes of VRAM. Nothing that runs calls it. 16-bit index. Clobbers A,
+C0:E141 head X, 7E:0026, vramArg.
 C0:E18F head Tables of the view: line of the horizon by descent / 2.
 C0:E211 head Growth of the depth for each line by descent / 2.
 C0:E293 head 32 words for the columns for each of the 32 steps of tilt, with the bits that switch BG1 on.
@@ -130,4 +170,4 @@ C0:C5C6 head The rest of FlightTop_Control: Y leaves the view, X held turns fast
 C0:C5C6 head map on or off, which moves the picture by $1C lines (viewShift). In: A = buttons, 16-bit A and
 C0:C5C6 head index, DB = $80. When the view is left it does not come back: FlightTop_Leave drops the return
 C0:C5C6 head address. Clobbers A, X, Y.
-C0:C6D1 head Nothing calls it.
+C0:C6D1 head Nothing calls it. Clobbers nothing.

@@ -1,8 +1,8 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-D1:AD17 head Power of a formula that a script or an enemy casts. In: Y = effect slot (docs/battle.md) with its targets from
-D1:AD17 head Y + $2E on, 0 ends them, 7E:0002 = power P, currentObject = the one who casts; 16-bit A and index, any DB. Puts
+D1:AD17 head Power of a formula that a script or an enemy casts. In: Y = effect slot (docs/battle.md) with its targets from Y
+D1:AD17 head + $2E on, 0 ends them, 7E:0002 = power P, currentObject = the one who casts; 16-bit A and index, any DB. Puts
 D1:AD17 head the caster (Y + $28) and the power (Y + $2A) into the slot: q = 2.5 * P / (targets + 1), then 3/4 q + random
-D1:AD17 head 0..1/4 q. Clobbers A, 7E:0012, 7E:0042, the scratch of Random_Below.
+D1:AD17 head 0..1/4 q. Clobbers A, 7E:0002-0004, 7E:000A-0012, 7E:0042.
 D1:AD6F head Power of the helper X (= 2 * number) whom a call bead calls: as Power_OfScript, but q = 2 *
 D1:AD6F head Bead_GetPower / (targets + 1), then 1/2 q + random 0..1/2 q. Takes one call bead and empties the
 D1:AD6F head message queue. In: X, Y = effect slot; 16-bit A and index, any DB. Clobbers A, X, the scratch

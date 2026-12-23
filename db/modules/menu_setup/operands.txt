@@ -1,8 +1,24 @@
 # Meaning of operand values. Format: docs/database.md of the toolkit.
+CD:815E messageWindow
+CD:8165 messageWindow
+CD:81AC window2
+CD:81F9 window1
+CD:8236 window5
+CD:823D window5
+CD:82D0 window2
+CD:82D3 window1
+CD:8434 messageWindow
+CD:843B messageWindow
+CD:8482 window1
+CD:84BF window2
+CD:84FC window3
+CD:8503 window1
+CD:8514 window2
 CD:8534 TEXT_COLOR3
 CD:8552 TEXT_COLOR3
 CD:8570 TEXT_COLOR3
 CD:857F TEXT_COLOR3
+CD:8585 window3
 CD:85A1 TEXT_COLOR3
 CD:85BB TEXT_COLOR3
 CD:85D5 TEXT_COLOR3
@@ -10,8 +26,16 @@ CD:85E4 TEXT_COLOR3
 CD:8667 .loword(dog)
 CD:8695 PAD_B | PAD_Y | PAD_START | PAD_DIRECTIONS
 CD:86A1 PAD_DOWN | PAD_RIGHT
+CD:9C0D messageWindow
+CD:9C14 messageWindow
+CD:9C5B window1
+CD:9C62 window1
 CD:9CF6 PAD_Y | PAD_START | PAD_DIRECTIONS
 CD:9CFF PAD_LEFT
+CD:9E7C messageWindow
+CD:9E83 messageWindow
+CD:9ECA window4
+CD:9F07 window5
 CD:9FD4 PAD_DIRECTIONS
 CD:9FEF PAD_SELECT
 CD:A014 PAD_Y | PAD_START
