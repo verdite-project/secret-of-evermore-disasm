@@ -1,0 +1,158 @@
+# Names of the scripts in map_0A.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:E9E8  Market_GoToColosseumGate1
+D5:E9F0  Market_GoToColosseumGate2
+D5:E9F8  Market_GoToColosseumGate3
+
+; With both Diamond Eyes it leads to the ceremony.
+D5:EA00  Market_GoToSquare1
+D5:EA27  Market_GoToSquare2
+D5:EA4E  Market_GoToInn
+D5:EA6D  Market_GoToShop
+D5:EA8C  Market_GoToDesert
+D5:EAA2  Market_SendPersonAway
+D5:EB15  Market_SendPeopleAway
+D5:EBB0  Market_CloseStallsOutOfView
+D6:8000  Market_CloseAllStalls
+
+; What the traders say when the meeting is due. Six of them, spread over the traders.
+D6:8081  Market_PrintClosed1
+D6:8088  Market_PrintClosed2
+D6:808F  Market_PrintClosed3
+D6:8096  Market_PrintClosed4
+D6:809D  Market_PrintClosed5
+D6:80A4  Market_PrintClosed6
+D6:80AB  Market_PrintNoDeal
+D6:80FA  Market_PrintNoDealRudely
+D6:811A  Market_PrintMinutesLeft
+
+; 4 rice or 4 pots a jar.
+D6:8164  Market_BuySpice1
+
+; 3 jewels a bag.
+D6:82AF  Market_BuyRice1
+D6:8380  Market_BuyFish
+D6:8416  Market_BuyCureFormula
+
+; Imported: 6 jewels a bag.
+D6:844D  Market_BuyRice2
+D6:851D  Market_BuySpoon
+
+; 20 jewels a jar. A good customer may swap the Chocobo Egg for the Magic Gourd.
+D6:85AF  Market_BuySpice2
+
+; 2 rice each. There may be something inside.
+D6:8710  Market_BuyPots
+D6:8891  Market_BuyGoldenJackal
+
+; An Amulet of Annihilation: the dealer goes down from 30 bags of rice to a third of one. "15" are 8.
+D6:8956  Market_BuyAmulet
+D6:8AA6  Market_PayRiceForAmulet
+D6:8B21  Market_BuyArmor
+D6:8BCE  Market_BuyArmorPolish
+
+; 9 jewels a bag.
+D6:8CD8  Market_BuyRice3
+
+; 12 jewels each.
+D6:8DA9  Market_BuyBeads1
+D6:8E86  Market_BuyTapestries
+D6:8F54  Market_BuyPerfume
+
+; 2 beads or 3 pots a jar.
+D6:9022  Market_BuySpice3
+D6:9171  Market_BuyChickens
+D6:9260  Market_ExchangeMoney
+
+; 1 rice and 3 jewels each.
+D6:929D  Market_BuyBeads2
+D6:9391  Market_BuyJadeDisk
+D6:9414  Market_BuyRubyHeart
+
+; The Centurion Helmet costs a golden jackal and 10 spice, but the spice is only counted, not taken.
+D6:95DB  Market_BuyHelmet
+D6:96A5  Market_BuyJeweledScarabs
+D6:9792  Market_BuyLimestoneTablets
+
+; 10 jewels each.
+D6:9889  Market_BuyBeads3
+D6:995A  Market_BuySunStone
+D6:99DB  Market_BuyMoxaStick
+
+; 5 jewels for a look; buys all of one sort.
+D6:9A6D  Market_AppraiseGoods
+D6:9B35  Market_ForgetGoodsList
+
+; Without goodsPrinted it only counts them.
+D6:9B8A  Market_ListGoods
+D6:A2FC  Market_ChooseGood
+D6:A489  Market_OfferMoreGoods
+D6:A4D0  Market_ReopenOfferWindow
+D6:A4E0  Market_AppraiseRice
+D6:A51D  Market_AppraiseSpice
+D6:A55A  Market_AppraiseSpoons
+D6:A59C  Market_AppraiseBeads
+D6:A5DE  Market_AppraisePerfume
+D6:A61C  Market_AppraiseChickens
+D6:A65F  Market_AppraiseTapestries
+D6:A6AB  Market_AppraiseGoldenJackals
+D6:A6EE  Market_AppraisePots
+
+; Looks at the number of beads for one or more.
+D6:A731  Market_AppraiseJeweledScarabs
+D6:A774  Market_AppraiseLimestoneTablets
+D6:A7B7  Market_AppraiseAmulets
+D6:A823  Market_AppraiseMagicGourd
+D6:A845  Market_AppraiseChocoboEgg
+D6:A867  Market_AppraiseArmorPolish
+D6:A889  Market_AppraiseRubyHeart
+D6:A8AB  Market_AppraiseJadeDisk
+D6:A8CD  Market_AppraiseSunStone
+D6:A8EF  Market_AppraiseMoxaStick
+D6:A912  Market_AppraiseSilverSheath
+D6:A934  Market_OfferPrice
+D6:A974  Market_BuySilverSheath
+D6:AA2C  Market_BuyGauntlet
+D6:AAEE  Market_TalkToGateGuard
+D6:AB13  Market_TalkToChickenKeeper
+
+; The next time he begins from the start.
+D6:AB5E  Market_LeavePhilosopher
+D6:AB63  Market_TalkToPhilosopher
+
+; At line 8 the players may turn the philosopher into something else.
+D6:AD2A  Market_PrintPhilosophersLine
+D6:AFE4  Market_TalkToColosseumGuard
+D6:B030  Market_TalkToJuggler
+D6:B04A  Market_TalkToSpectator1
+D6:B064  Market_TalkToSpectator2
+D6:B07E  Market_StrikeTaunter
+D6:B0B8  Market_TouchGoat
+
+; More than 200 times, and the voice from above strikes. Only the first and the third time: the second does nothing, and a test that is there twice hides the last.
+D6:B0E0  Market_TouchChicken
+D6:B17D  Market_FindJewels
+D6:B1A8  Market_PrintMeetingDue1
+D6:B1AF  Market_PrintMeetingDue2
+D6:B1B6  Market_PrintMeetingDue3
+D6:B1BD  Market_TalkToOldMan1
+D6:B1F8  Market_TalkToOldMan2
+D6:B227  Market_TalkToOldWoman1
+D6:B266  Market_TalkToDoubter
+D6:B29E  Market_TalkToWoman1
+D6:B2C2  Market_TalkToWoman2
+D6:B2E6  Market_TalkToMan1
+D6:B316  Market_TalkToMan2
+D6:B352  Market_TalkToBoy1
+D6:B376  Market_TalkToGirl1
+D6:B39A  Market_TalkToBeliever
+D6:B414  Market_TalkToWatchingMan
+D6:B458  Market_TalkToWatchingGirl
+D6:B481  Market_TalkToOldMan3
+D6:B4A5  Market_TalkToMan3
+D6:B4C9  Market_TalkToOldWoman2
+D6:B514  Market_TalkToWoman3
+D6:B538  Market_TalkToBoy2
+D6:B56B  Market_TalkToGirl2
+D6:B5AA  Market_ShowInTitleCredits
+D6:B630  Market_Enter

@@ -1,0 +1,16 @@
+# Names of the scripts in map_1E.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:CB9A  Cells_GoToColosseum
+D5:CC57  Cells_MeetAdviser
+D5:CE05  Cells_LookAtNothing
+
+; Nothing sets its flag: it can be opened again and again.
+D5:CE06  Cells_OpenArmorChest
+D5:CE66  Cells_OpenPetalChest
+D5:CE80  Cells_OpenWaxChest1
+D5:CE9A  Cells_OpenCallBeadChest1
+D5:CEB4  Cells_OpenBraceletChest
+D5:CF15  Cells_OpenWaxChest2
+D5:CF2F  Cells_OpenCallBeadChest2
+D5:CF49  Cells_OpenHelmetChest
+D5:CFAA  Cells_Enter

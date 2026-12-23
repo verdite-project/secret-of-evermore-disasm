@@ -1,0 +1,11 @@
+# Names of the scripts in map_3A.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:C216  NobiliaLanding_GoToSquare
+D7:C220  NobiliaLanding_BoardMachine
+D7:C2C5  NobiliaLanding_WalkToMachine
+D7:C32B  NobiliaLanding_FreePlayers
+D7:C344  NobiliaLanding_LandForFarewell
+D7:C39A  NobiliaLanding_WalkOutForFarewell
+D7:C3D9  NobiliaLanding_TakeOffWithHorace
+D7:C4F8  NobiliaLanding_BringHorace
+D7:C543  NobiliaLanding_Enter
