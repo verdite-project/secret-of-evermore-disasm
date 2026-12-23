@@ -242,9 +242,11 @@ No list, constant or program leads to them. The survey counts the pictures by th
 - transfers that run over the next name: C5:0000 ($2000 bytes), C5:6BBB ($800), the colours of the splash screen (C6:0000, 512 bytes of which 256 are colours), the frames of the windows (C4:19B4, $A0 bytes sent of $70);
 - a palette of which the colours behind the first are sent on their own (D0:AD0B, D0:C24B).
 
-**What differs without being a fault.** Three pointers are stepped byte by byte, `inc lo / bne / inc hi`, so the time depends on where the low byte wraps: `$06` in the unpackers (8C:C3CE, 8C:CA26), `$5D` in the animation programs (90:80F7) and `$82` in the scripts (8C:EA55). When packed pictures, animation programs or scripts move by an odd distance, an interrupt falls into another instruction, the wait for the sound processor (8C:8214) takes another number of rounds, and from there on some frames are drawn earlier or later. Two builds show that nothing else is behind it, on `inputs/power_on.inp`, `inputs/explore.inp` (20,000 frames each) and `inputs/menus.inp` (12,200):
+**What differs without being a fault.** Three pointers are stepped byte by byte, `inc lo / bne / inc hi`, so the time depends on where the low byte wraps: `$06` in the unpackers (8C:C3CE, 8C:CA26), `$5D` in the animation programs (90:80F7) and `$82` in the scripts (8C:EA55). When packed pictures, animation programs or scripts move by an odd distance, an interrupt falls into another instruction, the wait for the sound processor (8C:8214) takes another number of rounds, and from there on some frames are drawn earlier or later. Two kinds of build were compared for it, on `inputs/power_on.inp`, `inputs/explore.inp` (20,000 frames each) and `inputs/menus.inp` (12,200):
 
 - `rotate=256` and `shuffle=1,keep=256` keep every low byte. Picture, sound and transfers are those of the original.
 - `shuffle=1,labels` over the banks 80, 81 and 8C to 91, with the packed pictures in them marked `fixed` for the test: code and tables move by any distance, and nothing differs either.
+
+The first kind moves about three quarters of the data bytes these inputs read; for the rest (parts of CB, CD, E6, E8, EA, EC to EE and others) no cuts a multiple of 256 apart exist. There the evidence is `audit.py --moved`, which finds no read that reaches another byte.
 
 A saved game holds addresses in C4 ([menus](menus.md)); one made by the original goes with a ROM in which C4 stays.
