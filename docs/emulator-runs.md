@@ -104,3 +104,29 @@ Nearly all jobs carry `"steady": 12, "lines": 100`. With them a ROM of another s
 The plug-in changes this in the emulator only. What the game does without it is told by `story.jsonl` and by the comparison of the input scripts.
 
 A fight does not need the map of the monster: `spawn` makes any of the kinds beside the boy.
+
+`extra.jsonl` flies over the world map (command $99) in each mode of `$0E70` and starts the two effects of light (`$14D8`). `saved.jsonl` plays `inputs/menus.inp` with
+the save of `python tools/game/saveslot.py example build/example.srm`; a save holds addresses of the ROM that made it, so this one is for the original only.
+
+Three things about maps and scripts that the jobs met:
+
+- Map 15 has an empty record at 92:8019: the script it starts with is number 0, which is no script. What the game does there is undefined, so `map_15` ends as soon as the map is there.
+- The script command $9E can cast the formulas 0-22 only. With a higher number it reads behind its tables and the processor stops at a BRK.
+- A map that is lower than the picture shows, in the lines below it, tiles that an earlier map left in the buffers `$08FA`-`$09F9`.
+
+## Moved ROMs
+
+    python tools/build.py --build-dir build/shf --shift shuffle=1
+    python tools/build.py --build-dir build/r256 --shift rotate=256
+    python tools/emu/mkstate.py --rom build/shf/evermore.sfc --states build/cmp/states/shf       (the same for r256)
+    python tools/emu/jobcmp.py run LIST build/cmp/OUT --keep-frames --states build/cmp/states --b shf=build/shf/evermore.sfc --b r256=build/r256/evermore.sfc --workers 6
+    python tools/emu/joblists/verdict.py build/cmp/OUT
+
+`rotate=256` keeps the low byte of every address and with it the timing, so every difference is an address that nobody knows. `shuffle=1` moves more and parts neighbours, but the code gets
+another speed. There `verdict.py` asks whether all pictures, maps, sound commands and in the end the picture memory are the same in the same order.
+
+RESULTS
+
+**What was found this way** is in `db/play/trace.txt` and, put back one at a time for `tools/emu/faults.py`, in `tools/emu/joblists/faults.tsv`. Two of the faults were tables of records that are read with one base and a step: the
+steps of the numbers over a figure (D0:D657, 4 bytes) and the table of what works on a figure for a while (D1:AE31, 8 bytes). Each routine address in them was known, so the
+tables moved, but in pieces. `rotate` keeps neighbours together and does not see this.

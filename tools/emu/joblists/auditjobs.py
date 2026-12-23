@@ -25,7 +25,7 @@ from snesdis.emu import audit as A      # noqa: E402
 
 
 PRELUDE = {"id": "prelude", "state": "control.mss", "frames": 260, "action": {
-    "flags": ["-048", "-049"], "weapon": 2, "warp": "1B", "at": [59, 25], "kind": 2}}
+    "flags": ["-048", "-049"], "weapon": 2, "warp": "1B", "at": [59, 25], "kind": 2}, "steady": 12}
 
 
 def record(rom, listing, state, config, out):

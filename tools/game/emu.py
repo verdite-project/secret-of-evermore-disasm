@@ -495,10 +495,11 @@ class Evermore(EmuGame):
             m.write(at[IDLE] + i, b, mesen.MEM_PRGROM)
         self.patched = steps is not None
         if self.patched:
-            frame, count = le(COUNTER + 0x82), le(COUNTER + 0x80)
+            frame, count, again = le(COUNTER + 0x82), le(COUNTER + 0x80), le(COUNTER + 0x84)
             code = (b"\xA3\x01\xCD" + frame + b"\xF0\x06\x8D" + frame + b"\x9C" + count          # lda 1,s: the frame the pass was in; another pass: count = 0
                     + b"\xEE" + count + b"\xAD" + count + b"\xC9" + le(steps + 1) + b"\xB0\x04" + jump(IDLE_STEP)
-                    + b"\xAD\x00\x01\xC3\x01\xF0\xF9" + jump(IDLE_END))      # wait for the next frame
+                    + b"\xAD\x00\x01\xC3\x01\xF0\xF9"                          # wait for the next frame
+                    + b"\xAD" + again + b"\xF0\x09\x9C\x00\x01\x9C\x02\x01\x9C" + again + jump(IDLE_END))      # asked for by `equal`: the NMI counts from 0
             for i, b in enumerate(code):
                 m.write(W + COUNTER + i, b)
 
@@ -587,7 +588,7 @@ class Evermore(EmuGame):
             n = word(w, FRAMES) + 0x100 & 0xFF00
             for i, b in enumerate(le(n) + bytes(2)):
                 m.write(W + FRAMES + i, b)
-            for a, v in LEFT_OVER:
+            for a, v in (*LEFT_OVER, (COUNTER + 0x84, 1)):              # $0100 only in the main loop: Frame_Wait compares it with a register
                 for i, b in enumerate(le(v)):
                     m.write(W + a + i, b)
             for i in range(50):                                         # moving tiles: count, phase, picture shown

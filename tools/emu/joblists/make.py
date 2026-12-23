@@ -9,6 +9,8 @@ foes.jsonl    each kind of object that can fight, monsters and bosses, put besid
 bosses.jsonl  bosses on their own maps
 weapons.jsonl each of the 13 weapons at its last level, and the dog in each of its six shapes, against a strong foe
 spells.jsonl  each of the 35 formulas, chosen in the ring menu and aimed at a foe, and the 23 that scripts can cast, by a foe at both players
+extra.jsonl   flights over the world map in each mode, the two effects of light
+saved.jsonl   inputs/menus.inp with the example save: for the original only
 menu.jsonl    each icon of the ring menus with the screen behind it, each thing used, a shop, the screens that scripts open
 
 The lists are tracked; docs/emulator-runs.md says how they are run.
@@ -160,6 +162,30 @@ def menu_jobs():
         yield field("screen_" + i, {"formulas": [3, 4], "code": code}, 700, [need], "keys", {"keys": keys, "gap": 25, "visit": True}, seed=3)
 
 
+FLIGHTS = (0, 1, 2, 3, 4, 5, 10, 11, 20, 21, 22, 23)              # $0E70: steered, take-off, trips, flights by a script
+FLIGHT_KEYS = "- B - Left B Right - Y - Up - X - Down - A - L - R"
+
+
+def extra_jobs():
+    """Command $99: a flight over the world map from (40, 40) to (60, 60), in units of 8 pixels. $14D8: what the light of the map does, bit 15: begins."""
+    for n in FLIGHTS:
+        code = "99" + "".join(expression(v) for v in (n, 40, 40, 60, 60, 0))
+        yield field("flight_%02d" % n, {"code": code, "warp": "1B", "at": [59, 25], "kind": 2}, 1500, [{"exec": "C0:BC00"}],
+                    "keys", {"keys": FLIGHT_KEYS, "gap": 40}, seed=n)
+    for n in (1, 2):
+        yield field("light_%d" % n, {"poke": {"14D8": 0x8000 | n}}, 400, [{"exec": "D1:C410"}], seed=n)
+
+
+def saved_jobs():
+    """With the save that `python tools/game/saveslot.py example build/example.srm` makes; it holds addresses of the original."""
+    frames = 0
+    with open(os.path.join(ROOT, "inputs", "menus.inp"), encoding="utf-8") as f:
+        for t in (line.split("#")[0].split() for line in f):
+            frames += int(t[1]) if t and t[0] in ("wait", "random") else int(t[2]) + int(t[3]) if t else 0
+    yield {"id": "saved_menus", "sram": "build/example.srm", "inputs": "inputs/menus.inp", "frames": frames, "set": "forced",
+           "require": [{"exec": "CC:BF01"}, {"exec": "CD:9792"}, {"exec": "CD:BF71"}]}
+
+
 def story_jobs():
     for name, frames, more in (("start", 13544, {"require": [{"player": True}]}), ("hut", 20817, {"require": [{"map": "51"}, {"exec": "CD:B1D2"}], "state": CONTROL})):
         yield dict({"id": "story_" + name, "inputs": "inputs/%s.inp" % name, "frames": frames, "set": "legit"}, **more)
@@ -171,7 +197,7 @@ def story_jobs():
 
 
 # with the seed that is their number nobody hits in time, or the boss does not come out
-SEEDS = {"boss_18_020": 200, "dog_3_quick": 200, "dog_5_quick": 200, "foe_042": 200, "foe_054": 200, "foe_066": 200, "foe_073": 200, "foe_074": 200, "foe_102": 200, "foe_117": 200, "foe_130": 200, "foe_138": 200}
+SEEDS = {"boss_18_020": 200, "weapon_07_charged", "weapon_09_charged", "dog_3_quick": 200, "dog_5_quick": 200, "foe_042": 200, "foe_054": 200, "foe_066": 200, "foe_073": 200, "foe_074": 200, "foe_102": 200, "foe_117": 200, "foe_130": 200, "foe_138": 200}
 
 
 # here a pass of the main loop still takes a frame more or less by a few cycles
@@ -196,6 +222,8 @@ def main():
     write("weapons.jsonl", list(weapon_jobs()) + list(dog_jobs()))
     write("spells.jsonl", spell_jobs())
     write("menu.jsonl", menu_jobs())
+    write("extra.jsonl", extra_jobs())
+    write("saved.jsonl", saved_jobs())
     write("maps.jsonl", [job("map_%02X" % m, dict(armed(m), **warp(m, entries, ENTRY.get(m, 0))), *((900, [{"map": "%02X" % m}]) if m != EMPTY else (100, [{"ram": [["7E0ADB", "FF", "%02X" % m]]}])),
                              profile="visit", seed=m, input_after=60, repoke=LIFE) for m in range(scripts.MAPS)])
 

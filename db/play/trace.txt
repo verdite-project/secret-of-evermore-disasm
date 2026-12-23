@@ -3,6 +3,8 @@
 # the pattern of the windows: 7E:0B15 holds the address of one of nine, C4:1924 on, 16 bytes each; the last one, where the choice goes round
 ptrimm CD:9D0C bank=C4
 ptrimm CD:9D21 bank=C4
+# the nine stay together: D0:8CFC takes the first address off to get the number
+unit C4:1924-C4:19B4
 
 # the numbers over a figure: the last two of the pictures of the digits (read at D0:D7A4)
 ptrfield D0:D657 ptr16 bank=CC stride=2 count=2

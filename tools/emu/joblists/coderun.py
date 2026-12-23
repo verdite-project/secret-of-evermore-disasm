@@ -1,14 +1,16 @@
 """coderun.py -- how much of the code in the database ran in the jobs, from the code/data log that jobcmp.py keeps.
 
-    python tools/emu/joblists/coderun.py OUT... [--missing]
+    python tools/emu/joblists/coderun.py OUT... [--missing] [--routines [FILE]]
 
 OUT is a folder of `jobcmp.py run`, with or without moved ROMs: the original's log of its jobs lies there. Printed is,
 for all folders together, how many bytes of the code map (`code` lines of db/modules/*/code.txt) were executed, in all
-and per module, and how many executed bytes the code map does not have. --missing prints the ranges of the latter.
+and per module, and how many executed bytes the code map does not have. --missing prints the ranges of the latter. --routines lists
+every routine (code from one label to the next) of which no byte ran, the longest first, to FILE when one is given.
 No trace is needed: the original alone plays all jobs in some minutes. Which instruction ran with which register
 widths only a trace says (batch.py, coverage.py).
 """
 import argparse
+import bisect
 import glob
 import os
 import re
@@ -23,6 +25,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out", nargs="+")
     ap.add_argument("--missing", action="store_true")
+    ap.add_argument("--routines", nargs="?", const="-", metavar="FILE")
     a = ap.parse_args()
     ran = None
     for d in a.out:
@@ -50,7 +53,33 @@ def main():
         cut = np.flatnonzero(np.diff(other) > 1) + 1
         for r in np.split(other, cut):
             print("  %02X:%04X-%02X:%04X" % (r[0] >> 16 | 0xC0, r[0] & 0xFFFF, r[-1] >> 16 | 0xC0, r[-1] & 0xFFFF))
+    if a.routines:
+        never(ran, a.routines)
     return 0
+
+
+def never(ran, path):
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from snesdis.emu import dbreport
+    from snesdis.emu.env import M
+    static = dbreport.Static()
+    places = {M.rom_off(at): at for at in static.labels if M.rom_off(at) is not None}
+    starts = sorted(places)
+    rows, total = [], 0
+    for lo, hi, _m, _x, _tier, module in static.ranges:
+        cuts = [lo] + starts[bisect.bisect_right(starts, lo):bisect.bisect_left(starts, hi)] + [hi]
+        for b, e in zip(cuts, cuts[1:]):
+            total += 1
+            if not ran[b:e].any():
+                rows.append((e - b, b, module, static.label_at(M.canon(b)) or "(no name)"))
+    rows.sort(reverse=True)
+    lines = ["%s %5d  %-12s %s" % (dbreport.fa(M.canon(b)), n, module, name) for n, b, module, name in rows]
+    print("routines of which nothing ran: %d of %d, %d bytes" % (len(rows), total, sum(r[0] for r in rows)))
+    if path == "-":
+        print("\n".join(lines))
+    else:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
