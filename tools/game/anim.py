@@ -36,7 +36,7 @@ def commands():
     """{number: (bytes of parameters, [(offset, bank or None for a 24-bit address)])}"""
     c = {n: (0, []) for n in range(101)}
     for n, size in ((31, 2), (32, 1), (46, 1), (47, 1), (49, 2), (50, 3), (51, 4), (52, 5), (53, 2), (54, 3), (55, 1), (56, 1),
-                    (63, 2), (64, 2), (66, 1), (69, 2), (70, 2), (71, 4), (76, 5), (77, 2), (80, 4), (86, 2), (89, 6), (90, 1)):
+                    (63, 2), (64, 2), (66, 1), (69, 2), (70, 2), (71, 4), (77, 2), (80, 4), (86, 2), (89, 6), (90, 1)):
         c[n] = (size, [])
     for n in range(34, 44):                                     # a picture in bank CA + n
         c[n] = (2, [(0, 0xCA + n - 34)])
@@ -47,6 +47,7 @@ def commands():
     c[61] = (4, [(2, 0x90)])
     c[62] = (8, [(0, 0x90)])
     c[73] = c[74] = c[75] = (2, [(0, 0x90)])
+    c[76] = (5, [(0, 0x90)])                                    # throw or shoot: a record of D0:D9A6
     for n, count in ((94, 8), (96, 16), (97, 4), (98, 9), (99, 4), (100, 17)):      # one picture of a list
         c[n] = (3 * count, [(3 * i, None) for i in range(count)])
     return c

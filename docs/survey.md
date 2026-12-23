@@ -66,7 +66,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | CF:0000 | - | 37 | - | - | 32731 | - | - | - | - | - | - | - |
 | CF:8000 | 21263 | 8345 | - | - | - | - | - | - | - | - | 264 | 2896 |
 | D0:0000 | - | 15331 | - | - | 17418 | - | - | - | - | - | - | 19 |
-| D0:8000 | 14303 | 8034 | - | - | - | - | - | - | 8608 | - | 568 | 1255 |
+| D0:8000 | 14310 | 8034 | - | - | - | - | - | - | 8608 | - | 568 | 1248 |
 | D1:0000 | - | 9800 | - | 22958 | - | - | - | - | - | - | - | 10 |
 | D1:8000 | 13647 | 607 | - | - | - | - | 5678 | - | - | - | 12184 | 652 |
 | D2:0000 | - | 9284 | - | 23472 | - | - | - | - | - | - | - | 12 |
@@ -101,35 +101,6 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | E0:8000 | - | 45 | - | - | - | - | - | 32720 | - | - | - | 3 |
 | E1:0000 | - | 6373 | 26382 | - | - | - | - | - | - | - | - | 13 |
 | E1:8000 | - | 108 | - | - | - | - | - | 32660 | - | - | - | - |
-| E2:0000 | - | 3138 | 29604 | - | - | - | - | - | - | - | - | 26 |
-| E2:8000 | - | 356 | - | - | - | - | - | 32412 | - | - | - | - |
-| E3:0000 | - | 3245 | 29510 | - | - | - | - | - | - | - | - | 13 |
-| E3:8000 | - | 35 | - | - | - | - | - | 32732 | - | - | - | 1 |
-| E4:0000 | - | 4487 | 28250 | - | - | - | - | - | - | - | - | 31 |
-| E4:8000 | - | 132 | - | - | - | - | - | 32636 | - | - | - | - |
-| E5:0000 | - | 4565 | 28190 | - | - | - | - | - | - | - | - | 13 |
-| E5:8000 | - | 295 | - | - | - | - | - | 32467 | - | - | - | 6 |
-| E6:0000 | - | 5790 | 26960 | - | - | - | - | - | - | - | - | 18 |
-| E6:8000 | - | 212 | - | - | - | - | - | 32554 | - | - | - | 2 |
-| E7:0000 | - | 3672 | 29092 | - | - | - | - | - | - | - | - | 4 |
-| E7:8000 | - | 23 | - | - | - | - | - | 32744 | - | - | - | 1 |
-| E8:0000 | - | 4968 | 27778 | - | - | - | - | - | - | - | - | 22 |
-| E8:8000 | - | 15 | - | - | - | - | - | 32753 | - | - | - | - |
-| E9:0000 | - | 10040 | 22668 | - | - | - | - | - | - | - | - | 60 |
-| E9:8000 | - | 393 | - | - | - | - | - | 32373 | - | - | - | 2 |
-| EA:0000 | - | 9884 | 22840 | - | - | - | - | - | - | - | - | 44 |
-| EA:8000 | - | 118 | - | - | - | - | - | 32648 | - | - | - | 2 |
-| EB:0000 | - | 10268 | 22476 | - | - | - | - | - | - | - | - | 24 |
-| EB:8000 | - | 556 | - | - | - | - | - | 32210 | - | - | - | 2 |
-| EC:0000 | - | 18095 | - | - | - | - | - | - | - | - | 14562 | 111 |
-| EC:8000 | - | 63 | - | - | - | - | - | 30431 | - | - | - | 2274 |
-| ED:0000 | - | 32669 | - | - | - | - | - | - | - | - | - | 99 |
-| ED:8000 | - | 11798 | - | - | - | - | - | 20926 | - | - | - | 44 |
-| EE:0000 | - | 12678 | - | - | - | - | - | - | - | - | 20064 | 26 |
-| EE:8000 | - | 32685 | - | - | - | - | - | - | - | - | - | 83 |
-| EF:0000 | - | 26257 | - | - | - | - | - | - | - | - | - | 6511 |
-| EF:8000 | - | 32651 | - | - | - | - | - | - | - | - | - | 117 |
-| all | 130350 | 607778 | 502986 | 142818 | 213901 | 52526 | 5678 | 561033 | 20288 | 110632 | 88380 | 709358 |
 
 "rest" is mainly sound (C1 to CB, upper halves), the scripts (D2 to DB, upper halves), and in C0 to C6 the tables that are described below. In the banks of tiles it is a byte or a few between two packed tiles, which nothing reads.
 
@@ -141,7 +112,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | C1, C2 | packed texts | sound: programs and songs (C1:9900), samples |
 | C3 | packed texts up to 2DB4, background tiles | sound |
 | C4 | two fonts, letters and borders of windows, records of weapons and items, animation directory, menu texts, tiles | sound |
-| C5 | leftover (0000-17FF), pictures of the flight | sound |
+| C5 | pictures of the flight (from 1800; what stands in front of them is no picture, but goes to VRAM with them: 80:BE4B sends $2000 bytes from C5:0000) | sound |
 | C6 | title pictures, tiles | sound |
 | C7-C9 | animation programs, tiles | sound |
 | CA, CB | pictures of actors | sound up to CB:8EF2, then tiles |
@@ -179,7 +150,7 @@ All data is found through these lists, or through a constant in the code. Each a
 | CF:945F | 6 | record | 8F:9477 | shapes of the dog, 40 bytes each from CF:936D |
 | D0:A7EB `Palettes` | 269 | 16 colours each | 90:CFB8, address in X | |
 | D0:C98B | 16 | palette | 90:CB02-CB62 | colours of an ailment or buff |
-| D0:D986 | 16 | record | 90:DBF0 | projectiles, 24 bytes each from D0:D9A6 |
+| D0:D986 | 16 | record | 90:DC5A; animation command 76 names a record itself | projectiles, 21 of 24 bytes from D0:D9A6 |
 | D1:80A6 | 53 | script | 91:9744 | effect scripts, D1:8110-973D |
 
 The palettes of actors are named by address, not by number; so are the entries of the animation directory. A 16-bit constant in the code or in a record can be such an address, and its value alone does not say so: `db/seeds.txt` has a `ptrarg` line for each
@@ -228,7 +199,7 @@ The routine keeps D in Y (`TDC / TAY` ... `TYA / TCD`), which `reloc.py` does no
 
 ## What nothing reads
 
-The developers' names of the maps (EC:8000), two leftovers (C5:0000, EF:66DD), some pictures of actors between the ones that programs name, one entry of D8:0000 without a tile, a list of four pictures at CD:E077 whose values the code also has as constants.
+The developers' names of the maps (EC:8000), a leftover (EF:66DD), some pictures of actors between the ones that programs name, one entry of D8:0000 without a tile, a list of four pictures at CD:E077 whose values the code also has as constants.
 No list, constant or program leads to them. The survey counts the pictures by their form; they start where the one in front ends.
 
 ## What does not move yet
