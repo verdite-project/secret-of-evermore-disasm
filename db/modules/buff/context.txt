@@ -1,0 +1,64 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
+D1:AED1-D1:AEDE Y=Object
+D1:AEDE-D1:AEF5 X=ObjectKind Y=Object
+D1:AEF5-D1:AF16 Y=Object
+D1:AF2C-D1:AF68 Y=Object
+D1:AF68-D1:AF87 Y=Player
+D1:AF87-D1:AF93 X=Player Y=Player
+D1:AF93-D1:AFA2 Y=Player
+D1:AFA2-D1:AFA5 Y=EffectSlot
+D1:AFAA-D1:AFB7 X=Player
+D1:AFD0-D1:B015 Y=Object
+D1:B02A-D1:B088 Y=Object
+D1:B0A4-D1:B0E9 Y=Object
+D1:B0FE-D1:B135 Y=Player
+D1:B135-D1:B137 X=Player Y=Player
+D1:B137-D1:B13A X=Player Y=EffectSlot
+D1:B13A-D1:B149 X=Player
+D1:B167-D1:B170 Y=Object
+D1:B17B-D1:B190 Y=Object
+D1:B1B1-D1:B1E4 Y=Object
+D1:B212-D1:B253 Y=Player
+D1:B253-D1:B256 X=EffectSlot Y=Player
+D1:B256-D1:B278 Y=Player
+D1:B28B-D1:B2D3 Y=Object
+D1:B2E5-D1:B328 Y=Player
+D1:B328-D1:B32D X=Player Y=Player
+D1:B32E-D1:B32F Y=Player
+D1:B32F-D1:B37D Y=Object
+D1:B391-D1:B412 Y=Object
+D1:B42E-D1:B430 Y=Object
+D1:B432-D1:B435 Y=EffectSlot
+D1:B444-D1:B47A Y=Object
+D1:B47A-D1:B496 X=ObjectKind Y=Object
+D1:B496-D1:B4A6 Y=Object
+D1:B4BA-D1:B548 Y=Object
+D1:B548-D1:B55B Y=Player
+D1:B55C-D1:B56A Y=Object
+D1:B57B-D1:B593 Y=Object
+D1:B593-D1:B597 Y=Player
+D1:B598-D1:B5BE Y=Object
+D1:B5BE-D1:B5D1 Y=Player
+D1:B5D6-D1:B5E4 Y=Object
+D1:B5F5-D1:B605 Y=Object
+D1:B605-D1:B61B X=Player Y=Object
+D1:B61B-D1:B892 Y=Object
+D1:B892-D1:B896 X=Object Y=Object
+D1:B896-D1:B8EC Y=Object
+D1:B8EC-D1:B8F0 X=Object Y=Object
+D1:B8F0-D1:B946 Y=Object
+D1:B946-D1:B94A X=Object Y=Object
+D1:B94A-D1:B9A0 Y=Object
+D1:B9A0-D1:B9A4 X=Object Y=Object
+D1:B9A4-D1:BB15 Y=Object
+D1:BB15-D1:BB1A X=Object Y=Object
+D1:BB1B-D1:BB8C Y=Object
+D1:BB8C-D1:BB94 Y=Player
+D1:BB94-D1:BB95 Y=Object
+D1:BBAA-D1:BBB5 Y=Object
+D1:BBB7-D1:BBD2 Y=Object
+D1:BBD3-D1:BBEE Y=Object
+D1:BBEF-D1:BC0A Y=Object
+D1:BC0B-D1:BC26 Y=Object
+D1:BC27-D1:BC32 Y=Object
