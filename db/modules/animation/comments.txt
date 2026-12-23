@@ -2,44 +2,52 @@
 D0:8000 head Routines of the 101 commands of an animation script, by number (docs/formats/animation.md); two more entries
 D0:8000 head lead to an unfinished handler and behind it. For each of them: In: Y = the thing whose animation runs, an Object
 D0:8000 head or another record that begins like one; currentObject the same for objects; animCursor = first byte of the
-D0:8000 head parameters, which the routine takes from it; X = 2 * number; 8-bit A, 16-bit index, DB = $7E. Out: Y the same,
-D0:8000 head animCursor behind the parameters, the same widths. A, X and the scratch cells 7E:0002-005F may be clobbered.
-D0:80CE head Anim_Start, and the first step at once.
-D0:80D2 head A step of the animation of the record Y: when animDelay runs out, commands until one that has bit
-D0:80D2 head 7 set, which ends the round. In: DB = $7E, 16-bit A and index. Out: X = Y = the record. Clobbers
-D0:80D2 head A, animCursor and what the commands clobber (AnimHandlers), the scratch cells 7E:0002-005F.
+D0:8000 head parameters, which the routine takes from it; X = 2 * number; 8-bit A, 16-bit index, DB = $7E. Out: Y the same
+D0:8000 head (it is loaded from currentObject again where something was called), animCursor behind the parameters, the same
+D0:8000 head widths. Clobbers A, X, the scratch cells 7E:0002-005F.
+D0:80CE head Anim_Start, and the first step at once. 16-bit A and index, DB = $7E. Clobbers A, X, Y, the scratch cells
+D0:80CE head 7E:0002-005F.
+D0:80D2 head A step of the animation of the record Y: when animDelay runs out, commands until one that has bit 7 set, which
+D0:80D2 head ends the round. In: DB = $7E, 16-bit A and index. Out: X = Y = the record. Clobbers A, animCursor, the scratch
+D0:80D2 head cells 7E:0002-005F.
 D0:8115 head The record Y goes on at the start of its script. In: 16-bit index, DB = $7E. Clobbers X.
-D0:811B head Anim_StartForDirection for an animation that must run to its end: sets bit $0040 of Object::flags.
+D0:811B head Anim_StartForDirection for an animation that must run to its end: sets bit $0040 of Object::flags. 16-bit A and
+D0:811B head index, DB with low RAM. Clobbers A, X.
 D0:8124 head Starts the animation X unless it runs already. A descriptor in bank $C4 has 4 bytes: address of the script, its
 D0:8124 head bank, and a byte whose bit 6 says that it is the first of four by direction, bit 7 the first of eight. In: Y =
 D0:8124 head Object, DB = $7E, 16-bit A and index. Clobbers A, X.
 D0:8139 head The same for a single descriptor, for any record that begins like an Object.
+D0:8150 head Eight directions: X + 2 * direction = place of the address.
 D0:815B head Offset of the descriptor for each Object::direction with four of them, words. The same numbers are the nearest
 D0:815B head of the directions 0, 4, 8, 12.
 D0:816B head The same with eight.
 D0:817B head Starts the animation X (address of a descriptor in bank $C4) in the record Y from the beginning. In: DB = $7E,
 D0:817B head 16-bit A and index. Clobbers A.
-D0:819A head Anim_Start with a direction in A (0, 2 .. 14) instead of Object::direction. Clobbers A, X.
+D0:819A head Anim_Start with a direction in A (0, 2 .. 14) instead of Object::direction. 16-bit A and index, DB with low RAM.
+D0:819A head Clobbers A, X.
 D0:81BD head Draws the picture of the record X, if it has one. In: 7E:0002, 7E:0004 = place on the screen, 7E:0006 =
-D0:81BD head attribute bits, to which its attr is added; DB = $7E, 16-bit A and index. Clobbers A, X, Y, 7E:0006, sourcePtr
-D0:81BD head and what Sprite_DrawFrame clobbers.
+D0:81BD head attribute bits, to which its attr is added; DB = $7E, 16-bit A and index. Clobbers A, X, Y, 7E:0006,
+D0:81BD head 7E:0012-0018, sourcePtr.
 D0:81D6 head The same with Sprite_DrawFrameWithMask. Nothing calls it.
+D0:81EF head The animation has no frame yet.
 D0:81F0 head Puts picture and shadow of the record X into the list of things that are drawn in the order of
 D0:81F0 head their depth. In: 7E:0002, 7E:0004 = place, 7E:0006 = attribute bits, 7E:0008 = depth (y on the
 D0:81F0 head screen + $80); DB = $7E, 16-bit A and index. Clobbers A, X, Y, 7E:0012-0014.
 D0:824B head standAnim or walkAnim of its kind for currentObject, by stepLimit. In: DB = $7E, 16-bit A and index. Out: Y =
 D0:824B head currentObject. Clobbers A, X. The routines down to Object_AnimateAttack have the same registers.
-D0:8260 head The same with two other animations: X while it stands, A while it goes. Clobbers 7E:0012 too.
-D0:8271 head Running or walking by bit 1 of 7E:2262. Nothing calls it.
+D0:8260 head The same with two other animations: X while it stands, A while it goes. 16-bit A and index, DB with low RAM.
+D0:8260 head Clobbers A, X, Y, 7E:0012.
+D0:8271 head Running or walking by bit 1 of 7E:2262. Nothing calls it. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
 D0:8279 head standAnim or runAnim.
-D0:828E head standAnim.
-D0:829B head dodge2Anim. Nothing calls it.
+D0:828E head standAnim. 16-bit A and index, DB with low RAM. Clobbers A, X, Y.
+D0:8293 head The kind of the object has no animation for it: it stands.
+D0:829B head dodge2Anim. Nothing calls it. 16-bit A and index, DB with low RAM. Clobbers A, X, Y.
 D0:82A8 head Running that uses up the charge: 4 a frame, at first the half of it. When it is empty the press of the run
-D0:82A8 head button is used up. Without bit 1 of 7E:2262 it only walks. Clobbers what Pad_UsePresses clobbers.
+D0:82A8 head button is used up. Without bit 1 of 7E:2262 it only walks. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
 D0:82D8 head Attack by the charge: attackAnim, from 100 % on attackAnim1, from 200 % attackAnim2, from 300 % attackAnim3, the
-D0:82D8 head last two as a strong attack (bit $0200 of flags3). The bazooka uses up a shot, and has another animation
-D0:82D8 head without one. A set of four animations turns the attacker to the nearest of four directions. Does nothing if the
-D0:82D8 head kind has no such animation. Clobbers 7E:0012.
+D0:82D8 head last two as a strong attack (bit $0200 of flags3). The bazooka uses up a shot, and has another animation without
+D0:82D8 head one. A set of four animations turns the attacker to the nearest of four directions. Does nothing if the kind has
+D0:82D8 head no such animation. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012.
 D0:835A head Command 20: the round is repeated for a number of frames.
 D0:836C head Commands 01-1E: the same, the number is the command.
 D0:837C head Command 1F: the same with a random number.
@@ -116,8 +124,11 @@ D0:8CEE head Command 62: one of nine pictures, by the filling of the windows tha
 D0:8D2D head Command 63: one of four pictures, by the kind of money in use, in one or two places.
 D0:8D79 head Command 60: a bar. The record has its value at +$10, the value of the full bar at +$12, its place at +$14 and
 D0:8D79 head +$16. Length = value * 96 / full: whole pieces of 16 pixels with the first picture, and one of the others for
-D0:8D79 head the rest.
-D0:8E09 head Command 64: one of 17 pictures at the lower edge by 7E:0E45, which nothing writes. No script has it.
+D0:8D79 head the rest. Uses the divider: the record is drawn with DB = $80.
+D0:8E09 head Command 64: one of 17 pictures at the lower edge by 7E:0E45, which nothing writes. No script has it. Also with
+D0:8E09 head DB = $80.
 D0:8E5E head The first instructions of a handler for command 65, without an end. No script has it.
-D0:8E68 head A step of the lower layer for each kind of scrolling, by 2 * kind.
-D0:8E74 head What the kind needs at the beginning.
+D0:8E68 head A step of the lower layer for each kind of scrolling, by 2 * kind. In: 16-bit A and index, DB with low RAM and
+D0:8E68 head the PPU registers. Clobbers A, X, Y, 7E:0002-0006, 7E:000A-000C, 7E:0012-0018.
+D0:8E74 head What the kind needs at the beginning. In: 16-bit A and index, DB with low RAM and the PPU registers. Clobbers A,
+D0:8E74 head X, Y, 7E:0002-0006, 7E:000A-000C, 7E:0012, 7E:0016-0018.

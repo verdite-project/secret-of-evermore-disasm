@@ -4,24 +4,53 @@ D1:BDC4 head VRAM $67F0. In: 16-bit A and index. Clobbers A, X, Y, 7E:0012-0014,
 D1:BE05 head A frame of the rain. Half of the drops at a time: they move and are put into the list of sprites;
 D1:BE05 head the other half is not seen in this frame. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002,
 D1:BE05 head 7E:0012, sourcePtr, vramArg.
-D1:BE42 head Moves the y of 32 drops by 12 lines and by the way of the camera. In: DB $7E.
+D1:BE42 head Moves the y of 32 drops by 12 lines and by the way of the camera. In: DB $7E. 16-bit index, DB with low RAM.
+D1:BE42 head Clobbers A, X, Y.
 D1:BF56 head Moves their x by the wind and by the camera. Every 20 passes the wind goes one step to rainWindGoal; there it
-D1:BF56 head stays for a while, then the goal is 3 or 7 by chance.
+D1:BF56 head stays for a while, then the goal is 3 or 7 by chance. 16-bit A and index, DB with low RAM. Clobbers A, X, Y,
+D1:BF56 head 7E:0002.
 D1:C0BA head Writes 32 sprites with the tile $7F into oamBuffer, as long as there is room; nothing with the screen off. In:
 D1:C0BA head 16-bit A and index. Clobbers A, X, Y, 7E:0002.
-D1:C11F head Loads the drop with the slant that fits the wind, if it is another one.
-D1:C15B head One drop a frame gets a new place by chance, so that the drops do not run in a pattern.
+D1:C11F head Loads the drop with the slant that fits the wind, if it is another one. 16-bit A and index. Clobbers A, X,
+D1:C11F head 7E:0012, sourcePtr, vramArg.
+D1:C15B head One drop a frame gets a new place by chance, so that the drops do not run in a pattern. 16-bit A and index, DB
+D1:C15B head with low RAM. Clobbers A, X.
 D1:C179 head Lines that move sideways like a flag: speed 3, density 0, which grows and falls. In: 16-bit A. Clobbers A.
 D1:C18C head A frame: a scroll value x for each line of BG1 and BG2 from the sine table, by HDMA channels 3 and 4. In: 16-bit
 D1:C18C head A and index. Clobbers A, X, Y, 7E:0002-0007.
-D1:C2AD head The same with the lines moved up and down. Clobbers A.
+D1:C19D head wavesDensityX: with bit 1 of wavesFlagsX up by $20 to $A00, else down to 0; at the end the other way. Without
+D1:C19D head bit 0 nothing. 16-bit A, DB with low RAM. Clobbers A.
+D1:C1EB head HDMA channels 3 and 4 with wavesTableX for BG1HOFS and BG2HOFS. DB with the PPU registers. Out: 16-bit A and
+D1:C1EB head index. Clobbers A, X.
+D1:C24C head The next phase, and wavesTableX: for each line the sine at its phase / 16 added to bg1ScrollX. 16-bit A and
+D1:C24C head index, DB with low RAM. Clobbers A, X, Y, 7E:0002-0006.
+D1:C2AD head The same with the lines moved up and down. 16-bit A, DB with low RAM. Clobbers A.
 D1:C2C0 head A frame: scroll values y by HDMA channels 5 (BG1) and 6 (BG2); a layer that is freeLayer is left alone. In and
 D1:C2C0 head out as WavesX_Step.
-D1:C410 head A frame of the fade that waveFade names. Nothing calls it, nor WaveFade_RunIn and WaveFade_RunOut.
-D1:C44A head Brightness up while the picture stops to wave; waits until it is done.
+D1:C2D1 head As WavesX_StepDensity. 16-bit A, DB with low RAM. Clobbers A.
+D1:C31F head HDMA channels 5 and 6 with wavesTableY for BG1VOFS and BG2VOFS, without the one of freeLayer. Any widths, DB
+D1:C31F head with the PPU registers. Clobbers A, X.
+D1:C3A4 head The next phase, and wavesTableY from bg1ScrollY, or bg2ScrollY when BG1 is the free layer. 16-bit A and index,
+D1:C3A4 head DB with low RAM. Clobbers A, X, Y, 7E:0002-0006.
+D1:C410 head A frame of the fade that waveFade names. Nothing calls it, nor WaveFade_RunIn and WaveFade_RunOut. 16-bit A and
+D1:C410 head index, DB with the PPU registers. Clobbers A, X, Y, 7E:0002-0006.
+D1:C428 head By 2 * waveFade. In: 16-bit A, DB = $80. Clobbers A.
+D1:C42E head By 2 * waveFade: a frame of it. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0006.
+D1:C434 head Nothing.
+D1:C435 head WaveFade_StartIn.
+D1:C43A head WaveFade_StartOut.
+D1:C43F head Nothing.
+D1:C440 head WaveFade_StepIn.
+D1:C445 head WaveFade_StepOut.
+D1:C44A head Brightness up while the picture stops to wave; waits until it is done. 16-bit A and index, DB with the PPU
+D1:C44A head registers. Clobbers A, X, Y, 7E:0002-0006.
 D1:C45C head In: 16-bit A. Clobbers A.
 D1:C47E head The brightness changes every third frame. In: 16-bit A and index, DB $80. Clobbers A, X, Y, 7E:0002-0007.
-D1:C4C4 head Brightness down while the picture begins to wave.
+D1:C4C4 head Brightness down while the picture begins to wave. 16-bit A and index, DB with the PPU registers. Clobbers A, X,
+D1:C4C4 head Y, 7E:0002-0006.
+D1:C4D6 head The picture begins to wave from rest; brightness from 15 down. 16-bit A, DB with low RAM. Clobbers A.
+D1:C4F8 head The brightness falls every third frame; at 0 the screen is off and HDMA stops. 16-bit A and index, DB with the
+D1:C4F8 head PPU registers. Clobbers A, X, Y, 7E:0002-0006.
 D1:C52E head Four tiles of 32 bytes, from upright to slanted.
 D1:C73F head A circle of light in the dark, or of dark in the light, that opens or closes; the scripts order it by
 D1:C73F head lightState. In: any widths. Out: 16-bit A and index. Clobbers A, X, Y, 7E:000A.

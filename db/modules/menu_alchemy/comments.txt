@@ -18,7 +18,7 @@ CD:BDE6 head Draws these pictures at the places of FormulaIconPlaces. In: 16-bit
 CD:BDE6 head scratch cells 7E:0002-005F.
 CD:BE30 head x and y on the screen, a byte each, for nine pictures.
 CD:BE42 head Draws the pictures of the two ingredients of each formula in the ten lines shown. In: 16-bit A and index, DB =
-CD:BE42 head $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:BE42 head $80. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CD:BEC8 head y of the ten lines, the last one first.
 CD:BED2 head Prints a formula in window1: name, then the numbers of its two ingredients at the tab stops. Takes TEXT_COLOR3
 CD:BED2 head away afterwards. In: X = 2 * formula, pen of window1, 16-bit A and index, DB = $80. Out: Y = window1. Clobbers
@@ -35,7 +35,7 @@ CD:C233 head (Y, Start, B, A, X). In: 16-bit A and index, DB = $80. Clobbers A, 
 CD:C2A2 head Draws the sign at the upper edge. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006,
 CD:C2A2 head 7E:0012-0018, sourcePtr.
 CD:C2BF head Draws the pictures of the ingredients in both columns, in the order of IngredientScreen_Open. In: 16-bit A and
-CD:C2BF head index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:C2BF head index, DB = $80. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CD:C321 head Draws the screen with the nine set formulas: how often the ingredients are enough for it, name, level and
 CD:C321 head progress to the next level, numbers of the two ingredients. Only with the screen off. In: 16-bit A and index, DB
 CD:C321 head = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
@@ -45,6 +45,6 @@ CD:C803 head Loop of this screen. L or R goes over to the ingredients (Ingredien
 CD:C803 head 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CD:C86A head Draws the sign at the upper edge. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006,
 CD:C86A head 7E:0012-0018, sourcePtr.
-CD:C887 head Draws the pictures of the two ingredients in each line. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the
-CD:C887 head scratch cells 7E:0002-005F.
+CD:C887 head Draws the pictures of the two ingredients in each line. In: 16-bit A and index, DB = $80. Clobbers A, X, Y,
+CD:C887 head 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CD:C8FC head y of the nine lines, the last one first.

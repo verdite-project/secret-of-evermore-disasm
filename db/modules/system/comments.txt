@@ -1,7 +1,7 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 C0:8000 head 32 zero bytes: the source of the DMA fills of the reset, of the state resets and of a map layer (fixed address).
 C0:8020 head Cold start, entered in bank 00 with 8-bit registers in emulation mode; goes on in bank 80. Stack at $1FFF, then
-C0:8020 head falls into Reset_Start with 0 on the stack.
+C0:8020 head falls into Reset_Start with 0 on the stack. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 C0:8034 head Common part of cold start and soft reset. In: a word on the stack, 0 = cold start, 1 = soft reset
 C0:8034 head (System_SoftReset). Sets the PPU and CPU registers, fills VRAM, bank 7E and bank 7F with zeros by DMA, stirs the
 C0:8034 head random state from the PPU counters and open-bus reads, then starts the sound: cold start uploads the sound
@@ -11,22 +11,24 @@ C0:823A head Vertical blank. In the order of the code: screenBrightness; if vram
 C0:823A head (spritesReady) the new sprite pictures (smallUploads: 32 bytes each, bigUploads: 2 * 64 bytes each) and OAM; IRQ
 C0:823A head position, scroll registers, window registers; cgramQueue unless cgramLock; vramQueue and the tile queue unless
 C0:823A head vramLock; frameCount; hdmaChannels; reads the pads; takes nextNmiHook as nmiHook and calls it, which comes back
-C0:823A head through Nmi_Return.
+C0:823A head through Nmi_Return. Gives everything back but the cells that the hook writes.
 C0:846A pre @readPads: a button stays in padPressed as long as it is held and nobody took it with Pad_UsePresses.
 C0:8486 pre Pad 1; if none is plugged in, pad 2.
-C0:84C1 head The RTL of the NMI hook comes back here: restores the registers and ends the NMI.
+C0:84C1 head The RTL of the NMI hook comes back here: restores the registers and ends the NMI. Any widths. Clobbers A, X, Y.
 C0:84C9 head Starts the game again without the sound upload: brightness 0, interrupts and HDMA off, new stack, word 1 for
-C0:84C9 head Reset_Start. Does not return.
+C0:84C9 head Reset_Start. Does not return. 16-bit A, DB with the PPU registers.
 C0:84EA head Saves A, X, Y and DB, acknowledges the interrupt and calls irqHook with 8-bit A and 16-bit index, DB = $80; its
-C0:84EA head RTL comes back through Irq_Return.
+C0:84EA head RTL comes back through Irq_Return. Gives everything back but the cells that the hook writes.
 C0:8502 head Restores the registers and ends the IRQ. Expects 16-bit A and index from the hook, as they were pushed so.
+C0:8502 head Clobbers A, X, Y.
 C0:8507 head Turns the timer interrupt off (NMITIMEN = $81: NMI and pads stay on) and makes Hook_Empty the irqHook. Any
-C0:8507 head widths; keeps P. Clobbers A, X.
-C0:8523 head Like Irq_SetHandler, but waits for the next frame before it turns the interrupt on. Only routines
-C0:8523 head that nothing calls use it (Window_StartSoftScroll, Screen_StartStatusBarIrq, Curtain_FadeIn,
-C0:8523 head Curtain_FadeOut).
+C0:8507 head widths, DB with the PPU registers; keeps P. Clobbers A, X.
+C0:8523 head Like Irq_SetHandler, but waits for the next frame before it turns the interrupt on. Only routines that nothing
+C0:8523 head calls use it (Window_StartSoftScroll, Screen_StartStatusBarIrq, Curtain_FadeIn, Curtain_FadeOut). 16-bit A and
+C0:8523 head index, DB with the PPU registers. Clobbers A, X, Y.
 C0:8552 head Turns the timer interrupt on. In: A = bank and X = address of the handler, low byte of Y = scan line, high byte
-C0:8552 head of Y = dot. NMITIMEN = $B1: interrupt at that line and dot. Out: 16-bit A and index. Clobbers A.
+C0:8552 head of Y = dot. DB with the PPU registers. NMITIMEN = $B1: interrupt at that line and dot. Out: 16-bit A and index.
+C0:8552 head Clobbers A.
 C0:857F head Makes Hook_Empty the NMI hook from the next NMI on. In: 16-bit A and index. Clobbers A, X.
 C0:858B head RTL: the NMI or IRQ hook that does nothing.
 C0:858C head Waits until the NMI has counted frameCount up, then gives the sprite slots of the frame shown before back
@@ -36,26 +38,31 @@ C0:859B head Next random number. In: 16-bit A. Out: A = 0-$FFFF. Mixes the four 
 C0:859B head Clobbers nothing else.
 C0:85D8 head Forced blank with the next frame; removes the NMI hook, turns HDMA off. In: 16-bit A and index. Takes two
 C0:85D8 head frames. Clobbers A, X, Y.
-C0:85ED head screenBrightness = $0F. Keeps A. Nothing calls it.
-C0:85F6 head screenBrightness = 0. Called only by the debug menu (Ring_DebugFlight).
-C0:85FA head Copies colours to CGRAM. In: sourcePtr, vramArg = number of the first colour, X = bytes, 16-bit index. With the
-C0:85FA head screen off (bit 7 of screenBrightness) at once by DMA channel 1, else as a job of cgramQueue for the next NMI
-C0:85FA head (32 jobs, no test for a full queue). Out: 16-bit A and index. Clobbers A, X; the queue also 7E:0012.
+C0:85ED head screenBrightness = $0F. Keeps A. Nothing calls it. 16-bit A, DB with low RAM.
+C0:85F6 head screenBrightness = 0. Called only by the debug menu (Ring_DebugFlight). 16-bit A, DB with low RAM. Clobbers
+C0:85F6 head nothing.
+C0:85FA head Copies colours to CGRAM. In: sourcePtr, vramArg = number of the first colour, X = bytes, 16-bit index, DB with
+C0:85FA head the PPU registers. With the screen off (bit 7 of screenBrightness) at once by DMA channel 1, else as a job of
+C0:85FA head cgramQueue for the next NMI (32 jobs, no test for a full queue). Out: 16-bit A and index. Clobbers A, X, 7E:0012
+C0:85FA head (only for the queue).
 C0:8650 head Copies bytes to VRAM in rows. In: sourcePtr, vramArg = word address, X = bytes, 16-bit index. With the screen
 C0:8650 head off at once by DMA channel 1, else as a job of vramQueue for the next NMI (64 jobs, no test for a full queue;
-C0:8650 head the source must stay until then). Out: 16-bit A and index. Clobbers A, X; the queue also 7E:0012.
+C0:8650 head the source must stay until then). Out: 16-bit A and index. Clobbers A, X, 7E:0012 (only for the queue).
 C0:86B2 head Vram_Copy with the value for VMAIN in Y ($80 rows, $81 columns of a tile map). The direct way needs a data bank
-C0:86B2 head that shows the PPU registers. Clobbers A, X.
+C0:86B2 head that shows the PPU registers. 16-bit index, DB with the PPU registers. Clobbers A, X.
 C0:870C head Decimal digits of a number. In: A = 0-65535, 16-bit A. Out: 7E:0002 and following = one byte per digit, highest
 C0:870C head first, then $FF; X = number of digits (1-5); 16-bit index. Clobbers A, Y.
 C0:8757 head Text of a 16-bit number at X (bank DB), with a minus sign when it is negative; for a negative number the caller
-C0:8757 head must have the same value in Y. Ends with 0; X = address of the 0. Nothing alive calls it.
-C0:87CB head Text of the number in A with leading zeros at X. Nothing alive calls it.
+C0:8757 head must have the same value in Y. Ends with 0; X = address of the 0. Nothing alive calls it. Clobbers A, X,
+C0:8757 head 7E:0012.
+C0:87CB head Text of the number in A with leading zeros at X. Nothing alive calls it. 16-bit A and index, DB with low RAM.
+C0:87CB head Clobbers A, X, 7E:0012.
 C0:8821 head Text of the 32-bit number 7E:0002: only the upper part and four padded digits of the lower. Nothing calls it.
+C0:8821 head 16-bit A and index, DB with low RAM. Clobbers A, X, 7E:0012.
 C0:8838 head Key repeat for menus. In: A = buttons to look at, flags set by its load, 16-bit A. While the buttons of
 C0:8838 head padRepeatMask stay down, gives A back only when padRepeatTimer runs out (padRepeatNext frames apart) and 0 in
 C0:8838 head between; with other buttons or none, notes them as the new mask, starts the timer with padRepeatFirst and gives
-C0:8838 head A back.
+C0:8838 head A back. Clobbers A.
 C0:885E head COP is not used: stops the processor.
 C0:885F head BRK stops the processor. The game does so on purpose at three places where a list is broken or
 C0:885F head full: Object_Relink, Object_Allocate, Path_DeletePoint.
@@ -66,7 +73,8 @@ C0:8860 head sourcePtr, vramArg.
 C0:8B66 head The main program, behind the reset. Reads the settings from save RAM ($30:6001 bits 0-2 the save slot chosen
 C0:8B66 head last, $30:6000 the sound setting); without any valid saved game it sets bit 2 of 7E:22EA and makes the sound
 C0:8B66 head setting 1. Goes on at Main_PlayIntro. Never returns.
-C0:8BA0 head Sets bit 1 of 7E:22EB and goes to the start screens without the intro. Nothing reaches it.
+C0:8BA0 head Sets bit 1 of 7E:22EB and goes to the start screens without the intro. Nothing reaches it. 16-bit index, DB =
+C0:8BA0 head $7E. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 C0:8BB1 head Runs the intro (Intro_Play), then (unless bit 2 of 7E:22EB is set) the start screens: default names (7E:2210,
 C0:8BB1 head 7E:2234), then either the name entry (no saved game, or bit 6 of 7E:22EA after a round) or the choice of a saved
 C0:8BB1 head game (CD:CD5E, carry set = one was loaded, goes on at CD:B492). Then the game: Game_ResetState, first map from
@@ -74,11 +82,12 @@ C0:8BB1 head the table at D2:8000, CE:E4E2 until it comes back. Bit 2 of 7E:22EB
 C0:8BB1 head next round starts with bit 1 set.
 C0:8CAD head Text, ends with 0.
 C0:8CB5 head Prepares the PPU for a screen of text windows: Screen_Off, font 0, Window_InitAll, Menu_SetUpPpu. In: 16-bit A
-C0:8CB5 head and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+C0:8CB5 head and index, DB with the PPU registers. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 C0:8CC9 head Everything for a new game: clears the script variables (Game_ClearVariables) except bit 5 of 7E:22E9, bit 2 of
 C0:8CC9 head 7E:22EA and bits 1 and 2 of 7E:22EB, starts the first script task (Task_StartFirst), objects, players,
-C0:8CC9 head inventory, window style, font 0. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
-C0:8D4D head Fills 7E:2258-2558 with zeros (what a saved game keeps) and empties taskList. In: 16-bit A. Out:
-C0:8D4D head 16-bit index. Clobbers A, X, the high byte of Y.
-C0:8D82 head Fills 7E:2834-28FB with zeros: script variables that live as long as the map. In: 16-bit A. Out:
-C0:8D82 head 16-bit index. Clobbers A, X, the high byte of Y.
+C0:8CC9 head inventory, window style, font 0. In: 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y,
+C0:8CC9 head 7E:0002-000A, 7E:000E, 7E:0012-0014, 7E:004E-0056, sourcePtr, vramArg, levelArg, xArg, yArg, currentObject.
+C0:8D4D head Fills 7E:2258-2558 with zeros (what a saved game keeps) and empties taskList. In: 16-bit A, DB with the PPU
+C0:8D4D head registers. Out: 16-bit index. Clobbers A, X, the high byte of Y.
+C0:8D82 head Fills 7E:2834-28FB with zeros: script variables that live as long as the map. In: 16-bit A, DB with the PPU
+C0:8D82 head registers. Out: 16-bit index. Clobbers A, X, the high byte of Y.

@@ -14,14 +14,21 @@ CD:862A head boy's charge level, 6 dog's), the direction pad changes the value o
 CD:862A head Start leaves. Starts at the field of the dog if ringOwner is the dog. The handlers of the two jump tables below
 CD:862A head go on at ActionScreen_Loop with a jump. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells
 CD:862A head 7E:0002-005F.
+CD:867A head Draws all sprites, waits for a frame and a button; down and right go to ActionRaiseHandlers.
+CD:86B9 head By menuCursor: the value of this field one step up. In: 16-bit A and index, DB = $80. They go on in
+CD:86B9 head ActionScreen_Loop. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CD:86C1 head Part of ActionScreen_Run: boyDistance one step up, at most 6.
 CD:86D3 head Part of ActionScreen_Run: dogDistance one step up, at most 6.
 CD:86E5 head Part of ActionScreen_Run: boyChargeGoal one level up, at most the level of the weapon in his hand.
 CD:8704 head Part of ActionScreen_Run: dogChargeGoal one level up, at most the level of the dog's attack.
+CD:8720 head A = buttons: up and left go to ActionLowerHandlers.
+CD:8738 head By menuCursor: the value of this field one step down. In: as ActionRaiseHandlers, 16-bit A and index. Clobbers
+CD:8738 head A, X, Y, the scratch cells 7E:0002-005F.
 CD:8740 head Part of ActionScreen_Run: boyDistance one step down, at least 0 (never attacks).
 CD:874F head Part of ActionScreen_Run: dogDistance one step down.
 CD:875E head Part of ActionScreen_Run: boyChargeGoal one level down.
 CD:876E head Part of ActionScreen_Run: dogChargeGoal one level down.
+CD:877E head A = buttons: B to the next field; Y or Start leaves ActionScreen_Run.
 CD:87B4 head Draws the two bars of distances as sprites. In: 16-bit A and index. Clobbers A, X, Y,
 CD:87B4 head 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CD:87DA head Draws the four markers at their values: picture of the boy's weapon hand (7E:145D) and of the dog (7E:143E) on
@@ -31,13 +38,19 @@ CD:88BD head Draws the two signs that name the buttons, at the upper edge. In: 1
 CD:88BD head X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CD:88F7 head Draws the words at the ends of the two bars, which are sprites. In: 16-bit A and index. Clobbers
 CD:88F7 head A, X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
-CD:896B head A single rtl; nothing reaches it.
+CD:896B head A single rtl; nothing reaches it. Clobbers nothing.
 CD:9B2A head Draws the screen for the look of the windows. Puts the tile of menuFill in VRAM. Only with the screen off. In:
 CD:9B2A head 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CD:9CD1 head Loop of this screen. Left or right: the next of the 9 backgrounds of the menus (menuFill, tiles of 16 bytes at
 CD:9CD1 head C4:1924-19A4, copied to VRAM $1F78). Up or down: the next of the 11 frames (windowStyle, Window_LoadFrame). Y or
-CD:9CD1 head Start leaves. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
-CD:9D17 head A jump to the start of the loop that nothing reaches; the parts behind it belong to WindowScreen_Run.
+CD:9CD1 head Start leaves. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr,
+CD:9CD1 head vramArg.
+CD:9CE7 head Draws the arrows and waits for a button; left takes the background before.
+CD:9D17 head A jump to the start of the loop that nothing reaches; the parts behind it belong to WindowScreen_Run. 16-bit A,
+CD:9D17 head DB with the PPU registers. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr, vramArg.
+CD:9D19 head A = buttons: right takes the next background.
+CD:9D2F head A = address of the background: menuFill, and its tile to VRAM $1F78.
+CD:9D47 head A = buttons: up and down take another frame. Y or Start draws the arrows once more and leaves.
 CD:9D7A head Draws the arrows beside the two choices. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006,
 CD:9D7A head 7E:0012-0018, sourcePtr.
 CD:9DB4 head Draws the screen for the pad and the sound: heading, name of the configuration, help. Only with the screen off.
@@ -50,9 +63,10 @@ CD:9FB6 head or stereo) and tells the sound program, Y or Start leaves. In: 16-b
 CD:9FB6 head the scratch cells 7E:0002-005F.
 CD:A01D head Draws the picture of the pad with the uses of the buttons. In: 16-bit A and index. Clobbers A, X,
 CD:A01D head Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
+CD:A040 head By 2 * controlSetting. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CD:A044 head Part of ControlScreen_DrawPad: the uses of configuration 1.
 CD:A061 head Part of ControlScreen_DrawPad: the uses of configuration 2.
-CD:A07E head A single rtl; nothing reaches it.
+CD:A07E head A single rtl; nothing reaches it. Clobbers nothing.
 CD:A07F head Sets attackButton and runButton for controlSetting. In: 16-bit A and index, DB = $80. Clobbers A, X.
 CD:A091 head Attack: B in configuration 1, A in 2.
 CD:A099 head Draws the sign that names the button for leaving. In: 16-bit A and index. Clobbers A, X, Y,

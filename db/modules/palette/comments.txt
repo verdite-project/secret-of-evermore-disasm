@@ -6,18 +6,19 @@ D0:C9AB head A player's palette begins to flash with the colour rows of the bits
 D0:C9AB head 16-bit A, DB with low RAM. Clobbers A.
 D0:C9B2 head Ends the bits A. When none is left, the palette of the player's kind goes back into boyColors or dogColors; the
 D0:C9B2 head caller sends it to CGRAM. In: X = player, 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0016.
-D0:C9FC head Every second frame: for each player with a bit set the palette of the kind, with the last two
-D0:C9FC head colours replaced by the next colour of the row, to CGRAM. In: 16-bit A and index, DB with low RAM.
-D0:C9FC head Clobbers A, X, Y, 7E:0012, 7E:0016-001A, sourcePtr, vramArg.
+D0:C9FC head Every second frame: for each player with a bit set the palette of the kind, with the last two colours replaced
+D0:C9FC head by the next colour of the row, to CGRAM. In: 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y,
+D0:C9FC head 7E:0012, 7E:0016-001A, sourcePtr, vramArg.
 D0:CA9B head In: X = player with a bit set. Goes through a row of 16 colours up and down again, then on to the next bit that
-D0:CA9B head is set.
+D0:CA9B head is set. 16-bit A and index, DB with low RAM. Clobbers A, Y, 7E:0016-0018.
 D0:CBB3 head Colours of the background in a frame: another palette set when mapPaletteSet has changed, colour cycles, fade of
-D0:CBB3 head all backgrounds. In: 16-bit A and index, DB $80 or like it. Clobbers A, X, Y, the scratch cells 7E:0002-0030.
+D0:CBB3 head all backgrounds. In: 16-bit A and index, DB $80 or like it. Clobbers A, X, Y, 7E:0012-0014, 7E:002A-002C,
+D0:CBB3 head 7E:0030, sourcePtr, vramArg.
 D0:CBC8 head Black in CGRAM from palette 1 on, empty colour queue, no palettes in the slots, no colour cycles.
 D0:CBC8 head In: 16-bit A, screen off, DB with the PPU registers. Out: 16-bit A and index. Clobbers A, X, the
 D0:CBC8 head high byte of Y.
-D0:CC1A head All sprite palettes free, those of the boy and the dog in 6 and 7. In: 16-bit A and index.
-D0:CC1A head Clobbers A, X, Y, 7E:0012, sourcePtr, vramArg.
+D0:CC1A head All sprite palettes free, those of the boy and the dog in 6 and 7. In: 16-bit A and index. Clobbers A, X,
+D0:CC1A head 7E:0012, sourcePtr, vramArg.
 D0:CC69 head Sends the sprite palettes from cgramCopy again after something else has used them; each object
 D0:CC69 head takes the palette of Object::palette. In: 16-bit A and index. Clobbers A, X, 7E:0012, sourcePtr,
 D0:CC69 head vramArg.
@@ -25,23 +26,25 @@ D0:CCA4 head Forgets the palettes of Palette_GetTemporary. In: 16-bit A and inde
 D0:CCB5 head Gives all objects of the map but the players the palette at Palettes + $100, in slot 4, for as
 D0:CCB5 head long as a menu needs the others; Object::palette stays. In: 16-bit A and index. Clobbers A, X, Y,
 D0:CCB5 head 7E:0012, sourcePtr, vramArg.
-D0:CCEC head Palette_FreeTemporary for a DB that shows low RAM.
+D0:CCEC head Palette_FreeTemporary for a DB that shows low RAM. 16-bit A, DB with low RAM. Clobbers nothing.
 D0:CCF6 head Palette of currentObject by its kind: the slots 0 and 1 for a kind with paletteB, which stay reserved; slot 4 as
 D0:CCF6 head it is for a kind without any; else Object_SetPalette. In: 16-bit A and index. Clobbers A, X, Y, 7E:0012,
 D0:CCF6 head sourcePtr, vramArg.
 D0:CD5C head Gives currentObject the palette A for good (Object::ownPalette). In: A = address in bank $90, 16-bit A and
 D0:CD5C head index. Clobbers A, X, Y, 7E:0012, sourcePtr, vramArg.
 D0:CD80 head Out: X = 2 * slot that holds the sprite palette A: the one where it is, else a free one of 4, 5, 0, 1 (loaded),
-D0:CD80 head else Palette_GetSlot2. In: 16-bit A and index, DB with low RAM and $7E. Y kept. Clobbers A, 7E:0012, sourcePtr,
+D0:CD80 head else Palette_GetSlot2. In: 16-bit A and index, DB = $7E and $7E. Y kept. Clobbers A, 7E:0012, sourcePtr,
 D0:CD80 head vramArg.
 D0:CDDC head The object Y shows its own palette again; for the players it is loaded anew. In: 16-bit A and
 D0:CDDC head index, DB $7E. X, Y kept. Clobbers A, 7E:0012, sourcePtr, vramArg.
 D0:CE15 head The object Y shows the palette of the slot A / 2; ownPalette stays. In: DB $7E. Out: 16-bit A and index.
+D0:CE15 head Clobbers nothing else.
 D0:CE20 head Frees the slots 0, 1, 4 and 5 that no object owns and that are not reserved. In: 16-bit A and index, DB $7E.
 D0:CE20 head Clobbers A, X, Y, 7E:0012.
 D0:CE78 head Puts the palette A into slot 3 if it is not there; nothing asks who else uses it. Out: A = 6. In:
 D0:CE78 head 16-bit A and index. Clobbers X, 7E:0012, sourcePtr, vramArg.
-D0:CE92 head The same with slot 2. All objects that show it get their own palettes back first. Out: X = A = 4. Y kept.
+D0:CE92 head The same with slot 2. All objects that show it get their own palettes back first. Out: X = A = 4. Y kept. 16-bit
+D0:CE92 head A and index. Clobbers 7E:0012, sourcePtr, vramArg.
 D0:CEB6 head All objects that show slot 2 go back to Object::ownPalette. In: any widths. Out: 16-bit A and index. X, Y kept.
 D0:CEB6 head Clobbers A.
 D0:CED6 head In: Y = first object of a list, 8-bit A, DB $7E. Clobbers A, X, Y.
@@ -50,7 +53,10 @@ D0:CEED head three are taken. In: 16-bit A and index. Y kept. Clobbers X, 7E:001
 D0:CF3A head Loads the sprite palette A (address in bank $90) into slot X / 2, both in cgramCopy and in CGRAM.
 D0:CF3A head In: 16-bit A and index, any DB. X, Y kept. Clobbers A, 7E:0012, sourcePtr, vramArg.
 D0:CFB8 head The same for CGRAM only.
-D0:CFBF head And with Y = first colour (high byte) and number of colours (low byte). Nothing calls it.
+D0:CFBF head And with Y = first colour (high byte) and number of colours (low byte). Nothing calls it. 16-bit A and index.
+D0:CFBF head Clobbers A, 7E:0012, sourcePtr, vramArg.
+D0:CFC1 head A = address of the colours, X = 2 * number of the sprite palette, Y = first colour (high byte), number of
+D0:CFC1 head colours (low byte); the old X and Y are on the stack.
 D0:CFF0 head Halves all background colours in cgramCopy and CGRAM. In: 16-bit A and index. Clobbers A, X, Y,
 D0:CFF0 head 7E:0012, sourcePtr, vramArg.
 D0:D020 head Loads up to seven background palettes from the list of the map, from number mapPaletteSet on, to 1 to 7. In:
@@ -61,12 +67,13 @@ D0:D0A4 head 7E:0004 = bits 0-2 red, green, blue: which parts change, 7E:0006 = 
 D0:D0A4 head times; 16-bit A and index. Out: carry set = no place free. Clobbers A, X, Y, 7E:0002, 7E:0030, sourcePtr,
 D0:D0A4 head vramArg. Faulty: the offset of the place goes to the stack, but the stores take X, which still
 D0:D0A4 head counts the places. Nothing calls it, nor ColorFade_Step.
-D0:D10D head A step every second frame: 16 steps to the colour, 16 back.
+D0:D10D head A step every second frame: 16 steps to the colour, 16 back. 16-bit A and index, DB with the PPU registers.
+D0:D10D head Clobbers A, X, Y, 7E:0002-0008, 7E:0012, 7E:0030, sourcePtr, vramArg.
 D0:D29A head Addresses in bank $7E.
 D0:D2A6 head Out: A = colour between 7E:0016 and 7E:0018 by the share 7E:0012 of the second one, 0-$100. In: 16-bit A and
-D0:D2A6 head index, DB with the CPU registers. Clobbers 7E:001A-001D.
+D0:D2A6 head index, DB with the PPU registers, DB with the CPU registers. Clobbers 7E:001A-001D.
 D0:D34C head The same for a row: 7E:0014 colours from [sourcePtr] to [7E:002A] by 7E:0012 into [vramArg]. In: 16-bit A and
-D0:D34C head index, DB with the CPU registers. Clobbers A, X, Y.
+D0:D34C head index, DB with the PPU registers, DB with the CPU registers. Clobbers A, X, Y.
 D0:D408 head Begins to fade all colours of the background from those in cgramCopy toward others. In: 7E:0002 = address (24
 D0:D408 head bits, as two words) of 16 colours that are the goal of every palette, 7E:0006 = share to begin with, 7E:0008 =
 D0:D408 head share at the end, 7E:000A = step, all 0-$100. In: 16-bit A and index. Clobbers A, X, Y.
@@ -79,6 +86,8 @@ D0:D50F head Colours of a palette that move round. In: 7E:0002 = 2 * palette, 7E
 D0:D50F head colours, 7E:0008 = frames for a step, below 0 = the other way round, 0 = none. Each palette has two places; a
 D0:D50F head cycle with the same first colour takes its own again. In: any widths. Out: 16-bit A and index. X, Y kept.
 D0:D50F head Clobbers A.
-D0:D55F head A frame of all colour cycles, unless bit 0 of stateFlags22EB is set. In: 16-bit A and index, DB with low RAM.
-D0:D55F head Clobbers A, X, Y, sourcePtr, vramArg, 7E:0012.
-D0:D58C head One cycle, X = its place. cgramCopy stays as it is: the row is sent in two parts, turned.
+D0:D513 head A = 2 * number of the palette, $10 more for sprites; X and Y of the caller are on the stack.
+D0:D55F head A frame of all colour cycles, unless bit 0 of stateFlags22EB is set. In: 16-bit A and index, DB with the PPU
+D0:D55F head registers. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
+D0:D58C head One cycle, X = its place. cgramCopy stays as it is: the row is sent in two parts, turned. 16-bit index, DB with
+D0:D58C head the PPU registers. Clobbers A, 7E:0012, sourcePtr, vramArg.

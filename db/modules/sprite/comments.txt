@@ -12,6 +12,7 @@ C0:8E9A head Y.
 C0:8F85 head When the sprite list was shown (spritesReady): the slots it used go to the front of the list of reusable slots,
 C0:8F85 head the upload lists are empty again, uploadBudget = $96. Frame_Wait ends here. In: 16-bit A and index. Clobbers A,
 C0:8F85 head X, Y.
+C0:8F8C head The same without the condition; Sprite_Reset ends here.
 C0:8FEE head End of the drawing of a frame: moves the entries of the OAM buffer behind the last sprite off the
 C0:8FEE head screen, ends both upload lists with 0 and sets spritesReady for the NMI. In: 16-bit A and index.
 C0:8FEE head Clobbers A, X, the high byte of Y.
@@ -28,6 +29,7 @@ C0:9033 head Parts outside the screen are left out, and all parts when OAM is fu
 C0:9033 head it (Sprite_LoadSmallPicture, Sprite_LoadBigPicture) if uploadBudget allows; if not, it is missing in this frame.
 C0:9040 head Sprite_DrawFrame with the mask for the parts' own attributes in 7E:0007 (its bit 0 is cleared here), as
 C0:9040 head Sprite_DrawRequests has it from the upper byte of DrawRequest::attr.
+C0:904A head A = parts of the frame, more than 0. In 8-bit A and index.
 C0:9479 head Tile bit 8 of the 96 slots for 16 x 16 pictures, bytes.
 C0:94D9 head Their tile numbers, bytes.
 C0:9539 head Their word addresses in VRAM; the lower half of a picture is $100 further on.
@@ -35,6 +37,7 @@ C0:95F9 head Sprite_InsertRequest with depth - 1, for the shadow of an object: d
 C0:960A head Puts the DrawRequest at nextRequest into the list by depth and moves nextRequest to the next free record. The
 C0:960A head search starts at the last one inserted in the same class of 64 lines. In: 16-bit A and index; the caller has
 C0:960A head filled depth, xPos, yPos, attr and frame. Clobbers A, X, Y, 7E:0012, 7E:0014.
+C0:9618 head A = depth, Y = first request at or behind it. Goes from there to its place in the list.
 C0:9685 head Empties the list of drawing requests: 17 marks, one between two classes of depth, and nextRequest behind them.
 C0:9685 head In: 16-bit A and index. Clobbers A, X, Y.
 C0:96BB head Draws all requests, the largest depth first, so that it gets the front sprites; then empties the list. In:

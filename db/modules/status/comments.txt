@@ -1,59 +1,117 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 D1:AE31 head Kinds of the lasting effects, 8 bytes each (StatusKind); a number of an effect is its offset here (STATUS_*).
-D1:AE31 head 
+D1:AE31 head
 D1:AE31 head The routines: Y = object, 7E:0060 = address of the word that counts its time, 7E:0062 = address of its value,
-D1:AE31 head both in Object::statuses, 7E:006C = effect slot that brought it; 16-bit A and index, D = 0, DB = $7E; X,
-D1:AE31 head 7E:0012-0018 and A are free. `step` runs once a frame, `end` once when it is taken away or replaced: then
-D1:AE31 head 7E:15D2 is not 0 and it gives no message.
+D1:AE31 head both in Object::statuses, 7E:006C = effect slot that brought it; 16-bit A and index, D = 0, DB = $7E. Clobbers
+D1:AE31 head A, X, Y, 7E:0002-0004, 7E:000A, 7E:000E, 7E:0012-0018, textPtr, sourcePtr, vramArg. `step` runs once a frame,
+D1:AE31 head `end` once when it is taken away or replaced: then 7E:15D2 is not 0 and it gives no message.
 D1:AED1 head 3600 frames: the charge rises by $3C a frame up to maxCharge.
+D1:AEF5 head The end of the effect.
 D1:AF2C head 480 frames: OBJ_FROZEN and a grey palette.
+D1:AF52 head Takes OBJ_FROZEN away, the object has its own palette again.
 D1:AF68 head 5400 frames: the power is added to attackBonus of the boy, whoever has the effect.
+D1:AF71 head Takes the bonus away from the boy; Y becomes player1Object for Status_End.
+D1:AFA0 head First frame: the power of the effect slot becomes the value and is added to attackBonus.
+D1:AFB9 head One frame more.
 D1:AFD0 head 2700 frames: OBJ3_BARRIER, nothing hits it.
+D1:AFD7 head Takes OBJ3_BARRIER away.
+D1:AFFF head Each frame: counts, sets OBJ3_BARRIER and clears OBJ2_ABSORBED.
 D1:B02A head OBJ3_FORCE_FIELD until it has taken a hit (OBJ2_ABSORBED), then 60 frames more.
+D1:B06D head Takes OBJ3_FORCE_FIELD and OBJ2_ABSORBED away, without a message.
 D1:B0A4 head 3600 frames: OBJ3_REFLECT.
+D1:B0AD head Takes OBJ3_REFLECT away.
+D1:B0DA head First frame: sets OBJ3_REFLECT.
+D1:B0E5 head One frame more.
 D1:B0FE head 3600 frames: the power is added to defenseBonus.
+D1:B107 head Takes the bonus away.
+D1:B134 head First frame: the power of the effect slot becomes the value and is added to defenseBonus.
+D1:B14F head One frame more.
 D1:B167 head 3600 frames: a hit point every 60 - 6 * level frames, by the level of the formula Regrowth.
+D1:B1C8 head Nothing to take back but the place.
 D1:B212 head 2700 frames: the power is added to evadeBonus and hitRateBonus.
+D1:B21B head Takes both bonuses away.
+D1:B251 head First frame: the power of the effect slot becomes the value and is added to evadeBonus and hitRateBonus.
+D1:B274 head One frame more. After Status_StartSpeed A is what Stats_ComputeDog leaves, so the time does not begin at 1.
 D1:B28B head 1800 frames: OBJ3_AURA, no damage.
+D1:B298 head Takes OBJ3_AURA away.
+D1:B2BD head Each frame: counts, sets OBJ3_AURA and clears OBJ2_ABSORBED.
 D1:B2E5 head 7200 frames: Player::reviveCharge = 1. The animation command `dying` takes it; then 240 frames OBJ3_REVIVING.
+D1:B30C head Takes OBJ3_REVIVING and the charge away.
+D1:B322 head The charge was used: the value starts to count the frames of the revival; draws the hit points.
+D1:B32F head A = value: one frame more, OBJ3_REVIVING.
 D1:B33C head 3600 frames: OBJ2_HALF_DAMAGE.
+D1:B356 head Takes OBJ2_HALF_DAMAGE away.
+D1:B391 head `end` of five kinds that have nothing to take back.
 D1:B392 head 1800 frames: every 120 frames 2 * level + 4 damage, by the level of the formula Slow Burn.
+D1:B3A4 head A = time. Every 120 frames, which the value counts, the damage. 16-bit A and index, DB = $7E. Clobbers A, X,
+D1:B3A4 head 7E:0012.
 D1:B3C4 head Runs the counter twice in this frame: the first damage comes at once.
 D1:B3D0 head 4500 frames: every 120 frames 4 to 11 damage.
+D1:B3E2 head A = time. Every 120 frames, which the value counts, the damage. 16-bit A and index, DB = $7E. Clobbers A,
+D1:B3E2 head 7E:0012.
+D1:B402 head First frame: the counter is full and runs twice, so the first damage comes at once.
 D1:B40E head Without end: every 240 frames damage of the power + random 0..15.
 D1:B444 head 1800 frames: every 480 frames a 16th of the highest hit points, -2 to +1. The victim is startled even in the
 D1:B444 head middle of an attack: OBJ4_NO_REACTION is cleared.
+D1:B464 head A = time. Every 480 frames, which the value counts, the damage. 16-bit A and index, DB = $7E. Clobbers A, X,
+D1:B464 head 7E:0012.
+D1:B49A head First frame: the counter is full and runs twice, so the first damage comes at once.
 D1:B4BA head 1800 frames: OBJ3_CONFOUNDED.
+D1:B4C3 head One frame more.
+D1:B4C7 head Takes OBJ3_CONFOUNDED away.
+D1:B4D9 head First frame: sets OBJ3_CONFOUNDED.
 D1:B4E6 head 1200 frames: OBJ3_STOPPED.
 D1:B500 head Fault of the game: X gets the address of Status_StepHypnotize, not STATUS_HYPNOTIZE, so that Status_End finds
 D1:B500 head nothing: the place stays taken, the counter stays at its end and the flag is cleared again in each frame.
 D1:B512 head 3600 frames: OBJ3_CONFUSED.
+D1:B51B head One frame more.
+D1:B51F head Takes OBJ3_CONFUSED away.
+D1:B531 head First frame: sets OBJ3_CONFUSED.
 D1:B53E head Takes the players to another map in light: colours to white in 32 steps, the script engineEventScripts + 8, then
 D1:B53E head back when mapNumber has changed.
-D1:B621 head Damage_AddNoReaction of A for Y, unless a script leads it (OBJ_SCRIPTED). Clobbers A, 7E:0012.
+D1:B621 head Damage_AddNoReaction of A for Y, unless a script leads it (OBJ_SCRIPTED). 16-bit A and index, DB with low RAM.
+D1:B621 head Clobbers A, 7E:0012.
 D1:B632 head In: X = STATUS_*, Y = object; 16-bit A and index, any DB. Out: C = 1: it has it now, C = 0: all four places are
-D1:B632 head taken by bad ones. Clobbers A, X, 7E:0002, 7E:0016-0018, 7E:0060-0063.
-D1:B632 head 
+D1:B632 head taken by bad ones. Clobbers A, X, 7E:0002, 7E:0012, 7E:0016-0018, textPtr, sourcePtr, vramArg.
+D1:B632 head
 D1:B632 head The place: the one with the same effect, which is ended first; else a free one; else a good effect that is not
 D1:B632 head the newest. Bit 15 marks the newest one.
 D1:B7FA head Runs the end routine of the effect X = 7E:0002 in the place A (address of its time word) without a message,
-D1:B7FA head before the same effect begins again. Keeps Y, 7E:0002. Clobbers A, X.
+D1:B7FA head before the same effect begins again. Keeps Y, 7E:0002. 16-bit A and index, DB = $7E. Clobbers A, X, 7E:0012,
+D1:B7FA head 7E:0016, textPtr, sourcePtr, vramArg.
 D1:B815 head End the old one, then Status_Put in the place 0, 1, 2, 3.
+D1:B81F head The place at Object::statuses + 6.
+D1:B829 head The place at Object::statuses + 12.
+D1:B834 head The place at Object::statuses + 18.
 D1:B83F head The effect 7E:0002 into place 0 (1, 2, 3) of Y, time and value 0, the mark of the newest one away from the
 D1:B83F head others, the colours of a player; back to the caller of Status_Give with C = 1.
+D1:B899 head The place at Object::statuses + 6.
+D1:B8F3 head The place at Object::statuses + 12.
+D1:B94D head The place at Object::statuses + 18.
 D1:B9A7 head C = 0: takes the effect X from the object Y; C = 1: all bad ones. 16-bit A and index, any DB. Out:
 D1:B9A7 head C = 1: something was taken away. Its end routine does not run, so OBJ3_CONFOUNDED, OBJ3_CONFUSED
 D1:B9A7 head and OBJ3_STOPPED stay set. Clobbers A, X, 7E:0002, 7E:0012, 7E:0016, sourcePtr, vramArg.
-D1:BB01 head A player's colours no longer flash for the effect X. Keeps X, Y, 7E:0012.
-D1:BB27 head For the object Y, with the end routine of each, without messages. 16-bit A and index, DB = $7E.
-D1:BB27 head Clobbers A, X, 7E:0012, 7E:0016, sourcePtr, vramArg.
+D1:BB01 head A player's colours no longer flash for the effect X. Keeps X, Y, 7E:0012. 16-bit A and index, DB with low RAM.
+D1:BB01 head Clobbers A, 7E:0016, sourcePtr, vramArg.
+D1:BB27 head For the object Y, with the end routine of each, without messages. 16-bit A and index, DB = $7E. Clobbers A, X,
+D1:BB27 head 7E:0002, 7E:0012, 7E:0016, textPtr, sourcePtr, vramArg.
 D1:BB72 head The effect A of Y. Meant for each of the four places, but always with the time and value words of the first.
-D1:BB95 head Once a frame, for all active objects; only when 7E:0FB2 says that there are effects. 16-bit A and
-D1:BB95 head index, any DB. Clobbers A, X, Y, 7E:0002-0006, 7E:0012, 7E:0016-001A, sourcePtr, vramArg.
-D1:BBB7 head The four places of Y.
-D1:BC28 head In: A = effect with bit 15.
+D1:BB72 head 16-bit A and index, DB with low RAM. Clobbers A, X, 7E:0002, 7E:0012, 7E:0016, textPtr, sourcePtr, vramArg.
+D1:BB95 head Once a frame, for all active objects; only when 7E:0FB2 says that there are effects. 16-bit A and index, any DB.
+D1:BB95 head Clobbers A, X, Y, 7E:0002-0006, 7E:000A, 7E:000E, 7E:0012-001A, textPtr, sourcePtr, vramArg.
+D1:BBB7 head The four places of Y. 16-bit A and index, DB = $7E. Clobbers A, X, 7E:0002-0006, 7E:000A, 7E:000E, 7E:0012-0018,
+D1:BBB7 head textPtr, sourcePtr, vramArg.
+D1:BC28 head In: A = effect with bit 15. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-0004, 7E:000A, 7E:000E,
+D1:BC28 head 7E:0012-0018, textPtr, sourcePtr, vramArg.
 D1:BC32 head The picture comes back from the top down: each frame the light reaches 16 lines further, over strips of 16 lines
 D1:BC32 head that are one step darker each. An IRQ chain does it; this returns at once. Called by nothing. 16-bit A and
-D1:BC32 head index. Clobbers A, X, Y.
-D1:BC4F head First IRQ of a frame, 8-bit A, D = 0.
-D1:BCF9 head The same with darkness. Called by nothing.
+D1:BC32 head index, DB with the PPU registers. Clobbers A, X, Y.
+D1:BC4F head First IRQ of a frame, 8-bit A, DB with the PPU registers, D = 0. Clobbers A, X.
+D1:BC98 head IRQ at the end of a strip: the next one is one step darker (brightnessGoal). Behind the last strip of the frame
+D1:BC98 head the edge moves by one and Curtain_InIrqTop comes next. 8-bit A, 16-bit index, DB with the PPU registers.
+D1:BC98 head Clobbers A, X.
+D1:BCF9 head The same with darkness. Called by nothing. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y.
+D1:BD19 head First IRQ of a frame: brightness of the first strip, by curtainEdge. When the edge has passed all 14 strips the
+D1:BD19 head screen is off and the chain ends. 8-bit A, 16-bit index, DB with the PPU registers. Clobbers A, X.
+D1:BD61 head IRQ at the end of a strip: the next one is one step brighter, up to 15. Behind the last one the edge moves by
+D1:BD61 head one and Curtain_OutIrqTop comes next. 8-bit A, 16-bit index, DB with the PPU registers. Clobbers A, X.

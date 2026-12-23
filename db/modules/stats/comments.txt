@@ -22,23 +22,23 @@ CF:8398 head
 CF:8398 head Each charm takes the value of a higher level, 5 more, only the magic defence of the boy 7 more
 CF:8398 head (docs/formats/stats.md). A sword (WeaponKinds 0) adds a quarter of its attack once more. The bazooka has the
 CF:8398 head attack of its shot, his own attack + 18 goes to bazookaPower. CHARM_ARMOR adds a 16th to the armour.
-CF:84F5 head Stats_LevelUpBoy for the dog.
+CF:84F5 head Stats_LevelUpBoy for the dog. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-000A, 7E:000E,
+CF:84F5 head 7E:0012-0014, textPtr, sourcePtr, vramArg.
 CF:857D head The same for the dog: level, bonuses, charms, collar. In the shape $C it has 80 more attack and 250 more
-CF:857D head defence.
+CF:857D head defence. 16-bit A and index. Clobbers A, X, 7E:0012.
 CF:8689 head The money of the dead currentObject goes into the purse in use (purse); from 500 on with a
 CF:8689 head message. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-000A, textPtr, sourcePtr.
 CF:8704 head Names of the four currencies in bank $C4, 3 bytes each.
-CF:9210 head Does what scripts have asked for: a charm given (charmWanted) or taken (charmToTake), a weapon
-CF:9210 head (weaponWanted; negative: all weapons are taken away). Then, when weapon or noAttack changed, the
-CF:9210 head looks of the boy. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:000E, 7E:0012-0014,
-CF:9210 head sourcePtr, vramArg.
+CF:9210 head Does what scripts have asked for: a charm given (charmWanted) or taken (charmToTake), a weapon (weaponWanted;
+CF:9210 head negative: all weapons are taken away). Then, when weapon or noAttack changed, the looks of the boy. 16-bit A and
+CF:9210 head index, DB = $7E. Clobbers A, X, Y, 7E:0002, 7E:000E, 7E:0012-0014, sourcePtr, vramArg.
 CF:936D head Six records of 40 bytes (DogShape): the dog of each era.
 CF:945D head Their addresses by storyEra; 0 for number 0.
-CF:946B head If a script has asked for another shape (storyEraWanted): animations, pictures, palette and
-CF:946B head stats of the dog. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012, sourcePtr, vramArg.
+CF:946B head If a script has asked for another shape (storyEraWanted): animations, pictures, palette and stats of the dog.
+CF:946B head 16-bit A and index, DB = $7E. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 CF:9535 head The palette of the controlled player during the charge: a mix with black every 16 frames below 100 %; white with
-CF:9535 head a sound when chargeFlash runs, which a new level of the charge starts. 16-bit A and index, any DB. Clobbers A,
-CF:9535 head X, Y and the scratch of Cgram_Copy.
+CF:9535 head a sound when chargeFlash runs, which a new level of the charge starts. 16-bit A and index, DB with the PPU
+CF:9535 head registers when the screen is off. Clobbers A, X, Y, 7E:0012-0014, 7E:002A-002C, 7E:0030, sourcePtr, vramArg.
 CF:9720 head 15 colours.
 CF:973E head A kill with the boy's weapon: 4 points below level 2, then 2; 256 make a level, 3 is the highest.
 CF:973E head A new level raises the highest charge and gives a message. The bazooka gets none. 16-bit A and

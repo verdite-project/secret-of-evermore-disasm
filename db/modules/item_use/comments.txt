@@ -1,10 +1,10 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 CE:8654 head Shape of the routines of this module: the ring menu calls them with X = 2 * number of the formula or helper or
-CE:8654 head item, D = 0, 16-bit A and index, DB with low RAM. They find a free effect slot, let the player choose targets,
-CE:8654 head set power and price, start the effect and leave the ring with Ring_CloseAndLeave, which does not return to them.
-CE:8654 head Out, when nothing happens: C = 0 = the ingredients do not suffice, the ring goes on; C = 1, A = 4: no slot or no
-CE:8654 head target, the ring is opened anew.
-CE:8654 head 
+CE:8654 head item, D = 0, 16-bit A and index, DB with the PPU registers. They find a free effect slot, let the player choose
+CE:8654 head targets, set power and price, start the effect and leave the ring with Ring_CloseAndLeave, which does not return
+CE:8654 head to them. Out, when nothing happens: C = 0 = the ingredients do not suffice, the ring goes on; C = 1, A = 4: no
+CE:8654 head slot or no target, the ring is opened anew.
+CE:8654 head
 CE:8654 head This one: the helper with effect $4A (Flare). One slot for each target.
 CE:86D8 head One slot for all targets; flags in BeadTargets, effect in BeadEffects.
 CE:871F head The same code again, for all other helpers.
@@ -12,14 +12,21 @@ CE:8766 head One slot for all targets; flags in FormulaTargets, effect in Formul
 CE:87C0 head The same, begins to choose at the boy, with the other animation.
 CE:881A head The same with the flags of the formula Levitate for any formula. Called by nothing.
 CE:8874 head One slot for each target. This one is written for the formula Hard Ball alone, as the next ones for theirs.
+CE:890C head The formula Flash (effect 6). The first target keeps the slot, each further one gets a slot of its own with the
+CE:890C head same power.
+CE:89A4 head The formula Fireball (effect $1E). The first target keeps the slot, each further one gets a slot of its own with
+CE:89A4 head the same power.
 CE:8A3C head Chooses from the one who opened the ring on.
 CE:8A91 head One slot for each target; the time that each one waits first grows by 4 frames, from 10.
 CE:8B37 head The same with 5 frames.
 CE:8BDD head Called by nothing. Casts Lightning Storm; the second half, which would cast Escape, is never reached:
-CE:8BDD head Ring_CloseAndLeave does not come back.
-CE:8C6C head Called by nothing.
-CE:8C6F head On all friends without a choice of targets. Called by nothing.
-CE:8CA7 head An item of the list ItemTargets, ItemEffects, ItemPowers; one piece is taken. In: X = its number *
-CE:8CA7 head 2, A = buttons for Pad_UsePresses, 16-bit A and index. If no effect slot is free or the choice of
-CE:8CA7 head the target is given up: C = 1, A = 4. Else the ring closes (Ring_CloseAndLeave) and it does not
-CE:8CA7 head come back. Clobbers all.
+CE:8BDD head Ring_CloseAndLeave does not come back. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y, the
+CE:8BDD head scratch cells 7E:0002-005F.
+CE:8C6C head Called by nothing. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y, the scratch cells
+CE:8C6C head 7E:0002-005F.
+CE:8C6F head On all friends without a choice of targets. Called by nothing. 16-bit A and index, DB with the PPU registers.
+CE:8C6F head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CE:8CA7 head An item of the list ItemTargets, ItemEffects, ItemPowers; one piece is taken. In: X = its number * 2, A =
+CE:8CA7 head buttons for Pad_UsePresses, 16-bit A and index, DB with the PPU registers. If no effect slot is free or the
+CE:8CA7 head choice of the target is given up: C = 1, A = 4. Else the ring closes (Ring_CloseAndLeave) and it does not come
+CE:8CA7 head back. Clobbers all.

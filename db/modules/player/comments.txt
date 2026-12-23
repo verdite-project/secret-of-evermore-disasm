@@ -1,7 +1,8 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 CF:CBE0 head The behaviours by ObjectKind::program. Each one gets Y = currentObject and A = the animation command that comes
 CF:CBE0 head next: $21 (`nop#21`) marks the places in the walking and standing animations where a thing may decide anew.
-CF:CBE0 head 16-bit A and index, DB = $7E.
+CF:CBE0 head 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-0008, 7E:000E-0016, 7E:004E-0056, sourcePtr, levelArg,
+CF:CBE0 head xArg, yArg.
 CF:CBFE head Direction for the upper four buttons bits (right 1, left 2, down 4, up 8). Values for impossible pairs are there
 CF:CBFE head too.
 CF:CC0E head The same turned round: for OBJ3_CONFOUNDED and OBJ3_CONFUSED.
@@ -13,9 +14,9 @@ CF:CC1E head no player. Nothing while OBJ_SINGLE_ANIM is set; a resting or scrip
 CF:CC1E head index, DB = $7E. Clobbers A, X, Y, 7E:0002-0008, 7E:000E, 7E:0010-0016, 7E:0044-0048,
 CF:CC1E head 7E:004E-0056, 7E:005D-005E, sourcePtr.
 CF:CC41 eol how far it goes at most; the program may set less
-CF:CD4D head The script gives currentObject (also in Y) back: its walk ends, OBJ_RESTS, OBJ_SCRIPTED and
-CF:CD4D head OBJ_REST_NEXT are cleared, behaviour 0; the path of a player starts where he is. 16-bit A and
-CF:CD4D head index, DB = $7E. Clobbers A, X, 7E:004E.
+CF:CD4D head The script gives currentObject (also in Y) back: its walk ends, OBJ_RESTS, OBJ_SCRIPTED and OBJ_REST_NEXT are
+CF:CD4D head cleared, behaviour 0; the path of a player starts where he is. 16-bit A and index, DB = $7E. Clobbers A, X, Y,
+CF:CD4D head 7E:004E.
 CF:CD78 head currentObject belongs to a script from now on: OBJ_SCRIPTED, its path is given back. 16-bit A and index, DB =
 CF:CD78 head $7E. Clobbers A, X, Y.
 CF:CD88 head The boy by the pad. 16-bit A and index, DB = $7E, currentObject = boy. Clobbers A, X, Y,
@@ -27,7 +28,8 @@ CF:CD88 head charge rises from $400 to maxCharge of the weapon. Released above $
 CF:CD88 head runButton with a direction: runs. $4000: own ring; $40: the ring of the dog. No button: stands;
 CF:CD88 head when idleTimer has run out he plays with his weapon.
 CF:CECC head The same for the dog. With L or R it sniffs: turns by the pad, or goes to the place it has found (Dog_Sniff).
-CF:CECC head Without hit points it only walks and lies down.
+CF:CECC head Without hit points it only walks and lies down. 16-bit A and index. Clobbers A, X, Y, 7E:0002-0008, 7E:000E,
+CF:CECC head 7E:0012-0016, 7E:004E-0056, sourcePtr, levelArg, xArg, yArg.
 CF:CFF0 pre L or R held: sniff
 CF:D018 head BEHAVIOUR_SNIFF: the dog goes to the place that Dog_FindSpot has found and sniffs; without a place
 CF:D018 head it stands. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-0008, 7E:000E, 7E:0012-0016,

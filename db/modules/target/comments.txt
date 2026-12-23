@@ -4,7 +4,10 @@ CC:8658 head Clobbers A.
 CC:8719 head Puts the object Y, or the first one that can be chosen, into the list targetList. 16-bit A and index, DB = $7E.
 CC:8719 head Out: C = 1: there is none. Clobbers A, X, Y.
 CC:8735 head The next one after Y (Y = 0: the first). Out as above.
-CC:8762 head The last one that can be chosen in front of Y in the list of objects. Out as above.
+CC:8741 head From the beginning of the list of objects.
+CC:8746 head From the object behind Y. C = 1 = there is none: 0.
+CC:8762 head The last one that can be chosen in front of Y in the list of objects. Out as above. 16-bit A and index, DB =
+CC:8762 head $7E. Clobbers A, X, Y.
 CC:879B head The first eight that can be chosen into targetList. With TARGET_THREE only the three nearest to the boy, by half
 CC:879B head the square of the way. 16-bit A and index, DB = $7E. Out: C = 1: there is none. Clobbers A, X, Y, 7E:0002-000A,
 CC:879B head 7E:0012, 7E:0042.
@@ -17,5 +20,5 @@ CC:88CC head with Y, or nobody is there. Left, right, up, down go through the ob
 CC:88CC head of them when TARGET_ALL_TOO is set. Clobbers A, Y, the scratch cells 7E:0002-005F.
 CC:89DF head Name of the object, or a word for several, in the message window. 16-bit A and index. Clobbers A,
 CC:89DF head X, Y, the scratch cells 7E:0002-005F.
-CC:8A25 head Hit points, attack, defence and so on of the target in window1. Called by nothing. Clobbers A, X,
-CC:8A25 head Y, the scratch cells 7E:0002-005F.
+CC:8A25 head Hit points, attack, defence and so on of the target in window1. Called by nothing. 16-bit A and index, DB with
+CC:8A25 head low RAM. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
