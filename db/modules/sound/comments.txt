@@ -9,7 +9,7 @@ CC:8036 eol back to the IPL ROM, which takes the pack
 CC:805B head Sends a pack to the IPL ROM: a number of blocks, then for each 7 bytes: length, source address (3 bytes),
 CC:805B head address in sound memory. A block of length 0 is left out. The list and the blocks go on at xx+1:8000 behind
 CC:805B head xx:FFFF. At the end the driver starts at SOUND_ENTRY.
-CC:805B head In: A = bank of the list (low byte), X = its address, x 16 or 8 bits wide in the caller; D = 0. Out: soundTag = 1,
+CC:805B head In: A = bank of the list (low byte), X = its address; x16; D = 0; DB = a bank that shows the ports. Out: soundTag = 1,
 CC:805B head which the driver shows when it runs. m and x as before. Changes A, X, Y.
 CC:8084 eol the IPL ROM is ready
 CC:808F pre In A (8 bits): the counter for the head of the next block
@@ -18,7 +18,7 @@ CC:80DF eol port 1 not 0: a block follows
 CC:80F3 pre All sent: port 1 = 0 starts the program at the address in ports 2 and 3
 CC:810E head Sends blocks that lie one behind the other: length, address in sound memory, bytes; length 0 starts the program
 CC:810E head at that address. The blocks must lie in one bank.
-CC:810E head In: A = bank (low byte), X = address; D = 0; x is taken as 16 bits. Out: soundTag = 1. m and x as before.
+CC:810E head In: A = bank (low byte), X = address; x16; D = 0; DB = a bank that shows the ports. Out: soundTag = 1. m and x as before.
 CC:810E head Changes A, X, Y.
 CC:8153 eol a counter of 0 would be a start of the transfer
 CC:816D eol carry: length not 0
