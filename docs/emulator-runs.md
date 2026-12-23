@@ -178,15 +178,15 @@ them by length. All that ran outside the code map is D0:1AD1-1AD8, by `map_15`, 
 
 What did not run, the most by module:
 
-| module | bytes | what it is |
+| module | ran | what did not |
 |---|---|---|
-| weather | 41.9 % run | the light circle, waves to the side, the fade of waves, which nothing calls |
-| buff | 38.7 % | effects that no formula or thing in the jobs gives: teleport, Horace's, plague |
-| power, item_use | 31.2, 53.1 % | the beings that the ring calls, and the formulas that only they or foes use |
-| script | 81.7 % | 93 short commands |
-| target | 51.7 % | the window with the numbers of a foe, choice backwards |
-| window | 68.1 % | the colour bar, portraits |
-| ring | 84.9 % | entries for tests, ammunition of the bazooka |
-| flight | 92.2 % | the landing by the player's own choice |
+| buff | 38.7 % | the ends of the lasting effects: the jobs are over before an effect wears off; the teleport with its curtain |
+| weather | 41.9 % | the light circle, the waves to the side, the fade of the waves, which nothing calls |
+| power, item_use | 31.2 %, 53.1 % | power and use of the beads; formulas used from the place of a thing (Lightning Storm, Super Heal) |
+| target | 51.7 % | `Target_ShowStats`, choice backwards |
+| window | 68.1 % | the colour bar with its interrupts, portraits |
+| script | 81.7 % | commands for money, colour cycles and objects of a map |
+| ring | 84.9 % | the ring for tests, the ring of shots, three of the beings |
+| flight | 92.2 % | the search for a landing place, animated tiles |
 
 The log says which bytes ran. It does not compare register widths and banks with the database; that is what `tools/emu/batch.py` with `coverage.py` is for, and it was not done over these lists.
