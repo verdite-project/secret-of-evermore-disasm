@@ -3,6 +3,7 @@ CF:80B4 .loword(boy)
 CF:80E3 BoyExperienceByLevel+$3
 CF:80EA BoyHitRateByLevel+$2
 CF:80F1 BoyEvadeByLevel+$2
+# 24 bits of address in two stores of 16, the second one byte further on
 CF:810E .loword(data_CC37AC)
 CF:8114 .loword((data_CC37AC) >> 8)
 CF:811A .loword(data_CC3C8E)

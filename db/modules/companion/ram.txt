@@ -4,7 +4,6 @@
 7E:1447 2 downAnim
 7E:1449 2 sitAnim
 7E:144B 2 restAnim
-7E:144F 2 companionTarget       note=monster the partner attacks, 0 = its own choice
 7E:1453 2 sniffX                note=where the dog has smelled something, pixels
 7E:1455 2 sniffY
 7E:1457 2 sniffLevel

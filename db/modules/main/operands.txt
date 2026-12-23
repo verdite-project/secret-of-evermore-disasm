@@ -1,0 +1,5 @@
+# 24 bits of address in two stores of 16 (7E:0097 and 0098), the second half first
+CE:E510 .loword((RingMenuBoy) >> 8)
+CE:E515 .loword(RingMenuBoy)
+CE:E52F .loword((RingMenuDog) >> 8)
+CE:E534 .loword(RingMenuDog)

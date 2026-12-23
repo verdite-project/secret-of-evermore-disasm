@@ -14,7 +14,7 @@ CE:96A7 head The next ones belong to a ring for tests, whose list (7E:0F5A) noth
 CE:96B8 head The alchemist's screen, on which formulas are chosen for the ring, without the alchemist; without a known
 CE:96B8 head formula only a message. The entry for it stands in no ring.
 CE:990A head The powers of the helper X (2 * number) as a ring. 16-bit A and index, D = 0. Out: C = 1, A = 8 = open the menu
-CE:990A head in ringMenu. Clobbers X, Y.
+CE:990A head in ringMenuPtr. Clobbers X, Y.
 CE:9920 head For each kind of ring (offset RING_*): its list (RingList) in RAM, the routine that serves it, and its flags
 CE:9920 head (RINGFLAG_*).
 CE:9944 head In: D = 0, 16-bit A and index, DB with low RAM; ring = the list. Out: A = what comes next (RINGEXIT_*), 0 =
@@ -29,7 +29,7 @@ CE:9A86 head index. Clobbers A, X, Y.
 CE:9B3A head setFormulas into formulaRing. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
 CE:9B6F head The items there are, and the pouch when he has trade goods or charms. 16-bit A and index, DB with low RAM.
 CE:9B6F head Clobbers A, X, Y, 7E:0012, 7E:0042.
-CE:9BC1 head shopGoods of a shop into shopRing. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
+CE:9BC1 head shopGoods of a shop into goodsRing. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
 CE:9C68 head What he can sell. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012, 7E:0042.
 CE:9CA1 head At most 16 pieces.
 CE:9CE5 head The powers of a helper into helperPowerRing. 16-bit A and index, DB with low RAM. Clobbers A.
@@ -39,9 +39,9 @@ CE:9DAE head what he wears. 16-bit A and index, DB with low RAM. Clobbers A, X, 
 CE:9EBE head A shop that buys from the player: window of the money, coin, the ring. 16-bit A and index, D = 0. ringResult =
 CE:9EBE head $20 when there is nothing to sell. Clobbers all.
 CE:9FA8 head A shop that sells: kind of goods in shopKinds, goods in shopGoods, prices in shopPrices.
-CE:A091 head The menu ringMenu around ringOwner, unless the screen is dark or one is open. Messages wait meanwhile. 16-bit A
+CE:A091 head The menu ringMenuPtr around ringOwner, unless the screen is dark or one is open. Messages wait meanwhile. 16-bit A
 CE:A091 head and index. Clobbers all.
-CE:A0B3 head The whole ring menu; the game stands still until it ends. In: ringMenu, ringOwner; 16-bit A and index, D = 0.
+CE:A0B3 head The whole ring menu; the game stands still until it ends. In: ringMenuPtr, ringOwner; 16-bit A and index, D = 0.
 CE:A0B3 head Fills the rings, opens the one that was open the last time (Player::ringPlace), lets its routine work and then
 CE:A0B3 head does what A says: next or previous ring, the ring of the other player, another menu, the menu before, or the
 CE:A0B3 head end. Clobbers all.
@@ -59,7 +59,7 @@ CE:AD67 head Ends the whole menu from any depth: the stack goes back to ringStac
 CE:AD67 head 16-bit A and index, D = 0. Clobbers A, X, Y.
 CE:ADBC head Draws until a button is pressed. 16-bit A and index, D = 0, DB with low RAM. Out: C = 0: the ring was turned; C
 CE:ADBC head = 1: A = RINGEXIT_NEXT (down), _PREVIOUS (up), _CHOSEN (B), _SWITCH (X; not in shops, and only when the other
-CE:ADBC head player is there and free), 0 = Y. With RINGFLAG_CONFIRM the first press of B only marks the thing (ringMarked),
+CE:ADBC head player is there and free), 0 = Y. With RINGFLAG_CONFIRM the first press of B only marks the thing (goodsPicked),
 CE:ADBC head the second one chooses it, and Y takes the mark away. Clobbers X, Y.
 CE:AE85 head One frame: objects, ring, sprites; the coin in shops. 16-bit A and index, D = 0, DB with low RAM. Clobbers A, X,
 CE:AE85 head Y.

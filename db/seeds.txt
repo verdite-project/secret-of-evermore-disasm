@@ -40,6 +40,7 @@ tablelen 8C:A3C4 42
 tablelen 8C:A1C8 42
 # the button codes: a list of addresses of (codes, 0, routine-1); the routine is entered by pha : rts at 8C:F17B
 ptrfield CC:F216 ptr16 bank=8C
+unit CC:F216-CC:F220
 seed 8C:F17C m16 x16 t1 entry
 ijump 8C:F17B 8C:F17C
 ptrimm CC:F173 bank=8C
@@ -438,3 +439,29 @@ ptrfield D0:85DC ptr16 bank=90 stride=2 count=8
 # 26 rows of 26 words up to 8F:C02B: the row is (+1F of the target's kind + 1) / 4, the word is compared with a random number
 # (8F:BA31, 8F:BA94)
 ptrfield CF:BAAF ptr16 bank=8F stride=2 count=26
+
+# the text for a name that ends with "s": the bank is set behind the branch, with the other text (8D:A2B8, 8D:AB63)
+ptrimm CD:A2AC bank=8D
+ptrimm CD:AB57 bank=8D
+# the pictures of the digits, three sizes and colours, number * 2 (90:D7A4); 30 ($1E) is the last (90:D8CC)
+ptrfield D0:D61D ptr16 bank=CC stride=2 count=31
+# behind `jsr ($0000,x)` at 90:D7FD: every routine of the table returns with rts
+seed 90:D800 m16 x16 t1 entry
+
+# the record of the ring that is shown (count, then the numbers of its lists): a 24-bit pointer at $97, bank 8E
+# (8E:A0BB on); CPX where the ring closes
+ptrimm CE:8D62 bank=8E
+ptrimm CE:91DE bank=8E
+ptrimm CE:92A4 bank=8E
+ptrimm CE:9916 bank=8E
+ptrimm CE:A34F bank=8E
+ptrimm CE:A359 bank=8E
+ptrimm CE:A3D0 bank=8E
+ptrimm CE:A3D5 bank=8E
+# headings of the save screen; the bank is still that of the text before them (8D:DD27)
+ptrimm CD:DD35 bank=8D
+ptrimm CD:DD41 bank=8D
+# the four tiles of the weather particles: the step of the animation comes from D1:C14B
+ptrimm D1:C133 bank=91
+# palettes by the word +$2E7 of the saved game, 0: none; the pictures of the same number are at CD:E00B
+ptrfield CD:DFAD ptr16 bank=90 stride=2 count=7

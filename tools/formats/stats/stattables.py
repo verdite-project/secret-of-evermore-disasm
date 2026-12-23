@@ -14,7 +14,7 @@ from statrecords import Bits, Int, Names, Place, Records, StatError, asciiz, get
 # (file in build/, address, size, label)
 RANGES = [
     ("equipment", 0xC43874, 0x41E, "WeaponRecordList"),
-    ("weapon_classes", 0xC459DC, 28, "WeaponClasses"),
+    ("weapon_kinds", 0xC459DC, 28, "WeaponKinds"),
     ("items", 0xC45A84, 42, "ItemTargets"),
     ("formula_levels", 0xC45B9C, 19, "FormulaLevelGains"),
     ("formula_targets", 0xC45BF5, 70, "FormulaTargets"),

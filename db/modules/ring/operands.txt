@@ -83,5 +83,7 @@ CE:B307 RINGFLAG_SHOP
 CE:B468 $8E0000+RingEntry::value
 CE:B471 RINGFLAG_MARK_WEAPON
 CE:B486 RINGFLAG_MARK_WORN
-CE:E510 .loword((RingMenuBoy) >> 8)
-CE:E52F .loword((RingMenuDog) >> 8)
+# a field of a weapon record: X is its address in bank C4 (0 without a weapon)
+CE:9A0A $C40000+Weapon::ringEntry
+# numbers of equipment are 2 * (1-40) here
+CE:AC9B EquipmentSellPrices-2

@@ -1,0 +1,1 @@
+# Meaning of operand values. Format: docs/database.md of the toolkit.

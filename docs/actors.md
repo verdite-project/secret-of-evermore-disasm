@@ -104,7 +104,7 @@ The one who is not controlled runs `Boy_Think` (CF:D05E) or `Dog_Think` (CF:D0A8
 
 ## The dog
 
-- **Shape.** `storyEra` 7E:2363, 2 to $C, for the six shapes. A script asks for another one in `dogShapeGiven`; `Stats_ApplyDogShape` (CF:946B) takes animations, pictures and palette from `DogShapes`. Only one of them
+- **Shape.** `storyEra` 7E:2363, 2 to $C, for the six shapes. A script asks for another one in `storyEraWanted`; `Stats_ApplyDogShape` (CF:946B) takes animations, pictures and palette from `DogShapes`. Only one of them
   (number $C) changes its figures.
 - **Sniffing.** `Dog_FindSpot` (CF:DCD0) looks at one block in each frame, chosen at random up to 8 blocks from the dog. A block with number 2 in bits 8-11 of its attribute, or 0 there and bit 15, is a place where something lies
   ([scene.md](scene.md#attributes-of-a-block)). With L or R held the dog goes there (`Dog_Sniff`, CF:D018); without a foe it does so by itself. When it stands on the block the script of that area gives the thing to the player.

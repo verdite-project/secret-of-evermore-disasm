@@ -66,7 +66,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | CF:0000 | - | 37 | - | - | 32731 | - | - | - | - | - | - | - |
 | CF:8000 | 21263 | 8345 | - | - | - | - | - | - | - | - | 264 | 2896 |
 | D0:0000 | - | 15331 | - | - | 17418 | - | - | - | - | - | - | 19 |
-| D0:8000 | 14303 | 8034 | - | - | - | - | - | - | 8608 | - | 568 | 1255 |
+| D0:8000 | 14310 | 8034 | - | - | - | - | - | - | 8608 | - | 568 | 1248 |
 | D1:0000 | - | 9800 | - | 22958 | - | - | - | - | - | - | - | 10 |
 | D1:8000 | 13647 | 607 | - | - | - | - | 5678 | - | - | - | 12184 | 652 |
 | D2:0000 | - | 9284 | - | 23472 | - | - | - | - | - | - | - | 12 |
@@ -129,7 +129,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | EE:8000 | - | 32685 | - | - | - | - | - | - | - | - | - | 83 |
 | EF:0000 | - | 26257 | - | - | - | - | - | - | - | - | - | 6511 |
 | EF:8000 | - | 32651 | - | - | - | - | - | - | - | - | - | 117 |
-| all | 130350 | 607778 | 502986 | 142818 | 213901 | 52526 | 5678 | 561033 | 20288 | 110632 | 88380 | 709358 |
+| all | 130357 | 607778 | 502986 | 142818 | 213901 | 52526 | 5678 | 561033 | 20288 | 110632 | 88380 | 709351 |
 
 "rest" is mainly sound (C1 to CB, upper halves), the scripts (D2 to DB, upper halves), and in C0 to C6 the tables that are described below. In the banks of tiles it is a byte or a few between two packed tiles, which nothing reads.
 
@@ -141,7 +141,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | C1, C2 | packed texts | sound: programs and songs (C1:9900), samples |
 | C3 | packed texts up to 2DB4, background tiles | sound |
 | C4 | two fonts, letters and borders of windows, records of weapons and items, animation directory, menu texts, tiles | sound |
-| C5 | leftover (0000-17FF), pictures of the flight | sound |
+| C5 | pictures of the flight: tiles of the sky (from 0000), then world and perspective ([formats/graphics.md](formats/graphics.md)) | sound |
 | C6 | title pictures, tiles | sound |
 | C7-C9 | animation programs, tiles | sound |
 | CA, CB | pictures of actors | sound up to CB:8EF2, then tiles |
@@ -169,7 +169,7 @@ All data is found through these lists, or through a constant in the code. Each a
 | EE:0000 | 6688 | 24 bits | 90:934B | background tiles 16x16, packed |
 | EC:0000 | 4854 | 16 bits, then the bank from D9; bit 7: packed | by number in a picture | sprite tiles 16x16 |
 | D8:0000 | 6265 | the same, bank from D1 | by number in a picture | sprite tiles 8x8 |
-| D1:D000 | 3002 | 15 bits, the bank from C0, bit 23: packed | 8C:CCF5 (`Text_Find`) | texts of the scripts |
+| D1:D000 | 3002 | 15 bits, 8 bits bank from C0, bit 23: packed ([text.md](formats/text.md)) | 8C:CCF5 (`Text_Find`) | texts of the scripts |
 | D1:F32E, D1:F3AE | | what the packed texts consist of | 8C:CCF5 and behind | letters, pairs, words |
 | C4:3E3A | 1752 | program (24 bits), flags | 90:817B, address of the entry in X | animation programs |
 | C4:3C92 | 212 | entry of C4:3E3A | 8C:E13C | animations that scripts name by number |
@@ -179,7 +179,7 @@ All data is found through these lists, or through a constant in the code. Each a
 | CF:945F | 6 | record | 8F:9477 | shapes of the dog, 40 bytes each from CF:936D |
 | D0:A7EB `Palettes` | 269 | 16 colours each | 90:CFB8, address in X | |
 | D0:C98B | 16 | palette | 90:CB02-CB62 | colours of an ailment or buff |
-| D0:D986 | 16 | record | 90:DBF0 | projectiles, 24 bytes each from D0:D9A6 |
+| D0:D986 | 16 | record | 90:DC5A; animation command 76 names a record itself | projectiles, 21 of 24 bytes from D0:D9A6 |
 | D1:80A6 | 53 | script | 91:9744 | effect scripts, D1:8110-973D |
 
 The palettes of actors are named by address, not by number; so are the entries of the animation directory. A 16-bit constant in the code or in a record can be such an address, and its value alone does not say so: `db/seeds.txt` has a `ptrarg` line for each
@@ -228,9 +228,9 @@ The routine keeps D in Y (`TDC / TAY` ... `TYA / TCD`), which `reloc.py` does no
 
 ## What nothing reads
 
-The developers' names of the maps (EC:8000), two leftovers (C5:0000, EF:66DD), some pictures of actors between the ones that programs name, one entry of D8:0000 without a tile, a list of four pictures at CD:E077 whose values the code also has as constants.
+The developers' names of the maps (EC:8000), a leftover (EF:66DD), some pictures of actors between the ones that programs name, one entry of D8:0000 without a tile, a list of four pictures at CD:E077 whose values the code also has as constants.
 No list, constant or program leads to them. The survey counts the pictures by their form; they start where the one in front ends.
 
 ## What does not move yet
 
-`python tools/build.py --shift rotate` moves the pieces of `db/modules.txt`, except those marked `fixed`: the first font, the header, and everything whose addresses are not in the database yet, the scripts (D2 to DB, upper halves), the packed texts in C3 and the directory D1:D000 that names them. The word `fixed` goes as soon as those addresses are typed.
+`python tools/build.py --shift rotate` moves the pieces of `db/modules.txt`, except those marked `fixed`: the first font, the header, and everything whose addresses are not in the database yet, the scripts (D2 to DB, upper halves). The word `fixed` goes as soon as those addresses are typed. The packed texts are `fixed` too: their directory counts from C0:0000, and the [codec](formats/text.md) writes both.

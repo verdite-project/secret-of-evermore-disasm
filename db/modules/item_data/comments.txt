@@ -4,8 +4,14 @@ C4:388E head The three shells, by shotKind.
 C4:3894 head The 40 pieces of armour, by 2 * number (1-12 body, 13-24 head, 25-36 arm, 37-40 collars).
 C4:38E6 head 15 records Weapon.
 C4:3B02 head 40 records Armor.
-C4:59A4 head Script variable that holds the bit of the weapon, by 2 * number.
-C4:59DC head 0 swords, 2 axes, 4 spears, 6 bazooka.
+C4:599A head Addresses of the four slots in bank $30.
+C4:59A2 head Index bit 0 of soundSetting: the byte that SND_MONO sends to the sound program.
+C4:59A4 head Index 2 * weapon (1-13): the word with its flag, a cell of weaponsOwned.
+C4:59C0 head Its bit in that word.
+C4:59DC head Index 2 * weapon: 0 sword, 2 axe, 4 spear, 6 bazooka.
+C4:59F8 head Index 2 * weapon (1-12): text in bank C4. The first word is no text.
+C4:5A12 head Sprite frames of the 20 charms and rare items, 24-bit addresses.
+C4:5A4E head Sprite frames of the 13 trade goods, then five more that CE:B4B4 uses.
 C4:5A84 head The seven items to use, by 2 * number: TARGET_*, effect, power.
 C4:5AAE head Entry in RingEntryList for each item, piece of armour, ingredient and formula.
 C4:5B3C head What a trader pays who does not sell the thing himself.

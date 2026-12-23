@@ -7,7 +7,7 @@ CF:870A +$3 ptr24  # ptrfield, trace.txt:2801
 CF:870D +$3 ptr24  # ptrfield, trace.txt:2802
 CF:9370 +$3 ptr24  # numbers of the fights
 CF:9370 +$3 ptr24  # ptrfield, trace.txt:2204
-CF:9373 +$2 ptr16 bank=90  # ptrfield, seeds.txt:50
+CF:9373 +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
 CF:9373 +$2 ptr16 bank=90  # ptrfield, trace.txt:2205
 CF:9373 +$2 ptr16 bank=D0  # numbers of the fights
 CF:9377 +$1E ptr16 bank=C4  # numbers of the fights
@@ -29,7 +29,7 @@ CF:9393 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2220
 CF:9395 +$3 ptr24  # ptrfield, trace.txt:2221
 CF:9395 +$6 ptr24  # numbers of the fights
 CF:9398 +$3 ptr24  # ptrfield, trace.txt:2222
-CF:939B +$2 ptr16 bank=90  # ptrfield, seeds.txt:50
+CF:939B +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
 CF:939B +$2 ptr16 bank=90  # ptrfield, trace.txt:2223
 CF:939B +$2 ptr16 bank=D0  # numbers of the fights
 CF:939F +$1E ptr16 bank=C4  # numbers of the fights
@@ -51,7 +51,7 @@ CF:93BB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2238
 CF:93BD +$3 ptr24  # ptrfield, trace.txt:2239
 CF:93BD +$6 ptr24  # numbers of the fights
 CF:93C0 +$3 ptr24  # ptrfield, trace.txt:2240
-CF:93C3 +$2 ptr16 bank=90  # ptrfield, seeds.txt:50
+CF:93C3 +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
 CF:93C3 +$2 ptr16 bank=90  # ptrfield, trace.txt:2241
 CF:93C3 +$2 ptr16 bank=D0  # numbers of the fights
 CF:93C7 +$1E ptr16 bank=C4  # numbers of the fights
@@ -73,7 +73,7 @@ CF:93E3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2256
 CF:93E5 +$3 ptr24  # ptrfield, trace.txt:2257
 CF:93E5 +$6 ptr24  # numbers of the fights
 CF:93E8 +$3 ptr24  # ptrfield, trace.txt:2258
-CF:93EB +$2 ptr16 bank=90  # ptrfield, seeds.txt:50
+CF:93EB +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
 CF:93EB +$2 ptr16 bank=90  # ptrfield, trace.txt:2259
 CF:93EB +$2 ptr16 bank=D0  # numbers of the fights
 CF:93EF +$1E ptr16 bank=C4  # numbers of the fights
@@ -95,7 +95,7 @@ CF:940B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2274
 CF:940D +$3 ptr24  # ptrfield, trace.txt:2275
 CF:940D +$6 ptr24  # numbers of the fights
 CF:9410 +$3 ptr24  # ptrfield, trace.txt:2276
-CF:9413 +$2 ptr16 bank=90  # ptrfield, seeds.txt:50
+CF:9413 +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
 CF:9413 +$2 ptr16 bank=90  # ptrfield, trace.txt:2277
 CF:9413 +$2 ptr16 bank=D0  # numbers of the fights
 CF:9417 +$1E ptr16 bank=C4  # numbers of the fights
@@ -117,7 +117,7 @@ CF:9433 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2292
 CF:9435 +$3 ptr24  # ptrfield, trace.txt:2293
 CF:9435 +$6 ptr24  # numbers of the fights
 CF:9438 +$3 ptr24  # ptrfield, trace.txt:2294
-CF:943B +$2 ptr16 bank=90  # ptrfield, seeds.txt:50
+CF:943B +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
 CF:943B +$2 ptr16 bank=90  # ptrfield, trace.txt:2295
 CF:943B +$2 ptr16 bank=D0  # numbers of the fights
 CF:943F +$1E ptr16 bank=C4  # numbers of the fights

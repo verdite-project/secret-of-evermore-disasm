@@ -1,7 +1,7 @@
 # Written by `python tools/formats/stats/cli.py manifest`; docs/formats/stats.md describes the codec.
 !build {python} tools/formats/stats/cli.py build --build-dir {build}
 C4:3874  +$41E  {build}/assets/stats/equipment.bin  label=WeaponRecordList
-C4:59DC  +$1C  {build}/assets/stats/weapon_classes.bin  label=WeaponClasses
+C4:59DC  +$1C  {build}/assets/stats/weapon_kinds.bin  label=WeaponKinds
 C4:5A84  +$2A  {build}/assets/stats/items.bin  label=ItemTargets
 C4:5B9C  +$13  {build}/assets/stats/formula_levels.bin  label=FormulaLevelGains
 C4:5BF5  +$46  {build}/assets/stats/formula_targets.bin  label=FormulaTargets

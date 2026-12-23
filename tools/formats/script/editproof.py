@@ -67,7 +67,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), tree)
     edit(os.path.join(tree, "script", "common.txt"), (r"    ; not reached:\n    (end|goto \w+)\n", "", 0),
          (r"(?m)^(script_\w+:\n)", r"\1    nop\n    nop\n    nop\n    nop\n    nop\n", 1))
-    edit(os.path.join(tree, "script", "map_31.txt"), (r"    print (\d+)\n", lambda m: "    call count_up(%d)\n    print %d\n" % (STEP, int(m[1]) + 1), 1), (r"\Z", NEW, 1))
+    edit(os.path.join(tree, "script", "map_31.txt"), (r"    print (\d+)(?: *;.*)?\n", lambda m: "    call count_up(%d)\n    print %d\n" % (STEP, int(m[1]) + 1), 1), (r"\Z", NEW, 1))
     report = run("tools/build.py", "--build-dir", a.build_dir, "--mod", "--assets", tree)
     print("\n".join(x for x in report.splitlines() if x.startswith(("  D", "MOD BUILD", "changed", "unchanged"))))
     rom = [p for p in os.listdir(out) if p.endswith(".sfc")][0]

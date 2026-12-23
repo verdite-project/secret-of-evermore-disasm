@@ -28,7 +28,7 @@ RINGEXIT_LEAVE         $0000 RINGEXIT  # back to the menu before, or the end
 RINGEXIT_NEXT          $0001 RINGEXIT
 RINGEXIT_PREVIOUS      $0002 RINGEXIT
 RINGEXIT_AGAIN         $0004 RINGEXIT  # opens the same ring anew
-RINGEXIT_MENU          $0008 RINGEXIT  # opens the menu in ringMenu above this one
+RINGEXIT_MENU          $0008 RINGEXIT  # opens the menu in ringMenuPtr above this one
 RINGEXIT_SWITCH        $0020 RINGEXIT  # ring of the other player
 RINGEXIT_CHOSEN        $0040 RINGEXIT
 RINGEXIT_REDRAW        $0080 RINGEXIT

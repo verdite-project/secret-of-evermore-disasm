@@ -1,0 +1,17 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A picture with its animation.
+struct MenuPicture size=$10
+  $00 $C anim          # laid out as the first bytes of an Object
+  $0C 2 attr           # palette in bits 1-3
+end
+
+# Gauge of the status pages: an animation (AnimCommand set of C4:56DE) that draws value of maximum.
+struct Gauge size=$18
+  $00 $C anim          # laid out as the first bytes of an Object
+  $0C 2 attr
+  $10 2 value
+  $12 2 maximum
+  $14 2 xPos           # on the screen
+  $16 2 yPos
+end

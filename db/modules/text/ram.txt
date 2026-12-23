@@ -1,0 +1,14 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0090 2 fontAddr             note=font in use, address in bank $C4
+7E:0092 3 glyphWidths          note=its table of widths, a byte for each letter from $20 on
+7E:0B3D 2 fontHeight           note=lines of a letter, 12
+7E:0B3F 2 glyphBytes           note=bytes of a letter, 24
+7E:0B41 2 glyphData            note=address in bank $C4 of the letter $20
+7E:0B43 2 fontColumns          note=columns of 8 pixels of a letter, 2; written only
+7E:05B1 $64 textLine           note=line that is drawn next, copied from the text; a 0 ends it
+7E:061F 2 choiceCount          note=marks of the choice that were drawn; the cursor goes from one to the next
+7E:0621 2 choiceFlags          note=bit 1: up from the first and down from the last mark leave the choice. Nothing sets it
+7E:0623 $8C choiceMarks        of=ChoiceMark
+7E:0B6F 2 textPauseTimer       note=frames of the pause in the text that are left
+7E:2000 $10 tabStops           note=x of the tabulators, pixels from the margin, bytes, rising; the last is $FF
+7E:2535 $10 textNumbers        note=numbers that the codes $A1 to $A8 print: code & 7 is the place in this list

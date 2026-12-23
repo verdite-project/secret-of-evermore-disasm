@@ -1,25 +1,11 @@
 # RAM of this module. Format: docs/database.md of the toolkit.
-7E:0A26 $4A boyKind             of=ObjectKind note=kind of the boy: copy of the first record of ObjectKinds, with the figures of his level and equipment
-7E:0A70 $4A dogKind             of=ObjectKind note=kind of the dog
-7E:0ABA 2 boyWeapon             note=weapon in his hand: 2 * its number 1-13, 0 = bare hands
-7E:0ABE 2 dogCollar             note=address of the Armor record in bank $C4, 0 = none
-7E:0AC0 2 boyArmor              note=the same
-7E:0AC2 2 boyHelmet
-7E:0AC4 2 boyArmGuard
-7E:0ADD $1A weaponLevels        note=a word for each weapon (offset boyWeapon): high byte = level 1-3, low byte = 256th parts of the next; the first is not used
-7E:0B07 2 dogAttackLevel        note=the same for the dog's bite
 7E:0B47 2 chargeFlash           note=frames left of the flash for a new level of the charge
 7E:0B4B 2 chargeFlashOff        note=not 0: the palette does not follow the charge
-7E:1434 2 weaponShown           note=boyWeapon whose looks boyKind has
-7E:143E 3 dogPicture            note=address of DogShape::facePicture
-7E:145D 3 boyPicture            note=the same for the boy
 7E:1468 2 bazookaPower          note=his own attack + 18: with the bazooka it stands for the attack
-7E:22DA 2 weaponsOwned          note=bit 1-13 = weapon 1-13
 7E:2261 3 charmsWorn            note=CHARM_*, CHARM2_*, CHARM3_*
 7E:2345 3 shotCounts            note=number of each of the 3 shells of the bazooka
-7E:2349 1 shotKind              note=shell of the bazooka: 0, 2, 4
 7E:235F 1 scriptWeapon          note=boyWeapon for the scripts
-7E:2360 1 scriptWeaponClass     note=its WeaponClasses
+7E:2360 1 scriptWeaponClass     note=its WeaponKinds
 7E:23BF 2 noWeapon              note=script variable: not 0 = the boy has nothing in his hand
 7E:23CD 2 boyPalette            note=script variable: palette of the boy instead of his own, 0 = none
 7E:23CF 2 dogPalette
@@ -27,9 +13,3 @@
 7E:23E7 2 dogKindAddress
 7E:243D 2 charmGiven            note=script variable: 2 * number of a charm to put on, negative = none
 7E:243F 2 charmTaken
-7E:2441 2 weaponWanted          note=script variable: Stats_ApplyPending puts it in the boy's hand; 0 = nothing to do, negative = takes all weapons away
-7E:2443 2 dogShapeGiven         note=script variable: number in DogShapeList, 0 = none
-7E:0B09 2 boyDistance           note=0-6, set by the player: entry of DistanceRanges, how near a monster must be for the boy as partner; 0 = he fights none
-7E:0B0B 2 boyChargeGoal         note=offset in ChargeLevels: charge at which he strikes when he is the partner
-7E:0B0D 2 dogDistance           note=the same for the dog
-7E:0B0F 2 dogChargeGoal

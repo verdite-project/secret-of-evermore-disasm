@@ -1,11 +1,11 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-CF:8710 .loword(data_C43704)  # ptr24 low word to CF:8710, used by [$0026]
-CF:8715 ^data_C43704  # ptr24 bank byte of the pointer at CF:8710
-CF:8726 .loword(data_C43864)  # ptr24 low word to CF:8726, used by [$0026]
-CF:872B ^data_C43864  # ptr24 bank byte of the pointer at CF:8726
-CF:873C .loword(data_C4386C)  # ptr24 low word to CF:873C, used by [$0026]
-CF:8741 ^data_C4386C  # ptr24 bank byte of the pointer at CF:873C
+CF:8710 .loword(StatusBarTiles)  # ptr24 low word to CF:8710, used by [$0026]
+CF:8715 ^StatusBarTiles  # ptr24 bank byte of the pointer at CF:8710
+CF:8726 .loword(StatusBarColors1)  # ptr24 low word to CF:8726, used by [$0026]
+CF:872B ^StatusBarColors1  # ptr24 bank byte of the pointer at CF:8726
+CF:873C .loword(StatusBarColors2)  # ptr24 low word to CF:873C, used by [$0026]
+CF:8741 ^StatusBarColors2  # ptr24 bank byte of the pointer at CF:873C
 CF:8846 .loword(data_CF8000)  # ptr24 low word to CF:8846, used by [$0026]
 CF:884B ^data_CF8000  # ptr24 bank byte of the pointer at CF:8846
 CF:8860 .loword(data_CF8014)  # ptr24 low word to CF:8860, used by [$0026]
@@ -18,4 +18,4 @@ CF:890E .loword(data_CF8014)  # ptr24 low word to CF:890E, used by [$0026]
 CF:8913 ^data_CF8014  # ptr24 bank byte of the pointer at CF:890E
 CF:8928 .loword(data_CF8028)  # ptr24 low word to CF:8928, used by [$0026]
 CF:892D ^data_CF8028  # ptr24 bank byte of the pointer at CF:8928
-D0:D871 .loword(data_D0D66B)  # ptrimm, seeds.txt:227
+D0:D871 .loword(data_D0D66B)  # ptrimm, seeds.txt:228

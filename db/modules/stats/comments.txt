@@ -16,7 +16,7 @@ CF:8398 head Computes the figures in boyKind from his level (LevelTables), formu
 CF:8398 head charms, weapon and armour. 16-bit A and index, any DB. Clobbers A, X, 7E:0012.
 CF:8398 head 
 CF:8398 head Each charm takes the value of a higher level, 5 more, only the magic defence of the boy 7 more
-CF:8398 head (docs/formats/stats.md). A sword (WeaponClasses 0) adds a quarter of its attack once more. The bazooka has the
+CF:8398 head (docs/formats/stats.md). A sword (WeaponKinds 0) adds a quarter of its attack once more. The bazooka has the
 CF:8398 head attack of its shell, his own attack + 18 goes to bazookaPower. CHARM_ARMOR adds a 16th to the armour.
 CF:84F5 head Stats_LevelUpBoy for the dog.
 CF:857D head The same for the dog: level, bonuses, charms, collar. In the shape $C it has 80 more attack and 250 more
@@ -29,7 +29,7 @@ CF:9210 head negative: all weapons are taken away). Then, when weapon or noWeapo
 CF:9210 head index, DB = $7E. Clobbers A, X, Y.
 CF:936D head Six records of 40 bytes (DogShape): the dog of each age.
 CF:945D head Their addresses by dogShape; 0 for number 0.
-CF:946B head If a script has asked for another shape (dogShapeGiven): animations, pictures, palette and figures of the dog.
+CF:946B head If a script has asked for another shape (storyEraWanted): animations, pictures, palette and figures of the dog.
 CF:946B head 16-bit A and index, DB = $7E. Clobbers A, X, Y.
 CF:9535 head The palette of the controlled player during the charge: a mix with black every 16 frames below 100 %; white with
 CF:9535 head a sound when chargeFlash runs, which a new level of the charge starts. 16-bit A and index, any DB. Clobbers A,

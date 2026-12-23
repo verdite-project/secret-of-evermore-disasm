@@ -1,0 +1,13 @@
+# Window::textFlags
+TEXT_NO_SHADOW     $0001  TextFlags
+TEXT_BOLD          $0002  TextFlags
+TEXT_SWAP_COLORS   $0004  TextFlags
+TEXT_COLOR3        $0008  TextFlags
+TEXT_CENTER        $0010  TextFlags
+TEXT_RIGHT         $0020  TextFlags
+TEXT_BY_LETTER     $0040  TextFlags
+TEXT_ENDED         $0080  TextFlags
+TEXT_SECOND_LETTER $0200  TextFlags
+TEXT_NO_WRAP       $0400  TextFlags
+# buttons that go on in a text: A, B, X, Y, Start
+PAD_TEXT_NEXT      $D0C0  PadButtons
