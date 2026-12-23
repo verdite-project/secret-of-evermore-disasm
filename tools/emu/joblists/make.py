@@ -9,7 +9,7 @@ foes.jsonl    each kind of object that can fight, monsters and bosses, put besid
 bosses.jsonl  bosses on their own maps
 weapons.jsonl each of the 13 weapons at its last level, and the dog in each of its six shapes, against a strong foe
 spells.jsonl  each of the 35 formulas, chosen in the ring menu and aimed at a foe, and the 23 that scripts can cast, by a foe at both players
-extra.jsonl   flights over the world map in each mode, the two effects of light
+extra.jsonl   flights over the world map in each mode
 saved.jsonl   inputs/menus.inp with the example save: for the original only
 menu.jsonl    each icon of the ring menus with the screen behind it, each thing used, a shop, the screens that scripts open
 
@@ -167,13 +167,11 @@ FLIGHT_KEYS = "- B - Left B Right - Y - Up - X - Down - A - L - R"
 
 
 def extra_jobs():
-    """Command $99: a flight over the world map from (40, 40) to (60, 60), in units of 8 pixels. $14D8: what the light of the map does, bit 15: begins."""
+    """Command $99: a flight over the world map from (40, 40) to (60, 60), in units of 8 pixels."""
     for n in FLIGHTS:
         code = "99" + "".join(expression(v) for v in (n, 40, 40, 60, 60, 0))
         yield field("flight_%02d" % n, {"code": code, "warp": "1B", "at": [59, 25], "kind": 2}, 1500, [{"exec": "C0:BC00"}],
                     "keys", {"keys": FLIGHT_KEYS, "gap": 40}, seed=n)
-    for n in (1, 2):
-        yield field("light_%d" % n, {"poke": {"14D8": 0x8000 | n}}, 400, [{"exec": "D1:C410"}], seed=n)
 
 
 def saved_jobs():
@@ -197,7 +195,7 @@ def story_jobs():
 
 
 # with the seed that is their number nobody hits in time, or the boss does not come out
-SEEDS = {"boss_18_020": 200, "weapon_07_charged": 200, "weapon_09_charged": 200, "dog_3_quick": 200, "dog_5_quick": 200, "foe_042": 200, "foe_054": 200, "foe_066": 200, "foe_073": 200, "foe_074": 200, "foe_102": 200, "foe_117": 200, "foe_130": 200, "foe_138": 200}
+SEEDS = {"boss_18_020": 200, "weapon_07_charged": 200, "weapon_09_charged": 200, "dog_3_quick": 200, "dog_5_quick": 200, "foe_042": 200, "foe_054": 200, "foe_066": 200, "foe_073": 200, "foe_074": 5, "foe_102": 5, "foe_099": 5, "foe_115": 5, "foe_121": 5, "foe_139": 5, "weapon_10_charged": 5, "foe_117": 200, "foe_130": 200, "foe_138": 200}
 
 
 # here a pass of the main loop still takes a frame more or less by a few cycles

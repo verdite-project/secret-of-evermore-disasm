@@ -105,7 +105,7 @@ The plug-in changes this in the emulator only. What the game does without it is 
 
 A fight does not need the map of the monster: `spawn` makes any of the kinds beside the boy.
 
-`extra.jsonl` flies over the world map (command $99) in each mode of `$0E70` and starts the two effects of light (`$14D8`). `saved.jsonl` plays `inputs/menus.inp` with
+`extra.jsonl` flies over the world map (command $99) in each mode of `$0E70`. `saved.jsonl` plays `inputs/menus.inp` with
 the save of `python tools/game/saveslot.py example build/example.srm`; a save holds addresses of the ROM that made it, so this one is for the original only.
 
 Three things about maps and scripts that the jobs met:

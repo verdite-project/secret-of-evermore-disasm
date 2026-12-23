@@ -2,4 +2,3 @@
 # Words/longs inside data or codec ranges that the generator writes as label references.
 D0:D61D +$3E ptr16 bank=CC  # loaded at D0:D7A4 into pointer $0026
 D0:D61D +$3E ptr16 bank=CC  # ptrfield, seeds.txt:447
-D0:D657 +$4 ptr16 bank=CC  # ptrfield, trace.txt:10
