@@ -1,11 +1,13 @@
 """auditjobs.py -- emu audit over the jobs of a list: addresses that the jobs use and the database does not know.
 
-    python tools/emu/joblists/auditjobs.py LIST.jsonl [--ids ID,ID...|@FILE] [--every N] [--frames N] [--workers 8]
+    python tools/emu/joblists/auditjobs.py LIST.jsonl [--ids ID,ID...|@FILE] [--every N] [--frames N] [--workers 6]
                                            [--moved BUILD_DIR ...] [--all] [--seeds FILE] [--out DIR]
 
 `audit.py` plays an input script. This plays `inputs/start.inp` up to the state `control`, so that the origin of what is
 in work RAM is known, and then one job of the list after the other in the same log, each from the state `control` of
-DIR of --states (default build/cmp/states/base). The report is that of audit.py. A job that needs another state is left out.
+DIR of --states (default build/cmp/states/base). The report is that of audit.py. In front of a job that starts from the state
+`field` the way from `control` to it is played (PRELUDE, the recipe of the plug-in), so that the same numbers are in work RAM with a
+known origin. A job that needs another state is left out.
 Loading a state fills work RAM behind the back of the log: a cell that then holds the same number as in the job before keeps
 that job's origin. So a finding under "in another bank" or "reach another byte" can name an instruction of the job before.
 Play the one job with --ids before believing it.
@@ -20,6 +22,10 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from snesdis.emu import audit as A      # noqa: E402
+
+
+PRELUDE = {"id": "prelude", "state": "control.mss", "frames": 260, "action": {
+    "flags": ["-048", "-049"], "weapon": 2, "warp": "1B", "at": [59, 25], "kind": 2}}
 
 
 def record(rom, listing, state, config, out):
@@ -49,7 +55,7 @@ def record(rom, listing, state, config, out):
         m._trace_on = True
         m.run(on_frame, src.total_frames())
         for job in todo:
-            r = jobs.run_job(m, dict(job, state=state))
+            r = jobs.run_job(m, dict(job, state=os.path.join(state, os.path.basename(job["state"]))))
             if r["fired"] is None or r.get("crash"):
                 print("%s: %s" % (job["id"], r.get("crash") or "its action was not started"), flush=True)
         m.trace_stop()
@@ -71,7 +77,7 @@ def main():
     ap.add_argument("--ids")
     ap.add_argument("--every", type=int, default=1, help="only every N-th job")
     ap.add_argument("--frames", type=int, help="frames of each job (default: as in the list)")
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--moved", action="append", default=[], metavar="BUILD_DIR")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--seeds")
@@ -80,7 +86,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     with open(a.list, encoding="utf-8") as f:
-        jobs = [j for j in map(json.loads, f) if os.path.basename(j.get("state", "")) == "control.mss"]
+        jobs = [j for j in map(json.loads, f) if os.path.basename(j.get("state", "")) in ("control.mss", "field.mss")]
     if a.ids:
         want = set(open(a.ids[1:], encoding="utf-8").read().split() if a.ids[0] == "@" else a.ids.split(","))
         jobs = [j for j in jobs if j["id"] in want]
@@ -96,9 +102,11 @@ def main():
     for i in range(n):
         outs.append(os.path.join(a.out, "%d.tsv" % i))
         with open(outs[i] + ".jobs", "w", encoding="utf-8", newline="\n") as f:
-            f.writelines(json.dumps(j) + "\n" for j in jobs[i::n])
+            for j in jobs[i::n]:
+                f.write(json.dumps(PRELUDE) + "\n" if os.path.basename(j["state"]) == "field.mss" else "")
+                f.write(json.dumps(j) + "\n")
         ps.append(subprocess.Popen([sys.executable, os.path.abspath(__file__), "--record", os.path.abspath(A.ROM), outs[i] + ".jobs",
-                                    os.path.join(a.states, "control.mss"), config, outs[i]]))
+                                    a.states, config, outs[i]]))
     if any([p.wait() for p in ps]):
         raise SystemExit(2)
     head, ran, finds, held = A.merge([A.read_result(o) for o in outs])

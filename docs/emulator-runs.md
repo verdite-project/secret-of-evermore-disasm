@@ -91,4 +91,9 @@ goes to `load.inp` with `--sram`.
 | `spells.jsonl` | 70 | the ring of formulas was open and the ingredients were taken; the cast command of a script ran |
 | `menu.jsonl` | 29 | the ring was open; the thing was used; the screen was opened |
 
+Nearly all jobs carry `"steady": 12`. The game fills what is left of a frame with steps that look for ways for its actors (8F:9821), so a
+program that is a little faster or slower gives them other ways, asks for other random numbers and plays another fight. With this field a frame
+gets 12 such steps, and random numbers (`$0133`-`$013A`) and frame counter (`$0B19`) begin at fixed values with the action and after each loading. The
+plug-in changes the loop in the emulator only. What is lost is told by the jobs without it: `story.jsonl`, and the comparison of the input scripts.
+
 A fight does not need the map of the monster: `spawn` makes any of the kinds beside the boy.

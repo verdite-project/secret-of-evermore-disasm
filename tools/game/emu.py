@@ -29,6 +29,12 @@ They can stand together and are done in the order of KINDS; the warp comes last.
 **Job field** `"mix": SEED`: with the action each story flag ($2258-$2357 without the places in KEEP) is set by a chance of
 three in eight. No state that a player can reach; for `forced` jobs.
 
+**Job field** `"steady": N`: what is left of a frame the game spends on the ways of its actors (8F:9821): one step for one of six places after
+the other until the next frame begins, so a program of another speed gets other ways and soon other random numbers. With this field
+a pass of the main loop gets N steps, and random numbers, frame counter and the cells CARRIED get fixed values when the action starts and each time a picture comes
+back: two ROMs that do the same then do it in the same frames. A few bytes at 8F:9821 are changed in the emulator for it, and a program at 7E:1B00
+counts. The jobs without an action play the game as it is.
+
 **Input profiles** `visit` (reactive: it reads and writes work RAM) and `ring` (reactive: it reads work RAM and presses
 buttons, for the ring menus) and `fight` (the same, against the nearest foe), `keys` (a list of buttons): see profile_visit, profile_ring, profile_fight, profile_keys.
 
@@ -73,6 +79,12 @@ WEAPON_LEVEL, BITE_LEVEL, LEVEL = 0x0AE0, 0x0B08, 3
 FORMULAS, CARRIED, CARRY = 35, 9, 0x0AD2      # the formulas carried: a byte each, twice the number, bit 7: none
 INGREDIENTS, STOCK = 22, 0x22FF       # how many there are of each, a byte
 MENU = 0x143A                         # not 0 while a ring menu or a screen opened from it is there: the actor it belongs to
+IDLE, IDLE_STEP, IDLE_END = 0xCF9821, 0xCF9828, 0xCF9861     # the loop that fills the rest of a frame
+COUNTER = 0x1B00                      # the program of `steady`
+RANDOM, FRAMES = 0x0133, 0x0B19       # 8 bytes; 4 bytes
+PATHS = 0x3BC9                        # 6 places of $59 bytes for the search for ways; the word at +$4B: the actor that has it
+CARRIED = ((0x0EBC, 0x3DE5), (0x0FD0, 0), (0x3BC3, 0), (0x3BC5, 0),     # words that no map change resets: whose turn it is (8F:DCA8,
+           (0x107C, 0), (0x1464, 0x600))                               # 90:A6F2, 8F:9828), passes counted at 8F:DC5F, wait drawn at 8F:B28D
 KIND = 0x137
 THING, COUNT, AGAIN = 0x139, 0x13D, 0x209
 
@@ -143,7 +155,7 @@ def program(action):
     for n, power, way in action.get("cast", ()):
         made = b"\xAD"                                              # value lastSpawned
         by, at = {"at": (made, b"\xD0\xD1"), "by": (b"\xD0", made)}[way]
-        b += b"\x9E" + by + number(2 * n) + number(power) + at + b"\x00"
+        b += b"\x9E" + by + number(2 * n) + number(power) + at + number(0)
     b += bytes.fromhex(action.get("code", ""))
     if action.get("fade"):
         b += b"\x27\xA7\x10"
@@ -199,7 +211,7 @@ def profile_visit(rng, ctx, opt):
     opt["exits"]: true: at the end also into the areas that lead to another map."""
     from snesdis.emu.explore import profile_buttons
     from snesdis.emu.inputs import BIT, _hold, _press
-    seen, walk = set(), profile_buttons(rng, ctx, opt)
+    seen, walk = opt.get("memory", {}).setdefault("seen", set()), profile_buttons(rng, ctx, opt)
     while True:
         w = ctx.m.wram()
         if word(w, MENU):
@@ -288,7 +300,36 @@ def profile_keys(rng, ctx, opt):
         yield 0
 
 
-KIND_TABLE = 0x0EB55A                 # addresses of the kinds' records in bank 8E, by number
+def profile_again(rng, ctx, opt):
+    """After a defeat: B until the title is there (map 61), then the game saved in place 1 is loaded as inputs/load.inp does it."""
+    from snesdis.emu.inputs import _press, parse_buttons
+    while ctx.m.wram()[MAP] != 0x61:
+        yield from _press(parse_buttons("B"), 3, 60)
+    for _ in range(700):
+        yield 0
+    for k in ("Start", "Start", "B", "B"):
+        yield from _press(parse_buttons(k), 5, 200)
+    while True:
+        yield 0
+
+
+def restarted(inner):
+    """The profile begins anew, with fresh numbers of its own, each time a picture comes back: so its buttons do not depend on the length of a loading."""
+    def profile(rng, ctx, opt):
+        base, n, memory = rng.randrange(1 << 30), 0, {}
+        while True:
+            while not GAME.lit(ctx.m.wram()):
+                yield 0
+            rng.seed(base + n)
+            n += 1
+            g = inner(rng, ctx, dict(opt, memory=memory))
+            while GAME.lit(ctx.m.wram()):
+                yield next(g)
+    profile.__doc__ = inner.__doc__
+    return profile
+
+
+KIND_TABLE = 0xCEB55A                 # addresses of the kinds' records in bank 8E, by number
 
 
 def foes(w):
@@ -385,7 +426,8 @@ class FlagSet(Requirement):
 
 class FoeThere(Requirement):
     def prepare(self, v, rom, image):
-        return {"record": rom[KIND_TABLE + 2 * v] | rom[KIND_TABLE + 2 * v + 1] << 8}
+        at = image(KIND_TABLE) + 2 * v
+        return {"record": rom[at] | rom[at + 1] << 8}
 
     def frame(self, it, w):
         return GAME.lit(w) and any(t[4] == it["record"] for t in foes(w))
@@ -421,10 +463,36 @@ class Evermore(EmuGame):
     recipes = (("field", "control", ('do:{"flags": ["-048", "-049"], "weapon": 2, "warp": "1B", "at": [59, 25], "kind": 2}', "frames:60")),
                ("saved", "field", ('do:{"code": "8CF402"}', "sram:build/emu/states/saved.srm")))
     confirm = ("B",)
-    profiles = {"visit": profile_visit, "ring": profile_ring, "fight": profile_fight, "keys": profile_keys}
-    reactive = ("visit", "ring", "fight", "keys")
+    profiles = {"visit": restarted(profile_visit), "ring": profile_ring, "fight": restarted(profile_fight), "keys": profile_keys,
+                "again": profile_again}
+    reactive = ("visit", "ring", "fight", "keys", "again")
     sources = ("tools/game/scripts.py",)
-    job_fields = ("mix",)
+    job_fields = ("mix", "steady")
+    moved = None                      # shift map of the ROM that runs
+    patched = False
+
+    def use_rom(self, rom_path, shift_map):
+        self.moved, self.patched = shift_map, False
+
+    def steady(self, m, steps):
+        """Puts the counted loop in, or takes it out (steps None)."""
+        from snesdis.emu import mesen
+        if steps is None and not self.patched:
+            return
+        at = {a: self.moved.image(a) if self.moved else a & 0x3FFFFF for a in (IDLE, IDLE_STEP, IDLE_END)}
+
+        def jump(a):
+            return b"\x5C" + le(at[a]) + bytes((0x80 | at[a] >> 16,))
+        for i, b in enumerate(b"\xAD\x00\x01\xC3" if steps is None else b"\x5C" + le(COUNTER) + b"\x7E"):
+            m.write(at[IDLE] + i, b, mesen.MEM_PRGROM)
+        self.patched = steps is not None
+        if self.patched:
+            frame, count = le(COUNTER + 0x82), le(COUNTER + 0x80)
+            code = (b"\xA3\x01\xCD" + frame + b"\xF0\x06\x8D" + frame + b"\x9C" + count          # lda 1,s: the frame the pass was in; another pass: count = 0
+                    + b"\xEE" + count + b"\xAD" + count + b"\xC9" + le(steps + 1) + b"\xB0\x04" + jump(IDLE_STEP)
+                    + b"\xAD\x00\x01\xC3\x01\xF0\xF9" + jump(IDLE_END))      # wait for the next frame
+            for i, b in enumerate(code):
+                m.write(W + COUNTER + i, b)
 
     def lit(self, w):
         return bool(w[BRIGHT] & 0x0F) and not w[BRIGHT] & 0x80
@@ -460,6 +528,24 @@ class Evermore(EmuGame):
         return json.loads(arg) if kind == "do" else None
 
     def job_frame(self, m, st, job, w, rel):
+        if rel == 0:
+            self.steady(m, job.get("steady"))
+        if "steady" in job:
+            lit = self.lit(w)
+            if rel == 0 or w[BRIGHT] & 0x80:
+                for k in range(PATHS, PATHS + 6 * 0x59, 0x59):              # points of old ways, and a counter that nothing resets
+                    for i in (*range(2, 0x36), *range(0x3A, 0x46), 0x4D, 0x4E):
+                        m.write(W + k + i, 0)
+            if rel == 0 or lit and not st["lit"]:
+                n = word(w, FRAMES) + 0x100 & 0xFF00
+                for i, b in enumerate(le(n) + bytes(2)):
+                    m.write(W + FRAMES + i, b)
+                for a, v in CARRIED:
+                    for i, b in enumerate(le(v)):
+                        m.write(W + a + i, b)
+                for i in range(8):
+                    m.write(W + RANDOM + i, 0x35 * (i + 1 + job.get("seed", 1)) & 0xFF)
+            st["lit"] = lit
         if rel == 0 and "mix" in job:
             r = random.Random(job["mix"])
             for i in range(FLAG_BYTES):
@@ -471,7 +557,7 @@ class Evermore(EmuGame):
         return ["mix is for forced jobs with an action"] if "mix" in job and (job.get("set") != "forced" or not job.get("action")) else []
 
     def new_run(self, job):
-        return {"maps": [], "last": None, "ready": 0, "foes": set()}
+        return {"maps": [], "last": None, "ready": 0, "foes": set(), "lit": True}
 
     def watch(self, st, w, f):
         n = word(w, MAP)

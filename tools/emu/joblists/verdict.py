@@ -6,7 +6,8 @@
                                          [--explained FILE] [--tail 30] [--list]
 
 OUT is a folder of `jobcmp.py run` (several: parts of one check). With --moved, movedcheck.py first builds the moved
-ROMs `rot` and `pad` in DIR and plays LIST on them (default: the profile's sample); every job must have a result.
+ROMs `rot` (--shift rotate) and `r256` (--shift rotate=256: the low byte of every address stays, and with it the timing) in DIR
+and plays LIST on them (default: the profile's sample); every job must have a result.
 
 Moved code takes another number of cycles, so an interrupt meets it at another instruction, a transfer starts a frame
 later and the sound CPU sees a command earlier. `jobcmp.py` compares frame by frame and calls all that a difference. Here each job gets one of three verdicts per ROM:
@@ -25,11 +26,11 @@ later and the sound CPU sees a command earlier. `jobcmp.py` compares frame by fr
 The sound CPU's RAM and the values it reads (spc, spcio) are not judged: it runs on its own clock, and what the game
 tells it is the apu channel. The jobs in which only they differ are `shifted`.
 
---known FILE names bytes of picture memory whose difference is explained (the form of ppubytes.py: `vram 82D4  # why`).
+--known FILE names bytes of picture memory whose difference is explained (the form of ppubytes.py: `vram ADDRESS  # why`).
 A job that is `different` by its ppu channel is then played once more on both ROMs (this needs --b and --states), and that reason
 goes when the rest of the picture memory is the same again.
 
---apart C5:FB8A[,...] names instructions of the original that write the sound ports once a frame, in an interrupt. When
+--apart ADDR[,...] names instructions of the original that write the sound ports once a frame, in an interrupt. When
 a loop waits for the sound CPU and ends a frame earlier, such a write comes at another place among the others, and the
 hash is never the same again. A job that is `different` by its apu channel is played once more on both ROMs, and that
 reason goes when all writes of other instructions are the same in the same order (less what falls in the last --tail
@@ -58,6 +59,7 @@ import ppubytes                     # noqa: E402
 from snesdis.emu import jobcmp      # noqa: E402
 from snesdis.emu.env import P       # noqa: E402
 
+LAYOUTS = (("rot", "rotate"), ("r256", "rotate=256"))
 COLS = dict(jobcmp.CHANNELS)
 VERDICTS = ("identical", "shifted", "explained", "different")
 
@@ -186,7 +188,7 @@ def replay(found, name, rom, states, channel, reason, *args):
     folder = os.path.join(ROOT, "build", "emu", "verdict-%d" % os.getpid())
     os.makedirs(folder)
     try:
-        with cf.ThreadPoolExecutor(8) as ex:            # one emulator each
+        with cf.ThreadPoolExecutor(6) as ex:            # one emulator each
             for i, w in zip(todo, ex.map(lambda i: reason(jobs[i], name, os.path.abspath(rom), os.path.abspath(states), folder, *args), todo)):
                 rest = [x for x in found[i][1] if x[0] != channel] + ([(channel, "%s: %s" % (channel, w))] if w else [])
                 found[i] = ("different" if rest else "shifted", rest)
@@ -198,6 +200,7 @@ def moved(folder, jobs, workers):
     """movedcheck.py on a list -> (its exit status, folders of results, {ROM name: ROM})"""
     import subprocess
     cmd = [sys.executable, os.path.join(ROOT, "tools", "emu", "movedcheck.py"), folder] + (["--list", jobs] if jobs else ["--sample"]) + \
+        [x for n, how in LAYOUTS for x in ("--layout", "%s=%s" % (n, how))] + \
         (["--workers", str(workers)] if workers else [])
     outs = []
     with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace") as p:
@@ -206,7 +209,7 @@ def moved(folder, jobs, workers):
                 outs.append(line[9:].strip())
             if not any(w in line for w in ("[EXPECTED", " differ: ", "no recorded results", "NOT OK,")):     # the verdict is given here
                 print(line, end="", flush=True)
-    return p.returncode, outs, {n: os.path.join(folder, n, P.output("sfc")) for n in ("rot", "pad")}
+    return p.returncode, outs, {n: os.path.join(folder, n, P.output("sfc")) for n, _how in LAYOUTS}
 
 
 def main():

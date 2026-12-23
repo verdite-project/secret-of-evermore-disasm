@@ -2,7 +2,7 @@
 
     python tools/emu/joblists/make.py
 
-story.jsonl   the input scripts from power-on, and the loading of a saved game
+story.jsonl   the input scripts, and a defeat, with the title and the loading of a saved game behind it
 maps.jsonl    one job for each of the 127 maps: the game's own map change (script command $22) to a place where a script sends the player,
               with a weapon in the hand, then the input profile `visit`
 foes.jsonl    each kind of object that can fight, monsters and bosses, put beside the boy on open ground, and a fight with it
@@ -41,7 +41,7 @@ def warp(m, entries, k=0):
 def job(i, action, frames, require, **more):
     d = {"id": i, "state": CONTROL}
     if action:
-        d["action"] = action
+        d["action"], d["steady"] = action, 12
     d.update({"frames": frames, "set": "forced" if action else "legit"}, **more)
     d["require"] = require
     return d
@@ -52,7 +52,6 @@ def armed(n):
     return {"flags": ["-048", "-049"], "weapon": 1 + n % 13}
 
 
-SAVED = "build/emu/states/saved.srm"                             # EmuGame.recipes
 FIELD = "build/emu/states/field.mss"
 PEACEFUL = {70, 72, 87, 88, 98, 129}                             # cannot be hit
 HARD = {57, 90, 96, 106, 116, 141}                               # nobody hits them within the job
@@ -130,7 +129,7 @@ def spell_jobs():
         yield field("formula_%02d" % n, d, 500,
                     [{"menu": "formulas"}, {"exec": "D1:CCD8"}], "ring", {"ring": "formulas", "slot": 0, "then": "- B - - - B", "times": 2}, seed=n,
                     **({"pokes": [["7E4F61", "0000"]]} if n == REVIVE else {}))
-        yield field("cast_%02d" % n, {"spawn": [[STRONG, 0, 64]], "cast": [[n, 100, "at"]]}, 400, [{"foe": STRONG}, {"exec": "CC:D0D0"}], seed=n)
+        yield field("cast_%02d" % n, {"spawn": [[STRONG, 0, 64]], "cast": [[n, 100, "by" if n == 24 else "at"]]}, 400, [{"foe": STRONG}, {"exec": "CC:D0D0"}], seed=n)
 
 
 MENU_KEYS = "- Down Right B - Up Left B - Down B Down Right Right B - Y - Y"
@@ -160,9 +159,13 @@ def menu_jobs():
 
 
 def story_jobs():
-    for name, frames, more in (("start", 13544, {"require": [{"player": True}]}), ("hut", 20817, {"require": [{"map": "51"}, {"exec": "CD:B1D2"}], "state": CONTROL}),
-                               ("load", 2300, {"require": [{"player": True}], "sram": SAVED})):
+    for name, frames, more in (("start", 13544, {"require": [{"player": True}]}), ("hut", 20817, {"require": [{"map": "51"}, {"exec": "CD:B1D2"}], "state": CONTROL})):
         yield dict({"id": "story_" + name, "inputs": "inputs/%s.inp" % name, "frames": frames, "set": "legit"}, **more)
+    # both fall; from the title the game is loaded that this very ROM has saved: it holds addresses. The reset clears the work RAM `steady` needs
+    d = job("story_defeat", {"poke": {"4EB3": 1, "4F61": 1}, "spawn": [[100, 0, -32], [85, 24, 24], [60, -24, 16]]}, 3300,
+            [{"map": "1B"}, {"exec": "CD:B4FA"}], profile="again")
+    del d["steady"]
+    yield dict(d, state="build/emu/states/saved.mss")
 
 
 def write(name, jobs):

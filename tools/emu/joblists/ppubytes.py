@@ -1,11 +1,11 @@
 """ppubytes.py -- which bytes of the picture memory differ in the jobs whose `ppu` channel differs.
 
-    python tools/emu/joblists/ppubytes.py OUT --b NAME=ROM [--states DIR] [--ids ID,...] [--workers 8] [--known FILE]
+    python tools/emu/joblists/ppubytes.py OUT --b NAME=ROM [--states DIR] [--ids ID,...] [--workers 6] [--known FILE]
 
 OUT is a folder of `jobcmp.py run`. Each job of it whose ppu channel differs on ROM NAME is played on both ROMs up to
 its end, and VRAM, CGRAM and OAM are compared at every frame end. Printed is, for each job, every byte that differed in
 any frame: memory, address, the number of frames and the first one, and the two values there. --known FILE holds lines
-`vram 82D4  # why`: a job in which nothing else differs is `explained`; exit status 1 when a job is not.
+`vram ADDRESS  # why`: a job in which nothing else differs is `explained`; exit status 1 when a job is not.
 """
 import argparse
 import concurrent.futures as cf
@@ -76,7 +76,7 @@ def main():
     ap.add_argument("--b", required=True, metavar="NAME=ROM")
     ap.add_argument("--states", default=os.path.join(ROOT, "build", "cmp", "states"))
     ap.add_argument("--ids")
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--known")
     a = ap.parse_args()
     name, rom = a.b.split("=", 1)
