@@ -132,20 +132,20 @@ Both keep the low byte of every address and with it the timing, so every differe
 | foes | 98 | 98 | 98 |
 | bosses | 20 | 20 | 20 |
 | weapons, and the dog | 38 | 38 | 38 |
-| formulas from the ring, spells by a script | 58 | 56 | 56 |
+| formulas from the ring, spells by a script | 58 | 58 | 58 |
 | menus, things, shop, screens | 29 | 29 | 29 |
 | flights | 9 | 9 | 9 |
 | opening, hut, defeat | 3 | 3 | 3 |
 
-Identical: picture, sound commands and picture memory in every frame, and on all three ROMs each job did what it says (`require`). The two that differ are `formula_19` and `formula_34`; the
-cause is known, see below. The run takes 14 to 18 minutes with 6 workers.
+Identical: picture, sound commands and picture memory in every frame (313,961 for each ROM), and on all three ROMs each job did what it says (`require`). `rotate=256` moves 1,347,328 bytes,
+`shuffle=1,keep=256` 893,952. The run takes 14 to 18 minutes with 6 workers.
 
 `power_on.inp`, `explore.inp`, `play.inp` and `menus.inp` (with `--sram build/example.srm`) give the same on both:
 `python tools/emu/compare.py --a baserom.sfc --b build/r256/evermore.sfc --inputs inputs/play.inp --channels video,apu,spc,ppu`.
 
 **A frame at offset 0 is no frame.** `90:81BD`, `90:81D6` and `90:81F0` take a frame address with the low word 0 for "none". The original has an empty frame of one byte, which nothing uses,
-at offset 0 of each bank $CA to $D0. When a build moves these blocks, a real frame can come to lie there, and is not drawn: `formula_19` (CC:4000) and `formula_34` (CF:4A00). The first byte
-of those seven banks has to stay where it is; with a ROM built that way both jobs are identical.
+at offset 0 of each bank $CA to $D0. When a build moved these blocks, a real frame could come to lie there, and was not drawn: CC:4000 in `formula_19`, CF:4A00 in `formula_34`.
+So the first byte of those seven banks is a file of its own that stays where it is (`fixed` in `db/modules.txt`).
 
 **Corrosion** (`formula_04`, `cast_08`) makes rain. While the address of the pictures of the rain, D1:C133, was not known, these two and no other of the 58 sent other bytes to the picture memory on
 `rotate=256`. Put back into a moved ROM, the old address gives this again.
@@ -166,7 +166,7 @@ in 362 of 388 jobs (the lists had 6 jobs more then). The others:
 What a start state brings along depends on how long the way to it took. The plug-in gives such cells fixed values with the action (`LEFT_OVER`, `equal`). The counter of the NMI, `$0100`, is
 one: the colours of a poisoned figure change in odd frames. `Frame_Wait` compares it with a register, so nothing outside may write it: the program of `steady` does it, in the main loop.
 
-**For every day**: `python tools/emu/movedcheck.py build/moved --sample --layout r256=rotate=256 --layout k256=shuffle=1,keep=256` builds both ROMs and plays the 48 jobs of
+**For every day**: `python tools/emu/movedcheck.py build/moved --sample --layout r256=rotate=256 --layout k256=shuffle=1,keep=256` builds both ROMs and plays the 50 jobs of
 `tools/emu/joblists/sample.txt`. It takes a little more than three minutes with 6 workers.
 
 ## What runs

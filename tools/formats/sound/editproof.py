@@ -9,6 +9,7 @@ original it holds one note, in the changed game it has to play the phrase in the
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -37,6 +38,7 @@ def main():
     ap.add_argument("--build-dir", default="build/sound-edit")
     a = ap.parse_args()
     tree = a.build_dir + "/tree"
+    shutil.rmtree(os.path.join(ROOT, tree), ignore_errors=True)
     run("tools/formats/sound/selftest.py", "longer", tree)
     print("\n".join(x for x in run("tools/build.py", "--build-dir", a.build_dir, "--mod", "--assets", tree).splitlines() if x.startswith("MOD BUILD")))
     before, after = notes("baserom.sfc"), notes(a.build_dir + "/evermore.sfc")

@@ -48,6 +48,7 @@ do: [docs/README.md](docs/README.md). Words: [docs/glossary.md](docs/glossary.md
 | [docs/battle.md](docs/battle.md), [docs/actors.md](docs/actors.md), [docs/alchemy.md](docs/alchemy.md) | fights, players and enemies, formulas |
 | [docs/story/](docs/story/README.md) | the story as the scripts tell it: maps, people, events, flags |
 | [docs/menus.md](docs/menus.md) | windows, texts on the screen, menus, saving, shops |
+| [docs/emulator-runs.md](docs/emulator-runs.md) | runs under the emulator, jobs, what a moved ROM proves |
 | [docs/survey.md](docs/survey.md) | what lies in each bank |
 | [docs/names.md](docs/names.md) | which word stands for which thing in the names, what the comment above a routine says |
 
@@ -61,9 +62,9 @@ To change the game, copy `assets/`, edit the copy and build it with `--mod --ass
 | | | Printed by |
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
-| Data | 491 ranges (2,904,859 of 3,145,728 bytes of the ROM) rebuilt from decoded files: texts, the numbers of the fights, fonts, pictures, palettes, 127 maps, animation frames, event, animation and effect scripts, sound. The rest is source; nothing is copied from the ROM | the same |
+| Data | 491 ranges (2,904,852 of 3,145,728 bytes of the ROM) rebuilt from decoded files: texts, the numbers of the fights, fonts, pictures, palettes, 127 maps, animation frames, event, animation and effect scripts, sound. The rest is source; nothing is copied from the ROM | the same |
 | Code found | 130,362 bytes, sorted into modules | `python tools/dis/trace.py` |
 | Names | 5,410 labels, among them every routine, and 3,300 event scripts with their flags and variables. What has no name is mostly the start of an animation, an entry inside a table or a cut in packed data: [names.md](docs/names.md) | `python tools/lint.py` |
-| Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus; the same with 1,076,480 bytes in another order. What other distances change is timing: [survey.md](docs/survey.md) | `tools/build.py --shift rotate=256` or `shuffle=1,keep=256`, `tools/emu/compare.py` |
+| Moved ROM | with 1,347,328 bytes elsewhere, and with 893,952 bytes in another order, the game does the same as the original in every frame: every map that has content, 98 kinds of enemies, 20 bosses, weapons, formulas, menus and flights (382 jobs), and a tour of the menus. What other distances change is timing: [survey.md](docs/survey.md) | [docs/emulator-runs.md](docs/emulator-runs.md) |
 
 The event scripts have names (`db/script/`), and [pages about the story](docs/story/README.md) tell what they do.

@@ -24,7 +24,7 @@ import framefiles as F        # noqa: E402
 import romdata as R           # noqa: E402
 
 INPUTS = ("power_on", "explore")
-BOY = (0xCA0127, 0xCA014D, 0xCA0165, 0xCA017D, 0xCA10F7)     # his frames most of the time in explore.inp (7E:4E8F)
+BOY = (0xCA0127, 0xCA014D, 0xCA0165, 0xCA017D)     # his frames most of the time in explore.inp (7E:4E8F); the bank has no room for more
 
 
 def run(*args):
