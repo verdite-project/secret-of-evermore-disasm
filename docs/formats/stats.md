@@ -64,7 +64,7 @@ block that is there twice; the message names file and line.
 | `charge_speed` | what its charge gains each frame; it attacks at 1024 |
 | `radius` | half its size for hits and touching |
 | `attack_0` ... `attack_3` | animation of the attack by the charge: below 1024, 2048, 3072, above |
-| `death`, `death_2`, `other_death` | the second one with a chance of 128 |
+| `death`, `death_2`, `other_death` | animation when it dies; `other_death` is the chance in 128 that it is the second one |
 | `level`, `charge_limit` | count for the players only |
 | `unread_...` | nothing reads them |
 

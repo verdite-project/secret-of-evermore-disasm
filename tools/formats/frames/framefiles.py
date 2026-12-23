@@ -22,7 +22,7 @@ BIN = r"([0-9A-F]{2}:[0-9A-F]{4})\s+\+\$([0-9A-F]+)\s+\{build\}/assets/frames/(\
 RAW = {0xCA0002, 0xCD7FFF}                                              # single bytes between the frames
 COUNTS = {16: 4854, 8: 6265}
 # (first entry, entries, bytes from one to the next, bytes of the address, bank): menus and ring, button settings, shapes of the dog, damage numbers
-LISTS = ((0xC45A12, 38, 3, 3, None), (0xCDA0E3, 2, 3, 3, None), (0xCF9370, 6, 0x28, 3, None), (0xD0D61D, 29, 2, 2, 0xCC))
+LISTS = ((0xC45A12, 38, 3, 3, None), (0xCDA0E3, 2, 3, 3, None), (0xCF9370, 6, 0x28, 3, None), (0xD0D61D, 31, 2, 2, 0xCC))
 # `lda #` with the lower part of the address of a frame in bank CC: menus, and the start of the game
 CODE_BANK = 0xCC
 CODE = (

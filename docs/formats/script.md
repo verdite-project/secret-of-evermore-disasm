@@ -60,7 +60,7 @@ limits it:
 
 - **Room.** The scripts of a bank end where other data begins, with at most 6 free bytes. A file moves to another place by itself, but the
   bank has to hold it. The first room to win is the pieces behind `; not reached:` of the same bank.
-- **Six files stay in their place**: `map_0A`, `map_1B`, `map_71` and their second parts (`fixed` in `db/modules.txt`). 40 of their calls
+- **Six files stay in their place**: `map_0A`, `map_1B`, `map_71` and their second parts (`fixed` in `db/modules.txt`). 41 of their calls
   (`call#A6`, `call#B3`) go over the edge of a bank as a distance, which the linker has no form for. To let such a file grow, write these as `call`
   and take `fixed` away in both lines.
 - A saved game holds no script, but it holds the variables. New variables need cells that nothing uses.

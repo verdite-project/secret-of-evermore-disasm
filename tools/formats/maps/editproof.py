@@ -56,7 +56,7 @@ def enlarge(path, scripts, rows):
 
 def send_down(tree):
     """The scene in the lower part of the map is played in the new rows: its places, in units of 8 dots, get larger."""
-    for number, pattern in ((FROM, r"(load_map \d+, )(\d+)(?=, %d\b)" % TALLER), (TALLER, r"(set_place cameraGoalX, cameraGoalY, \d+, |(?:move|walk)_to_tile .*, )(\d+)$")):
+    for number, pattern in ((FROM, r"(load_map \d+, )(\d+)(?=, (?:%d|MAP_PROFESSORS_LAB)\b)" % TALLER), (TALLER, r"(set_place cameraGoalX, cameraGoalY, \d+, |(?:move|walk)_to_tile .*, )(\d+)$")):
         path = os.path.join(tree, "script", F.folder(number) + ".txt")
         with open(path, encoding="utf-8") as f:
             text = f.read()
