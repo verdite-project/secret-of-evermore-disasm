@@ -1,0 +1,41 @@
+# Names of the scripts in map_2D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:9D47  HallsMaze_OpenWaxChest1
+D7:9D65  HallsMaze_OpenAshChest
+D7:9D83  HallsMaze_OpenBrimstoneChest
+D7:9DA1  HallsMaze_OpenWaxChest2
+D7:9DBF  HallsMaze_GoToHallsMain
+D7:9DC7  HallsMaze_OpenWestDoor
+D7:9DE3  HallsMaze_OpenEastDoor
+
+; The switch on the far side of the pit answers only to a spear of bronze or better.
+D7:9DFF  HallsMaze_ThrowSpear
+D7:9EE8  HallsMaze_WithdrawBridge
+D7:9F55  HallsMaze_ExtendBridge
+D7:9FAB  HallsMaze_RevealPath
+
+; Does nothing.
+D7:9FB8  HallsMaze_StepOnPath
+D7:9FB9  HallsMaze_CentreCamera
+D7:9FDF  HallsMaze_FreeCamera
+
+; The walls beside the room of Madronius' brother are drawn anew with the side from which the players come: a passage shows only to those who stand in it.
+D7:9FFF  HallsMaze_LookFromWest
+D7:A00F  HallsMaze_LookFromEast
+D7:A01F  HallsMaze_LookFromEastOfRoom
+D7:A023  HallsMaze_LookFromRoom
+
+; The brother of Madronius gives Fireball, if Madronius gave the Revealer before.
+D7:A027  HallsMaze_MeetBrother
+
+; The dog gets a Spiky Collar.
+D7:A11E  HallsMaze_TalkToBrother
+
+; Gives the Bronze Spear. Only the first one, with a health of 1000, has it.
+D7:A157  HallsMaze_DefeatMadMonk
+D7:A183  HallsMaze_DropPlayer
+D7:A1E5  HallsMaze_DropPartner
+
+; Comes out in a room in the west; nothing is lost.
+D7:A23F  HallsMaze_FallIntoPit
+D7:A2B3  HallsMaze_Enter

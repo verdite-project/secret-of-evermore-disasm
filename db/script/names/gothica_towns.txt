@@ -1,0 +1,119 @@
+# The first places of Gothica: what the scripts of maps 6C, 76, 7B, 7C and 7D remember.
+
+# --- IVOR_TOWER_PATH
+$22C6.1   towerPathIron1Found
+$22C6.2   towerPathIron2Found
+$22C6.3   towerPathAcorn1Found
+$22C6.4   towerPathAcorn2Found
+$22C6.5   towerPathMushroom1Found
+$22C6.6   towerPathMushroom2Found
+$22C6.7   towerPathMushroom3Found
+$22C7.0   towerPathFeather1Found
+$22C7.1   towerPathFeather2Found
+$22C7.2   towerPathBrimstoneFound
+$22C7.3   towerPathWaterFound
+$22C7.4   towerPathRoot1Found
+$22C7.5   towerPathRoot2Found
+$22C7.6   towerPathEthanolFound
+$22C7.7   towerPathAsh1Found
+$22C8.0   towerPathAsh2Found
+$227C.1   towerPathAshTaken
+$227C.2   towerPathAtlasAmuletTaken
+
+# --- GOTHICA_HOUSES: the chests of the nine houses, one set for the town under Ivor Tower and one for that of Ebon Keep
+$2275.5   ivorHouse1MoneyTaken
+$2275.6   ivorHouse1AcornTaken
+$2275.7   ivorHouse2BoneTaken
+$2276.0   ivorHouse2EthanolTaken
+$2276.1   ivorHouse3EthanolTaken
+$2276.2   ivorHouse3BrimstoneTaken
+$2276.3   ivorHouse4ClayTaken
+$2276.4   house4MushroomTaken     # in Ivor Tower; the chest with a bone in Ebon Keep uses it too
+$2276.5   ivorInnBrimstoneTaken
+$2276.6   ivorHouse6WaterTaken
+$2276.7   ivorHouse6VinegarTaken
+$2277.0   ivorHouse6PetalTaken
+$2277.1   ivorHouse7VestTaken
+$2277.2   ivorHouse7AmuletTaken
+$2277.3   ivorHouse7NectarTaken
+$2277.4   ivorHouse8Ash1Taken
+$2277.5   ivorHouse8BiscuitTaken
+$2277.6   ivorHouse8AmuletTaken
+$2277.7   ivorHouse8EthanolTaken
+$2278.0   ivorHouse8Ash2Taken
+$2278.1   ivorHouse8LimestoneTaken
+$2278.2   ivorHouse9AmuletTaken
+$2278.3   ivorHouse9MoneyTaken
+$2278.4   ivorHouse9AcornTaken
+$2278.5   ebonHouse1AcornTaken
+$2278.6   ebonHouse1HoneyTaken
+$2278.7   ebonHouse2EthanolTaken
+$2279.0   ebonHouse2WaxTaken
+$2279.1   ebonHouse3CrystalTaken
+$2279.2   ebonHouse3AtlasAmuletTaken
+$2279.3   ebonHouse4RootTaken
+$2279.4   ebonHouse4BoneTaken     # tested, but nothing sets it: see house4MushroomTaken
+$2279.5   ebonInnCallBeadTaken
+$2279.6   ebonHouse6WaxTaken
+$2279.7   ebonHouse6AshTaken
+$227A.0   ebonHouse6IronTaken
+$227A.1   ebonHouse7BrimstoneTaken
+$227A.2   ebonHouse7NectarTaken
+$227A.3   ebonHouse7EthanolTaken
+$227A.4   ebonHouse8EthanolTaken
+$227A.5   ebonHouse8Vinegar1Taken
+$227A.6   ebonHouse8LimestoneTaken
+$227A.7   ebonHouse8Vinegar2Taken
+$227B.0   ebonHouse8Water1Taken
+$227B.1   ebonHouse8CrystalTaken
+$227B.2   ebonHouse9MoneyTaken
+$227B.3   ebonHouse9FeatherTaken
+$227B.4   ebonHouse9LimestoneTaken
+$227B.5   ebonInnHoneyTaken
+$227B.6   ebonHouse8Water2Taken
+
+# --- the course of the story
+$22DE.1   ebonGateOpen            # that of the keep
+$22E8.4   towerGateOpen           # that of Ivor Tower
+$22DE.7   metCecil
+$22DE.6   heardCecilRunsInn
+$22DC.2   gotCecilsBazooka
+$22E0.0   oglinLeftWell           # out of the bucket; it then stands in DARK_FOREST
+$2469 s16 crankTurns
+$227B.7   towerPathAuraTaken
+$227C.0   towerPathAmuletTaken
+
+[map_6C]
+$2834.0   crankUp                 # the picture of the crank changes with each turn
+$2834.2   stopPulling
+$2835 s16 brightness
+$2837 s16 wellOwner
+$2839 s16 thrownOne
+$2841 s16 oglin
+$24A7 s16 throwSpeed              # now
+$24B3 s16 throwUp
+$24B5 s16 throwDown
+$24B7 s16 throwSide
+
+[map_76]
+$2836 s16 pigNamedPrince          # what the owner of the pig tells the dog in turn
+
+[map_7B]
+$2834 s16 amount
+$2838 u16 answerGiven
+
+[map_7C]
+$22EC.1   leftByShopDoor          # the players come back out of the door of the shop, not of the inn
+$2834 s16 gateGuard
+
+[map_7D]
+$22EC.1   leftByShopDoor
+$22EC.4   upstairs
+$2834.0   slept
+$2834.1   deniedAllStories        # Cecil asks for three
+$2834.2   knewFirstStory
+$2835 s16 innkeeper
+$2837 s16 defenderCollarsBought   # first how many there were, then how many more
+$2839 s16 dragonsClawsBought
+$283B s16 shiningArmorsBought
+$283D s16 knightsHelmsBought

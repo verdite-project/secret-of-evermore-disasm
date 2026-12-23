@@ -1,0 +1,60 @@
+# Names of the scripts in map_28.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:A83A  HallsLower_OpenHoneyChest
+
+; Opens the way from HALLS_MAIN to HALLS_MAZE.
+D7:A858  HallsLower_PressDoorSwitch
+D7:A86A  HallsLower_DropPlayer
+D7:A8C7  HallsLower_DropPartner
+D7:A915  HallsLower_OpenNorthDoor
+
+; Comes out in the small room under the pit of the main hall.
+D7:A931  HallsLower_GoToHallsMain
+D7:A974  HallsLower_OpenSouthDoor
+
+; The one of six plates that does something.
+D7:A9BD  HallsLower_OpenEastDoor
+D7:A9E0  HallsLower_PressDeadPlate1
+D7:A9E9  HallsLower_PressDeadPlate2
+D7:A9F2  HallsLower_PressDeadPlate3
+D7:A9FB  HallsLower_PressDeadPlate4
+D7:AA04  HallsLower_PressDeadPlate5
+
+; The second one opens the way out of the room under the floor.
+D7:AA0D  HallsLower_DefeatSlime
+D7:AA40  HallsLower_ShutSlimeRoomExit
+D7:AA86  HallsLower_LandUnderFloor
+
+; The door shuts behind the two, and the slimes come.
+D7:AAC1  HallsLower_EnterSlimeRoom
+
+; Keeps the players in the middle of the screen before the floor that breaks.
+D7:AB14  HallsLower_CentreCamera
+D7:AB3A  HallsLower_FreeCamera
+
+; After a fall: camera and players to the room below, all fifteen strips whole again.
+D7:AB5A  HallsLower_ResetFloor
+D7:AC34  HallsLower_FallThroughFloor
+
+; The floor is fifteen strips from west to east. A strip breaks ten frames after the first step on it; who steps there again falls.
+D7:AC4D  HallsLower_BreakFloor1
+D7:AC75  HallsLower_BreakFloor2
+D7:AC9D  HallsLower_BreakFloor3
+D7:ACC5  HallsLower_BreakFloor4
+D7:ACED  HallsLower_BreakFloor5
+D7:AD15  HallsLower_BreakFloor6
+D7:AD3E  HallsLower_BreakFloor7
+D7:AD67  HallsLower_BreakFloor8
+D7:AD90  HallsLower_BreakFloor9
+D7:ADB6  HallsLower_BreakFloor10
+D7:ADDC  HallsLower_BreakFloor11
+D7:AE02  HallsLower_BreakFloor12
+D7:AE28  HallsLower_BreakFloor13
+D7:AE4E  HallsLower_BreakFloor14
+D7:AE74  HallsLower_BreakFloor15
+D7:AE9A  HallsLower_StepOnFloor
+D7:AEAA  HallsLower_LeaveFloor
+D7:AEBA  HallsLower_Enter
+
+; Nothing calls it.
+D7:AF72  HallsLower_FadeIn

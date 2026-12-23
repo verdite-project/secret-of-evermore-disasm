@@ -1,0 +1,43 @@
+# Names of the scripts in map_56.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:94CD  Pyramid2_GoToPyramidOutsideRight
+D5:94F3  Pyramid2_GoToPyramidOutsideLeft
+D5:9519  Pyramid2_GoToPyramid1East
+D5:953E  Pyramid2_GoToPyramid1West
+D5:9563  Pyramid2_GoToPyramidOutsideTop
+D5:959B  Pyramid2_OpenPetalChest1
+D5:95B5  Pyramid2_OpenWaterChest
+D5:95D3  Pyramid2_OpenEssenceChest1
+D5:95ED  Pyramid2_OpenLimestoneChest1
+D5:960B  Pyramid2_OpenNectarChest1
+D5:9625  Pyramid2_OpenDryIceChest
+D5:9643  Pyramid2_OpenEthanolChest
+D5:9661  Pyramid2_OpenWingsChest
+D5:967B  Pyramid2_OpenGreaseChest
+D5:9695  Pyramid2_OpenGunpowderChest
+D5:96B3  Pyramid2_OpenClayChest
+D5:96D1  Pyramid2_OpenMeteoriteChest
+D5:96EF  Pyramid2_OpenAcornChest
+D5:9709  Pyramid2_OpenEssenceChest2
+D5:9723  Pyramid2_OpenBiscuitChest
+D5:973D  Pyramid2_OpenFeatherChest
+D5:975B  Pyramid2_OpenNectarChest2
+D5:9775  Pyramid2_OpenHoneyChest
+D5:978F  Pyramid2_OpenIronChest
+D5:97AD  Pyramid2_OpenPetalChest2
+D5:97C7  Pyramid2_OpenCallBeadChest
+D5:97E5  Pyramid2_OpenMushroomChest
+D5:97FF  Pyramid2_OpenLimestoneChest2
+D5:981D  Pyramid2_ShowSecretWall
+D5:982E  Pyramid2_ShowThinWall
+D5:983C  Pyramid2_OpenSecretWall
+
+; With the Bronze Axe.
+D5:984B  Pyramid2_BreakThinWall
+D5:9866  Pyramid2_ShowWalls
+D5:986B  Pyramid2_HideBoy
+D5:9883  Pyramid2_HideDog
+D5:989B  Pyramid2_ChangePlayer
+D5:9946  Pyramid2_PlaceMonsters
+D5:99DF  Pyramid2_Escape
+D5:9A08  Pyramid2_Enter

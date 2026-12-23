@@ -1,0 +1,47 @@
+# Names of the scripts in map_29.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:90EF  HallsMain_OpenNectarChest
+D7:9109  HallsMain_OpenVinegarChest
+D7:9127  HallsMain_GoToHallsOutside
+D7:9131  HallsMain_GoToHallsDark
+D7:9139  HallsMain_GoToHallsSmall
+D7:9147  HallsMain_GoToHallsPillars
+D7:9155  HallsMain_GoToHallsMaze
+D7:9163  HallsMain_GoToHallsMegataur
+
+; Opens the way to HALLS_DARK_MAZE. Each of the four side doors stays open for good once its switch was pressed: this one here, the others in HALLS_DARK_MAZE, HALLS_PILLARS and HALLS_LOWER.
+D7:9171  HallsMain_PressDoorSwitch
+
+; With cameraStaysOnPit set the camera is not given back to the players.
+D7:9195  HallsMain_MoveCameraToPitRoom
+D7:91C2  HallsMain_DropPlayer
+D7:9226  HallsMain_DropPartner
+
+; A line after each of the first three falls, and one to the person at the controls after the thirteenth.
+D7:927B  HallsMain_CommentFall
+
+; Both lie in the small room under the pit, then its door opens.
+D7:9300  HallsMain_LandInPitRoom
+D7:9342  HallsMain_ShutPitRoomDoor
+
+; The edges of the two invisible paths and the front of the pit.
+D7:9372  HallsMain_FallIntoPit
+D7:937F  HallsMain_ShowLeftPath
+D7:9392  HallsMain_ShowRightPath
+
+; Does nothing.
+D7:93AB  HallsMain_StepOnLeftPath
+
+; Does nothing.
+D7:93AC  HallsMain_StepOnRightPath
+
+; In front of the pit: the switch behind it answers only to a spear of bronze or better.
+D7:93AD  HallsMain_ThrowSpear
+
+; The bridge over the pit, and the door to Megataur unless it is beaten.
+D7:9443  HallsMain_ExtendBridge
+D7:9499  HallsMain_RevealPath
+
+; She saves the game.
+D7:94B6  HallsMain_TalkToWoman
+D7:94D7  HallsMain_Enter

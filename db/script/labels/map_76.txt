@@ -1,0 +1,40 @@
+# Names of the scripts in map_76.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:B8E8  TowerPath_FindIron1
+D8:B906  TowerPath_FindIron2
+D8:B924  TowerPath_FindAcorn1
+D8:B942  TowerPath_FindAcorn2
+D8:B960  TowerPath_FindMushroom1
+D8:B97E  TowerPath_FindMushroom2
+D8:B99C  TowerPath_FindMushroom3
+D8:B9BA  TowerPath_FindFeather1
+D8:B9D8  TowerPath_FindFeather2
+D8:B9F6  TowerPath_FindBrimstone
+D8:BA14  TowerPath_FindWater
+D8:BA32  TowerPath_FindRoot1
+D8:BA50  TowerPath_FindRoot2
+D8:BA6E  TowerPath_FindEthanol
+D8:BA8C  TowerPath_FindAsh1
+D8:BAAA  TowerPath_FindAsh2
+
+; Horace's Aura for the Call Beads.
+D8:BAC8  TowerPath_OpenAuraChest
+D8:BAE0  TowerPath_OpenAnnihilationAmuletChest
+D8:BAFD  TowerPath_OpenAshChest
+D8:BB1B  TowerPath_OpenAtlasAmuletChest
+D8:BB35  TowerPath_GoToWell
+D8:BB3D  TowerPath_GoToLowerTown
+D8:BB47  TowerPath_Enter
+
+; From here on the people of GOTHICA_TOWN_LOWER. Their scripts lie behind those of the map before it.
+D8:BC71  LowerTown_TalkToViking
+D8:BC89  LowerTown_TalkToGrandma1
+D8:BCA1  LowerTown_TalkToMan1
+D8:BCD1  LowerTown_TalkToMan2
+D8:BCF8  LowerTown_TalkToPigOwner
+D8:BD40  LowerTown_TalkToGrandma2
+D8:BD77  LowerTown_TalkToGrandma3
+D8:BD9E  LowerTown_TalkToGirl1
+D8:BDC2  LowerTown_TalkToGirl2
+D8:BDE6  LowerTown_TalkToBoy
+D8:BE0A  LowerTown_TalkToMan3

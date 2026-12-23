@@ -1,0 +1,68 @@
+# Names of the scripts in map_06.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D6:C4E7  PyramidOutside_FindWax1
+D6:C505  PyramidOutside_FindWax2
+D6:C523  PyramidOutside_FindWax3
+D6:C541  PyramidOutside_FindWax4
+D6:C55F  PyramidOutside_FindAsh1
+D6:C57D  PyramidOutside_FindAsh2
+D6:C59B  PyramidOutside_FindBone1
+D6:C5B9  PyramidOutside_FindBone2
+D6:C5D7  PyramidOutside_FindBone3
+D6:C5F5  PyramidOutside_FindBrimstone1
+D6:C613  PyramidOutside_FindBrimstone2
+D6:C631  PyramidOutside_FindBrimstone3
+D6:C64F  PyramidOutside_FindBrimstone4
+D6:C66D  PyramidOutside_FindWater
+D6:C68B  PyramidOutside_FindLimestone1
+D6:C6A9  PyramidOutside_FindLimestone2
+D6:C6C7  PyramidOutside_FindRoot1
+D6:C6E5  PyramidOutside_FindRoot2
+D6:C703  PyramidOutside_FindRoot3
+D6:C721  PyramidOutside_FindVinegar
+D6:C73F  PyramidOutside_GoToAntiquaForest
+D6:C755  PyramidOutside_GoToSmallCave
+D6:C76B  PyramidOutside_GoToCamp
+
+; The gate in front, open while somebody stands on the plate beside it. Before the two are together again each goes in alone.
+D6:C781  PyramidOutside_GoToPyramid1
+D6:C7B2  PyramidOutside_GoToPyramid2Right
+D6:C7CB  PyramidOutside_GoToPyramid2Left
+D6:C7E4  PyramidOutside_GoToPyramid2Top
+D6:C7FD  PyramidOutside_RefuseToLeaveDog
+D6:C822  PyramidOutside_GoToRimsala
+
+; Down to HORACES_CAMP.
+D6:C83B  PyramidOutside_FallIntoPit
+
+; In: one player, the other or 0, from x and y, to x and y, frames, 1 for the picture of a fall.
+D6:C903  PyramidOutside_ThrowPlayers
+
+; The boy is in the pyramid: the dog is alone here, the boy waits outside the picture.
+D6:CA59  PyramidOutside_HideBoy
+D6:CA6D  PyramidOutside_HideDog
+D6:CA81  PyramidOutside_PressGatePlate
+
+; If the boy steps off while the dog is in the first part of the pyramid, it is shut in there.
+D6:CABD  PyramidOutside_ReleaseGatePlate
+
+; The two plates at the top work only after the two are together again, and the door opens when both are down.
+D6:CB14  PyramidOutside_PressLeftPlate
+D6:CB43  PyramidOutside_ReleaseLeftPlate
+D6:CB7F  PyramidOutside_PressRightPlate
+D6:CBAE  PyramidOutside_ReleaseRightPlate
+D6:CBEA  PyramidOutside_OpenTopDoor
+
+; Once, after its defeat: from the top to the front of the gate.
+D6:CC1E  PyramidOutside_ComeDownFromRimsala
+
+; SELECT, as long as the two are apart: goes over to the other one, on another map if need be.
+D6:CCBC  PyramidOutside_ChangePlayer
+
+; Twice as many once Aegis is beaten and the moat is dry.
+D6:CD69  PyramidOutside_PlaceMonsters
+
+; The boy tells the dog that the steps are too steep for it.
+D6:CEA6  PyramidOutside_RefuseSteepWay
+D6:CED7  PyramidOutside_RevealPath
+D6:CEE8  PyramidOutside_Enter
