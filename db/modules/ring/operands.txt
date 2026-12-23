@@ -1,0 +1,3 @@
+# Meaning of operand values. Format: docs/database.md of the toolkit.
+# numbers of equipment are 2 * (1-40) here
+CE:AC9B EquipmentSellPrices-2
