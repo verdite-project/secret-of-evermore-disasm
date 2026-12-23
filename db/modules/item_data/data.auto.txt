@@ -383,6 +383,63 @@ C4:5A78 +$3 ptr24  # ptrfield, trace.txt:583
 C4:5A7B +$3 ptr24  # ptrfield, trace.txt:584
 C4:5A7E +$3 ptr24  # ptrfield, trace.txt:585
 C4:5A81 +$3 ptr24  # ptrfield, trace.txt:586
+C4:5CC7 +$3 ptr24  # ptrfield, trace.txt:624
+C4:5CCA +$3 ptr24  # ptrfield, trace.txt:625
+C4:5CCD +$3 ptr24  # ptrfield, trace.txt:626
+C4:5CD0 +$3 ptr24  # ptrfield, trace.txt:627
+C4:5CD3 +$3 ptr24  # ptrfield, trace.txt:628
+C4:5CD6 +$3 ptr24  # ptrfield, trace.txt:629
+C4:5CD9 +$3 ptr24  # ptrfield, trace.txt:630
+C4:5CDC +$3 ptr24  # ptrfield, trace.txt:631
+C4:5CDF +$3 ptr24  # ptrfield, trace.txt:632
+C4:5CE2 +$3 ptr24  # ptrfield, trace.txt:633
+C4:5CE5 +$3 ptr24  # ptrfield, trace.txt:634
+C4:5CE8 +$3 ptr24  # ptrfield, trace.txt:635
+C4:5CEB +$3 ptr24  # ptrfield, trace.txt:636
+C4:5CEE +$3 ptr24  # ptrfield, trace.txt:637
+C4:5CF1 +$3 ptr24  # ptrfield, trace.txt:638
+C4:5CF4 +$3 ptr24  # ptrfield, trace.txt:639
+C4:5CF7 +$3 ptr24  # ptrfield, trace.txt:640
+C4:5CFA +$3 ptr24  # ptrfield, trace.txt:641
+C4:5CFD +$3 ptr24  # ptrfield, trace.txt:642
+C4:5D00 +$3 ptr24  # ptrfield, trace.txt:643
+C4:5D03 +$3 ptr24  # ptrfield, trace.txt:644
+C4:5D06 +$3 ptr24  # ptrfield, trace.txt:645
+C4:5D09 +$2 ptr16 bank=C4  # ptrfield, trace.txt:660
+C4:5D0B +$2 ptr16 bank=C4  # ptrfield, trace.txt:661
+C4:5D0D +$2 ptr16 bank=C4  # ptrfield, trace.txt:662
+C4:5D0F +$2 ptr16 bank=C4  # ptrfield, trace.txt:663
+C4:5D11 +$2 ptr16 bank=C4  # ptrfield, trace.txt:664
+C4:5D13 +$2 ptr16 bank=C4  # ptrfield, trace.txt:665
+C4:5D15 +$2 ptr16 bank=C4  # ptrfield, trace.txt:666
+C4:5D17 +$2 ptr16 bank=C4  # ptrfield, trace.txt:667
+C4:5D19 +$2 ptr16 bank=C4  # ptrfield, trace.txt:668
+C4:5D1B +$2 ptr16 bank=C4  # ptrfield, trace.txt:669
+C4:5D1D +$2 ptr16 bank=C4  # ptrfield, trace.txt:670
+C4:5D1F +$2 ptr16 bank=C4  # ptrfield, trace.txt:671
+C4:5D21 +$2 ptr16 bank=C4  # ptrfield, trace.txt:672
+C4:5D23 +$2 ptr16 bank=C4  # ptrfield, trace.txt:673
+C4:5D25 +$2 ptr16 bank=C4  # ptrfield, trace.txt:674
+C4:5D27 +$2 ptr16 bank=C4  # ptrfield, trace.txt:675
+C4:5D29 +$2 ptr16 bank=C4  # ptrfield, trace.txt:676
+C4:5D2B +$2 ptr16 bank=C4  # ptrfield, trace.txt:677
+C4:5D2D +$2 ptr16 bank=C4  # ptrfield, trace.txt:678
+C4:5D2F +$2 ptr16 bank=C4  # ptrfield, trace.txt:679
+C4:5D31 +$2 ptr16 bank=C4  # ptrfield, trace.txt:680
+C4:5D33 +$2 ptr16 bank=C4  # ptrfield, trace.txt:681
+C4:5D35 +$2 ptr16 bank=C4  # ptrfield, trace.txt:682
+C4:5D37 +$2 ptr16 bank=C4  # ptrfield, trace.txt:683
+C4:5D39 +$2 ptr16 bank=C4  # ptrfield, trace.txt:684
+C4:5D3B +$2 ptr16 bank=C4  # ptrfield, trace.txt:685
+C4:5D3D +$2 ptr16 bank=C4  # ptrfield, trace.txt:686
+C4:5D3F +$2 ptr16 bank=C4  # ptrfield, trace.txt:687
+C4:5D41 +$2 ptr16 bank=C4  # ptrfield, trace.txt:688
+C4:5D43 +$2 ptr16 bank=C4  # ptrfield, trace.txt:689
+C4:5D45 +$2 ptr16 bank=C4  # ptrfield, trace.txt:690
+C4:5D47 +$2 ptr16 bank=C4  # ptrfield, trace.txt:691
+C4:5D49 +$2 ptr16 bank=C4  # ptrfield, trace.txt:692
+C4:5D4B +$2 ptr16 bank=C4  # ptrfield, trace.txt:693
+C4:5D4D +$2 ptr16 bank=C4  # ptrfield, trace.txt:694
 C4:5D51 +$15E ptr16 bank=C4  # loaded at CD:BAA2 into pointer $0022
 C4:5D51 +$2 ptr16 bank=C4  # ptrfield, trace.txt:588
 C4:5D53 +$2 ptr16 bank=C4  # ptrfield, trace.txt:589
@@ -419,84 +476,84 @@ C4:5D8F +$2 ptr16 bank=C4  # ptrfield, trace.txt:619
 C4:5D91 +$2 ptr16 bank=C4  # ptrfield, trace.txt:620
 C4:5D93 +$2 ptr16 bank=C4  # ptrfield, trace.txt:621
 C4:5D95 +$2 ptr16 bank=C4  # ptrfield, trace.txt:622
-C4:5D99 +$2 ptr16 bank=C4  # ptrfield, trace.txt:624
-C4:5D9B +$2 ptr16 bank=C4  # ptrfield, trace.txt:625
-C4:5D9D +$2 ptr16 bank=C4  # ptrfield, trace.txt:626
-C4:5D9F +$2 ptr16 bank=C4  # ptrfield, trace.txt:627
-C4:5DA1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:628
-C4:5DA3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:629
-C4:5DA5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:630
-C4:5DA7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:631
-C4:5DA9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:632
-C4:5DAB +$2 ptr16 bank=C4  # ptrfield, trace.txt:633
-C4:5DAD +$2 ptr16 bank=C4  # ptrfield, trace.txt:634
-C4:5DAF +$2 ptr16 bank=C4  # ptrfield, trace.txt:635
-C4:5DB1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:636
-C4:5DB3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:637
-C4:5DB5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:638
-C4:5DB7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:639
-C4:5DB9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:640
-C4:5DBB +$2 ptr16 bank=C4  # ptrfield, trace.txt:641
-C4:5DBD +$2 ptr16 bank=C4  # ptrfield, trace.txt:642
-C4:5DBF +$2 ptr16 bank=C4  # ptrfield, trace.txt:643
-C4:5DC1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:644
-C4:5DC3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:645
-C4:5DC5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:646
-C4:5DC7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:647
-C4:5DC9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:648
-C4:5DCB +$2 ptr16 bank=C4  # ptrfield, trace.txt:649
-C4:5DCD +$2 ptr16 bank=C4  # ptrfield, trace.txt:650
-C4:5DCF +$2 ptr16 bank=C4  # ptrfield, trace.txt:651
-C4:5DD1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:652
-C4:5DD3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:653
-C4:5DD5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:654
-C4:5DD7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:655
-C4:5DD9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:656
-C4:5DDB +$2 ptr16 bank=C4  # ptrfield, trace.txt:657
-C4:5DDD +$2 ptr16 bank=C4  # ptrfield, trace.txt:658
+C4:5D99 +$2 ptr16 bank=C4  # ptrfield, trace.txt:696
+C4:5D9B +$2 ptr16 bank=C4  # ptrfield, trace.txt:697
+C4:5D9D +$2 ptr16 bank=C4  # ptrfield, trace.txt:698
+C4:5D9F +$2 ptr16 bank=C4  # ptrfield, trace.txt:699
+C4:5DA1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:700
+C4:5DA3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:701
+C4:5DA5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:702
+C4:5DA7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:703
+C4:5DA9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:704
+C4:5DAB +$2 ptr16 bank=C4  # ptrfield, trace.txt:705
+C4:5DAD +$2 ptr16 bank=C4  # ptrfield, trace.txt:706
+C4:5DAF +$2 ptr16 bank=C4  # ptrfield, trace.txt:707
+C4:5DB1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:708
+C4:5DB3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:709
+C4:5DB5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:710
+C4:5DB7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:711
+C4:5DB9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:712
+C4:5DBB +$2 ptr16 bank=C4  # ptrfield, trace.txt:713
+C4:5DBD +$2 ptr16 bank=C4  # ptrfield, trace.txt:714
+C4:5DBF +$2 ptr16 bank=C4  # ptrfield, trace.txt:715
+C4:5DC1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:716
+C4:5DC3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:717
+C4:5DC5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:718
+C4:5DC7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:719
+C4:5DC9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:720
+C4:5DCB +$2 ptr16 bank=C4  # ptrfield, trace.txt:721
+C4:5DCD +$2 ptr16 bank=C4  # ptrfield, trace.txt:722
+C4:5DCF +$2 ptr16 bank=C4  # ptrfield, trace.txt:723
+C4:5DD1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:724
+C4:5DD3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:725
+C4:5DD5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:726
+C4:5DD7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:727
+C4:5DD9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:728
+C4:5DDB +$2 ptr16 bank=C4  # ptrfield, trace.txt:729
+C4:5DDD +$2 ptr16 bank=C4  # ptrfield, trace.txt:730
 C4:5FC5 +$1A0 ptr16 bank=C4  # loaded at CC:D12C into pointer $0022
-C4:5FC5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:660
-C4:5FC7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:661
-C4:5FC9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:662
-C4:5FCB +$2 ptr16 bank=C4  # ptrfield, trace.txt:663
-C4:5FCD +$2 ptr16 bank=C4  # ptrfield, trace.txt:664
-C4:5FCF +$2 ptr16 bank=C4  # ptrfield, trace.txt:665
-C4:5FD1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:666
-C4:5FD3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:667
-C4:5FD5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:668
-C4:5FD7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:669
-C4:5FD9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:670
-C4:5FDB +$2 ptr16 bank=C4  # ptrfield, trace.txt:671
-C4:5FDD +$2 ptr16 bank=C4  # ptrfield, trace.txt:672
-C4:5FDF +$2 ptr16 bank=C4  # ptrfield, trace.txt:673
-C4:5FE1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:674
-C4:5FE3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:675
-C4:5FE5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:676
-C4:5FE7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:677
-C4:5FE9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:678
-C4:5FEB +$2 ptr16 bank=C4  # ptrfield, trace.txt:679
-C4:5FED +$2 ptr16 bank=C4  # ptrfield, trace.txt:680
-C4:5FEF +$2 ptr16 bank=C4  # ptrfield, trace.txt:681
-C4:5FF1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:682
-C4:5FF3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:684
-C4:5FF5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:685
-C4:5FF7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:686
-C4:5FF9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:687
-C4:5FFB +$2 ptr16 bank=C4  # ptrfield, trace.txt:688
-C4:5FFD +$2 ptr16 bank=C4  # ptrfield, trace.txt:689
-C4:5FFF +$2 ptr16 bank=C4  # ptrfield, trace.txt:690
-C4:6001 +$2 ptr16 bank=C4  # ptrfield, trace.txt:691
-C4:6003 +$2 ptr16 bank=C4  # ptrfield, trace.txt:692
-C4:6005 +$2 ptr16 bank=C4  # ptrfield, trace.txt:693
-C4:6007 +$2 ptr16 bank=C4  # ptrfield, trace.txt:694
-C4:6009 +$2 ptr16 bank=C4  # ptrfield, trace.txt:695
-C4:600B +$2 ptr16 bank=C4  # ptrfield, trace.txt:696
-C4:600D +$2 ptr16 bank=C4  # ptrfield, trace.txt:697
-C4:600F +$2 ptr16 bank=C4  # ptrfield, trace.txt:698
-C4:6011 +$2 ptr16 bank=C4  # ptrfield, trace.txt:699
-C4:6013 +$2 ptr16 bank=C4  # ptrfield, trace.txt:700
-C4:6015 +$2 ptr16 bank=C4  # ptrfield, trace.txt:701
-C4:6017 +$2 ptr16 bank=C4  # ptrfield, trace.txt:702
-C4:6019 +$2 ptr16 bank=C4  # ptrfield, trace.txt:703
-C4:601B +$2 ptr16 bank=C4  # ptrfield, trace.txt:704
-C4:601D +$2 ptr16 bank=C4  # ptrfield, trace.txt:705
+C4:5FC5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:732
+C4:5FC7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:733
+C4:5FC9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:734
+C4:5FCB +$2 ptr16 bank=C4  # ptrfield, trace.txt:735
+C4:5FCD +$2 ptr16 bank=C4  # ptrfield, trace.txt:736
+C4:5FCF +$2 ptr16 bank=C4  # ptrfield, trace.txt:737
+C4:5FD1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:738
+C4:5FD3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:739
+C4:5FD5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:740
+C4:5FD7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:741
+C4:5FD9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:742
+C4:5FDB +$2 ptr16 bank=C4  # ptrfield, trace.txt:743
+C4:5FDD +$2 ptr16 bank=C4  # ptrfield, trace.txt:744
+C4:5FDF +$2 ptr16 bank=C4  # ptrfield, trace.txt:745
+C4:5FE1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:746
+C4:5FE3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:747
+C4:5FE5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:748
+C4:5FE7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:749
+C4:5FE9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:750
+C4:5FEB +$2 ptr16 bank=C4  # ptrfield, trace.txt:751
+C4:5FED +$2 ptr16 bank=C4  # ptrfield, trace.txt:752
+C4:5FEF +$2 ptr16 bank=C4  # ptrfield, trace.txt:753
+C4:5FF1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:754
+C4:5FF3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:756
+C4:5FF5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:757
+C4:5FF7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:758
+C4:5FF9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:759
+C4:5FFB +$2 ptr16 bank=C4  # ptrfield, trace.txt:760
+C4:5FFD +$2 ptr16 bank=C4  # ptrfield, trace.txt:761
+C4:5FFF +$2 ptr16 bank=C4  # ptrfield, trace.txt:762
+C4:6001 +$2 ptr16 bank=C4  # ptrfield, trace.txt:763
+C4:6003 +$2 ptr16 bank=C4  # ptrfield, trace.txt:764
+C4:6005 +$2 ptr16 bank=C4  # ptrfield, trace.txt:765
+C4:6007 +$2 ptr16 bank=C4  # ptrfield, trace.txt:766
+C4:6009 +$2 ptr16 bank=C4  # ptrfield, trace.txt:767
+C4:600B +$2 ptr16 bank=C4  # ptrfield, trace.txt:768
+C4:600D +$2 ptr16 bank=C4  # ptrfield, trace.txt:769
+C4:600F +$2 ptr16 bank=C4  # ptrfield, trace.txt:770
+C4:6011 +$2 ptr16 bank=C4  # ptrfield, trace.txt:771
+C4:6013 +$2 ptr16 bank=C4  # ptrfield, trace.txt:772
+C4:6015 +$2 ptr16 bank=C4  # ptrfield, trace.txt:773
+C4:6017 +$2 ptr16 bank=C4  # ptrfield, trace.txt:774
+C4:6019 +$2 ptr16 bank=C4  # ptrfield, trace.txt:775
+C4:601B +$2 ptr16 bank=C4  # ptrfield, trace.txt:776
+C4:601D +$2 ptr16 bank=C4  # ptrfield, trace.txt:777

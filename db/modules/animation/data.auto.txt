@@ -13118,3 +13118,4 @@ C9:5E30 +$2 ptr16 bank=D0  # animation script
 C9:5E36 +$2 ptr16 bank=D0  # animation script
 C9:5E36 +$2 ptr16 bank=D0  # ptrfield, trace.txt:6536
 D0:80CA +$4 ptr16 bank=90  # ptrfield, seeds.txt:18
+D0:85DC +$10 ptr16 bank=90  # ptrfield, seeds.txt:437
