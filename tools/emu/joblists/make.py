@@ -197,7 +197,7 @@ def story_jobs():
 
 
 # with the seed that is their number nobody hits in time, or the boss does not come out
-SEEDS = {"boss_18_020": 200, "weapon_07_charged", "weapon_09_charged", "dog_3_quick": 200, "dog_5_quick": 200, "foe_042": 200, "foe_054": 200, "foe_066": 200, "foe_073": 200, "foe_074": 200, "foe_102": 200, "foe_117": 200, "foe_130": 200, "foe_138": 200}
+SEEDS = {"boss_18_020": 200, "weapon_07_charged": 200, "weapon_09_charged": 200, "dog_3_quick": 200, "dog_5_quick": 200, "foe_042": 200, "foe_054": 200, "foe_066": 200, "foe_073": 200, "foe_074": 200, "foe_102": 200, "foe_117": 200, "foe_130": 200, "foe_138": 200}
 
 
 # here a pass of the main loop still takes a frame more or less by a few cycles

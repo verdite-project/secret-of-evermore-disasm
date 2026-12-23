@@ -1,0 +1,122 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+D0:8000 head Routines of the 101 commands of an animation script, by number (docs/formats/animation.md); two more entries
+D0:8000 head lead to an unfinished handler and behind it. For each of them: In: Y = the thing whose animation runs, an Object
+D0:8000 head or another record that begins like one; currentObject the same for objects; animCursor = first byte of the
+D0:8000 head parameters, which the routine takes from it; X = 2 * number; 8-bit A, 16-bit index, DB = $7E. Out: Y the same,
+D0:8000 head animCursor behind the parameters, the same widths. A, X and the scratch cells 7E:0002-005F may be clobbered.
+D0:80CE head Anim_Start, and the first step at once.
+D0:80D2 head A step of the animation of the record Y: when animDelay runs out, commands until one that has bit 7 set, which
+D0:80D2 head ends the round. In: DB = $7E, 16-bit A and index. Out: X = Y = the record. Clobbers A, animCursor and what the
+D0:80D2 head commands clobber (AnimHandlers).
+D0:8115 head The record Y goes on at the start of its script. In: 16-bit index, DB = $7E. Clobbers X.
+D0:811B head Anim_StartForDirection for an animation that must run to its end: sets bit $0040 of Object::flags.
+D0:8124 head Starts the animation X unless it runs already. A descriptor in bank $C4 has 4 bytes: address of the script, its
+D0:8124 head bank, and a byte whose bit 6 says that it is the first of four by direction, bit 7 the first of eight. In: Y =
+D0:8124 head Object, DB = $7E, 16-bit A and index. Clobbers A, X.
+D0:8139 head The same for a single descriptor, for any record that begins like an Object.
+D0:815B head Offset of the descriptor for each Object::direction with four of them, words. The same numbers are the nearest
+D0:815B head of the directions 0, 4, 8, 12.
+D0:816B head The same with eight.
+D0:817B head Starts the animation X (address of a descriptor in bank $C4) in the record Y from the beginning. In: DB = $7E,
+D0:817B head 16-bit A and index. Clobbers A.
+D0:819A head Anim_Start with a direction in A (0, 2 .. 14) instead of Object::direction. Clobbers A, X.
+D0:81BD head Draws the picture of the record X, if it has one. In: 7E:0002, 7E:0004 = place on the screen, 7E:0006 =
+D0:81BD head attribute bits, to which its attr is added; DB = $7E, 16-bit A and index. Clobbers A, X, Y, 7E:0006, sourcePtr
+D0:81BD head and what Sprite_DrawFrame clobbers.
+D0:81D6 head The same with Sprite_DrawFrameWithMask. Nothing calls it.
+D0:81F0 head Puts picture and shadow of the record X into the list of things that are drawn in the order of their depth. In:
+D0:81F0 head 7E:0002, 7E:0004 = place, 7E:0006 = attribute bits, 7E:0008 = depth (y on the screen + $80); DB = $7E, 16-bit A
+D0:81F0 head and index. Clobbers A, X, Y.
+D0:824B head standAnim or walkAnim of its kind for currentObject, by stepLimit. In: DB = $7E, 16-bit A and index. Out: Y =
+D0:824B head currentObject. Clobbers A, X. The routines down to Object_AnimateAttack have the same registers.
+D0:8260 head The same with two other animations: X while it stands, A while it goes. Clobbers 7E:0012 too.
+D0:8271 head Running or walking by bit 1 of 7E:2262. Nothing calls it.
+D0:8279 head standAnim or runAnim.
+D0:828E head standAnim.
+D0:829B head dodge2Anim. Nothing calls it.
+D0:82A8 head Running that uses up the charge: 4 a frame, at first the half of it. When it is empty the press of the run
+D0:82A8 head button is used up. Without bit 1 of 7E:2262 it only walks. Clobbers what Pad_UsePresses clobbers.
+D0:82D8 head Attack by the charge: attackAnim, from 100 % on attackAnim1, from 200 % attackAnim2, from 300 % attackAnim3, the
+D0:82D8 head last two as a strong attack (bit $0200 of flags3). The bazooka uses up a shell, and has another animation
+D0:82D8 head without one. A set of four animations turns the attacker to the nearest of four directions. Does nothing if the
+D0:82D8 head kind has no such animation. Clobbers 7E:0012.
+D0:835A head Command 20: the round is repeated for a number of frames.
+D0:836C head Commands 01-1E: the same, the number is the command.
+D0:837C head Command 1F: the same with a random number.
+D0:83AC head Command 53: wakes the task that waits for the animation. Then, by Object::flags2: $0100 starts it again, $0200
+D0:83AC head lets the thing rest with this picture; else a dead monster runs its script for death and leaves the map, the
+D0:83AC head others are free for the next animation.
+D0:8418 head Commands 22-2B: a picture in bank $CA to $D3.
+D0:842F head Command 2C: second picture, on the ground.
+D0:8447 head Command 5A: Object::drawKind.
+D0:8453 head Command 52: clears state, place of the body, pictures; with bit $0010 of the old state also the target.
+D0:8485 head Command 4D: Object::flags4.
+D0:8495 head Command 4E: no target and no strong attack any more.
+D0:84A7 head Command 4F: for somebody without hit points. A script for death comes first. A player with reviveCharge gets 60
+D0:84A7 head hit points by an effect (number 4), at once if no slot is free; without it the boy becomes fallenPlayer. A
+D0:84A7 head monster gives experience and money and starts deathAnim or, with the chance of its kind, death2Anim together
+D0:84A7 head with the script of the event 0.
+D0:85A8 head Command 50: bodyX and bodyHeight.
+D0:85C1 head Command 5B: gives the cells in front of the thing to Cut_StepAttack.
+D0:85DC head Lists of places by direction: x and y in pixels against the attacker, $8000 at the end.
+D0:866C head Command 42: a step of so many quarter pixels where it faces, or back. stepPhase spreads the rest over four
+D0:866C head frames.
+D0:86A9 head Command 41: on a cell whose attribute has bit $2000 a step of 0 pixels: what such cells do to somebody who walks
+D0:86A9 head happens to the thing too.
+D0:86C3 head Command 43: the round is repeated while the thing is in the air.
+D0:86D4 head Command 44: the same while it is not lower than waitLowHeight (7E:0E96).
+D0:86E5 head Command 45: zSpeed; 0 from a height of 100 pixels on.
+D0:86FE head Command 46: zSpeed for a thing on the ground, one time of two. 7E:0E94 holds random bits for 15 times.
+D0:8725 head Command 4C: throws a missile of a kind from a place near the thing.
+D0:877D head Command 2D: back to animStart, which is the start of the script or the place behind the last `loop`.
+D0:878A head Command 00.
+D0:878B head Command 21.
+D0:878C head Command 56: another palette if the ingredients for a formula do not suffice, except on the screen of the
+D0:878C head formulas.
+D0:87BA head Command 47: hits what is in a box.
+D0:8810 head Command 48: standAnim if the picture touches a wall.
+D0:882D head Command 49.
+D0:8843 head Command 4A.
+D0:885A head Command 4B: Object_SetPalette.
+D0:886D head Command 57: pictures of the parts of a chain; the parameters are read behind the call.
+D0:887B head Command 58: moves the parts; the body of the thing is where its first part is.
+D0:88AE head Command 59: goal of a part; the parameters are read behind the call.
+D0:88BC head Command 3F: the sound of a charged weapon with the charge of the boy as its pitch. This and the other sounds are
+D0:88BC head left out for an Object with bit $0020 of flags3, and then the parameter stays unread and is run as a command.
+D0:88F3 head Command 40: the same with a fixed pitch.
+D0:8921 head Command 2E: an effect of Sound_ScriptEffects. An object with bit $20 of flags3 makes no sound; then the
+D0:8921 head parameter is not taken either and runs as the next command.
+D0:894E head Command 2F: the same 3 times of 4.
+D0:8984 head Command 5F, only in a LongEffectSlot: flies a step (Effect_Fly) and draws a picture there.
+D0:89C8 head Command 5E: the same with one of eight pictures by direction.
+D0:8A13 head Command 3C: a row of colours on its way to another, a bit further with each call (colorMixStep, 4 of 255), into
+D0:8A13 head a palette of CGRAM.
+D0:8A8A head Command 3D: 15 colours into a palette of CGRAM.
+D0:8AA7 head Command 3E: MapFade_Start.
+D0:8AE0 head Command 30: `again` comes back to here.
+D0:8AEB head Command 31.
+D0:8B00 head Command 32.
+D0:8B1A head Command 33.
+D0:8B3C head Command 34: a word at a 24-bit address.
+D0:8B5A head Command 37.
+D0:8B6C head Command 38.
+D0:8B81 head Command 35.
+D0:8B99 head Command 36.
+D0:8BB5 head Command 3B.
+D0:8BBE head Command 39: counts a field down; jumps while it is not 0. At 1 the field stays 1.
+D0:8BE4 head Command 3A.
+D0:8C09 head Command 54: jumps if the target is on the map and in the state $0040.
+D0:8C30 head Command 5C: the thing stands where its target is.
+D0:8C4D head Command 55: every 64 frames a small damage by chance, about 3 to 6, without a reaction.
+D0:8C67 head Command 51: the boy waits again for some time before he plays with his weapon.
+D0:8C75 head Command 5D: sets EFFECT_ANIM_DONE in the EffectSlot, for which its script waits.
+D0:8C7E head Command 61: four pictures one below the other at the left edge of the screen.
+D0:8CEE head Command 62: one of nine pictures, by the filling of the windows that is chosen.
+D0:8D2D head Command 63: one of four pictures, by the kind of money in use, in one or two places.
+D0:8D79 head Command 60: a bar. The record has its value at +$10, the value of the full bar at +$12, its place at +$14 and
+D0:8D79 head +$16. Length = value * 96 / full: whole pieces of 16 pixels with the first picture, and one of the others for
+D0:8D79 head the rest.
+D0:8E09 head Command 64: one of 17 pictures at the lower edge by 7E:0E45, which nothing writes. No script has it.
+D0:8E5E head The first instructions of a handler for command 65, without an end. No script has it.
+D0:8E68 head A step of the lower layer for each kind of scrolling, by 2 * kind.
+D0:8E74 head What the kind needs at the beginning.

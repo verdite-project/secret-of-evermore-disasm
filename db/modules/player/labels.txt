@@ -1,0 +1,10 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+CF:CBE0 table ObjectPrograms
+CF:CBFE data PadDirections
+CF:CC0E data PadDirectionsInverted
+CF:CC1E routine Object_Think
+CF:CD4D routine Object_ReleaseFromScript
+CF:CD78 routine Object_GiveToScript
+CF:CD88 routine Player_ControlBoy
+CF:CECC routine Player_ControlDog
+CF:D018 routine Dog_Sniff

@@ -19,7 +19,7 @@ SAVED, TEMPORARY = 0x2258, 0x2834                # work RAM: ScriptSavedVars, Sc
 PLACE = {"S": SAVED, "T": TEMPORARY, "L": None}
 LETTERS = {"S": "saved", "T": "temporary", "L": "script"}
 
-Param = collections.namedtuple("Param", "name type")
+Param = collections.namedtuple("Param", "name type group", defaults=("",))        # group: of names for its numbers, constants.txt
 Spec = collections.namedtuple("Spec", "number name params flags text")
 Operation = collections.namedtuple("Operation", "number kind what text")
 Command = collections.namedtuple("Command", "at number args next")
@@ -163,7 +163,7 @@ def decode(data, at):
     if spec is None or "none" in spec.flags:
         raise ScriptError("no command %02X (at $%X)" % (n, at))
     p, args = at + 1, []
-    for name, kind in spec.params:
+    for _name, kind, _group in spec.params:
         if is_expression(kind):
             tree, p = decode_expression(data, p)
             args.append(tree)
@@ -259,7 +259,7 @@ def encode(number_, args):
     out, places = bytearray([number_]), []
     if len(args) != len(spec.params):
         raise ScriptError("%s has %d parameters, not %d" % (spec.name, len(spec.params), len(args)))
-    for (name, kind), a in zip(spec.params, args):
+    for (name, kind, _group), a in zip(spec.params, args):
         def bad(want):
             raise ScriptError("%s: %s is not %s" % (spec.name, name, want))
         if is_expression(kind):
@@ -304,28 +304,24 @@ def encode(number_, args):
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# names: db/script/names.txt
+# names (scriptnames.py reads them from db/script/)
+
+class NoConstants:
+    values = {}
+
+    def show(self, _group, _value, _one=False):
+        return None
+
 
 class Names:
-    """Names of variables, flags and fields of an object. Lines: `$2391 s16 name`, `$22EB.3 name`, `+$1A name` (field)."""
+    """Names of variables, flags, fields of an object and numbers: here none, all numbers stand as they are."""
 
-    def __init__(self, path=None):
-        self.vars, self.back, self.fields, self.offsets = {}, {}, {}, {}
-        if path is None or not os.path.isfile(path):
-            return
-        for n, line in enumerate(open(path, encoding="utf-8"), 1):
-            t = line.split("#")[0].split()
-            if not t:
-                continue
-            name = t[-1]
-            m = re.fullmatch(r"\+\$([0-9A-F]+)", t[0])
-            if m and len(t) == 2:
-                self.fields[int(m[1], 16)], self.offsets[name] = name, int(m[1], 16)
-                continue
-            tree = parse_variable(t[0][1:], "flag" if len(t) == 2 else t[1])
-            if name in self.back or tree in self.vars or name in VALUES or name in FUNCTIONS:
-                raise ScriptError("%s:%d: %s twice" % (os.path.basename(path), n, name))
-            self.vars[tree], self.back[name] = name, tree
+    def __init__(self):
+        self.vars, self.back, self.fields, self.offsets, self.groups = {}, {}, {}, {}, {}
+        self.constants = NoConstants()
+
+    def of(self, _file):
+        return self
 
 
 def parse_variable(where, width):
@@ -367,9 +363,20 @@ def show_variable(t, names):
     return "flag[%s.%d]" % (where, offset & 7) if flag else "%s[%s]" % (kind.split(".")[1], where)
 
 
-def show_tree(t, names, address=False, level=-1):
-    """Text of a tree. address: it is an address, so a number added to an object is a field."""
+COMPARE = {"==", "!=", "<", ">", "<=", ">="}
+
+
+def group_of(t, names):
+    """The group of names for the numbers a variable or value is compared with."""
+    return names.groups.get(t, "") if t[0] == "var" else {"events": "event"}.get(t[1], "") if t[0] == "val" else ""
+
+
+def show_tree(t, names, address=False, level=-1, group=""):
+    """Text of a tree. address: it is an address, so a number added to an object is a field. group: of names for a number."""
     if t[0] == "num":
+        name = names.constants.show(group, t[1], True) if group else None
+        if name:
+            return name
         return "$%04X" % t[1] if address and t[1] >= 256 else show_number(t[1])
     if t[0] == "var":
         return show_variable(t, names)
@@ -381,11 +388,12 @@ def show_tree(t, names, address=False, level=-1):
         inner = show_tree(t[2], names, False, len(LEVELS))
         return t[1] + ("(%s)" % inner if t[2][0] == "num" and t[1] == "-" else inner)
     mine = LEVEL[t[1]]
-    left = show_tree(t[2], names, address and t[1] == "+", mine)
+    compared = t[1] in COMPARE or t[1] == "&"
+    left = show_tree(t[2], names, address and t[1] == "+", mine, group_of(t[3], names) if compared else "")
     if address and t[1] == "+" and t[3][0] == "num" and t[3][1] >= 0:
         right = "." + names.fields[t[3][1]] if t[3][1] in names.fields else "$%02X" % t[3][1]
     else:
-        right = show_tree(t[3], names, False, mine + 1)
+        right = show_tree(t[3], names, False, mine + 1, group_of(t[2], names) if compared else "")
     s = "%s %s %s" % (left, t[1], right)
     return "(%s)" % s if mine < level else s
 
@@ -444,6 +452,8 @@ class Reader:
             name = rest[0]
             if name in self.names.back:
                 return self.names.back[name]
+            if name in self.names.constants.values:
+                return ("num", self.names.constants.values[name])
             if name in VALUES:
                 return ("val", name)
             if name in FUNCTIONS:
@@ -503,11 +513,12 @@ def fits(spec, args):
         args = args[:len(params) - 1] + [args[len(params) - 1:]] if len(args) >= len(params) - 1 else args
     if len(args) != len(params):
         return None
-    for (name, kind), a in zip(params, args):
+    for (_name, kind, _group), a in zip(params, args):
         if is_expression(kind):
             if has_name(a):
                 return None
         elif kind in SIZES:
+            a = folded(a)
             if not isinstance(a, tuple) or a[0] != "num" or not 0 <= a[1] * FACTOR.get(kind, 1) < 1 << 8 * SIZES[kind]:
                 return None
             a = a[1]
@@ -520,8 +531,22 @@ def fits(spec, args):
     return out
 
 
+def folded(a):
+    """A sum of bits, written with |, as one number."""
+    if isinstance(a, tuple) and a[0] == "bin" and a[1] == "|":
+        left, right = folded(a[2]), folded(a[3])
+        if left[0] == right[0] == "num":
+            return ("num", left[1] | right[1])
+    return a
+
+
 def has_name(tree):
     return tree[0] == "name" or any(has_name(t) for t in tree[1:] if isinstance(t, tuple))
+
+
+def names_in(tree):
+    """The names in an expression that stand for nothing."""
+    return [tree[1]] if tree[0] == "name" else [n for t in tree[1:] if isinstance(t, tuple) for n in names_in(t)]
 
 
 def candidates(name):
@@ -538,32 +563,40 @@ def choose(name, args):
             return spec.number, a
     if name not in BY_NAME:
         raise ScriptError("no command `%s`" % name)
-    raise ScriptError("%s wants: %s" % (name, " or: ".join(sorted({", ".join("%s (%s)" % p for p in s.params) or "nothing" for s in BY_NAME[name]}))))
+    unknown = [n for a in args if isinstance(a, tuple) for n in names_in(a) if not any(p.type in TARGETS for s in BY_NAME[name] for p in s.params) or n.isupper()]
+    if unknown:
+        raise ScriptError("%s: no variable, constant or object has the name %s" % (name, ", ".join(unknown)))
+    raise ScriptError("%s wants: %s" % (name, " or: ".join(sorted({", ".join("%s (%s)" % p[:2] for p in s.params) or "nothing" for s in BY_NAME[name]}))))
 
 
-def show_argument(kind, a, names, label):
+def show_argument(param, a, names, label):
+    kind = param.type
     if is_expression(kind):
-        return show_tree(a, names, kind == "addr")
+        return show_tree(a, names, kind == "addr", -1, param.group)
     if kind in ("args", "exprs0"):
         return ", ".join(show_tree(t, names) for t in a)
     if kind in TARGETS:
         return label(a[1], a[2])
     if isinstance(a, tuple):
         return show_variable(a, names)
-    return "$%04X" % a if kind == "word" and a > 255 else str(a)
+    name = names.constants.show(param.group, a) if param.group else None
+    return name or ("$%04X" % a if kind == "word" and a > 255 else str(a))
 
 
 def show(command, names, label, exact=False):
     """The text of a command. label(kind, value) names a script or a place. exact: with the number of the command."""
     spec = SPECS[command.number]
     mark = "#%02X" % command.number if exact else ""
-    a = [show_argument(p.type, x, names, label) for p, x in zip(spec.params, command.args)]
+    a = [show_argument(p, x, names, label) for p, x in zip(spec.params, command.args)]
     if spec.name in ("call", "start"):
         return "%s%s %s(%s)" % (spec.name, mark, a[-1], a[0] if len(a) > 1 else "")
     if spec.name == "jump":
         return "goto%s %s" % (mark, a[0])
     if spec.name in ("jump_if", "jump_unless"):
         return "%s (%s) goto %s" % ("if" if spec.name == "jump_if" else "unless", a[0], a[1])
+    if spec.name in ("set", "set_word") and names.groups.get(command.args[0]):
+        group, value = names.groups[command.args[0]], command.args[1]
+        a[1] = show_argument(spec.params[1]._replace(group=group), value, names, label)
     if spec.name in ("set", "set_flag", "set_word") and not mark:
         return "%s %s %s" % (a[0], ":=" if spec.name == "set_word" else "=", a[1])
     a = [x for x in a if x or len(a) == 1]

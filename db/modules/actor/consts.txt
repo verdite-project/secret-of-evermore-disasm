@@ -1,0 +1,78 @@
+# Constants of the things on a map. Format: docs/database.md of the toolkit. <NAME> <value> [group]
+# --- Object::flags
+OBJ_RESTS           $0001 OBJ     # neither program nor animation
+OBJ_NO_FIGHT        $0002 OBJ     # nothing hits it, nobody chooses it as a foe
+OBJ_ALLY            $0004 OBJ     # on the side of the players; attacks meet the other side only
+OBJ_DEAD            $0008 OBJ     # dead, but a script still refers to it
+OBJ_KEEP_ACTIVE     $0010 OBJ     # is never made idle when it leaves the screen
+OBJ_SCRIPTED        $0020 OBJ     # a script leads it: its program stands still
+OBJ_SINGLE_ANIM     $0040 OBJ     # an animation runs that must come to its end first
+OBJ_WALLS_ONLY      $0080 OBJ     # walks through other objects
+OBJ_ACTIVE          $0100 OBJ     # is in the list firstObject
+OBJ_IDLE            $0200 OBJ     # is in the list firstIdleObject
+OBJ_MAP_EDGE_ONLY   $0400 OBJ     # only the edge of the map stops it
+OBJ_NO_WALLS        $0800 OBJ     # nothing stops it; cleared in each pass
+OBJ_FROZEN          $1000 OBJ     # the pass leaves it out
+OBJ_REST_NEXT       $2000 OBJ     # OBJ_RESTS is set after one more step
+OBJ_INVULNERABLE    $4000 OBJ
+OBJ_GENERATOR       $8000 OBJ     # only in the argument of Object_Create: make a generator, not an object
+# --- Object::flags2: what happened in the last frames
+OBJ2_BLOCKED        $0001 OBJ2    # the last step was not possible
+OBJ2_SLID           $0002 OBJ2    # the last step went along an obstacle
+OBJ2_NO_SLIDE       $0004 OBJ2    # do not go along obstacles
+OBJ2_DAMAGE         $0008 OBJ2    # Object::damage has to be taken
+OBJ2_NUMBER         $0010 OBJ2    # and shown
+OBJ2_HIT_ANIM       $0020 OBJ2    # and the hit animation starts
+OBJ2_MISSED         $0040 OBJ2    # an attack missed it
+OBJ2_ABSORBED       $0080 OBJ2    # Force Field took the hit
+OBJ2_ANIM_AGAIN     $0100 OBJ2    # the animation starts again at its end
+OBJ2_ANIM_REST      $0200 OBJ2    # the object rests at the end of the animation
+OBJ2_DAMAGE_NEW     $0400 OBJ2    # the damage waits one frame, and the script of the object hears of it
+OBJ2_CHARGING       $0800 OBJ2    # the attack button is held
+OBJ2_STANDS         $1000 OBJ2    # did not want to move
+OBJ2_HALF_DAMAGE    $2000 OBJ2    # Shield
+OBJ2_NO_SHADOW      $4000 OBJ2    # the shadow is not drawn
+OBJ2_NO_PICTURE     $8000 OBJ2    # the picture is not drawn
+# --- Object::flags3: what lasts
+OBJ3_AURA           $0001 OBJ3
+OBJ3_FORCE_FIELD    $0002 OBJ3
+OBJ3_BARRIER        $0004 OBJ3
+OBJ3_REVIVING       $0008 OBJ3    # comes back to life: nothing hits it
+OBJ3_REFLECT        $0010 OBJ3
+OBJ3_SILENT         $0020 OBJ3    # the sound commands of its animations do nothing
+OBJ3_NO_FOE         $0040 OBJ3    # the partner does not choose it as a foe
+OBJ3_UNTOUCHABLE    $0100 OBJ3    # nothing hits it, enemies do not choose it
+OBJ3_STRONG_ATTACK  $0200 OBJ3    # this attack was charged to 200 % or more
+OBJ3_JUST_HIT       $0400 OBJ3    # its hit animation runs: no second hit
+OBJ3_SCRIPT_RUNS    $0800 OBJ3    # on a walk that a script asked for it runs
+OBJ3_SLOWED         $1000 OBJ3    # animations take twice as long
+OBJ3_STOPPED        $2000 OBJ3    # cannot act
+OBJ3_CONFOUNDED     $4000 OBJ3    # turns against its own side
+OBJ3_CONFUSED       $8000 OBJ3    # the same from another effect
+# --- Object::flags4: state of the running animation (its command `state`)
+OBJ4_NO_REACTION    $0001 OBJ4    # a hit or a miss does not start another animation
+OBJ4_ERRATIC        $0004 OBJ4    # walks with random turns
+OBJ4_SLOW_CHARGE    $0008 OBJ4    # running takes little of the charge
+OBJ4_HAS_HIT        $0010 OBJ4    # its attack met something
+OBJ4_NO_HIT         $0020 OBJ4    # nothing can hit it
+OBJ4_RUN_ATTACK     $4000 OBJ4    # hits what it touches
+OBJ4_RUN_ATTACK2    $8000 OBJ4
+# --- Object::behaviour: what the program of the object does at the moment
+BEHAVIOUR_NONE         $0000 BEHAVIOUR   # chooses the next one
+BEHAVIOUR_RUN_PARTNER  $0001 BEHAVIOUR   # runs to the controlled player
+BEHAVIOUR_WALK_PARTNER $0002 BEHAVIOUR
+BEHAVIOUR_BACK_OFF     $0003 BEHAVIOUR   # goes away from the foe
+BEHAVIOUR_STAND        $0004 BEHAVIOUR
+BEHAVIOUR_WANDER       $0005 BEHAVIOUR
+BEHAVIOUR_GO_HOME      $0006 BEHAVIOUR
+BEHAVIOUR_ATTACK       $0007 BEHAVIOUR
+BEHAVIOUR_APPROACH     $0008 BEHAVIOUR   # goes to the foe
+BEHAVIOUR_SNIFF        $0009 BEHAVIOUR
+BEHAVIOUR_DOWN         $000A BEHAVIOUR   # a player without hit points
+BEHAVIOUR_SIT          $000B BEHAVIOUR
+BEHAVIOUR_REST         $000C BEHAVIOUR
+BEHAVIOUR_GO_ANYWHERE  $000D BEHAVIOUR   # one direction by chance
+BEHAVIOUR_ROLL_UP      $000E BEHAVIOUR
+BEHAVIOUR_ROLL         $000F BEHAVIOUR
+BEHAVIOUR_GRAB         $0012 BEHAVIOUR   # holds the foe
+BEHAVIOUR_STRAY        $0016 BEHAVIOUR   # confounded

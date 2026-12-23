@@ -1,0 +1,39 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0002 3 lzssTarget in=CC:98C9-CC:9B64
+7E:0006 2 cellsEnd in=CC:9B65-CC:9DAF note=mapBlocks: end of the cells, block 0
+7E:0008 2 lzssRingPlace in=CC:98C9-CC:9B64 note=where the next byte goes in lzssRing
+7E:000A 2 lzssBit in=CC:98C9-CC:9B64 note=bits of the present byte that are used
+7E:000A 2 cellsBit in=CC:9B65-CC:9DAF note=bits of the present byte that are used, may go beyond 8
+7E:000C 2 lzssRingEnd in=CC:98C9-CC:9B64
+7E:000C 2 cellsNewBlock in=CC:9B65-CC:9DAF note=address of the next new block
+7E:000E 2 lzssBitMask in=CC:98C9-CC:9B64
+7E:000E 2 cellsNewNumber in=CC:9B65-CC:9DAF
+7E:0010 2 cellsNumberLimit in=CC:9B65-CC:9DAF note=power of 2 that needs one more bit
+7E:0012 2 lzssCopyHigh in=CC:98C9-CC:9B64
+7E:0012 2 cellsLeftBlock in=CC:9B65-CC:9DAF note=block of the cell at the left
+7E:0014 2 cellsNumberBits in=CC:9B65-CC:9DAF
+7E:0026 2 cellsUpperBlock in=CC:9B65-CC:9DAF note=block of the cell above
+7E:002A 3 lzssSource in=CC:98C9-CC:9B64
+7E:00A7 3 animatedTiles note=address of their records in the map
+7E:00AA 3 mapObjectStates note=address of the records of the moving parts, start of the last part of the map
+7E:0879 2 unread0879 note=low byte 0, never read
+7E:0B51 2 unread0B51 note=offset of the screen registers in the header, never read
+7E:0F48 2 standMinX note=a place where an object can stand is at least this, in pixels: 14 from the sides, 7 from above and below
+7E:0F4A 2 standMinY
+7E:0F4C 2 standEndX note=and below this
+7E:0F4E 2 standEndY
+7E:0F84 2 mapFlags note=from the map, 0 in all; bit 14: the camera stays above ringY (only the ring menus clear it, nothing sets it)
+7E:0F86 2 triggerOffsetX note=in blocks, added to a position before it is compared with a trigger
+7E:0F88 2 triggerOffsetY
+7E:0F9C 2 mapPaletteList note=offset in the map: numbers of its palettes
+7E:0F9E 2 mapColorCycles note=offset in the map
+7E:0FA0 2 mapTileList note=offset of the packed list of tiles
+7E:0FA2 2 mapObjectOffsets note=offset of the table of the moving parts
+7E:0FA4 2 mapPackedCells note=offsets of the packed parts, at their length words
+7E:0FA6 2 mapPackedBlocks
+7E:0FAA 2 mapBlocksSize note=8 * number of blocks
+7E:0FC4 2 cutBlockCount note=blocks 0 to n - 1 can be cut
+7E:0FC6 2 mapCutBlocks note=offset of the lists of the blocks that can be cut
+7E:0FC8 2 cutBlocksEnd note=address of the first block that cannot be cut
+7E:106C 2 animatedTileCount note=number of blocks of four tiles that are animated
+7F:A000 $1000 lzssRing in=CC:98C9-CC:9B64

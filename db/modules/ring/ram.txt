@@ -1,0 +1,24 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0095 2 ring                  in=CE:8654-CE:B55A note=RingList of the open ring, 0 = none
+7E:034B 2 ringDepth             note=1 in a menu above the first one
+7E:05AB 2 ringFlags             note=RINGFLAG_* of the open ring
+7E:0615 2 ringX                 note=middle, place on the map in pixels
+7E:0617 2 ringY
+7E:0619 2 ringRadius            note=pixels
+7E:061B 2 ringAngle             note=256 = a turn
+7E:061D 2 ringGoal              note=angle at which the turn ends
+7E:06A3 $100 ringIcons          note=animations of the pictures, one each 16 bytes, laid out as the first bytes of an Object
+7E:0B1F 2 ringStack             note=stack pointer at the start of Ring_Run, for leaving from any depth
+7E:0BFB 2 ringSwayX             note=added to the places of the pictures
+7E:0BFD 2 ringSwayY
+7E:07A4 $24 weaponRing          of=RingList
+7E:07C8 $24 itemRing            of=RingList
+7E:07EC $24 formulaRing         of=RingList
+7E:0810 $24 boyActionRing       of=RingList
+7E:0834 $24 dogActionRing       of=RingList
+7E:0BFF $24 armorRing           of=RingList
+7E:0C23 $24 helmetRing          of=RingList
+7E:0C47 $24 armGuardRing        of=RingList
+7E:0C6B $24 collarRing          of=RingList
+7E:0C8F $24 shotRing            of=RingList
+7E:0CB5 $24 helperPowerRing     of=RingList

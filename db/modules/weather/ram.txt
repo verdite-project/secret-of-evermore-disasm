@@ -1,0 +1,54 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:14CC 2 wavesPhaseX
+7E:14CE 2 wavesSpeedX note=added to the phase each frame, 1/256 of the sine table
+7E:14D0 2 wavesDensityX note=added to the phase from line to line, 0-$A00
+7E:14D2 2 wavesFlagsX note=bit 0 the density changes, bit 1 it grows
+7E:14D4 2 waveFadeBusy
+7E:14D6 2 waveFadeWait
+7E:14D8 2 waveFade note=1 in, 2 out, 0 none; bit 15 = begin
+7E:14DA 2 wavesPhaseY
+7E:14DC 2 wavesSpeedY
+7E:14DE 2 wavesDensityY
+7E:14E0 2 wavesFlagsY note=bit 2: no HDMA in the first frame
+7E:14E6 2 rainScrollXBefore note=camera of the pass before
+7E:14E8 2 rainScrollX
+7E:14EA 2 rainScrollYBefore
+7E:14EC 2 rainScrollY
+7E:14EE 2 rainHalf note=address of the 32 drops whose turn it is
+7E:14F4 2 rainWind note=pixels a pass, 0-7
+7E:14F6 2 rainWindGoal
+7E:14F8 2 rainWindTime note=changes of the wind that are left out
+7E:14FA 2 rainWindWait
+7E:14FC 2 rainPictureLoaded
+7E:14FE 2 rainNewDrop note=offset of the drop that gets a new place next
+7E:156A 2 lightCenterX note=pixels on the screen
+7E:156C 2 lightCenterY2 note=2 * line
+7E:156E 2 circleX note=point of the arc, against the centre
+7E:1570 2 circleY
+7E:1572 2 circleError
+7E:1574 2 circleStepSide
+7E:1576 2 circleStepCorner
+7E:157C 2 lightOpens note=1 the circle grows, 0 it shrinks
+7E:157E 2 lightOpenSpeed
+7E:1580 2 lightCloseSpeed
+7E:1582 2 circleLine1 note=offsets of the four lines
+7E:1584 2 circleLine2
+7E:1586 2 circleLine3
+7E:1588 2 circleLine4
+7E:158A 2 lightWindow note=$33 while the window is on
+7E:158C 2 lightTableSwap
+7E:158E 2 lightTable note=address of the table that is drawn
+7E:1590 2 lightTableEnd
+7E:2110 $100 rainDrops note=64 places of 4 bytes: x, y, two not used
+7E:23AD 2 lightX note=script variables: centre on the screen
+7E:23AF 2 lightY
+7E:23B1 2 lightRadius note=0-$FF
+7E:23B3 2 lightSpeed note=pixels a frame, below 0 = it closes
+7E:23B5 2 lightState note=0 off, 1 start, 2 runs, 3 new centre and speed, 4 end, more: counts down to 4
+7E:684D 8 lightHdmaList
+7E:6869 $214 lightTable1 note=left and right edge of the window for each line
+7E:6A7D $214 lightTable2
+7F:D000 $1C0 wavesTableX in=D1:C179-D1:C5AE
+7F:D1C0 $1C0 wavesTableY in=D1:C179-D1:C5AE
+7F:D700 7 wavesHdmaListX in=D1:C179-D1:C5AE
+7F:D707 7 wavesHdmaListY in=D1:C179-D1:C5AE

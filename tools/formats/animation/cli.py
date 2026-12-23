@@ -81,7 +81,7 @@ def docs(check):
         text = f.read()
     head, _, rest = text.partition(MARK)
     old, sep, tail = rest.partition("\n\n")
-    new = head + MARK + "\n".join(table().splitlines()) + sep + tail
+    new = head + MARK + "\n".join(table().splitlines()) + (sep or "\n") + tail
     if check:
         print("docs/formats/animation.md: " + ("the table is up to date" if new == text else "the table is old"))
         return int(new != text)

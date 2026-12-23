@@ -27,7 +27,7 @@
 7E:0F40 2 player2Object
 7E:0F42 2 controlledObject     note=boy or dog: the one the player moves
 7E:143A 2 secondCameraObject   note=the camera keeps this object in view too, 0 = none
-7E:1072 2 actingObjects        note=length of the list firstObject
+7E:1072 2 idleObjects          note=length of the list of idle objects; activeObjects counts the others
 7E:1074 2 mapObjects           note=number of objects made
 # --- arguments
 7E:0044 2 levelArg             note=height level (Object::level) for the collision and placing routines

@@ -1,0 +1,14 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+D0:C9AB-D0:C9C8 X=Player
+D0:CA08-D0:CA0D Y=Player
+D0:CA33-D0:CA38 Y=Player
+D0:CA9B-D0:CBB3 X=Player
+D0:CC8C-D0:CC9F X=Object
+D0:CCC8-D0:CCDF Y=Object
+D0:CCFC-D0:CD5C Y=Object
+D0:CD61-D0:CD80 Y=Object
+D0:CDDC-D0:CDF5 Y=Object
+D0:CE15-D0:CE20 Y=Object
+D0:CE2A-D0:CE3D Y=Object
+D0:CE42-D0:CE55 Y=Object
+D0:CED6-D0:CEED Y=Object

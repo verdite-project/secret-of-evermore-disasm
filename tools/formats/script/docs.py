@@ -50,7 +50,7 @@ def page():
         if "none" in s.flags:
             continue
         goes = next((w for f, w in GOES_ON if f in s.flags), "")
-        out.append("| %02X | `%s` | %s | %s | %s |" % (n, esc(written(s)), " ".join("%s:%s" % p for p in s.params), goes, esc(s.text)))
+        out.append("| %02X | `%s` | %s | %s | %s |" % (n, esc(written(s)), " ".join("%s:%s" % p[:2] for p in s.params), goes, esc(s.text)))
     none = ["%02X" % n for n, s in sorted(L.SPECS.items()) if "none" in s.flags]
     out += ["", "Not used, the handler stops the processor: %s." % ", ".join(none), "", "## Operations of expressions", "",
             "Bit 7 of the operation ends the expression. The interpreter keeps one value; `push` puts it on the stack as the left side of an",

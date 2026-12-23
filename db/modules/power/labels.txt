@@ -1,0 +1,4 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D1:AD17 routine Power_OfScript
+D1:AD6F routine Power_OfBead
+D1:ADD0 routine Bead_GetPower

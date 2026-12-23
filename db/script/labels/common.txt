@@ -1,0 +1,277 @@
+# Names of the scripts in common.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Fades the music out and remembers it, so that the next map starts its own.
+D2:9E0C  Music_FadeOut
+D2:9E12  Music_FadeIn
+
+; Windows of the texts: 20 wide at column 10 (right) or 2 (left), 7 rows high; the others say how high.
+D2:9E18  Window_OpenRight
+D2:9E1F  Window_OpenRight8
+D2:9E26  Window_OpenRight6
+D2:9E2D  Window_OpenRight4
+D2:9E34  Window_OpenRight3
+D2:9E3B  Window_OpenLeft
+D2:9E42  Window_OpenLeft8
+D2:9E49  Window_OpenLeft6
+D2:9E50  Window_OpenLeft4
+D2:9E57  Window_OpenLeft3
+
+; The plain windows have no frame.
+D2:9E65  Window_OpenPlainBottom
+D2:9E6C  Window_OpenPlainRight8
+D2:9E8F  Window_OpenPlainLeft8
+D2:9EB2  Window_OpenPlainCorner
+D2:9EB9  Window_OpenPlainCorner7
+
+; The way out of a map: the player goes on for two cells while the picture gets dark. The first word is that way, the rest is how the two come into the next map.
+D2:9EC0  Leave_Left
+D2:9ED0  Leave_LeftShort
+D2:9EE0  Leave_LeftThenUp
+D2:9EF0  Leave_LeftThenDown
+D2:9F00  Leave_Right
+D2:9F10  Leave_RightShort
+D2:9F20  Leave_RightThenUp
+D2:9F30  Leave_RightThenDown
+D2:9F40  Leave_Down
+D2:9F50  Leave_DownShort
+D2:9F60  Leave_DownThenDownLeft
+D2:9F70  Leave_DownThenLeft
+D2:9F80  Leave_DownThenRight
+D2:9F90  Leave_Up
+D2:9FA0  Leave_UpShort
+D2:9FB0  Leave_UpThenRight
+D2:9FC0  Leave_UpThenLeft
+D2:9FD0  Leave_UpThenDown
+
+; one cell only
+D2:A000  Leave_DownStep
+
+; without a step, for lifts, ropes and machines
+D2:A010  Leave_Standing
+
+; A talk to a person: everybody stops, the two face each other.
+D2:A03C  Talk_Begin
+D2:A046  Talk_End
+D2:A04C  Dialogue_Open
+D2:A04E  Dialogue_Close
+
+; The last thing a map does on entering: picture on, and the players walk in as `arrivalWay` says. Then they are free.
+D2:A050  Map_Arrive
+
+; only layer 3 is seen, the one of the windows
+D2:A3D3  Screen_ShowTextOnly
+D2:A3E5  Screen_Reset
+
+; the normal picture, before a scene
+D2:A3E7  Screen_Begin
+
+; the normal picture, after it
+D2:A3ED  Screen_End
+D2:A3F3  Boy_KeepPlace
+D2:A404  Boy_BackToPlace
+D2:A411  Dog_KeepPlace
+D2:A422  Dog_BackToPlace
+
+; giftItem goes to the players, with the message that they found it.
+; Not used: 03A and 039 do the same with a chest.
+D2:A430  Gift_Find
+
+; Gives giftItem as a present. It calls itself without end, where it should call Gift_Add: a mistake of the makers. Nothing uses it.
+D2:A43E  Gift_Receive
+
+; The boy bends down for a thing on the ground (giftObject). Nothing happens when the dog leads.
+D2:A44C  Gift_PickUp
+
+; The boy opens giftObject. When there is no room the chest closes again. Nothing happens when the dog leads.
+D2:A482  Gift_OpenChest
+
+; as Gift_OpenChest, with giftStateTaken and giftStateLeft for the look of the thing
+D2:A4B3  Gift_OpenThing
+
+; What a beaten monster leaves: one of lootItem1 to 3, by lootChance1 to 3.
+D2:A4E1  Loot_Choose
+
+; The remains are used up afterwards.
+D2:A54C  Loot_Take
+
+; The counter of giftItem goes up. giftTaken says whether there was room.
+D2:A584  Gift_Add
+D2:B114  Gift_PrintFound
+D2:B7D3  Gift_PrintReceived
+D2:BCDC  Gift_PrintNoRoom
+D2:BEBD  Money_AddGift
+D2:BEF9  Money_PrintFound
+
+; the boy holds up the weapon in his hand
+D2:BF33  Boy_LiftWeapon
+D2:BF78  Exchange_PrintRefused
+D2:BF7C  Exchange_PrintFewCredits
+D2:BF85  Exchange_PrintFewTalons
+D2:BF8E  Exchange_PrintFewJewels
+D2:BF92  Exchange_PrintThanks
+
+; Offers the money of this world for Credits. 1 Gold Coin = 2 Jewels = 4 Talons = 8 Credits, in both directions.
+D2:BF96  Exchange_Credits
+D2:C031  Exchange_Talons
+D2:C0C4  Exchange_Jewels
+D2:C14E  Exchange_Gold
+
+; the ring menu of shopkeeper, until the player leaves it
+D2:C1CD  Shop_BuyGoods
+D2:C22E  Shop_BuyIngredients
+D2:C294  Shop_SellGoods
+
+; the goods and prices of list goodsList
+D2:C2C7  Shop_ListGoods
+
+; the same for ingredientList
+D2:C4BA  Shop_ListIngredients
+
+; asks, then opens the list where nine formulas are chosen
+D2:C79F  Alchemist_ChooseFormulas
+D2:C7B2  Save_Ask
+
+; the same in a window that is open
+D2:C7B8  Save_AskInWindow
+
+; saves with the name of savePlace
+D2:C7D0  Save_AtPlace
+D2:C970  Money_PrintTooLittle
+D2:C98B  Money_PrintName
+D2:C9C5  Era_BeginPrehistoria
+D2:C9CF  Era_BeginAntiqua
+D2:C9D9  Era_BeginGothica
+
+; how many other currencies the players have some of
+D2:C9E8  Money_CountOthers
+
+; buy, sell, or exchange money if there is any to exchange
+D2:CA51  Shop_Talk
+D2:CAAA  Alchemist_SellIngredients
+
+; Asks which money to change; with only one kind it does not ask.
+D2:CAC4  Exchange_Talk
+
+; What a trader says when the dog leads. Six of them, spread over the traders.
+D2:CD89  Market_RefuseDogByPolicy
+D2:CD90  Market_RefuseDogNoTreats
+D2:CD97  Market_RefuseDogEvenSacred
+D2:CD9E  Market_RefuseDogShouldLeave
+D2:CDA5  Market_RefuseDogKindly
+D2:CDAC  Market_RefuseDogTwoLegs
+D2:CDB3  Trade_PrintTooLittle
+D2:CDBE  Trade_PrintNoRoom
+
+; the name of good number tradeGood
+D2:CDCA  Trade_PrintGood
+
+; for some seconds, or until a button is pressed
+D2:CF84  Credits_ShowPageOrSkip
+D2:CFAF  Credits_ShowPage
+D2:CFBE  Credits_OpenWindow
+D2:CFD8  Credits_DarkenAndOpen
+D2:CFDF  Credits_OpenWindowAgain
+
+; The short list of names, in the title: five pages, each before another map.
+D2:CFE7  TitleCredits_Begin
+D2:D00D  TitleCredits_Next
+
+; The long list after the end of the game.
+D2:D0D6  EndCredits_Begin
+D2:D0F9  EndCredits_Next
+
+; Escape: the players go up; Map_Arrive lets them come down again.
+D2:D420  Escape_Rise
+
+; One for each dungeon: the place in front of it.
+D2:D48B  Escape_ToNorthJungle
+D2:D493  Escape_ToBugmuck
+D2:D49B  Escape_ToSwampPath
+D2:D4A3  Escape_ToHallsOutside
+D2:D4AB  Escape_ToPyramidOutside
+D2:D4B3  Escape_ToForestEntry
+D2:D4BB  Escape_ToForestBridge
+D2:D4C3  Escape_ToLittleSwamp
+D2:D4D7  Escape_ToTunnelsAtGreenhouse
+D2:D4E3  Escape_ToTunnelsAtClimateControl
+
+; so much damage that it dies, if it is there and lives
+D2:D4EF  Enemy_Kill
+D2:D501  Enemy_KillAndWait
+
+; the first or the second of the two
+D2:D594  DiamondEye_Receive
+
+; Clouds around a place: x, y, how far apart. For 30 seconds, or until Smoke_Stop.
+D2:D5BD  Smoke_Rise
+D2:D607  Smoke_Stop
+D2:D60E  Smoke_MakeCloud
+
+; all but the windows
+D2:D723  Screen_FadeToWhite
+D2:D752  Screen_FadeFromWhite
+D2:D7B1  Screen_FadeFromWhiteFast
+
+; the same, but colours 128 to 224 stay: those of the people
+D2:D7E1  Screen_FadeMapToWhite
+D2:D81C  Screen_FadeMapFromWhite
+
+; less red and green, while the players sleep
+D2:D89B  Screen_FadeToNight
+D2:D8C2  Screen_FadeFromNight
+D2:D8E9  Boy_SetPalette
+D2:D8FF  Dog_SetPalette
+D2:D915  Players_SetCavePalette
+
+; red, green, blue, colour to mix in, how much of it
+D2:D93E  Screen_Tint
+
+; one white flash with thunder, then the tint of Screen_Tint
+D2:D95A  Screen_FlashLightning
+
+; the picture is seen only in a circle that gets smaller
+D2:DAC3  Light_CloseCircle
+D2:DADE  Light_OpenCircle
+D2:DB2A  Light_SetPlace
+D2:DB35  Light_SetRadius
+D2:DB56  Light_SetGrowth
+D2:DB5C  Light_Start
+D2:DB61  Light_Off
+
+; the circle keeps its size
+D2:DB66  Light_Hold
+D2:DB6B  Light_GoOn
+
+; with the lightGrowth of now
+D2:DB70  Light_GoOnAnew
+
+; to the place that the flight has ended at
+D2:DB75  Flight_GoToLanding
+D2:DC02  Flight_FirstMachine
+D2:DC1B  Flight_SecondMachine
+
+; out of the laboratory, down to Gothica
+D2:DC34  Flight_FromOmnitopia
+D2:DC51  Flight_ToOmnitopia
+D2:DC83  Machine_TakeOff
+D2:DD6E  Machine_Land
+D2:DE49  Game_Start
+
+; boy, dog and a third one together
+D2:DE5A  Group_WalkBy
+
+; for maps with monsters
+D2:DE75  Map_ArriveWithLoot
+
+; into a room of Omnitopia: the two sink from above
+D2:DE7E  Lift_ComeDown
+
+; back to the tunnels
+D2:DED8  Lift_GoUp
+
+; Explosions at x, y until Boss_StopExploding, with the music for it.
+D2:DF1C  Boss_Explode
+D2:DF70  Boss_StopExploding
+D2:DF77  Boss_MakeExplosion
+D2:E08E  Title_FlickerLight

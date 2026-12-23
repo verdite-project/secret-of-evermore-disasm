@@ -24,6 +24,7 @@ PRICE = 1234
 SHOP = "sleep 300|shop_clear|shop_add 0, 15|s16[$23B9] = shopBuy(boy)|shop_clear|shop_add 49, 30|s16[$23B9] = shopBuy(boy)|" \
        "shop_clear|shop_add 0, 15|s16[$23B9] = shopSell(boy)|sleep 60|save_game 252|end"
 EMPTY = ("map_26_look_00", "map_26_look_01", "map_26_look_02")          # make room; the bank is full
+WITH_SHOP, ENTER = "script_0A3", "map_26_enter"
 TWICE = "press B 4 90\npress B 4 90\n"             # the first one makes the thing blink, the second one buys or sells it
 LEAVE = "press Y 4 200\n"
 INPUTS = "wait 600\npress Start 4 60\nwait 300\npress B 4 200\npress B 4 1000\n" + 2 * (TWICE + LEAVE) + \
@@ -51,10 +52,14 @@ def body(text, name, commands):
 
 
 def script(text):
+    sys.path.append(os.path.join(ROOT, "tools", "formats", "script"))
+    import scriptrom
+    with open(os.path.join(ROOT, "baserom.sfc"), "rb") as f:
+        now = scriptrom.names_now(scriptrom.Rom(f.read()))
     for name in EMPTY:
-        text = body(text, name, ["end"])
-    text = body(text, "script_0A3", SHOP.split("|"))
-    return re.sub(r"(?ms)^(map_26_enter:\n.*?)^    end$", r"\1    start script_0A3()\n    end", text)
+        text = body(text, now[name], ["end"])
+    text = body(text, now[WITH_SHOP], SHOP.split("|"))
+    return re.sub(r"(?ms)^(%s:\n.*?)^    end$" % now[ENTER], r"\1    start %s()\n    end" % now[WITH_SHOP], text)
 
 
 def slot(path, n):

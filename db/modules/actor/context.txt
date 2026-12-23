@@ -1,0 +1,96 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
+CF:AFDA-CF:AFF5 Y=Object
+CF:AFF5-CF:B033 X=Object Y=Object
+CF:B033-CF:B041 Y=Object
+CF:B043-CF:B063 Y=Object
+CF:B064-CF:B06D Y=Object
+CF:B070-CF:B08E Y=Player
+CF:B09E-CF:B0A4 X=Object Y=Object
+CF:B0A4-CF:B0AC X=Object
+CF:B0B8-CF:B1A5 Y=Object
+CF:B1A9-CF:B1AB Y=Object
+CF:B1AB-CF:B1AC X=Object Y=Object
+CF:B1FD-CF:B204 X=Object
+CF:B261-CF:B268 X=Object
+CF:B29C-CF:B29F X=Object
+CF:B2A6-CF:B2A9 X=Object
+CF:B2AC-CF:B2AF Y=Object
+CF:B2AF-CF:B2B6 X=Object
+CF:B2B6-CF:B2B9 Y=Object
+CF:B2BA-CF:B2BD X=Object
+CF:B2C1-CF:B2DC X=Object
+CF:B2DC-CF:B2DD X=Object Y=Object
+CF:B2DD-CF:B2DE X=Object
+CF:B2E4-CF:B2F7 Y=Object
+CF:B2FB-CF:B2FD Y=Object
+CF:B2FD-CF:B31C X=Object Y=Object
+CF:B326-CF:B33D Y=Object
+CF:B344-CF:B35F Y=Object
+CF:B365-CF:B368 Y=Object
+CF:B368-CF:B36B X=Object Y=Object
+CF:B36B-CF:B372 Y=Object
+CF:B372-CF:B375 X=Object Y=Object
+CF:B375-CF:B37E Y=Object
+CF:B37E-CF:B383 X=Object Y=Object
+CF:B383-CF:B385 Y=Object
+CF:B385-CF:B388 X=Object Y=Object
+CF:B388-CF:B389 Y=Object
+CF:B389-CF:B38E X=Object Y=Object
+CF:B39A-CF:B3AC Y=Player
+CF:B3AE-CF:B3B1 Y=Object
+CF:B3D4-CF:B434 Y=Player
+CF:B449-CF:B44E Y=Player
+CF:B451-CF:B456 Y=Player
+CF:B458-CF:B45E Y=Player
+CF:B45E-CF:B463 Y=Object
+CF:B463-CF:B468 X=ObjectKind Y=Object
+CF:B468-CF:B46C Y=Object
+CF:B46F-CF:B472 Y=Object
+CF:B472-CF:B48B X=ObjectKind Y=Object
+CF:B48B-CF:B48E X=ObjectKind Y=Player
+CF:B48E-CF:B491 Y=Object
+CF:B491-CF:B494 Y=Player
+CF:B494-CF:B497 Y=Object
+CF:B497-CF:B49A X=ObjectKind Y=Object
+CF:B49A-CF:B4AE Y=Object
+CF:B4AE-CF:B4FF X=ObjectKind Y=Object
+CF:B4FF-CF:B575 X=Object Y=Object
+CF:B575-CF:B57A X=ObjectKind Y=Object
+CF:B57A-CF:B57E Y=Object
+CF:B57F-CF:B581 Y=Object
+CF:B581-CF:B5D3 X=Object Y=Object
+CF:B5D3-CF:B5D8 X=ObjectKind Y=Object
+CF:B5D8-CF:B5DC Y=Object
+CF:B5DD-CF:B5DF Y=Object
+CF:B5DF-CF:B5E6 X=Object Y=Object
+CF:C411-CF:C45D Y=Object
+CF:C45D-CF:C45E X=Object Y=Object
+CF:C45E-CF:C46C Y=Object
+CF:C46C-CF:C46D X=Object Y=Object
+CF:C46D-CF:C4BA Y=Object
+CF:C4BA-CF:C4C6 X=ObjectKind Y=Object
+CF:C4C6-CF:C4F2 Y=Object
+CF:C4F7-CF:C50A Y=Object
+CF:C50A-CF:C50F X=ObjectKind Y=Object
+CF:C50F-CF:C550 Y=Object
+CF:C554-CF:C618 Y=Object
+CF:C627-CF:C631 Y=Object
+CF:C633-CF:C636 X=Object
+CF:C636-CF:C638 X=Object Y=Object
+CF:C638-CF:C684 Y=Object
+CF:C6C4-CF:C6D0 Y=Object
+CF:C6D2-CF:C6D7 X=Object
+CF:C6D7-CF:C704 X=Object Y=DrawRequest
+CF:C709-CF:C70E X=Object
+CF:C70E-CF:C759 X=Object Y=DrawRequest
+CF:C75A-CF:C772 Y=Object
+CF:C773-CF:C86C Y=Object
+CF:C86C-CF:C86F X=PartList Y=Object
+CF:C86F-CF:C879 Y=Object
+CF:C87C-CF:C891 X=Part
+CF:C891-CF:C8CD X=Part Y=DrawRequest
+CF:C8F0-CF:C904 X=Part
+CF:C914-CF:C9ED Y=Part
+CF:CA0C-CF:CA0F X=PartList
+CF:CA17-CF:CA3C X=Part

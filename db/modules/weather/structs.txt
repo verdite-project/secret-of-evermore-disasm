@@ -1,0 +1,6 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# Half of the rain drops, 32 places of 4 bytes: x, y, two bytes without use.
+struct RainHalf size=$80
+  $00 $80 drops
+end

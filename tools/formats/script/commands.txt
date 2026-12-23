@@ -34,8 +34,8 @@
 07          start                 script:far                                                                | starts a script that runs beside this one
 08          jump_if               cond:expr to:jump16                                                       | jumps when the value is not 0
 09          jump_unless           cond:expr to:jump16                                                       | jumps when the value is 0
-0A          jump_if_money         purse:expr amount:money to:jump16                                         | jumps when there is at least that much in the purse
-0B          jump_unless_money     purse:expr amount:money to:jump16                                         | jumps when there is less than that in the purse
+0A          jump_if_money         purse:expr:purse amount:money to:jump16                                   | jumps when there is at least that much in the purse
+0B          jump_unless_money     purse:expr:purse amount:money to:jump16                                   | jumps when there is less than that in the purse
 0C          set_flag              flag:flagS value:expr                                                     | sets the flag when the value is not 0, else clears it
 0D          set_flag              flag:flagT value:expr                                                     | the same, a temporary flag
 0E          set_flag              flag:flagL value:expr                                                     | the same, a flag of this script
@@ -58,7 +58,7 @@
 1F          -                                                                                 ; none        |
 20          put_players           x:tile y:tile                                                             | puts the boy and the dog at a place of this map
 21          restart_map           x:tile y:tile                                               ; jump turn   | ends all scripts, puts the players at the place and starts the script of this map again
-22          load_map              x:tile y:tile map:word                                      ; jump turn   | the same with another map: loads it first
+22          load_map              x:tile y:tile map:word:map                                  ; jump turn   | the same with another map: loads it first
 23          set_e6e               value:word                                                                | stores the word in 7E:0E6E
 24,25       -                                                                                 ; none        |
 26          fade_in                                                                                         | starts to fade in to full brightness; when the screen is dark, it is set up around the camera first
@@ -71,18 +71,18 @@
 2D          free_objects          which:byte                                                                | the same as free_object: 1 the boy, 2 the dog, 8 the object of this script; or a sum of them
 2E          wait_for              who:object                                                  ; turn        | an object: until its walk or its animation is over. 1: until another area to step on has been reached; 2: until the camera stands still; $100 + n: until map object n shows its state
 2F          -                                                                                 ; none        |
-30          play_sound            sound:byte                                                                | plays a sound effect
-31,32       play_sound            sound:byte                                                  ; twin        | the same handler as $30. Not used
-33          play_music            song:byte                                                                 | loads and starts a piece of music
+30          play_sound            sound:byte:sound                                                          | plays a sound effect
+31,32       play_sound            sound:byte:sound                                            ; twin        | the same handler as $30. Not used
+33          play_music            song:byte:song                                                            | loads and starts a piece of music
 34,35,36,37 -                                                                                 ; none        |
 38          yield                                                                             ; turn twin   | the script goes on in the next frame. Not used
 39          sleep                 frames:expr                                                 ; turn twin   | waits that many frames; 0: goes on at once
 3A          yield                                                                             ; turn        | the script goes on in the next frame
 3B          sleep                 frames:expr                                                 ; turn        | the same as $39
-3C          spawn_tile            kind:kind flags:word x:tile y:tile                                        | makes an object of this kind; the new object is `lastSpawned`
+3C          spawn_tile            kind:kind:kind flags:word:object x:tile y:tile                            | makes an object of this kind; the new object is `lastSpawned`
 3D          on_talk               who:object script:script                                                  | the script that runs when the player talks to the object (event $40, no other)
 3E          -                                                                                 ; none        |
-3F          on_event              who:object events:word script:script                                      | the script of an object and its events: $40 talk, $100 hit, $200 death, $400 at once. Numbers 1 to 5: see docs/script.md
+3F          on_event              who:object:trigger events:word:event script:script                             | the script of an object and its events: $40 talk, $100 hit, $200 death, $400 at once. `ON_...` instead of an object: see docs/script.md
 40,41       -                                                                                 ; none        |
 42          teleport_tile         who:object x:tile y:tile                                                  | puts an object at a place
 43          teleport              who:object x:expr y:expr                                                  | the same, in pixels
@@ -134,30 +134,30 @@
 75          face_down             who:object                                                                | direction 8
 76          face_left             who:object                                                                | direction 12
 77          face_right            who:object                                                                | direction 4
-78          animate               who:object animation:word mode:expr                                       | starts an animation: a number, or from $8000 on one of the kind of object. Modes: docs/script.md
-79          animate_wait          who:object animation:word mode:expr                         ; turn        | the same, and waits until it is over
+78          animate               who:object animation:word mode:expr:play                                  | starts an animation: a number, or from $8000 on one of the kind of object. Modes: docs/script.md
+79          animate_wait          who:object animation:word mode:expr:play                    ; turn        | the same, and waits until it is over
 7A          poke_word             where:addr value:expr                                                     | stores a word in work RAM, mostly in a field of an object
 7B          poke_byte             where:addr value:expr                                                     | stores a byte in work RAM
-7C          add_money             purse:expr amount:money                                                   | puts money in a purse
-7D          take_money            purse:expr amount:money                                                   | takes money out of a purse; does not check that there is enough
-7E          change_money          divisor:expr from:expr factor:expr to:expr                                | changes a purse into another currency: amount * factor / divisor. What does not divide stays
+7C          add_money             purse:expr:purse amount:money                                             | puts money in a purse
+7D          take_money            purse:expr:purse amount:money                                             | takes money out of a purse; does not check that there is enough
+7E          change_money          divisor:expr from:expr:purse factor:expr to:expr:purse                    | changes a purse into another currency: amount * factor / divisor. What does not divide stays
 7F          enter_name            which:word                                                                | the screen for a name: 0 the boy, 3 the dog
 80          show_notes                                                                                      | lets the short messages go on
 81          hide_notes                                                                                      | holds the short messages back
 82          set_screen                                                                                      | sets main and sub screen and colour math from the variables 7E:235B-235E
 83          reset_screen                                                                                    | sets them back to what the map wants
-84          add_money             purse:expr amount:expr                                                    | puts money in a purse
-85          take_money            purse:expr amount:expr                                                    | takes money out of a purse; does not check that there is enough
+84          add_money             purse:expr:purse amount:expr                                              | puts money in a purse
+85          take_money            purse:expr:purse amount:expr                                              | takes money out of a purse; does not check that there is enough
 86          set_music_volume      volume:expr                                                               |
 87          set_sound_volume      volume:expr                                                               | the volume of the sound effects
 88          shop_clear                                                                                      | empties the list of goods
-89          shop_add              item:expr price:expr                                                      | puts an item and its price in the list of goods
+89          shop_add              item:expr:good price:expr                                                 | puts an item and its price in the list of goods
 8A          shop_open             who:object                                                                | opens the ring menu with the goods, around the object
 8B          -                                                                                 ; none        |
 8C          save_game             text:text                                                                 | the screen for saving, with the name of the place
 8D          shake                 on:byte                                                                   | 1: the screen shakes, 0: it stands still
-8E          jump_if_money         purse:expr amount:expr to:jump16                                          | jumps when there is at least that much in the purse
-8F          jump_unless_money     purse:expr amount:expr to:jump16                                          | jumps when there is less than that in the purse
+8E          jump_if_money         purse:expr:purse amount:expr to:jump16                                    | jumps when there is at least that much in the purse
+8F          jump_unless_money     purse:expr:purse amount:expr to:jump16                                    | jumps when there is less than that in the purse
 90          fade_to               level:expr                                                                | as $26, to a brightness of 0 to 15
 91          set_brightness        level:expr                                                                | sets the brightness at once
 92          damage                who:object amount:expr                                                    | hurts the object, with number and reaction; nothing when it is dead or cannot be hurt
@@ -172,21 +172,21 @@
 9B          remove                who:object                                                                | takes an object away; ends what waits for it
 9C          release               who:object                                                                | takes back one use of the object, so that the engine may take it away
 9D          walk_to               who:object x:expr y:expr                                                  | as $6C, in pixels
-9E          cast                  from:object formula:expr power:expr targets:exprs0                        | casts an alchemy formula at targets
+9E          cast                  from:object formula:expr:formula power:expr targets:exprs0                | casts an alchemy formula at targets
 9F          show_money                                                                                      | opens the small window with the money
 A0          update_money                                                                                    | prints the money in that window anew
 A1          hide_money                                                                                      | closes the window with the money
-A2          spawn                 kind:kind flags:word x:expr y:expr                                        | as $3C, in pixels
+A2          spawn                 kind:kind:kind flags:word:object x:expr y:expr                            | as $3C, in pixels
 A3          call                  script:num8                                                 ; turn        |
 A4          call                  script:num16                                                ; turn        |
 A5          call                  script:near8                                                ; turn        |
 A6          call                  script:near16                                               ; turn        |
 A7          sleep                 frames:byte                                                 ; turn        | waits that many frames
 A8          sleep                 frames:word                                                 ; turn        |
-A9          set_mode              who:object mode:expr                                                      | changes one of the flags of an object. Numbers: docs/script.md
+A9          set_mode              who:object mode:expr:mode                                                 | changes one of the flags of an object. Numbers: docs/script.md
 AA          heal_status                                                                                     | takes the effect of the variable 7E:23C7 from both players; all effects when that is 0
 AB          reset                                                                             ; end turn    | starts the game anew, as after switching on
-AC          cast_by_dog           from:object formula:expr power:expr targets:exprs0                        | as $9E; 7E:3BC1 keeps the dog out of the targets when it has no health
+AC          cast_by_dog           from:object formula:expr:formula power:expr targets:exprs0                | as $9E; 7E:3BC1 keeps the dog out of the targets when it has no health
 AD          set_place             x:varT.s16 y:varT.s16 px:tile py:tile                                     |
 AE          set_place             x:varL.s16 y:varL.s16 px:tile py:tile                                     |
 AF          call                  args:args script:far                                        ; turn        | the same with arguments
@@ -200,7 +200,7 @@ B6          cycle_colors          palette:expr first:expr last:expr speed:expr  
 B7          stop_cycle            palette:expr                                                              | ends the moving of the colours
 B8          -                                                                                 ; none        |
 B9          step_by               who:object dx:expr dy:expr                                                | moves an object by some pixels at once when nothing is in the way; 7E:23E3 tells whether it did
-BA          spawn_tile            kind:kind8 x:tile y:tile                                                  | as $3C without flags
+BA          spawn_tile            kind:kind8:kind x:tile y:tile                                             | as $3C without flags
 BB          damage_no_flash       who:object amount:expr                                                    | as $92, bit 5 of the reaction left out
 BC          stop_boy                                                                                        | stop_object for the boy
 BD          free_boy                                                                                        | free_object for the boy
@@ -208,7 +208,7 @@ BE          stop_dog                                                            
 BF          free_dog                                                                                        | free_object for the dog
 C0          stop_players                                                                                    | stop_object for both
 C1          free_players                                                                                    | free_object for both
-C2          spawn_later           kind:kind8 x:tile y:tile                                                  | puts an object in the list of those that come when their place is near the screen
+C2          spawn_later           kind:kind8:kind x:tile y:tile                                             | puts an object in the list of those that come when their place is near the screen
 
 
 # Expressions: the operations of a value (ScriptOperations, CC:F041). Bit 7 of the byte ends the expression.

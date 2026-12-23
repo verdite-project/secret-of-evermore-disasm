@@ -1,0 +1,37 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A walk to a place: a route of up to 16 points, each with its block x, y and level. It is searched and straightened in the time that a
+# frame leaves (Path_UseSpareTime). A point is seen from the one before it: only its corners are in the list. Six records
+# (pathSearches); 7E:004E = offset of the one in work. Free ones are linked by their first word.
+struct PathSearch size=$59
+  $00 $30 route        # x, y (blocks), level: 3 bytes for each point; the first is where the object is
+  $30 1 goalX          # blocks
+  $31 1 goalY
+  $32 1 goalLevel
+  $33 2 detourStart    # block where the way along a wall began, x and y; negative = none
+  $36 2 routeEnd       # offset behind the last point, from pathSearches
+  $38 2 smoothAt       # offset of the point where the straightening works
+  $3A 1 p0X            # window of the straightening: four points one after another, the last one is smoothAt; p0 .. p2 are ends of
+  $3B 1 p0Y            # the three legs that move
+  $3C 1 p0Level
+  $3D 1 p1X
+  $3E 1 p1Y
+  $3F 1 p1Level
+  $40 1 p2X
+  $41 1 p2Y
+  $42 1 p2Level
+  $43 1 leg0Direction  # 0, 2 .. 14
+  $44 1 leg0Length     # blocks; 0 = no such leg
+  $45 1 leg1Direction
+  $46 1 leg1Length
+  $47 1 leg2Direction
+  $48 1 leg2Length     # word at leg2Direction negative = nothing left to do
+  $49 2 state          # PATH_*
+  $4B 2 object         # whose walk it is, 0 = free
+  $4D 2 steps          # of the search
+  $4F 2 task           # script task that waits for the end
+  $51 2 taskReason     # bits of it to clear, 0 = none
+  $53 2 goalXPos       # pixels
+  $55 2 goalYPos
+  $57 2 unused
+end

@@ -1,0 +1,7 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0EB6 2 lastFlags2            note=Object::flags2 of the player before the program cleared it
+7E:0EBA 2 lastFlags3
+7E:1460 2 idleAnim              note=animations with the weapon when nothing is pressed for a while; from the Weapon record
+7E:1462 2 idleAnim2
+7E:1464 2 idleTimer             note=frames until then
+7E:1466 2 idleAnimChoice        note=which of the two comes next

@@ -1,0 +1,16 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A thing that can stand in a ring, bank $CE (RingEntries).
+struct RingEntry size=$8
+  $00 2 name           # text, bank $C4
+  $02 2 picture        # animation descriptor, bank $C4
+  $04 2 palette        # bank $90
+  $06 2 value          # what it means to the routine of its ring: number of the thing, mostly times 2
+end
+
+# The things in a ring, in RAM.
+struct RingList size=$24
+  $00 2 count
+  $02 2 chosen         # the thing in front
+  $04 $20 entries      # up to 16 words: 2 * number in RingEntryList
+end
