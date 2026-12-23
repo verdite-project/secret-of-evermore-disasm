@@ -17,3 +17,5 @@ CE:E368 .loword(data_C4386C)  # ptr24 low word to CE:E368, used by [$002A]
 CE:E36D ^data_C4386C  # ptr24 bank byte of the pointer at CE:E368
 CE:E3A8 .loword(data_CEE41C)  # ptr24 low word to CE:E3A8, used by [$0022]
 CE:E3AD ^data_CEE41C  # ptr24 bank byte of the pointer at CE:E3A8
+CE:E515 .loword(RingMenuBoy)  # ptrimm, trace.txt:8
+CE:E534 .loword(RingMenuDog)  # ptrimm, trace.txt:9
