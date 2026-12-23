@@ -17,7 +17,7 @@ The way in one line: beach, town, plateau, down into the gap, Blimp; then a scen
 
 `Crustacia_WakeOnBeach` runs once, after the fall over the waterfall (`fallingIn`). `Crustacia_DriftAshore` brings the boy to the beach; the title of the
 world appears, and he looks for his dog in vain. `dogAway` stays set, but for the scenes with the dog alone, until Vigor is beaten. When the boy left the laboratory at
-the beginning without a shot (`$22E9.4`), Carltron stands on the beach and walks away.
+the beginning without a shot (`thunderballsSpent`), Carltron stands on the beach and walks away.
 
 ## The town
 
@@ -38,7 +38,7 @@ Chocobo Egg, Magic Gourd, Wizard's Coin, or else three Meteorites. In the market
 
 ## The plateau and Blimp
 
-The way north ends at a gap. Who walks on falls (`Plateau_FallIntoGap`). It sets `$22ED.7`, by which the next map knows that they fell.
+The way north ends at a gap. Who walks on falls (`Plateau_FallIntoGap`). It sets `playersFell`, by which the next map knows that they fell.
 
 | | |
 |---|---|

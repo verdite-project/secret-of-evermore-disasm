@@ -177,3 +177,11 @@ $2345 u8  thunderballCount   # ammunition of the Bazooka
 $2346 u8  particleBombCount
 $2347 u8  cryoBlastCount
 $2349 u8  shotKind           # what the Bazooka fires: 0 thunderballs, 2 particle bombs, 4 cryo blasts
+$22ED.7   playersFell        # they fell from the map before: the next one shows them lying
+$225C.7   callBeadsExplained
+$23C3 s16 partnerNear        # not 0: the other one keeps close
+$240F s16 cameraMarginLeft   # least distance of the player from the edges of the screen
+$2411 s16 cameraMarginRight
+$2417 s16 scrollOriginX      # place of the camera where the free layer has no shift against the map
+$2419 s16 scrollOriginY
+$241F s16 scrollMode         # how the layers move, for one map only
