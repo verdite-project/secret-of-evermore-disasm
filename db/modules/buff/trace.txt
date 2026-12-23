@@ -1,0 +1,2 @@
+# Seeds and address constants of this module. Format: docs/database.md of the toolkit.
+ptrimm D1:B509 bank=D1

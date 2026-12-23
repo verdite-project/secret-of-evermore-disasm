@@ -1,0 +1,16 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
+CC:8658-CC:86A6 Y=Object
+CC:86A6-CC:86AB X=ObjectKind Y=Object
+CC:86AB-CC:86DA Y=Object
+CC:86DA-CC:86DF X=ObjectKind Y=Object
+CC:86DF-CC:8719 Y=Object
+CC:8744-CC:8749 Y=Object
+CC:8775-CC:879B Y=Object
+CC:87AE-CC:87CA Y=Object
+CC:883A-CC:884C Y=Object
+CC:889C-CC:88B5 Y=Object
+CC:8956-CC:8964 Y=Object
+CC:896E-CC:8976 Y=Object
+CC:89F9-CC:89FC X=Object
+CC:8A72-CC:8A76 X=Object

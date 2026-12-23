@@ -1,0 +1,76 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+CF:D2DA head An enemy with one of the upper four flags3. Slowed: every step of its animation lasts one more. Stopped: stands.
+CF:D2DA head Confounded, confused: for 30 to 61 frames it walks or stands in a random direction, or strikes (1 time of 8).
+CF:D2DA head 16-bit A and index, DB = $7E, Y = currentObject. Clobbers A, X, Y.
+CF:D34B head Program 0, most enemies: goes home when it is too far away, else takes a player as its foe (Enemy_ChoosePlayer),
+CF:D34B head backs off until its charge is full, attacks him in reach, goes to him by a path; without one it stands and
+CF:D34B head wanders. On the side of the players it is Ally_Think. 16-bit A and index, DB = $7E, Y = currentObject, A = next
+CF:D34B head animation command. Clobbers A, X, Y.
+CF:D380 head Program $18: always after the controlled player, from any distance; backs off while the charge rises. It never
+CF:D380 head strikes by itself.
+CF:D394 head Program $14: walks on; when something stops it, in a random direction or towards the controlled player, 1:1.
+CF:D3DC head Program $16: walks straight, turns at places where x + y is a multiple of 16 (or at an obstacle): up or down 1
+CF:D3DC head time of 8 each, else right.
+CF:D421 head Program $12: like Enemy_Think, but attacks slantwise and, 1 time of 2 while it is not in reach, spins for 90 to
+CF:D421 head 121 frames: goes slantwise with its strongest attack animation and turns when it hits an obstacle or has passed
+CF:D421 head the foe.
+CF:D4FB head Program $C: Enemy_Think that goes up and down between 5 and 40 pixels above the ground.
+CF:D52E head Program $1A: with a full charge it rolls up, rolls slantwise after a player for 30 to 61 frames, turns at
+CF:D52E head obstacles, unrolls. Its charge is 0 then.
+CF:D5D2 head Program $10: the same or, 1:1, an attack in one of the four directions; the charge stays.
+CF:D69B head With a full charge and by its attackChance: is a player within attackRange? If so 7E:0002, 7E:0004 = way to him,
+CF:D69B head X = player, Y kept; else it stands and the caller's return address is dropped. 16-bit A and index, DB = $7E.
+CF:D69B head Clobbers A.
+CF:D6CE head In: X = player, 7E:0006 = range. If he lives and is near, the return address is dropped, so that
+CF:D6CE head Turret_FindPlayer ends.
+CF:D6FB head Program 8: stands and attacks in one of the four directions.
+CF:D708 head Program $1C: stands and attacks slantwise.
+CF:D715 head Program $E: attacks the controlled player in 8 directions; its walking animation runs else.
+CF:D76A head Program 2: people and things that only stand.
+CF:D76E head Program $A: goes to its foe if it has one, else wanders and keeps to its territory. It strikes nobody.
+CF:D787 head In: A = aggression 0-6, Y = currentObject = the player who is not controlled; 16-bit A and index, DB = $7E. Out:
+CF:D787 head X = foe, Z = 1 = none, 7E:0002, 7E:0004 = way to it. Order: companionTarget, the object it attacks (target), its
+CF:D787 head last foe, the one nearest to the controlled player; all but the first within DistanceRanges. Clobbers A,
+CF:D787 head 7E:0012, 7E:0014.
+CF:D821 head Pixels, by boyDistance or dogDistance.
+CF:D82F head May X be a foe of Y? It lives, is active, on the other side, takes part in fights, has no OBJ3_NO_FOE and is
+CF:D82F head nearer than 7E:0012 in x and y. Out: C = 0 = yes, 7E:0002, 7E:0004 = way, A = distance in y. 16-bit A and index,
+CF:D82F head DB = $7E.
+CF:D879 head Y = enemy; 16-bit A and index, DB = $7E. Out: X = its foe = the controlled player, or the other one if he lives
+CF:D879 head and is nearer by more than 20 pixels (dx + dy); Z = 1, X = 0 when that one is led by a script or untouchable.
+CF:D879 head 7E:0002, 7E:0004 = way to him. Clobbers A, 7E:0012, 7E:0014.
+CF:D917 head No foe: stands for 20 to 147 frames, walks up, right, down or left for 30 to 93, and so on; its path is given
+CF:D917 head back.
+CF:D988 head If currentObject has a path: follows it and drops the caller's return address. Without one: the same without a
+CF:D988 head step, or back to the caller when it has been stopped for 20 rounds of its animation.
+CF:D9BB head The foe is known: backs off, attacks or approaches.
+CF:D9D1 head Can Y strike its foe from here? 16-bit A and index, DB = $7E. In: 7E:0002, 7E:0004 = way to it. Out: C = 0 =
+CF:D9D1 head yes. On the same level (or on a stair), not stopped by a wall that it slides along, height in 16 frames within
+CF:D9D1 head 20 pixels; the longer one of both ways below attackRange, the shorter one below half the foe's radius + 5.
+CF:D9D1 head Clobbers A, X, 7E:0012.
+CF:DA4B head Gives the path back, turns to the foe in one of four directions, attacks.
+CF:DA6D head BEHAVIOUR_APPROACH: to the foe by a path, or straight when no PathSearch is free or walls do not stop it.
+CF:DAA7 head Farther from home (dx + dy) than its territory, half of it on the way back: goes home (BEHAVIOUR_GO_HOME) and
+CF:DAA7 head drops the caller's return address. 16-bit A and index, DB = $7E, Y = currentObject.
+CF:DB0C head 32 turns for a walk without a path: 13 times none, mostly 2.
+CF:DB4C head 32 turns for backing off, and 32 words behind it that nothing reads.
+CF:DBCC head BEHAVIOUR_BACK_OFF while the charge rises: walks away from the foe, more or less; when it is stopped it turns.
+CF:DC1D head BEHAVIOUR_ATTACK: starts the attack animation of currentObject for its charge. In: X = foe, Y = currentObject.
+CF:DC34 head Once a frame: Object_Activate for 6 of the 30 records; Dog_FindSpot; every 60 to 315 frames another height for
+CF:DC34 head the animation command `wait_low`. activeLimit falls to the number of active objects, 5 at least, when 3 frames
+CF:DC34 head in a row come late, and rises by one, to 6 at most, after 1800 frames without. 16-bit A and index, DB = $7E.
+CF:DC34 head Clobbers A, X, Y.
+CF:DCD0 head Looks for a block the dog can sniff at: one with number 2 in bits 8-11 of the attribute, or 0 and bit 15. One
+CF:DCD0 head random block per call, up to 8 away from the dog; a place found before counts until it is 128 pixels away or its
+CF:DCD0 head block has changed. Out: sniffFound, sniffCell, sniffX, sniffY, sniffLevel. 16-bit A and index, DB = $7E.
+CF:DCD0 head Clobbers A, X, Y.
+CF:DDB3 head Charge by boyChargeGoal and dogChargeGoal: 100 %, 100 %, 200 %, 300 %. The first is $40 and not $400: the
+CF:DDB3 head partner does not wait then.
+CF:DDBB head 10 of the 60 generators each frame: when its time has run out, there is room (activeLimit, objectLimit) and its
+CF:DDBB head place is just outside the screen (up to 48 pixels), it makes an object; one a frame. The time to the next one is
+CF:DDBB head half to one and a half of its period, at random. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
+CF:DE98 head In: 7E:0002 = kind record, xArg, yArg, 7E:0008 = flags, generatorPeriod, generatorCount, newTerritory; 16-bit A
+CF:DE98 head and index, DB = $7E. A message when all 60 are used. Clobbers A, X, Y.
+CF:DF14 head No generators; period 600 frames, one object each. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
+CF:DF41 head currentObject has left the screen: it goes back to its generator, which makes another one at once. 16-bit A and
+CF:DF41 head index, DB = $7E.

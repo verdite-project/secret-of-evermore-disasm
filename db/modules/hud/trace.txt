@@ -1,0 +1,3 @@
+# Where the trace starts in this module.
+# HitNumber_StepAll calls the routine of an entry by jsr ($0000,x) and goes on here
+seed 90:D800 m16 x16 t1

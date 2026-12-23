@@ -1,0 +1,21 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0EC8 $6C hitNumbers          of=HitNumber note=4 records
+7E:0F34 2 lastHitNumber         note=offset of the record taken last
+7E:0F50 2 numberColorSent       note=colour that CGRAM has
+7E:0F52 2 numberColor           note=colour of the numbers on the screen
+7E:0F54 2 numberColorMix        note=colour that is mixed into it
+7E:0F56 2 numberColorShare      note=share of numberColor, 0-$100
+7E:0F58 2 numberColorSpeed      note=added to numberColorShare each frame
+7E:0525 $10 boyBarMap           note=BG3 map words of the bar of the charge
+7E:0545 $E boyHitPointMap       note=BG3 map words of the hit points
+7E:0569 $10 dogBarMap
+7E:0589 $E dogHitPointMap
+7E:3A3E $40 boyBarTiles         note=tiles of the bar, made anew in each frame; below 100 %: map words of the number
+7E:3A7E $40 dogBarTiles
+7E:0B29 2 statusBarFlags        note=1 shown, 2 is on the map, 4 without the boy, 8 without the dog
+7E:0B11 2 boyBarClick           note=frames since the last sound while the charge rises
+7E:0B13 2 dogBarClick
+7E:0B4D 2 boyFullTimer          note=frames that 100 % still stays there
+7E:0B4F 2 dogFullTimer
+7E:006E 2 lowHealthTimer        in=CF:8710-CF:9210 note=low byte: frames to the next sound, high byte: sounds made
+7E:0070 2 lowHealthPoints       in=CF:8710-CF:9210 note=hit points of the boy for which the sounds were made

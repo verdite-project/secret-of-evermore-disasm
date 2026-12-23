@@ -1,0 +1,36 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
+D0:D985-D0:D986 Y=Missile
+D0:DBA8-D0:DBB6 X=Missile
+D0:DBB6-D0:DC12 X=Missile Y=DrawRequest
+D0:DC12-D0:DC21 X=Missile
+D0:DC28-D0:DC2B X=Missile
+D0:DC4A-D0:DC4E Y=Missile
+D0:DC4E-D0:DC6B X=Object Y=Missile
+D0:DC6B-D0:DC73 Y=Missile
+D0:DC73-D0:DC77 X=Object Y=Missile
+D0:DC77-D0:DCA3 Y=Missile
+D0:DCAD-D0:DCC0 Y=Missile
+D0:DCC5-D0:DD4D Y=Missile
+D0:DD4D-D0:DD50 Y=Object
+D0:DD51-D0:DD54 X=Missile
+D0:DD58-D0:DD88 Y=Missile
+D0:DD98-D0:DDDB Y=Missile
+D0:DDDB-D0:DE11 X=Player Y=Missile
+D0:DE11-D0:DE23 Y=Missile
+D0:DE23-D0:DE4E X=Player Y=Missile
+D0:DE4E-D0:DE5E Y=Missile
+D0:DE5E-D0:DE61 Y=Object
+D0:DE62-D0:DE82 Y=Missile
+D0:DE82-D0:DE88 X=Object Y=Missile
+D0:DE88-D0:DE8C Y=Missile
+D0:DE8C-D0:DE95 X=Missile Y=Missile
+D0:DE95-D0:DEF2 Y=Missile
+D0:DEF2-D0:DEF3 Y=Object
+D0:DEF3-D0:DF45 Y=Missile
+D0:DF45-D0:DF51 X=Missile Y=Missile
+D0:DF51-D0:DFA8 Y=Missile
+D0:DFA8-D0:DFA9 Y=Object
+D0:DFA9-D0:DFAA Y=Missile
+D0:DFAA-D0:DFDE X=Missile Y=Missile
+D0:DFDF-D0:E073 Y=Missile

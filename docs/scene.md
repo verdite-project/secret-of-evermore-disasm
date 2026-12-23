@@ -102,9 +102,9 @@ BG mode 1 with 16 x 16 tiles for BG1 and BG2 (CE:E08B). When the map scrolls, ne
 | 0-3 | solid part: 0 nothing, $F all, the others halves, quarters and slopes (outlines at D0:9649-97D4) |
 | 4-5 | height level |
 | 6 | stairs: joins levels. Solid only for an object of the same level as bits 4-5, by the shape |
-| 8-11 | one number: 3 keeps out all but the players, 5 the dog, 7 the players; 4 the sprites keep the priority of their parts; 8 they are not drawn; 9 no attack with the button of an action trigger |
+| 8-11 | one number: 1 a blow that touches it stops there with a sound (CF:B942); 2 the dog finds something here (CF:DCD0); 3 keeps out all but the players, 5 the dog, 7 the players; 4 the sprites keep the priority of their parts; 8 they are not drawn; 9 no attack with the button of an action trigger |
 | 12 | sprites are in front of all layers |
-| 13 | in the comparison of levels: never solid on its own level nor on the one next to it (the shape comes from the table D0:9E73, which is all zero) |
+| 13 | slanting stairs and drifting ground: the shape in bits 0-3 says how a step is bent (`Walk_ByGround`, CF:AD91). One can come from it to every level. In the comparison of levels: never solid on its own level nor on the one next to it (the shape comes from the table D0:9E73, which is all zero) |
 | 14 | the step triggers are tried here; without it the last trigger is forgotten |
 | 15 | the action triggers are tried here |
 

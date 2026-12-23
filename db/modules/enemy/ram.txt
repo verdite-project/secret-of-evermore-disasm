@@ -1,0 +1,11 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:5DC3 $3C0 generators         of=Generator note=60 places that make monsters
+7E:6183 2 generatorTime         note=frameClock of the last pass over them
+7E:6185 2 generatorFrames       note=frames since then
+7E:0EBE 2 generatorCursor       note=generator whose turn it is
+7E:0EC0 2 nextGenerator         note=free record
+7E:2431 2 generatorPeriod       note=script variables for the next generator: frames between two monsters
+7E:2433 2 generatorCount        note=how many it makes, 0 = no end
+7E:2435 2 objectLimit           note=no monster is made while the map has so many objects
+7E:0E94 2 randomBits            note=random number of this program step
+7E:0E96 2 waitLowHeight         note=height below which a kind comes down again

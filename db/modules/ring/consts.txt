@@ -1,0 +1,34 @@
+# Constants of this module. Format: docs/database.md of the toolkit. <NAME> <value> [group]
+# --- kinds of rings: offsets in RingLists, RingRoutines, RingFlags
+RING_BOY_ACTIONS       $0000 RING
+RING_FORMULAS          $0002 RING
+RING_WEAPONS           $0004 RING
+RING_TEST              $0006 RING    # never has an entry
+RING_ITEMS             $0008 RING
+RING_DOG_ACTIONS       $000A RING
+RING_BUY_ITEMS         $000C RING
+RING_BUY_EQUIPMENT     $000E RING
+RING_SELL_ITEMS        $0010 RING
+RING_SELL_EQUIPMENT    $0012 RING
+RING_HELPER_POWERS     $0014 RING
+RING_HELPERS           $0016 RING
+RING_ARMOR             $0018 RING
+RING_HELMETS           $001A RING
+RING_ARM_GUARDS        $001C RING
+RING_COLLARS           $001E RING
+RING_BUY_INGREDIENTS   $0020 RING
+RING_SHOTS             $0022 RING
+# --- RingFlags
+RINGFLAG_SHOP          $0001 RINGFLAG  # window with the money and the coin
+RINGFLAG_CONFIRM       $0002 RINGFLAG  # a second press chooses
+RINGFLAG_MARK_WORN     $0008 RINGFLAG
+RINGFLAG_MARK_WEAPON   $0040 RINGFLAG
+# --- what the routine of a ring returns
+RINGEXIT_LEAVE         $0000 RINGEXIT  # back to the menu before, or the end
+RINGEXIT_NEXT          $0001 RINGEXIT
+RINGEXIT_PREVIOUS      $0002 RINGEXIT
+RINGEXIT_AGAIN         $0004 RINGEXIT  # opens the same ring anew
+RINGEXIT_MENU          $0008 RINGEXIT  # opens the menu in ringMenuPtr above this one
+RINGEXIT_SWITCH        $0020 RINGEXIT  # ring of the other player
+RINGEXIT_CHOSEN        $0040 RINGEXIT
+RINGEXIT_REDRAW        $0080 RINGEXIT

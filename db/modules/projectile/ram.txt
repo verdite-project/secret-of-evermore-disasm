@@ -1,0 +1,4 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:6387 $160 missiles           of=Missile note=8 records, used in turn
+7E:0EC2 2 nextMissile           note=address of the record that the next one takes, even if it still flies
+7E:23D1 2 shotPower             note=power for the next Script_Shoot, 0 = that of the kind
