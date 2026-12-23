@@ -20,5 +20,5 @@ CE:A6FE .loword(data_CEA774)  # ptr24 low word to CE:A6FE, used by [$0026]
 CE:A703 ^data_CEA774  # ptr24 bank byte of the pointer at CE:A6FE
 CE:A7F0 .loword(data_CEA870)  # ptr24 low word to CE:A7F0, used by [$0026]
 CE:A7F5 ^data_CEA870  # ptr24 bank byte of the pointer at CE:A7F0
-CE:B54B .loword(data_CC32C9)  # ptr24 low word to CE:B54B, used by [$0026]
-CE:B550 ^data_CC32C9  # ptr24 bank byte of the pointer at CE:B54B
+CE:B54B .loword(FramesCC+13001)  # ptr24 low word to CE:B54B, used by [$0026]
+CE:B550 ^(FramesCC+13001)  # ptr24 bank byte of the pointer at CE:B54B

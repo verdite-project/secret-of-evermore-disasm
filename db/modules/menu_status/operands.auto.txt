@@ -38,24 +38,24 @@ CD:9140 .loword(data_C4601F+317)  # ptr24 low word to CD:9140, used by [$0022]
 CD:9145 ^(data_C4601F+317)  # ptr24 bank byte of the pointer at CD:9140
 CD:9245 .loword(Palettes+672)  # ptrarg A of the call at CD:9248
 CD:924F .loword(Palettes+416)  # ptrarg A of the call at CD:9252
-CD:946D .loword(data_CC3AD2)  # ptr24 low word to CD:946D, used by [$0026]
-CD:9472 ^data_CC3AD2  # ptr24 bank byte of the pointer at CD:946D
-CD:948A .loword(data_CC3995)  # ptr24 low word to CD:948A, used by [$0026]
-CD:948F ^data_CC3995  # ptr24 bank byte of the pointer at CD:948A
+CD:946D .loword(FramesCC+15058)  # ptr24 low word to CD:946D, used by [$0026]
+CD:9472 ^(FramesCC+15058)  # ptr24 bank byte of the pointer at CD:946D
+CD:948A .loword(FramesCC+14741)  # ptr24 low word to CD:948A, used by [$0026]
+CD:948F ^(FramesCC+14741)  # ptr24 bank byte of the pointer at CD:948A
 CD:953D .loword(Palettes+672)  # ptrarg A of the call at CD:9540
 CD:9547 .loword(Palettes+416)  # ptrarg A of the call at CD:954A
 CD:9746 .loword(data_C45992)  # ptrarg X of the call at CD:974C
-CD:9758 .loword(data_CC3AF6)  # ptr24 low word to CD:9758, used by [$0026]
-CD:975D ^data_CC3AF6  # ptr24 bank byte of the pointer at CD:9758
-CD:9775 .loword(data_CC3995)  # ptr24 low word to CD:9775, used by [$0026]
-CD:977A ^data_CC3995  # ptr24 bank byte of the pointer at CD:9775
+CD:9758 .loword(FramesCC+15094)  # ptr24 low word to CD:9758, used by [$0026]
+CD:975D ^(FramesCC+15094)  # ptr24 bank byte of the pointer at CD:9758
+CD:9775 .loword(FramesCC+14741)  # ptr24 low word to CD:9775, used by [$0026]
+CD:977A ^(FramesCC+14741)  # ptr24 bank byte of the pointer at CD:9775
 CD:9828 .loword(Palettes+672)  # ptrarg A of the call at CD:982B
 CD:9832 .loword(Palettes+416)  # ptrarg A of the call at CD:9835
 CD:9A32 .loword(data_C45996)  # ptrarg X of the call at CD:9A38
-CD:9A44 .loword(data_CC3B33)  # ptr24 low word to CD:9A44, used by [$0026]
-CD:9A49 ^data_CC3B33  # ptr24 bank byte of the pointer at CD:9A44
-CD:9A61 .loword(data_CC3995)  # ptr24 low word to CD:9A61, used by [$0026]
-CD:9A66 ^data_CC3995  # ptr24 bank byte of the pointer at CD:9A61
+CD:9A44 .loword(FramesCC+15155)  # ptr24 low word to CD:9A44, used by [$0026]
+CD:9A49 ^(FramesCC+15155)  # ptr24 bank byte of the pointer at CD:9A44
+CD:9A61 .loword(FramesCC+14741)  # ptr24 low word to CD:9A61, used by [$0026]
+CD:9A66 ^(FramesCC+14741)  # ptr24 bank byte of the pointer at CD:9A61
 CD:A1AB .loword(WindowFills)  # ptrimm, trace.txt:39
 CD:A1E8 .loword(WindowFills)  # ptrimm, trace.txt:40
 CD:A225 .loword(WindowFills)  # ptrimm, trace.txt:41
@@ -137,5 +137,5 @@ CD:B061 .loword(data_C456DE)  # ptrarg X of the call at CD:B064
 CD:B083 .loword(data_C456DE)  # ptrarg X of the call at CD:B086
 CD:B0A5 .loword(data_C456DE)  # ptrarg X of the call at CD:B0A8
 CD:B0CD .loword(data_C456E2)  # ptrarg X of the call at CD:B0D9
-CD:B1B5 .loword(data_CC39B4)  # ptr24 low word to CD:B1B5, used by [$0026]
-CD:B1BA ^data_CC39B4  # ptr24 bank byte of the pointer at CD:B1B5
+CD:B1B5 .loword(FramesCC+14772)  # ptr24 low word to CD:B1B5, used by [$0026]
+CD:B1BA ^(FramesCC+14772)  # ptr24 bank byte of the pointer at CD:B1B5
