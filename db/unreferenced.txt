@@ -11,3 +11,7 @@ C4:3E3A  raw  AnimStarts
 C7:0000  codec  AnimScriptsC7
 C8:0000  codec  AnimScriptsC8
 C9:0000  codec  AnimScriptsC9
+CE:E0E5  code   Screen_StartStatusBarIrq
+CE:E5DD  code   Screen_FadeIn
+D0:9DE3  code   ScrollStripes_Stop
+D0:A268  code   TileAnim_CountOnly

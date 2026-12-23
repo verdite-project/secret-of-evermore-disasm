@@ -1,0 +1,8 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:010C 2 unread010C note=written once with the PPU registers, never read
+7E:0120 2 statusBarScroll note=BG3 scroll of the lines below $C8 (StatusBar_ScrollIrq)
+7E:143C 2 fallenPlayer note=boy after his death animation: Main_GameOver; $FFFF while that runs
+7E:228B 1 stateFlags228B note=script flags. 0 the dog has its name
+7E:22EA 1 stateFlags22EA note=script flags. 2 no saved game at the start, 3-5 all set: Main_PlayMap ends (5 is set by Start while 3 is set), 6 the round ends in the start screens, 7 set_screen keeps the status bar
+7E:22EB 1 stateFlags22EB note=script flags. 0 no colour cycles, 1 the intro is over, 2 back to the start screens
+7F:B400 $200 gameOverColors in=CE:E08B-CE:E632 note=colours before the fade
