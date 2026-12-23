@@ -1,4 +1,4 @@
-# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 CF:8710 .loword(StatusBarTiles)  # ptr24 low word to CF:8710, used by [$0026]
 CF:8715 ^StatusBarTiles  # ptr24 bank byte of the pointer at CF:8710

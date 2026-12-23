@@ -1,4 +1,4 @@
-"""What the generic tools ask the graphics codec (tools/snesdis/codec/registry.py)."""
+"""What the generic tools ask the graphics codec (toolkit/snesdis/codec/registry.py)."""
 import glob
 import os
 import sys

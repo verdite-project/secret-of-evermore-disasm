@@ -1,4 +1,4 @@
-"""What the generic tools ask the codec of the texts (tools/snesdis/codec/registry.py)."""
+"""What the generic tools ask the codec of the texts (toolkit/snesdis/codec/registry.py)."""
 import os
 import sys
 

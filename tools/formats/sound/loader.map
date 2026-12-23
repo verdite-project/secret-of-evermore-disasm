@@ -1,4 +1,4 @@
-# Map of the loader that boot.s copies to $0000. Syntax: tools/snesdis/spc700/gensrc.py.
+# Map of the loader that boot.s copies to $0000. Syntax: toolkit/snesdis/spc700/gensrc.py.
 org 0000
 top loader.s
 inc spc700.inc

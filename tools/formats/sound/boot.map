@@ -1,4 +1,4 @@
-# Map of the program that the main CPU sends first (C1:8000). Syntax: tools/snesdis/spc700/gensrc.py.
+# Map of the program that the main CPU sends first (C1:8000). Syntax: toolkit/snesdis/spc700/gensrc.py.
 org 0700
 top boot.s
 inc spc700.inc
