@@ -1,0 +1,20 @@
+# Names of the scripts in map_79.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:B1B2  IvorSewer_GoToHall
+D8:B1D8  IvorSewer_GoToSewerExit1
+D8:B1E1  IvorSewer_GoToSewerExit2
+
+; Too slippery: no way back up to the dungeon.
+D8:B1EA  IvorSewer_TryChute
+D8:B200  IvorSewer_OpenHoneyChest
+D8:B21A  IvorSewer_OpenMushroomChest
+D8:B238  IvorSewer_OpenWaterChest
+D8:B256  IvorSewer_OpenAcornChest
+D8:B274  IvorSewer_OpenIronChest
+D8:B292  IvorSewer_OpenOilChest
+D8:B2B0  IvorSewer_OpenBiscuitChest
+D8:B2CA  IvorSewer_OpenCallBeadChest
+
+; Teaches Corrosion.
+D8:B2E8  IvorSewer_TalkToOldMan
+D8:B332  IvorSewer_Enter

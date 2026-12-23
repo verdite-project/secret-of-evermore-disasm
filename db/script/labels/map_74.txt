@@ -1,0 +1,68 @@
+# Names of the scripts in map_74.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Under Ivor Tower the Iron Bracer lies in the hole, for the boy only. Under Ebon Keep something bites and takes a tenth of the health.
+D8:A3FC  Dungeon_FindIronBracer
+D8:A454  Dungeon_PrintLocked
+D8:A46A  Dungeon_PrintWontBudge
+
+; Under Ivor Tower to the stairs, once a way out of the cells was found. Under Ebon Keep to the hall of the keep, once Verminator is beaten.
+D8:A480  Dungeon_GoUp
+D8:A4B4  Dungeon_FallIntoSewer
+D8:A52C  Dungeon_PlayCellSound
+
+; Under Ebon Keep: cell 3 leads to the sewer of the keep, the last cell to the town.
+D8:A535  Dungeon_LeaveByCell
+
+; Under Ivor Tower: only in the last cell, whose floor gives way.
+D8:A56E  Dungeon_EnterCell
+D8:A5C3  Dungeon_EnterCell2
+D8:A5CA  Dungeon_EnterCell3
+D8:A5D1  Dungeon_EnterCell4
+D8:A5D8  Dungeon_EnterCell5
+D8:A5DF  Dungeon_EnterCell6
+D8:A5E6  Dungeon_EnterCell7
+D8:A5ED  Dungeon_OpenCell1
+D8:A607  Dungeon_FreeBoy
+
+; Under Ivor Tower, while the dog is alone: the boy gets free and goes on.
+D8:A642  Dungeon_DogDied
+
+; A plate in front of each cell opens it. An enemy comes out of the first five; once all five are beaten the next cell is empty and becomes the way out. Under Ivor Tower the boy sits in cell 1.
+D8:A64F  Dungeon_StepOnPlate1
+D8:A686  Dungeon_OpenCell2
+D8:A69A  Dungeon_StepOnPlate2
+D8:A6D4  Dungeon_OpenCell3
+
+; Under Ebon Keep the players come out of this cell. It opens again when all enemies are beaten, and the first cell that is still shut becomes the way to the town.
+D8:A6E8  Dungeon_StepOnPlate3
+D8:A778  Dungeon_OpenCell4
+D8:A78C  Dungeon_StepOnPlate4
+D8:A7C6  Dungeon_OpenCell5
+D8:A7DA  Dungeon_StepOnPlate5
+D8:A814  Dungeon_OpenCell6
+D8:A828  Dungeon_StepOnPlate6
+D8:A862  Dungeon_OpenCell7
+D8:A876  Dungeon_StepOnPlate7
+
+; Two places, and nearDistance; the answer is in isNear.
+D8:A8B0  Dungeon_IsNear
+
+; Near one of the three places where it runs out of a pipe.
+D8:A8FF  Dungeon_IsPartnerInSlime
+
+; The Defender Collar is for a dog that beats all five before it frees the boy.
+D8:A95C  Dungeon_EnemyDied
+
+; Out of the cell of the plate: two Wood Mites, two Raptors and a Guardbot in random order.
+D8:A9A2  Dungeon_ReleaseKeepEnemy
+
+; Under Ivor Tower two Vipers, two Mini Taurs and a Guardbot.
+D8:AB37  Dungeon_ReleaseEnemy
+
+; Under Ivor Tower: 13 to 19 points every 120 frames until the player steps out of it.
+D8:ACD6  Dungeon_StepIntoSlime
+D8:AD26  Dungeon_StepOutOfSlime
+D8:AD32  Dungeon_DogGoesThroughHole
+D8:AD85  Dungeon_BroughtToCell
+D8:AFE0  Dungeon_Enter

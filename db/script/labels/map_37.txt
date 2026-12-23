@@ -1,0 +1,55 @@
+# Names of the scripts in map_37.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:988A  GomisTower_Stamp
+
+; Within 32 pixels.
+D9:989B  GomisTower_TryToGrabBoy
+
+; Carries him over the edge and lets him fall: 90 points, less by what his armour keeps off.
+D9:992D  GomisTower_GrabBoy
+D9:9BF7  GomisTower_StartFight
+
+; Four places of the floor hold once and break when they are stepped on again. They are whole on the next visit.
+D9:9C3B  GomisTower_BreakFloor1
+D9:9C74  GomisTower_BreakFloor2
+
+; Holds twice.
+D9:9CAD  GomisTower_BreakFloor3
+D9:9CE6  GomisTower_BreakFloor4
+D9:9D1F  GomisTower_PlayerFalls
+D9:9D96  GomisTower_PartnerFalls
+D9:9E0D  GomisTower_TakeLiftDown
+D9:9EAE  GomisTower_TakeLiftUp
+D9:9F6C  GomisTower_SterlingFliesTo
+D9:A045  GomisTower_FlyToIvorTower
+D9:A307  GomisTower_GoToLittleSwamp
+D9:A30F  GomisTower_OpenEthanolChest
+D9:A329  GomisTower_OpenAshChest
+D9:A343  GomisTower_OpenAcornChest
+D9:A35D  GomisTower_OpenFeatherChest
+D9:A377  GomisTower_PlaceEnemies
+D9:A3F0  GomisTower_FindEthanol1
+D9:A40E  GomisTower_FindEthanol2
+D9:A42C  GomisTower_FindEthanol3
+D9:A44A  GomisTower_FindAsh1
+D9:A468  GomisTower_FindAsh2
+D9:A486  GomisTower_FindIron1
+D9:A4A4  GomisTower_FindIron2
+D9:A4BE  GomisTower_FindFeather1
+D9:A4DC  GomisTower_FindFeather2
+D9:A4FA  GomisTower_FindFeather3
+D9:A518  GomisTower_FindRoot1
+D9:A536  GomisTower_FindRoot2
+D9:A550  GomisTower_FindMushroom1
+D9:A56E  GomisTower_FindMushroom2
+D9:A58C  GomisTower_FindAcorn1
+D9:A5AA  GomisTower_FindAcorn2
+D9:A5C8  GomisTower_FindWater1
+D9:A5E6  GomisTower_FindWater2
+
+; One of the pictures behind the names at the end of the game: Gomi and the Tinker fly.
+D9:A604  GomisTower_ShowCredits
+D9:A6C5  GomisTower_Enter
+
+; Offers to save, place 30.
+D9:A7BE  ForestEntry_TalkToMan
