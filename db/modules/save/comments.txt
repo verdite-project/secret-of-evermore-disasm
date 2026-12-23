@@ -46,10 +46,10 @@ CD:D94F head 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7
 CD:DF07 head Loop of this page. The direction pad changes the answer (charmCursor 0 or 2), B takes it, Y is the second
 CD:DF07 head answer. Out: carry set = the first answer. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells
 CD:DF07 head 7E:0002-005F.
-CD:DFAD head Colours of the dog for each value of SaveSlot::dogShape.
-CD:DFBB head Draws the boy and the dog, the dog in its shape of the slot (SlotDogPictures). In: 16-bit A and index, DB = $80.
-CD:DFBB head Clobbers A, X, Y, 7E:0002-0012, sourcePtr.
-CD:E00B head Frames, 24-bit addresses, for the values 0, 2, 4, ... of SaveSlot::dogShape; 0 = there is none.
+CD:DFAD head Colours of the dog for each value of SaveSlot::storyEra.
+CD:DFBB head Draws the boy and the dog, the dog in its shape at the storyEra of the slot (SlotDogPictures). In: 16-bit A and
+CD:DFBB head index, DB = $80. Clobbers A, X, Y, 7E:0002-0012, sourcePtr.
+CD:E00B head Frames, 24-bit addresses, for the values 0, 2, 4, ... of SaveSlot::storyEra; 0 = there is none.
 CD:E020 head Draws the coins of the four purses. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
 CD:E077 head Frames of the four coins; nothing names this list.
 CD:E083 head Draws the cursor beside the answer. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.

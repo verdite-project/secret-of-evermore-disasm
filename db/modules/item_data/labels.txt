@@ -1,0 +1,9 @@
+# Names of the module item_data. Format: docs/database.md of the toolkit.
+C4:599A data SaveSlotAddresses
+C4:59A2 data SoundModeCommands
+C4:59A4 data WeaponFlagCells
+C4:59C0 data WeaponFlagMasks
+C4:59DC data WeaponKinds
+C4:59F8 data WeaponDescriptions
+C4:5A12 data CharmPictures
+C4:5A4E data TradeGoodPictures

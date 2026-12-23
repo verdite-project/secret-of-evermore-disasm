@@ -1,4 +1,5 @@
 # RAM of this module. Format: docs/database.md of the toolkit.
+7E:0BA1 $24 goodsRing           note=ring of the shop: number, chosen one, entries of CE:8000
 7E:0BF5 2 sellPrice            note=what the trader pays for the chosen thing: half of his own price, else ItemSellPrices or EquipmentSellPrices
 7E:0CD9 $A helperRing          note=ring of the four helpers: number, chosen one, entries
 7E:144F 2 companionTarget      note=monster the companion attacks, 0 = its own choice

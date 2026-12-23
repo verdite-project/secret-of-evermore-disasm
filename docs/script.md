@@ -120,7 +120,7 @@ With 20 tasks there is no free record left, and a 21st destroys memory (`Task_Cr
 
 | In a file | Bytes | Lives |
 |---|---|---|
-| `s16[$2258]` to `$2833` | saved | until the end of the game; the save file has them |
+| `s16[$2258]` to `$2833` | saved | until the end of the game; the save file has only `$2258-$22E9`, `$22FF-$235A`, `$2361-$238C` and `$2513-$2532` ([menus.md](menus.md#a-saved-game)) |
 | `s16[$2834]` to `$28FB` | temporary | until the next map |
 | `s16[local+$00]` to `$3F` | in the task | until the script ends |
 
