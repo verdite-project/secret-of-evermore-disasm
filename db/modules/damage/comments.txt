@@ -7,10 +7,11 @@ CF:B5F2 head 7E:0040 = width and height in pixels, 7E:004A = height above the gr
 CF:B5F2 head index, DB = $7E. Clobbers A, X, Y, 7E:0002-0004, 7E:000A-0012, 7E:0016-0018, 7E:004A, 7E:005D-005F, textPtr,
 CF:B5F2 head sourcePtr, vramArg.
 CF:B5F2 head
-CF:B5F2 head Left out: the own side, the dead, OBJ4_NO_HIT, those it has hit already (attacker, 20 frames), Aura, Barrier,
-CF:B5F2 head just hit, untouchable, resting... : flags3 with any of $070D, flags with $5002 (for others than players also
-CF:B5F2 head $0020, led by a script). The box is met when the distance of the body in x and y, less its radius, is below half
-CF:B5F2 head the size. Heights may differ by -40 to +29 pixels, levels must be equal unless one is on a stair. The handler in
+CF:B5F2 head Left out: the own side, the dead, OBJ4_NO_HIT, those it has hit already (attacker, 20 frames), those with
+CF:B5F2 head OBJ3_AURA, OBJ3_BARRIER, OBJ3_REVIVING, OBJ3_UNTOUCHABLE, OBJ3_STRONG_ATTACK or OBJ3_JUST_HIT, with
+CF:B5F2 head OBJ_NO_FIGHT, OBJ_FROZEN or OBJ_INVULNERABLE, and those that a script leads (OBJ_SCRIPTED) unless they are
+CF:B5F2 head players. The box is met when the distance of the body in x and y, less its radius, is below half the size.
+CF:B5F2 head Heights may differ by -40 to +29 pixels, levels must be equal unless one is on a stair. The handler in
 CF:B5F2 head AttackTypes ends the search with C = 0.
 CF:B68E eol same level
 CF:B6AE head What an attack does to the object it meets; ObjectKind::attackType and MissileKind::attackType are offsets here.

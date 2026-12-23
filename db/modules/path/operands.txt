@@ -23,6 +23,7 @@ CF:9BF0 .loword(pathSearches-$1)
 CF:9BF7 .loword(pathSearches-$3)
 CF:9C1C OBJ_NO_WALLS
 CF:9C2B PATH_STRAIGHT
+CF:9C33 PATH_USABLE
 CF:9C3B .loword(~(OBJ_NO_WALLS))
 CF:9C7F .loword(~(OBJ_NO_WALLS))
 CF:9C89 OBJ2_NO_SLIDE

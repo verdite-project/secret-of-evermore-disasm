@@ -4,7 +4,7 @@ D1:AE31 head
 D1:AE31 head The routines: Y = object, 7E:0060 = address of the word that counts its time, 7E:0062 = address of its value,
 D1:AE31 head both in Object::statuses, 7E:006C = effect slot that brought it; 16-bit A and index, D = 0, DB = $7E. Clobbers
 D1:AE31 head A, X, Y, 7E:0002-0004, 7E:000A, 7E:000E, 7E:0012-0018, textPtr, sourcePtr, vramArg. `step` runs once a frame,
-D1:AE31 head `end` once when it is taken away or replaced: then 7E:15D2 is not 0 and it gives no message.
+D1:AE31 head `end` once when it is taken away or replaced: then statusSilent is not 0 and it gives no message.
 D1:AED1 head 3600 frames: the charge rises by $3C a frame up to maxCharge.
 D1:AEF5 head The end of the effect.
 D1:AF2C head 480 frames: OBJ_FROZEN and a grey palette.
@@ -97,8 +97,8 @@ D1:BB27 head For the object Y, with the end routine of each, without messages. 1
 D1:BB27 head 7E:0002, 7E:0012, 7E:0016, textPtr, sourcePtr, vramArg.
 D1:BB72 head The effect A of Y. Meant for each of the four places, but always with the time and value words of the first.
 D1:BB72 head 16-bit A and index, DB = $7E. Clobbers A, X, 7E:0002, 7E:0012, 7E:0016, textPtr, sourcePtr, vramArg.
-D1:BB95 head Once a frame, for all active objects; only when 7E:0FB2 says that there are effects. 16-bit A and index, any DB.
-D1:BB95 head Clobbers A, X, Y, 7E:0002-0006, 7E:000A, 7E:000E, 7E:0012-001A, textPtr, sourcePtr, vramArg.
+D1:BB95 head Once a frame, for all active objects; only when anyStatus says that there are effects. 16-bit A and index, any
+D1:BB95 head DB. Clobbers A, X, Y, 7E:0002-0006, 7E:000A, 7E:000E, 7E:0012-001A, textPtr, sourcePtr, vramArg.
 D1:BBB7 head The four places of Y. 16-bit A and index, DB = $7E. Clobbers A, X, 7E:0002-0006, 7E:000A, 7E:000E, 7E:0012-0018,
 D1:BBB7 head textPtr, sourcePtr, vramArg.
 D1:BC28 head In: A = effect with bit 15, Y = object, 7E:0060, 7E:0062 as in StatusKinds. 16-bit A and index, DB = $7E.

@@ -72,21 +72,21 @@ C0:8860 head vramArg = word address of the upper left corner, X = words per row,
 C0:8860 head registers. Rows are $20 words apart in VRAM and lie one behind the other in the source. Clobbers A, X, Y,
 C0:8860 head sourcePtr, vramArg.
 C0:8B66 head The main program, behind the reset. Reads the settings from save RAM ($30:6001 bits 0-2 the save slot chosen
-C0:8B66 head last, $30:6000 the sound setting); without any valid saved game it sets bit 2 of 7E:22EA and makes the sound
-C0:8B66 head setting 1. Goes on at Main_PlayIntro. Never returns.
-C0:8BA0 head Sets bit 1 of 7E:22EB and goes to the start screens without the intro. Nothing reaches it. 16-bit index, DB =
-C0:8BA0 head $7E. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
-C0:8BB1 head Runs the intro (Intro_Play), then (unless bit 2 of 7E:22EB is set) the start screens: default names (7E:2210,
-C0:8BB1 head 7E:2234), then either the name entry (no saved game, or bit 6 of 7E:22EA after a round) or the choice of a saved
-C0:8BB1 head game (CD:CD5E, carry set = one was loaded, goes on at CD:B492). Then the game: Game_ResetState, first map from
-C0:8BB1 head the table at D2:8000, CE:E4E2 until it comes back. Bit 2 of 7E:22EB asks for the start screens, otherwise the
-C0:8BB1 head next round starts with bit 1 set.
+C0:8B66 head last, $30:6000 the sound setting); without any valid saved game it sets bit 2 of stateFlags22EA and makes the
+C0:8B66 head sound setting 1. Goes on at Main_PlayIntro. Never returns.
+C0:8BA0 head Sets bit 1 of stateFlags22EB and goes to the start screens without the intro. Nothing reaches it. 16-bit index,
+C0:8BA0 head DB = $7E. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+C0:8BB1 head Runs the intro (Intro_Play), then (unless bit 2 of stateFlags22EB is set) the start screens: default names
+C0:8BB1 head (boyName, dogName), then either the name entry (no saved game, or bit 6 of stateFlags22EA after a round) or the
+C0:8BB1 head choice of a saved game (CD:CD5E, carry set = one was loaded, goes on at CD:B492). Then the game:
+C0:8BB1 head Game_ResetState, first map from the table at D2:8000, CE:E4E2 until it comes back. Bit 2 of stateFlags22EB asks
+C0:8BB1 head for the start screens, otherwise the next round starts with bit 1 set.
 C0:8CAD head Text, ends with 0.
 C0:8CB5 head Prepares the PPU for a screen of text windows: Screen_Off, font 0, Window_InitAll, Menu_SetUpPpu. In: 16-bit A
 C0:8CB5 head and index, DB with the PPU registers. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 C0:8CC9 head Everything for a new game: clears the script variables (Game_ClearVariables) except bit 5 of 7E:22E9, bit 2 of
-C0:8CC9 head 7E:22EA and bits 1 and 2 of 7E:22EB, starts the first script task (Task_StartFirst), objects, players,
-C0:8CC9 head inventory, window style, font 0. In: 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y,
+C0:8CC9 head stateFlags22EA and bits 1 and 2 of stateFlags22EB, starts the first script task (Task_StartFirst), objects,
+C0:8CC9 head players, inventory, window style, font 0. In: 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y,
 C0:8CC9 head 7E:0002-000A, 7E:000E, 7E:0012-0014, 7E:004E-0056, sourcePtr, vramArg, levelArg, xArg, yArg, currentObject.
 C0:8D4D head Fills 7E:2258-2558 with zeros (what a saved game keeps) and empties taskList. In: 16-bit A, DB with the PPU
 C0:8D4D head registers. Out: 16-bit index. Clobbers A, X, the high byte of Y.

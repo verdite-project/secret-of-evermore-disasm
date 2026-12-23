@@ -11,8 +11,8 @@ D0:80D2 head A step of the animation of the record Y: when animDelay runs out, c
 D0:80D2 head ends the round. In: DB = $7E, 16-bit A and index. Out: X = Y = the record. Clobbers A, animCursor, the scratch
 D0:80D2 head cells 7E:0002-005F.
 D0:8115 head The record Y goes on at the start of its script. In: 16-bit index, DB = $7E. Clobbers X.
-D0:811B head Anim_StartForDirection with the same arguments, for an animation that must run to its end: sets bit $0040 of
-D0:811B head Object::flags. 16-bit A and index, DB = $7E. Clobbers A, X.
+D0:811B head Anim_StartForDirection with the same arguments, for an animation that must run to its end: sets OBJ_SINGLE_ANIM.
+D0:811B head 16-bit A and index, DB = $7E. Clobbers A, X.
 D0:8124 head Starts the animation X unless it runs already. A descriptor in bank $C4 has 4 bytes: address of the script, its
 D0:8124 head bank, and a byte whose bit 6 says that it is the first of four by direction, bit 7 the first of eight. In: Y =
 D0:8124 head Object, DB = $7E, 16-bit A and index. Clobbers A, X.
@@ -45,7 +45,7 @@ D0:829B head dodge2Anim. Nothing calls it. 16-bit A and index, DB = $7E. Clobber
 D0:82A8 head Running that uses up the charge: 4 a frame, at first the half of it. When it is empty the press of the run
 D0:82A8 head button is used up. Without bit 1 of 7E:2262 it only walks. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
 D0:82D8 head Attack by the charge: attackAnim, from 100 % on attackAnim1, from 200 % attackAnim2, from 300 % attackAnim3, the
-D0:82D8 head last two as a strong attack (bit $0200 of flags3). The bazooka uses up a shot, and has another animation without
+D0:82D8 head last two as a strong attack (OBJ3_STRONG_ATTACK). The bazooka uses up a shot, and has another animation without
 D0:82D8 head one. A set of four animations turns the attacker to the nearest of four directions. Does nothing if the kind has
 D0:82D8 head no such animation. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012.
 D0:835A head Command 20: the round is repeated for a number of frames.
@@ -57,7 +57,7 @@ D0:83AC head others are free for the next animation.
 D0:8418 head Commands 22-2B: a picture in bank $CA to $D3.
 D0:842F head Command 2C: second picture, on the ground.
 D0:8447 head Command 5A: Object::drawKind.
-D0:8453 head Command 52: clears state, place of the body, pictures; with bit $0010 of the old state also the target.
+D0:8453 head Command 52: clears state, place of the body, pictures; with OBJ4_HAS_HIT in the old state also the target.
 D0:8485 head Command 4D: Object::flags4.
 D0:8495 head Command 4E: no target and no strong attack any more.
 D0:84A7 head Command 4F: for somebody without hit points. A script for death comes first. A player with reviveCharge gets 60
@@ -74,7 +74,7 @@ D0:86A9 head happens to the thing too.
 D0:86C3 head Command 43: the round is repeated while the thing is in the air.
 D0:86D4 head Command 44: the same while it is not lower than waitLowHeight (7E:0E96).
 D0:86E5 head Command 45: zSpeed; 0 from a height of 100 pixels on.
-D0:86FE head Command 46: zSpeed for a thing on the ground, one time of two. 7E:0E94 holds random bits for 15 times.
+D0:86FE head Command 46: zSpeed for a thing on the ground, one time of two. randomBits holds random bits for 15 times.
 D0:8725 head Command 4C: throws a missile of a kind from a place near the thing.
 D0:877D head Command 2D: back to animStart, which is the start of the script or the place behind the last `loop`.
 D0:878A head Command 00.
@@ -89,12 +89,12 @@ D0:885A head Command 4B: Object_SetPalette.
 D0:886D head Command 57: pictures of the parts of a chain; the parameters are read behind the call.
 D0:887B head Command 58: moves the parts; the body of the thing is where its first part is.
 D0:88AE head Command 59: goal of a part; the parameters are read behind the call.
-D0:88BC head Command 3F: the sound of a charged weapon with the charge of the boy as its pitch. Parameter: a
-D0:88BC head word, 0 = no sound; its value is not used otherwise. This and the other sounds are left out for an
-D0:88BC head Object with bit $0020 of flags3, and then the parameter stays unread and is run as a command.
+D0:88BC head Command 3F: the sound of a charged weapon with the charge of the boy as its pitch. Parameter: a word, 0 = no
+D0:88BC head sound; its value is not used otherwise. This and the other sounds are left out for an Object with OBJ3_SILENT,
+D0:88BC head and then the parameter stays unread and is run as a command.
 D0:88F3 head Command 40: the same with a fixed pitch.
-D0:8921 head Command 2E: an effect of Sound_ScriptEffects. An object with bit $20 of flags3 makes no sound; then the
-D0:8921 head parameter is not taken either and runs as the next command.
+D0:8921 head Command 2E: an effect of Sound_ScriptEffects. An object with OBJ3_SILENT makes no sound; then the parameter is
+D0:8921 head not taken either and runs as the next command.
 D0:894E head Command 2F: the same 3 times of 4.
 D0:8984 head Command 5F, only in a LongEffectSlot: flies a step (Effect_Fly) and draws a picture there.
 D0:89C8 head Command 5E: the same with one of eight pictures by direction.

@@ -4,16 +4,16 @@ CD:B7D6 head window2, the box with the set formulas at the right. Only with the 
 CD:B7D6 head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CD:B98F head Loop of this screen. The list shows ten of the known formulas; up and down move menuCursor and scroll the pixels
 CD:B98F head of window1 by a line. B sets the formula or takes it back (Formula_AddSet, Formula_PushSet; at most nine), Y or
-CD:B98F head Start leaves. Set formulas are printed in colour 3. Without a formula it returns at once. In: 7E:2445 = formula
-CD:B98F head (2 * number) at which the cursor starts, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells
-CD:B98F head 7E:0002-005F.
+CD:B98F head Start leaves. Set formulas are printed in colour 3. Without a formula it returns at once. In: lastFormulaLearned
+CD:B98F head = formula (2 * number) at which the cursor starts, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch
+CD:B98F head cells 7E:0002-005F.
 CD:BCE9 head Draws the cursor and the arrows for more lines above and below. Out: charmCursor = y of the line
 CD:BCE9 head in the window. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018,
 CD:BCE9 head sourcePtr.
 CD:BD72 head Draws the two signs that name the buttons. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006,
 CD:BD72 head 7E:0012-0018, sourcePtr.
-CD:BDAC head Starts the animations of the pictures of the set formulas, records of 16 bytes from 7E:06A3 on,
-CD:BDAC head the last formula first. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:BDAC head Starts the animations of the pictures of the set formulas, records of 16 bytes from ringIcons on, the last
+CD:BDAC head formula first. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CD:BDE6 head Draws these pictures at the places of FormulaIconPlaces. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the
 CD:BDE6 head scratch cells 7E:0002-005F.
 CD:BE30 head x and y on the screen, a byte each, for nine pictures.
@@ -25,7 +25,7 @@ CD:BED2 head away afterwards. In: X = 2 * formula, pen of window1, 16-bit A and 
 CD:BED2 head A, X, the scratch cells 7E:0002-005F, numberText.
 CD:BF33 head Makes the list of the formulas the boy knows (one bit for each in the first bytes of savedVariables). Out:
 CD:BF33 head formulaList, $FFFF behind the last one; Y = formulaListEnd = 2 * number of them; formulaListStart = place of the
-CD:BF33 head formula 7E:2445, else 0. In: 16-bit A and index. Clobbers A, X, 7E:0012.
+CD:BF33 head formula lastFormulaLearned, else 0. In: 16-bit A and index. Clobbers A, X, 7E:0012.
 CD:BF71 head Draws the screen with the ingredients: number and name of each that is not 0, in two columns, the last
 CD:BF71 head ingredient first. Only with the screen off. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch
 CD:BF71 head cells 7E:0002-005F.

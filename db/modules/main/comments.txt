@@ -16,7 +16,7 @@ CE:E124 head Fades that in and out again. Then a soft reset, except in a round w
 CE:E124 head sets its bits 3 to 5, with which Main_PlayMap comes back. In: 16-bit A and index, DB with the PPU registers.
 CE:E124 head Clobbers A, X, Y, 7F:B400-B5FF, the scratch cells 7E:0002-005F.
 CE:E3E9 head Text, ends with 0: the name of the dog in Main_GameOver as long as the player has not given one (bit 0 of
-CE:E3E9 head 7E:228B).
+CE:E3E9 head stateFlags228B).
 CE:E3F1 head Texts of Main_GameOver, with the control bytes of Text_Print: the text, and the end that waits.
 CE:E41E head One frame of the game: tasks, light, objects, lasting effects, colours, status bars, camera and map, pictures,
 CE:E41E head effects, messages, sprites; the order is in docs/engine.md. Everything that makes the game wait calls it. In:

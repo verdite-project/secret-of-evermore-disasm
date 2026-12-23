@@ -3,6 +3,7 @@ CD:B92B window1
 CD:B968 window2
 CD:B96F messageWindow
 CD:BAAD window2
+CD:BABA PAD_DIRECTIONS | PAD_B | PAD_Y | PAD_START
 CD:BDB5 .loword(menuPictures)
 CD:BDCA $0010      # a step, no address
 CD:BA42 TEXT_COLOR3

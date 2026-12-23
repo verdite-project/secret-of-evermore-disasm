@@ -42,8 +42,8 @@ C0:9685 head Empties the list of drawing requests: 17 marks, one between two cla
 C0:9685 head In: 16-bit A and index. Clobbers A, X, Y.
 C0:96BB head Draws all requests, the largest depth first, so that it gets the front sprites; then empties the list. In:
 C0:96BB head 16-bit A and index. Clobbers A, X, Y, 7E:0002-0007, 7E:0012-0018, sourcePtr.
-C0:96FE head Gives the 16 x 16 picture 7E:00DD the slot in Y, notes the slot's address in bigUploads and unpacks 128 bytes to
-C0:96FE head bigPictures. In: 8-bit A and index, DB = $7E. Out: 16-bit A and index. Clobbers A, X, Y, 7E:0012. Format of the
-C0:96FE head pictures: docs/formats/packing.md.
-C0:A4B5 head Gives the 8 x 8 picture 7E:00DD the slot in Y, notes the slot's address in smallUploads and unpacks 32 bytes to
-C0:A4B5 head smallPictures. In: 8-bit A and index, DB = $7E. Out: 16-bit A and index. Clobbers A, X, Y, 7E:0012.
+C0:96FE head Gives the 16 x 16 picture pictureNumber the slot in Y, notes the slot's address in bigUploads and unpacks 128
+C0:96FE head bytes to bigPictures. In: 8-bit A and index, DB = $7E. Out: 16-bit A and index. Clobbers A, X, Y, 7E:0012.
+C0:96FE head Format of the pictures: docs/formats/packing.md.
+C0:A4B5 head Gives the 8 x 8 picture pictureNumber the slot in Y, notes the slot's address in smallUploads and unpacks 32
+C0:A4B5 head bytes to smallPictures. In: 8-bit A and index, DB = $7E. Out: 16-bit A and index. Clobbers A, X, Y, 7E:0012.

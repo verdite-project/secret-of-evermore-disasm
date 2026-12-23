@@ -37,8 +37,8 @@ CC:B05F head Draws the frame of the Window Y unless Window::state says that the 
 CC:B05F head Window_DrawFrameRect. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y, 7E:0012, sourcePtr,
 CC:B05F head vramArg.
 CC:B068 head Builds the frame around a rectangle (7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows) in frameBuffer
-CC:B068 head and queues its four sides for VRAM. In: 16-bit A and index, DB = $80, 7E:008E = Window. Clobbers A, X, Y,
-CC:B068 head 7E:0012, sourcePtr, vramArg; Y = 7E:008E.
+CC:B068 head and queues its four sides for VRAM. In: 16-bit A and index, DB = $80, currentWindow = Window. Clobbers A, X, Y,
+CC:B068 head 7E:0012, sourcePtr, vramArg; Y = currentWindow.
 CC:B29E head Next step of a text that scrolls up without end in its window: writes the BG3 offset of each line
 CC:B29E head of the window to the HDMA table 7F:D000. The lines above softScrollSeam have softScrollOffset1,
 CC:B29E head those below softScrollOffset2: the end of the text and its beginning again. In: Y = Window, 16-bit

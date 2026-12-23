@@ -31,9 +31,9 @@ CD:876E head Part of ActionScreen_Run: dogChargeGoal one level down.
 CD:877E head A = buttons: B to the next field; Y or Start leaves ActionScreen_Run.
 CD:87B4 head Draws the two bars of distances as sprites. In: 16-bit A and index. Clobbers A, X, Y,
 CD:87B4 head 7E:0002-0006, 7E:0012-0018, sourcePtr.
-CD:87DA head Draws the four markers at their values: picture of the boy's weapon hand (7E:145D) and of the dog (7E:143E) on
-CD:87DA head the bars, an arrow (menuArrowAnim) at the charge levels. The one of the field under the cursor blinks. In:
-CD:87DA head 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:87DA head Draws the four markers at their values: picture of the boy's weapon hand (boyPicture) and of the dog
+CD:87DA head (dogPicture) on the bars, an arrow (menuArrowAnim) at the charge levels. The one of the field under the cursor
+CD:87DA head blinks. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CD:88BD head Draws the two signs that name the buttons, at the upper edge. In: 16-bit A and index. Clobbers A,
 CD:88BD head X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CD:88F7 head Draws the words at the ends of the two bars, which are sprites. In: 16-bit A and index. Clobbers

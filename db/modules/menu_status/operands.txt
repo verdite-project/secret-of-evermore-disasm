@@ -39,6 +39,8 @@ CD:922A RingEntrySword4+RingEntry::picture
 CD:92BB window5
 CD:92DB $7E0000
 CD:92E8 window5
+CD:92F1 PAD_DIRECTIONS | PAD_B | PAD_Y | PAD_START | PAD_R
+CD:93BC PAD_R
 CD:9448 $7E0000
 CD:945E .loword(menuPictures)
 CD:94BF RingEntryAxe1+RingEntry::picture
@@ -48,6 +50,8 @@ CD:9522 RingEntryAxe4+RingEntry::picture
 CD:95B3 window5
 CD:95D3 $7E0000
 CD:95E0 window5
+CD:95E9 PAD_DIRECTIONS | PAD_B | PAD_Y | PAD_START | PAD_R
+CD:96B4 PAD_R
 CD:9738 $7E0000
 CD:9749 .loword(menuPictures)
 CD:97AA RingEntrySpear1+RingEntry::picture
@@ -57,6 +61,8 @@ CD:980D RingEntrySpear4+RingEntry::picture
 CD:989E window5
 CD:98BE $7E0000
 CD:98CB window5
+CD:98D4 PAD_DIRECTIONS | PAD_B | PAD_Y | PAD_START | PAD_R
+CD:999F PAD_R
 CD:9A24 $7E0000
 CD:9A35 .loword(menuPictures)
 CD:9A96 .loword(menuPictures)

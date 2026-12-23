@@ -59,8 +59,8 @@ CC:9B65 head mapBlocks (also the end of the cells), mapBlocksSize, cutBlockCount
 CC:9B65 head each MapBlock holds the neighbours that stood last below and right of this block: a new one goes to the front,
 CC:9B65 head the other one moves back.
 CC:9BCA head One cell. The next 5 bits choose the code by CellsCodes. In: Y = place in mapCells.
-CC:9BDD head Out: the next bits from bit 15 of A on, at least 9; cellsBit stays. 16-bit A and index. Clobbers X, 7E:000A,
-CC:9BDD head 7E:0036.
+CC:9BDD head Out: the next bits from bit 15 of A on, at least 9; they are not counted: only a full byte in cellsBit moves on
+CC:9BDD head to packedPtr. 16-bit A and index. Clobbers X, 7E:000A, 7E:0036.
 CC:9BF3 head Notes the cell just written, A, as the neighbour of the blocks above and left of it, and goes on.
 CC:9C30 head The next block that was not used yet.
 CC:9C55 head What stood last below the block above.

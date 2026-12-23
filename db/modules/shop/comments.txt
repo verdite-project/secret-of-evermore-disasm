@@ -1,8 +1,8 @@
 # Headers of the module shop. Format: docs/database.md of the toolkit.
-CE:8D05 head B on the call beads: makes the ring of the four helpers (7E:0CD9: number, chosen one, entries of the ring table
-CE:8D05 head CE:8000) - the first is always there, the others by 7E:225C bit 7, 7E:225D bit 0 and bit 1 - and goes one ring
-CE:8D05 head further. In: 16-bit A and index, DB = $80. Out: A = 8, X = 0, Y = ring menu so far, ringMenuPtr = the ring of
-CE:8D05 head the helpers, carry set. Clobbers nothing else.
+CE:8D05 head B on the call beads: makes the ring of the four helpers (helperRing: number, chosen one, entries of the ring
+CE:8D05 head table CE:8000) - the first is always there, the others by 7E:225C bit 7, 7E:225D bit 0 and bit 1 - and goes one
+CE:8D05 head ring further. In: 16-bit A and index, DB = $80. Out: A = 8, X = 0, Y = ring menu so far, ringMenuPtr = the ring
+CE:8D05 head of the helpers, carry set. Clobbers nothing else.
 CE:8D6C head B in the ring of a trader with ingredients: five pieces of the chosen one for its price (shopPrices), into
 CE:8D6C head ingredients, at most 99. In: 7E:0095 = ring (number, chosen one, entries), 16-bit A and index, DB = $80. Out:
 CE:8D6C head carry clear, new sum in window3. Without enough money it sets bit $10 of ringResult, with too many pieces bit
@@ -16,9 +16,9 @@ CE:8FD0 head 16-bit A and index, DB = $80. Out: carry clear: go on; carry set an
 CE:8FD0 head made anew. With nothing left bit $10 of ringResult, and the rings are left. Clobbers A, X, Y, the scratch cells
 CE:8FD0 head 7E:0002-005F, numberText.
 CE:90CA head As Shop_SellEquipment for the things to use (itemCounts).
-CE:917A head B on the targeting entry of the settings: lets the player choose an enemy (CC:88CC), which the partner
-CE:917A head attacks from then on (partnerTarget). In: 7E:05AF = object at which the choice starts, 16-bit A and index, DB
-CE:917A head = $80. Out: carry set and A = 4: nothing chosen; else the rings are left. Clobbers A, X, Y, the scratch cells
+CE:917A head B on the targeting entry of the settings: lets the player choose an enemy (CC:88CC), which the partner attacks
+CE:917A head from then on (partnerTarget). In: lastTarget = object at which the choice starts, 16-bit A and index, DB = $80.
+CE:917A head Out: carry set and A = 4: nothing chosen; else the rings are left. Clobbers A, X, Y, the scratch cells
 CE:917A head 7E:0002-005F.
 CE:91AC head B in the ring of the weapons: weaponWanted = the chosen one (CF:9210 puts it in the boy's hand)
 CE:91AC head and the rings are left. The bazooka opens the ring of its kinds of shot instead. In: 7E:0095 =

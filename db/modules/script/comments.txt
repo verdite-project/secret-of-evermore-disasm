@@ -30,10 +30,10 @@ CC:D09C head scriptPtr+1 is 0: the task has ended. In: Y = currentTask = task, D
 # --- commands
 CC:D0C3 head Command $AC: as Script_Cast; the dog is left out of the targets if it has hit points left. (scriptSkippedTarget)
 CC:D0D0 head Command $9E: casts an alchemy formula. Parameters: object that casts, formula, power, targets up to a value 0. A
-CC:D0D0 head target equal to scriptSkippedTarget is left out. Formulas 2 and $16 get a record at 7E:3564 for each target, the
-CC:D0D0 head others one record at 7E:3364 with a list; the name of the formula goes into the message queue. Without a free
-CC:D0D0 head record only the parameters are read. Handler: see ScriptCommands. 16-bit A, DB = $7E. Clobbers A, X, Y,
-CC:D0D0 head currentObject, the scratch cells 7E:0002-005F.
+CC:D0D0 head target equal to scriptSkippedTarget is left out. Formulas 2 and $16 get a record at longEffectSlots for each
+CC:D0D0 head target, the others one record at effectSlots with a list; the name of the formula goes into the message queue.
+CC:D0D0 head Without a free record only the parameters are read. Handler: see ScriptCommands. 16-bit A, DB = $7E. Clobbers A,
+CC:D0D0 head X, Y, currentObject, the scratch cells 7E:0002-005F.
 CC:D0D3 head Reads the parameters of a cast and carries it out. In: scriptSkippedTarget, else as Script_Cast.
 CC:D20D head Command $3A ($38): ends the turn; the task goes on in the next frame.
 CC:D20F head Command $A8: sleeps as many frames as the word says. As Script_Sleep.
@@ -147,15 +147,16 @@ CC:DAA6 head 0: finds a way round obstacles, else straight. Nothing happens when
 CC:DAC5 head Command $BD: gives the boy back to the player or his own behaviour. As Script_FreeObjects with 1.
 CC:DACA head Command $BF: the same for the dog.
 CC:DACF head Command $C1: the same for both.
-CC:DAD4 head Command $2D: gives objects back to their own behaviour. Parameter: byte, sum of 1 = boy, 2 = dog, 8 = owner of the
-CC:DAD4 head task. Ends their walk, clears bits $2021 of Object::flags, bits $0300 of Object::flags2 and Object::behaviour.
+CC:DAD4 head Command $2D: gives objects back to their own behaviour. Parameter: byte, sum of 1 = boy, 2 = dog, 8 = owner of
+CC:DAD4 head the task. Ends their walk, clears OBJ_RESTS, OBJ_SCRIPTED, OBJ_REST_NEXT, OBJ2_ANIM_AGAIN, OBJ2_ANIM_REST and
+CC:DAD4 head Object::behaviour.
 CC:DADB head In: A = the byte of Script_FreeObjects. Carry set.
 CC:DB11 head Command $2B: the same for the object of the expression.
 CC:DB1B head Command $BC: stops the boy. As Script_StopObjects with 1.
 CC:DB20 head Command $BE: stops the dog.
 CC:DB25 head Command $C0: stops both.
-CC:DB2A head Command $2C: takes objects away from the player and their own behaviour: ends their walk, sets bit $20 of
-CC:DB2A head Object::flags. Parameter: byte, sum of 1 = boy, 2 = dog, 8 = owner of the task.
+CC:DB2A head Command $2C: takes objects away from the player and their own behaviour: ends their walk, sets OBJ_SCRIPTED.
+CC:DB2A head Parameter: byte, sum of 1 = boy, 2 = dog, 8 = owner of the task.
 CC:DB31 head In: A = the byte of Script_StopObjects. Carry set.
 CC:DB67 head Command $2A: the same for the object of the expression.
 CC:DB71 head Command $22: goes to another map: screen off, all tasks and objects of the map away, map loaded, players at their
@@ -217,8 +218,8 @@ CC:DF75 head starts to fade in.
 CC:DFCF head Command $62: starts an animation of map tiles. Parameters: group (byte), first picture (word), pictures (word).
 CC:DFEE head Command $42: as $43; the place is two bytes, * 8 pixels.
 CC:E00D head Command $43: puts an object at a place. Parameters: object, x and y (expressions, pixels). Its height level is
-CC:E00D head teleportLevel, which is set back to $FFFF; with $FFFF the level comes from the map. Nothing happens when bit 3 of
-CC:E00D head Object::flags is set (it is being removed).
+CC:E00D head teleportLevel, which is set back to $FFFF; with $FFFF the level comes from the map. Nothing happens when
+CC:E00D head OBJ_DEAD is set (it is being removed).
 CC:E01D head In: currentObject, xArg, yArg. As Script_Teleport.
 CC:E040 head Command $B9: moves an object by some pixels at once. Parameters: object, distance in x and y. stepDone = 1, or 0
 CC:E040 head when something was in the way or the object is being removed.
@@ -230,13 +231,13 @@ CC:E0B0 head ScriptAnimateModes). One that is being removed (OBJ_DEAD) gets none
 CC:E0B0 head none either, unless animateDead is not 0 or it is a player; animateDead = 0. Object::charge =
 CC:E0B0 head $0400. Bits $2001 of Object::flags and $0300 of Object::flags2 are cleared, $40 of flags is set
 CC:E0B0 head until its end. Clobbers as Script_Evaluate.
-CC:E100 head In: Y = object, A = Object::flags2 without the bits $0300, on the stack the animation, DB = $7E, 16-bit A and
-CC:E100 head index. All end in ScriptAnimate_Start. Clobbers A, X.
+CC:E100 head In: Y = object, A = Object::flags2 without OBJ2_ANIM_AGAIN and OBJ2_ANIM_REST, on the stack the animation, DB =
+CC:E100 head $7E, 16-bit A and index. All end in ScriptAnimate_Start. Clobbers A, X.
 CC:E10C head Mode 8: starts the animation from its beginning even when it is the one that runs.
-CC:E115 head Mode 2: bit $0200 of Object::flags2 is set.
-CC:E11D head Mode 4: bit $0100 of Object::flags2 is set.
-CC:E125 head Mode $A: bit $0001 of Object::flags is set.
-CC:E130 head Mode 6: bit $2000 of Object::flags is set.
+CC:E115 head Mode 2: OBJ2_ANIM_REST is set.
+CC:E11D head Mode 4: OBJ2_ANIM_AGAIN is set.
+CC:E125 head Mode $A: OBJ_RESTS is set.
+CC:E130 head Mode 6: OBJ_REST_NEXT is set.
 CC:E139 head Mode 0, and end of the others. In: Y = object, on the stack the animation. Carry set.
 CC:E156 head Command $79: as $78, then waits until the animation is over (event $20). If another task waits for this object
 CC:E156 head already, or it got no animation, only the turn ends. Carry clear.
@@ -246,7 +247,7 @@ CC:E1FD head Where the names are kept: address and bank, 3 bytes each.
 CC:E203 head Command $80: lets the message queue go on (Message_Resume).
 CC:E209 head Command $81: holds the message queue (Message_Hold).
 CC:E20F head Command $82: sets the layers of main and sub screen and the colour math to screenTm, screenTs, screenCgadsub and
-CC:E20F head screenCgwsel. Bit 0 of 7E:0B29 = bit 7 of 7E:22EA.
+CC:E20F head screenCgwsel. Bit 0 of statusBarFlags = bit 7 of stateFlags22EA.
 CC:E247 head Command $83: the same with the values of the map, mapTm to mapCgwsel.
 CC:E27B head Command $86: volume of the music, 0-$FF (musicVolume).
 CC:E295 head Command $87: volume of the sound effects, 0-$FF.
@@ -263,16 +264,17 @@ CC:E405 head Command $23: stores a word in 7E:0E6E. Nothing reads it.
 CC:E410 head Command $94: command $95 with the amount as a green number over the object. Parameters: object, number.
 CC:E420 head Command $95: gives an object hit points, up to the greatest number of its kind, and takes back what waits in
 CC:E420 head Object::damage. Parameters: object, number.
-CC:E430 head Command $92: hurts an object: adds to Object::damage and sets bits $38 of Object::flags2. Parameters: object, number.
-CC:E430 head Nothing happens when it has no hit points or bit $1000 of Object::flags is set. With damageNoFlash not 0 it goes on as
-CC:E430 head command $BB; with damageDefended not 0 the number is made smaller by the defence of the kind. Both cells = 0 then.
-CC:E467 head Command $BB: the same with bits $18 only.
-CC:E486 head Command $93: the same with bit 8 only, also when bit $1000 of Object::flags is set.
+CC:E430 head Command $92: hurts an object: adds to Object::damage and sets OBJ2_DAMAGE, OBJ2_NUMBER and OBJ2_HIT_ANIM.
+CC:E430 head Parameters: object, number. Nothing happens when it has no hit points or OBJ_FROZEN is set. With damageNoFlash
+CC:E430 head not 0 it goes on as command $BB; with damageDefended not 0 the number is made smaller by the defence of the
+CC:E430 head kind. Both cells = 0 then.
+CC:E467 head Command $BB: the same with OBJ2_DAMAGE and OBJ2_NUMBER only.
+CC:E486 head Command $93: the same with OBJ2_DAMAGE only, also when OBJ_FROZEN is set.
 CC:E49D head Command $96: moves the camera and all objects by a number of 512 pixels in x and y. Parameters: two expressions.
 CC:E4B1 head Command $97: mixes colours with one colour, then adds to red, green and blue, and sends them to CGRAM.
 CC:E4B1 head Parameters: red, green, blue (-31 to 31), share of the one colour, that colour, first colour, number of colours.
-CC:E4B1 head The source is the copy of the colours at 7E:6187, the result goes to 7E:65F1. 16-bit A, DB = $7E. Clobbers A, X,
-CC:E4B1 head Y, the scratch cells 7E:0002-005F.
+CC:E4B1 head The source is the copy of the colours at cgramCopy, the result goes to mapFadeRows. 16-bit A, DB = $7E. Clobbers
+CC:E4B1 head A, X, Y, the scratch cells 7E:0002-005F.
 CC:E5A1 head Command $98: makes the boy or the dog the one the player moves. Parameter: object.
 CC:E5B0 head Command $9F: opens the small window for the money (window5), with a picture of a coin beside it.
 CC:E628 head Command $A0: prints the money of the present purse (purse) in it.
@@ -285,31 +287,31 @@ CC:E6EA head Command $A9: changes a flag or the direction of an object. Paramete
 CC:E6F8 head In: Y = object, A = X = mode, DB = $7E, 16-bit A and index. All return carry set. Clobber A.
 CC:E730 head Modes 0-$E: Object::direction = mode.
 CC:E735 head Mode $10: takes back mode $12.
-CC:E73A head Mode $12: bit $4000 of Object::flags; damage that waits is dropped.
-CC:E752 head Mode $14: bit 1 of Object::flags; damage that waits is dropped.
+CC:E73A head Mode $12: sets OBJ_INVULNERABLE; damage that waits is dropped.
+CC:E752 head Mode $14: sets OBJ_NO_FIGHT; damage that waits is dropped.
 CC:E76A head Mode $16: takes back mode $14.
 CC:E76F head Mode $18: takes back mode $1A.
-CC:E774 head Mode $1A: bit $1000 of Object::flags2.
-CC:E779 head Mode $1C: bit $4000 of Object::flags2.
+CC:E774 head Mode $1A: sets OBJ2_STANDS.
+CC:E779 head Mode $1C: sets OBJ2_NO_SHADOW.
 CC:E77E head Mode $1E: takes back mode $1C.
-CC:E783 head Mode $20: bit $0400 of Object::flags.
+CC:E783 head Mode $20: sets OBJ_MAP_EDGE_ONLY.
 CC:E788 head Mode $22: takes back mode $20.
-CC:E78D head Mode $24: bit $0080 of Object::flags.
+CC:E78D head Mode $24: sets OBJ_WALLS_ONLY.
 CC:E792 head Mode $26: takes back mode $24.
 CC:E797 head Sets the bits A in Object::flags. In: Y = object, DB = $7E, 16-bit A. Carry set.
 CC:E79F head Keeps only the bits A in Object::flags. In: as ScriptMode_SetFlags. Carry set.
-CC:E7A7 head Mode $28: bits $C000 of Object::flags2.
+CC:E7A7 head Mode $28: sets OBJ2_NO_SHADOW and OBJ2_NO_PICTURE.
 CC:E7AC head Mode $2A: takes back mode $28.
 CC:E7B1 head Sets the bits A in Object::flags2. In: as ScriptMode_SetFlags. Carry set.
 CC:E7B9 head Keeps only the bits A in Object::flags2. In: as ScriptMode_SetFlags. Carry set.
-CC:E7C1 head Mode $2C: bit $20 of word $14 of the object.
+CC:E7C1 head Mode $2C: sets OBJ3_SILENT.
 CC:E7C6 head Mode $2E: takes back mode $2C.
-CC:E7CB head Mode $30: bit $40 of word $14 of the object.
+CC:E7CB head Mode $30: sets OBJ3_NO_FOE.
 CC:E7D0 head Mode $32: takes back mode $30.
-CC:E7D5 head Mode $34: bit $0800 of word $14 of the object.
+CC:E7D5 head Mode $34: sets OBJ3_SCRIPT_RUNS.
 CC:E7DA head Mode $36: takes back mode $34.
-CC:E7DF head Sets the bits A in word $14 of the object. In: as ScriptMode_SetFlags. Carry set.
-CC:E7E7 head Keeps only the bits A in word $14 of the object. In: as ScriptMode_SetFlags. Carry set.
+CC:E7DF head Sets the bits A in Object::flags3. In: as ScriptMode_SetFlags. Carry set.
+CC:E7E7 head Keeps only the bits A in Object::flags3. In: as ScriptMode_SetFlags. Carry set.
 CC:E7EF head Command $AA: ends effects that last (Object::statuses) of both players: the one of healedStatus, which is set back
 CC:E7EF head to 0, or all when it is 0.
 CC:E81B head Command $B5: something flies from one place to another. Parameters: kind (offset in the table at D0:D986), object it
@@ -412,10 +414,10 @@ CC:EF6D head Operation $55, word: the word at the address in 7E, as a signed val
 CC:EF7C head Operation $56, byte: the byte at the address in 7E.
 CC:EF8E head Operation $58: low word of frameClock.
 CC:EF98 head Operation $59: high word of frameClock.
-CC:EFA2 head Operation $5A, shopBuy: ring menu with the goods around the object of the value. The game waits. Result: 1 or 2 by bit
-CC:EFA2 head $20 or $10 of 7E:05A9, else 0; without goods 0, with the sign word of the value.
+CC:EFA2 head Operation $5A, shopBuy: ring menu with the goods around the object of the value. The game waits. Result: 1 or 2
+CC:EFA2 head by bit $20 or $10 of ringResult, else 0; without goods 0, with the sign word of the value.
 CC:EFE6 head Operation $5B, shopSell: ring menu with the things that can be sold. Result: 1, 2, 3 by bit $10, $20, $40 of
-CC:EFE6 head 7E:05A9, else 0.
+CC:EFE6 head ringResult, else 0.
 CC:F037 head As ScriptShopMenus, for selling.
 CC:F03F head Operations without a meaning: stands still for ever. Does not return.
 CC:F041 head Handlers of the operations of an expression, by number (bits 0-6 of the byte). In: scriptPtr behind it, X = 2 *
@@ -425,10 +427,9 @@ CC:F041 head value there. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:F121 head Looks whether the player has entered one of the button sequences of ButtonSequences and calls its routine. Keeps
 CC:F121 head the last words of padHeld in buttonHistory, one more when they change. In: 16-bit A and index, any DB. Clobbers
 CC:F121 head A, X, Y, 7E:0012, 7E:004E, sourcePtr, vramArg, currentObject.
-CC:F17C head Select was pressed: starts the script of engineEventScripts for it, once; without one, changes
-CC:F17C head between boy and dog. Nothing happens while the player's object belongs to a script (bit $20 of
-CC:F17C head Object::flags). In: DB = $7E, 16-bit A and index. Clobbers A, X, Y, currentObject, 7E:0012,
-CC:F17C head 7E:004E, sourcePtr, vramArg.
+CC:F17C head Select was pressed: starts the script of engineEventScripts for it, once; without one, changes between boy and
+CC:F17C head dog. Nothing happens while the player's object belongs to a script (OBJ_SCRIPTED). In: DB = $7E, 16-bit A and
+CC:F17C head index. Clobbers A, X, Y, currentObject, 7E:0012, 7E:004E, sourcePtr, vramArg.
 CC:F1A7 head Makes the other one of boy and dog the one the player moves (controlledObject): gives back colours
 CC:F1A7 head that were changed for aiming, passes the walking record on, ends the walk of the new one. In: DB =
 CC:F1A7 head $7E, 16-bit A and index. Clobbers A, X, Y, currentObject, 7E:0012, 7E:004E, sourcePtr, vramArg.

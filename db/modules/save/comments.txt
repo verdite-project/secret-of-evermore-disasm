@@ -7,8 +7,8 @@ CD:B478 head byte is added to the low half, with the bit that fell out at the to
 CD:B478 head dropped. The first byte is added without the shift. In: X = address, Y = number of bytes, DB = $30, 16-bit A and
 CD:B478 head index. Out: A = sum, Y = 0, X = the last byte. Clobbers nothing else.
 CD:B492 head Goes on with the saved game of saveSlot: clears the variables, sets the values of a new game, loads the slot
-CD:B492 head over them (SaveSlot_Read) and goes on at CE:E4E2. Bit 1 of 7E:22EB lives on. In: 16-bit A and index, DB = $80.
-CD:B492 head Does not come back.
+CD:B492 head over them (SaveSlot_Read) and goes on at CE:E4E2. Bit 1 of stateFlags22EB lives on. In: 16-bit A and index, DB =
+CD:B492 head $80. Does not come back.
 CD:B4FA head Copies the slot saveSlot from the save RAM into the game; the counterpart of SaveSlot_Write. The experience for
 CD:B4FA head the next level comes from the tables of the levels. Sets bit 0 of scriptState22EE. In: 16-bit A and index, DB =
 CD:B4FA head $80. Clobbers A, X, Y, 7E:0012, textPtr, sourcePtr, the registers of DMA channel 1.

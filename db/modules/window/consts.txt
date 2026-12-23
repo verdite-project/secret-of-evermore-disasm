@@ -1,0 +1,3 @@
+# Window::state
+WINDOW_NO_FRAME $0001 WindowState
+WINDOW_OPEN     $0002 WindowState
