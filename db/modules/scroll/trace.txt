@@ -1,0 +1,3 @@
+# Seeds from reading this module. Format: docs/database.md of the toolkit.
+# jsl Irq_Disable, rts behind the tables of the stripes: nothing calls it
+seed 90:9DE3 m16 x16 t1

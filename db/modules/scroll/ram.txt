@@ -1,0 +1,51 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0056 3 cellPtr in=D0:9545-D0:9839 note=address of a cell; bank from Map_Load
+7E:0066 2 boxX in=D0:9561-D0:9649 note=16 + place of the box in the cell
+7E:0068 2 boxLine in=D0:9561-D0:9649 note=6 + line of the box in the cell
+7E:00C3 2 quakeOn note=not 0: earthquake
+7E:00C9 2 quakeTime note=frames left, 0 = without an end
+7E:0878 1 mosaicSize note=bits 4-7 as in MOSAIC
+7E:08FA $40 columnBuffer1 note=words of the new column of BG1
+7E:093A $40 columnBuffer2
+7E:097A $40 rowBuffer1
+7E:09BA $40 rowBuffer2
+7E:0F38 2 cameraFraction note=1/16 pixels that are left of cameraSpeed
+7E:0F8C 2 layer1Top note=range of BG1 that its map in VRAM holds, in cells
+7E:0F8E 2 layer1Bottom
+7E:0F90 2 layer1Left
+7E:0F92 2 layer1Right
+7E:0F94 2 layer2Top note=the same for BG2
+7E:0F96 2 layer2Bottom
+7E:0F98 2 layer2Left
+7E:0F9A 2 layer2Right
+7E:0FAC 2 shownColumns note=$11; $1C and $20 in the stripe modes
+7E:14E4 2 freeLayer note=layer that does not go with the camera: 1 BG1, 2 BG2, 0 none
+7E:1516 2 stripeIndex note=2 * number of the stripe
+7E:1518 2 stripeShown note=buffer that the IRQ reads
+7E:151A $24 stripeBuffer1 note=12 lines for the IRQ, dot in the first; then 6 x values for BG1 and 6 for BG2
+7E:153E $24 stripeBuffer2
+7E:22FA 1 scrollFactorX note=1/16, of the layer freeLayer
+7E:22FB 1 scrollFactorY
+7E:23C9 2 weatherState note=script variable: 1 starts the weather, 2 it runs, negative ends it, 0 none
+7E:23E9 2 scrollMinX note=script variables: part of the map that the camera shows, pixels
+7E:23EB 2 scrollMinY
+7E:23ED 2 scrollMaxX
+7E:23EF 2 scrollMaxY
+7E:2401 2 shownLeft note=for the scripts: what the camera shows, pixels
+7E:2403 2 shownRight
+7E:2405 2 shownTop
+7E:2407 2 shownBottom
+7E:2409 2 shakeWidth note=script variables: pixels to each side
+7E:240B 2 shakeHeight
+7E:240F 2 cameraMarginLeft note=script variables: least distance of the player from the edges of the screen
+7E:2411 2 cameraMarginRight
+7E:2413 2 cameraMarginTop
+7E:2415 2 cameraMarginBottom
+7E:2417 2 scrollOriginX note=script variables: place of the camera where freeLayer has no shift against the map
+7E:2419 2 scrollOriginY
+7E:241B 2 scrollShiftX note=script variables: added to the position of freeLayer
+7E:241D 2 scrollShiftY
+7E:241F 1 scrollMode note=index of ScrollSteps, from the map
+7E:242B 2 cameraGoalX note=script variables: where the camera goes, negative = with the player
+7E:242D 2 cameraGoalY
+7E:242F 2 cameraSpeed note=script variable: 1/16 pixel a frame
