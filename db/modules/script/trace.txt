@@ -1,0 +1,10 @@
+# Seeds and address constants of this module. Format: docs/database.md of the toolkit.
+seed 8C:E6B4 m16 x16 t1 entry    # behind the JSL C0:BC00 at CC:E6B0, which comes back
+codetable CC:F21E-CC:F220 m16 x16 bank=8C minus1 site=CC:F17B    # routine of a button sequence, pushed for the RTS
+ptrfield CC:E37D ptr16 bank=8E stride=2 count=2    # menu rings, loaded into $97 with bank $8E in $99 (CC:E368)
+ptrfield CC:E383 ptr16 bank=8E
+ptrfield CC:F039 ptr16 bank=8E stride=2 count=2    # the same at CC:EFF5
+ptrimm CC:D8D7 bank=C4  # Window::fill, a tile in bank $C4
+ptrimm CC:E5FB bank=C4  # the same
+ptrimm CC:E61C bank=D0  # colours, read at D0:CF3A with DB = $D0
+ptrimm CC:E8A6 bank=D0  # the same; cyclePalette is the offset

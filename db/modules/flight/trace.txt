@@ -1,0 +1,27 @@
+# Seeds and address constants of this module. Format: docs/database.md of the toolkit.
+# The loops C0:C1A2 and C0:C95B are left through Flight_Leave (C0:C6BF, C0:CE23): PLA, RTS drops their own return address
+# and comes back behind the JSR at C0:BC1A.
+seed 80:BC1D m16 x16 t1 entry
+seed 8C:E6B4 m16 x16 t1 entry    # behind the JSL C0:BC00 at CC:E6B0
+# code that nothing reaches
+seed 80:D1FF m16 x16 t2
+seed 80:DE4D m16 x16 t2
+seed 80:DE70 m16 x16 t2
+seed 80:E07F m16 x16 t2
+seed 80:E08D m16 x16 t2
+seed 80:E141 m16 x16 t2
+# graphics pointers 7E:1488-1496, read as [cell]
+ptrimm C0:BCE8 bank=@C0:BCEE
+ptrimm C0:BCF4 bank=@C0:BCFA
+ptrimm C0:BD00 bank=@C0:BD06
+ptrimm C0:BD0C bank=@C0:BD12
+# palettes and animations by day of the story (index 2 * 7E:2363); entry 0 is not used
+ptrfield C0:BF10 ptr16 bank=90 stride=2 count=5
+ptrfield C0:C709 ptr16 bank=C4 stride=2 count=5
+# routines that take an address: a palette in A, an animation in X
+ptrarg 90:CFB8 A bank=90
+ptrarg 90:CE92 A bank=90
+ptrarg 90:80CE X bank=C4
+ptrarg 90:811B X bank=C4
+ptrarg 90:8124 X bank=C4
+ptrarg 90:817B X bank=C4

@@ -1,0 +1,3 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0E67 2 splashSkipped        note=not 0: a button of splashSkipMask was pressed
+7E:0E69 2 splashSkipMask       note=0: nothing skips the splash screen

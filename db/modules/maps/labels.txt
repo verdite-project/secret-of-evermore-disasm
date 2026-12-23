@@ -1,0 +1,2 @@
+DF:FDE7 table Maps
+DC:C322 table MapPalettes

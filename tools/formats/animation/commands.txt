@@ -1,0 +1,66 @@
+# Commands of the animation scripts. <number> <name> [parameter:type ...] | <what it does>
+# number: hexadecimal, or a range. Types: u8 s8 u16; field = u8, a place in the record of the thing; frame = u16, the bank comes from the
+# number; frame24 = u24; jump = u16 in the bank of the script; d0 = u16 in bank $D0; ram = u24; xN = N times; parts = see 57
+00     nop                                  | nothing; ends a round
+01-1E  wait                                 | the rest of this round is done n times, once each frame; then the script goes on behind it. n is the number of the command
+1F     wait_random range:u8 least:u8        | the same with a random number of frames, from least up to least + range - 1
+20     wait n:u8                            | the same with a number up to 255
+21     nop                                  | nothing
+22-2B  frame picture:frame                  | shows a picture; bank $CA for 22 up to $D3 for 2B
+2C     shadow picture:frame24               | shows a second picture with the thing, its shadow
+2D     again                                | goes on at the start of the script, or behind the last `loop`
+2E     sound n:u8                           | sound effect
+2F     sound_often n:u8                     | sound effect, 3 times of 4
+30     loop                                 | from now on `again` comes back to here
+31     set8 field:field value:u8            | field = value
+32     set16 field:field value:u16          | field = value
+33     set24 field:field value:u24          | field = value
+34     set_ram cell:ram value:u16           | cell of work RAM = value
+35     add8 field:field value:u8            | field += value
+36     add16 field:field value:u16          | field += value
+37     clear16 field:field                  | field = 0
+38     clear24 field:field                  | field = 0, 3 bytes
+39     repeat field:field to:jump           | field -= 1, 2 bytes; jumps while it is not 0
+3A     jump_if_positive field:field to:jump | jumps when the field, 2 bytes, is above 0
+3B     goto to:jump                         | jumps
+3C     fade palette:u16 colors:d0 goal:d0 count:u16 | mixes colours toward others, a step for each call, and sends them to the palette
+3D     colors palette:u16 colors:d0         | sends 15 colours, from the second on, to a palette
+3E     fill colors:d0 a:u16 b:u16 c:u16     | asks for colours to be written during the next blanking; a, b, c are handed on
+3F     sound_charged on:u16                 | 0: nothing; else a sound whose pitch follows the charge of the boy's weapon
+40     sound_pitch pitch:u16                | the same sound with this pitch, 0: nothing
+41     walk                                 | moves in the direction it faces with the speed of the thing
+42     walk_by speed:s8                     | moves in the direction it faces, or back when below 0
+43     wait_ground                          | the script waits while the thing is above the ground or moves up
+44     wait_low                             | the script waits while the thing is higher than 7E:0E96
+45     jump_up speed:u16                    | speed upward; 0 instead when the thing is $640 or more above the ground
+46     jump_up_maybe speed:u16              | the same on the ground, 1 time of 2
+47     hit dx:s8 dy:s8 width:u8 height:u8   | hits what is in this box, seen from the place of the thing
+48     check_step                           | looks at the ground under the picture; may start another animation
+49     palette6 colors:d0                   | palette 6 gets these 16 colours, the thing uses it
+4A     palette4 colors:d0                   | the same with palette 4
+4B     palette colors:d0                    | the thing gets a palette with these 16 colours
+4C     sprite kind:d0 dx:s8 dy:s8 dz:s8     | makes a sprite of this kind beside the thing
+4D     state bits:u16                       | field $16 = bits: what the thing does and allows
+4E     free                                 | gives up its target, clears $0200 in field $14
+4F     dying                                | with no health left: death, or the end of a fight; may start another animation
+50     offset x:u16 z:u16                   | fields $42 and $44: place of the hit or of the picture
+51     boy_done                             | for the boy only: CF:B28D
+52     begin                                | clears state, offset, pictures and target; an animation begins with it
+53     end                                  | the animation is over: wakes the script that waits, then as the kind of thing wants it
+54     goto_if_hit to:jump                  | jumps when the target of the thing is in state $0040
+55     shake                                | every 64 frames: a random 3 to 6 added to field $76
+56     dim_if_short formula:u16             | palette $A8EB of bank $D0 when the ingredients in store do not suffice for this entry of C4:601F and 7E:0B27 is 0
+57     parts count:u8 pictures:parts        | pictures of the parts of a chain: (how many, picture) until count parts have one
+58     parts_move                           | moves the parts one step toward their goals
+59     part_goal part:field kind:u8 framesX:u8 framesY:u8 dx:s8 dy:s8 | byte 3 of a part, and where it moves: to dx, dy in so many frames; part is its place in the list, $04 and $0E more for each
+5A     draw n:u8                            | field $82, the way it is drawn
+5B     look_ahead                           | hands a list of places before the thing, by direction, to D0:A650
+5C     to_owner                             | goes to the place of its owner
+5D     behind                               | sets bit $0200 in the word $26
+5E     big_facing pictures:frame24x8        | shows one of 8 big pictures, by direction
+5F     big picture:frame24                  | shows a big picture
+60     big_16 pictures:frame24x16           | big pictures of a thing made of many
+61     big_4 pictures:frame24x4             | the same with 4
+62     big_9 pictures:frame24x9             | the same with 9
+63     big_4b pictures:frame24x4            | the same with 4, at other places
+64     big_17 pictures:frame24x17           | the same with 17

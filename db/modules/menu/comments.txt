@@ -1,0 +1,50 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+CC:B5F2 head Letters of the name entry in the order of the grid, then a space, $7F = delete, $7E = end; 0 ends the list.
+CC:B63B head One frame of a menu: CE:E5FC, step of the music volume (CC:8619), Frame_Wait. In: 16-bit A and index. Clobbers
+CC:B63B head A, X, Y.
+CC:B647 head Draws the frame of a box into textMap. In: 7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows, all with
+CC:B647 head the frame, 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0012.
+CC:B6C5 head The same turned by 180 degrees, so that light and shadow change places. In and clobbers: as Menu_DrawBox.
+CC:B743 head PPU for the full-screen menus: BG mode 4, colours, tiles and background picture from bank C4. Clears the
+CC:B743 head messages, turns the IRQ off. Only with the screen off. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the
+CC:B743 head scratch cells 7E:0002-005F.
+CC:B81D head Entry of a name. In: X = window with the letter grid (NameEntry_DrawGrid), Y = window with the name, textPtr =
+CC:B81D head text, A = place of the cursor in the grid, 16-bit A and index, DB = $80. The direction pad moves the cursor and
+CC:B81D head wraps, B takes the letter, Y deletes, Start or the end mark ends. Clobbers A, X, Y, the scratch cells
+CC:B81D head 7E:0002-005F.
+CC:B9A7 head Appends letter A to the text if it still fits into the width of the window. In: X = length, Y = window. Out: X =
+CC:B9A7 head new length. Clobbers A, Y, the scratch cells 7E:0002-005F.
+CC:B9D9 head Takes the last letter away and moves the pen back by its width. In: Y = its place in the text, X = window. Out:
+CC:B9D9 head Y as before. Clobbers A, X, 7E:0012, xArg, yArg, 7E:0002, 7E:0006-000D, 7E:0016, 7E:0032, 7E:0042.
+CC:BA1D head Draws the cursor behind the name. In: Y = window. Clobbers A, X, Y, 7E:0002-0006, sourcePtr, 7E:005D-0060.
+CC:BA48 head Draws the cursor on the letter grid. In: X = window of the grid. Clobbers A, X, Y, 7E:0002-0006, sourcePtr,
+CC:BA48 head 7E:005D-0060.
+CC:BAAB head Prints the letters of NameLetters in the grid and works out the cell size. In: Y = window with columns at +$2E
+CC:BAAB head and rows at +$2C, 16-bit A and index. Clobbers A, X, 7E:0012, 7E:0014, xArg, yArg, 7E:0002-000D, 7E:0032,
+CC:BAAB head 7E:0042.
+CC:BB72 head Mosaic up and down once: the answer to a name without letters. In: 16-bit A and index. Clobbers A, X, Y.
+CC:BBB0 head Address of the byte with the flag of each of the 20 charms and rare items.
+CC:BBD8 head Its bit.
+CC:BC00 head Texts in bank C4 with the names of the 13 trade goods.
+CC:BC1A head The same for the 20 charms and rare items.
+CC:BC42 head Draws the screen with the trade goods the player has: windows, number and name of each. Only with the screen
+CC:BC42 head off. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CC:BE28 head Loop of this screen. Y or Start leave it; R goes over to the charms (Charms_Run) if there are any. In: 16-bit A
+CC:BE28 head and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CC:BE9B head Draws the sign that R turns the page. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CC:BEB8 head Draws the pictures of the goods, one line for each kind the player has. In: 16-bit A and index. Clobbers A, X,
+CC:BEB8 head Y, the scratch cells 7E:0002-005F.
+CC:BF01 head Draws the screen with charms and rare items: two columns of names, room for the description. Only with the
+CC:BF01 head screen off. In: 16-bit A and index, DB = $80. charmCursor = 0 at the end only through Charms_Run. Clobbers A, X,
+CC:BF01 head Y, the scratch cells 7E:0002-005F.
+CC:C168 head Addresses of the windows for the left and the right column.
+CC:C16C head Loop of this screen. The direction pad moves charmCursor, Y or Start leave, L goes to the trade goods
+CC:C16C head (TradeGoods_Run) if there are any. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CC:C2AA head Draws the sign that L turns the page. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CC:C38B head Prints the description of the item under the cursor, or clears the place when there is none. In: 16-bit A and
+CC:C38B head index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CC:C3D0 head Texts in bank C4 of the 20 items.
+CC:C3F8 head A = 7E:0012 = number of charms and rare items the player has; the flags show whether it is 0. In: 16-bit A and
+CC:C3F8 head index. Clobbers X, 7E:0014.
+CC:C41B head A = 7E:0012 = sum of the numbers of all trade goods; the flags show whether it is 0. In: 16-bit A and index.
+CC:C41B head Clobbers X.

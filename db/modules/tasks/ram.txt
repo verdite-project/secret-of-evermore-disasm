@@ -1,0 +1,2 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0086 2 taskListEnd          note=offset in taskList behind the last task

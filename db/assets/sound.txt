@@ -1,0 +1,17 @@
+# db/assets/sound.txt -- ROM ranges rebuilt by tools/formats/sound/cli.py from assets/sound/.
+# Contents of each range: docs/formats/sound.md.
+!build {python} tools/formats/sound/cli.py build --build-dir {build}
+
+C1:8000  +$DC  {build}/assets/sound/boot.bin  label=Sound_BootBlocks  note=upload blocks: loader for the sound CPU
+C1:80DC  +$17E8  {build}/assets/sound/driver.bin  label=Sound_DriverBlocks  note=upload blocks: driver of the sound CPU
+C1:9900  +$6700  {build}/assets/sound/data_C1.bin  note=counts, tables, upload data
+C2:8000  +$8000  {build}/assets/sound/data_C2.bin  note=upload data
+C3:8000  +$8000  {build}/assets/sound/data_C3.bin  note=upload data
+C4:8000  +$8000  {build}/assets/sound/data_C4.bin  note=upload data
+C5:8000  +$8000  {build}/assets/sound/data_C5.bin  note=upload data
+C6:8000  +$8000  {build}/assets/sound/data_C6.bin  note=upload data
+C7:8000  +$8000  {build}/assets/sound/data_C7.bin  note=upload data
+C8:8000  +$8000  {build}/assets/sound/data_C8.bin  note=upload data
+C9:8000  +$8000  {build}/assets/sound/data_C9.bin  note=upload data
+CA:8000  +$8000  {build}/assets/sound/data_CA.bin  note=upload data
+CB:8000  +$EF2  {build}/assets/sound/data_CB.bin  note=upload data

@@ -1,0 +1,5 @@
+# 24 bits of address in two stores of 16, the second one byte further on
+CC:A071 .loword(data_CCA087)
+CC:A076 .loword((data_CCA087) >> 8)
+CC:A099 .loword(data_CCA0AF)
+CC:A09E .loword((data_CCA0AF) >> 8)

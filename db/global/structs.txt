@@ -1,0 +1,166 @@
+# Structs shared by every module. Format: docs/database.md of the toolkit; the design is explained in docs/engine.md.
+
+# Object: one thing on the map (person, monster, chest, the boy, the dog). 30 records of $8E bytes at 7E:3DE5 plus two Players.
+# X or Y = address of the record, DB = $7E (or `long,x` with base 7E:0000). The first $0E bytes are an Anim record.
+# Fields without a name here are used only by single behaviours, or are not understood.
+struct Object size=$8E
+  $00 2 animPtr        # where the animation script goes on
+  $02 1 animBank       # its bank
+  $03 2 animStart      # animation descriptor in bank $C4 it started from (D0:8124 does not restart a running one)
+  $05 1 animDelay      # steps until the next command
+  $06 3 frame          # current picture (sprite frame, 24-bit address); 0 = nothing drawn
+  $09 3 shadowFrame    # second picture, drawn on the ground whatever zPos is; 0 = none
+  $0C 2 attr           # attribute bits added to each sprite: palette in bits 1-3 (sprite palette slot * 2)
+  $0E 2 animCount      # calls of the animation since it started
+  $10 2 flags          # $0001 rests, $0004 side, $0020 led by a script, $0040 single animation runs, ...: docs/engine.md
+  $12 2 flags2         # events and states of the last frames, see docs/engine.md
+  $18 2 level          # $30: height level of the map cell under it, $40: on a stair between two levels
+  $1A 2 xPos           # pixels on the map, middle of the feet
+  $1C 2 yPos           # pixels on the map
+  $1E 2 zPos           # height above the ground, 1/16 pixel
+  $20 2 zSpeed         # added to zPos each frame; falls by 1
+  $22 2 direction      # 0 up, 2 up-right, 4 right .. $E up-left
+  $26 2 homeX          # place where it was made
+  $28 2 homeY
+  $2A 2 hitPoints
+  $2E 2 charge         # attack power gauge, $0400 = 100 %
+  $36 2 attacker       # object that hit it last, 0 = none
+  $38 2 attackerTimer  # frames until attacker is forgotten
+  $3A 2 cell           # address in 7F of the map cell under it (mapCells); the word there is the address of a MapBlock
+  $3C 2 cellAttr       # attribute word of that cell
+  $3E 2 scriptRefs     # script tasks that refer to this object
+  $46 $18 statuses     # four records of 6 bytes for effects that last; first word $FFFF = free
+  $5E 2 next           # next object of the same list, 0 = last
+  $60 2 kind           # address in bank $8E of the kind record (ObjectKind)
+  $64 2 stepLimit      # pixels it wants to go in this frame at most; low byte 0 = stands
+  $66 2 scriptId       # script started when the player talks to it, touches or kills it; negative = none
+  $68 2 scriptFlags    # when scriptId runs: $0040 talk, $0200 death, ...
+  $71 3 portrait       # large portrait for a talk (sprite frame, 24-bit address)
+  $74 1 palette        # palette bits it should have now
+  $75 1 ownPalette     # and the ones to go back to
+  $76 2 damage         # taken since the last frame, subtracted from hitPoints by the object pass
+  $78 2 behaviour      # number of what the kind's program does now
+  $80 2 target         # object it is after, 0 = none
+  $82 2 drawKind       # 0 normal, 2 not drawn itself, 4 made of parts (partList)
+  $84 2 onScreen       # y on the screen + $80 if near the screen, else 0
+  $86 2 partList       # with drawKind 4: address of the list of parts
+  $88 2 waitingTask    # script task that waits for the end of the animation, 0 = none
+  $8A 2 waitingMask    # bits of that task to clear then
+end
+
+# What all objects of one kind have in common. 142 records behind the table at CE:B55A (a word for each kind); the ones of the
+# two players are copied to 7E:0A26 and 7E:0A70, where levels and equipment change them. X = Object::kind, `>$8E00xx,x`.
+struct ObjectKind size=$4A
+  $00 3 name           # text, 24-bit address
+  $03 2 program        # number of the behaviour, offset in the table CF:CBE0
+  $05 2 flags          # added to Object::flags
+  $07 2 traits         # $0001 takes a record for its parts (Object::partList), $0002-$0010 exceptions for hits and spells
+  $09 2 paletteA       # sprite palette, address in bank $90; 0 = the common one
+  $0B 2 paletteB       # second palette of a large monster, 0 = none
+  $0D 2 radius         # half the size for hits and touching, pixels; 0 = cannot be hit
+  $0F 2 maxHitPoints
+  $13 2 attackRange    # attacks when a player is nearer in x and y, pixels
+  $15 2 attackChance   # and with this chance / 256 each time
+  $19 2 attack
+  $1B 2 defense        # a quarter is subtracted from the attack
+  $1D 2 magicDefense
+  $1F 2 evade
+  $21 2 hitRate
+  $23 4 experience     # for the player who wins
+  $27 2 money
+  $29 1 otherDeathChance # chance / 128 of death2Anim
+  $2E 2 chargeSpeed    # added to Object::charge each frame
+  $30 2 attackType     # offset in the table CF:B6AE
+  $32 2 standAnim      # animation descriptors in bank $C4
+  $34 2 walkAnim
+  $36 2 runAnim
+  $38 2 attackAnim     # charge below $0400
+  $3A 2 attackAnim1    # below $0800
+  $3C 2 attackAnim2    # below $0C00
+  $3E 2 attackAnim3
+  $40 2 hitAnim
+  $42 2 deathAnim
+  $44 2 death2Anim
+  $48 2 dodgeAnim      # 0 = none
+end
+
+# The boy (7E:4E89) and the dog (7E:4F37): an Object with $20 more bytes.
+struct Player size=$AE include=Object
+  $8E 2 statusBox      # address of its StatusBox, 0 = none
+  $AA 2 lastDamage     # damage of the last hit
+  $AC 2 reviveCharge   # not 0: comes back to life once when hitPoints reach 0
+end
+
+# Place of a player's portrait and hit points on the status bar (7E:051D and 7E:0561).
+struct StatusBox size=$8
+  $00 2 column         # of the 8-pixel grid
+  $02 2 row
+  $04 2 tiles          # address in 7E of the BG3 tiles of the hit points
+  $06 2 tilesVram      # their word address in VRAM
+end
+
+# Definition of one kind of map cell (16 x 16 pixels), made by the map loader in bank $7F. Cells of mapCells hold its address.
+struct MapBlock size=$8
+  $00 2 bg1Tile        # tile word of BG1 (16 x 16 tiles)
+  $02 2 bg2Tile        # tile word of BG2
+  $04 2 attr           # $30 height level, low 4 bits: shape of the solid part, ...
+  $06 2 unused         # 0
+end
+
+# Request to draw one picture; the records are linked in the order of depth (Sprite_InsertRequest).
+struct DrawRequest size=$F
+  $00 2 next
+  $02 2 prev
+  $04 2 depth          # y used for the order; larger = in front
+  $06 2 xPos           # on the screen
+  $08 2 yPos
+  $0A 2 attr           # low byte: added to the attributes of each part, high byte: mask for the part's own ones
+  $0C 3 frame          # address of the sprite frame
+end
+
+# Script task (interpreter in CC:CE99 and behind). 20 records at 7E:28FC.
+struct Task size=$4F
+  $00 2 pc             # next byte of the script
+  $02 1 pcBank
+  $03 2 state          # 0 free, 2 runs, 6 waits
+  $0D 2 self           # object the script belongs to
+end
+
+# Entries of the queues that the NMI works off.
+struct VramJob size=$8
+  $00 1 vmain          # $80 rows, $81 columns
+  $01 2 source
+  $03 1 sourceBank
+  $04 2 vramAddr
+  $06 2 length         # bytes
+end
+struct CgramJob size=$7
+  $00 2 source
+  $02 1 sourceBank
+  $03 2 color          # number of the first colour; high byte unused
+  $05 2 length         # bytes
+end
+
+# Text window on BG3. Eight of them at 7E:034D; Y = address, bank 80 (low RAM).
+struct Window size=$2C
+  $00 2 penX           # text pen inside the window, pixels
+  $02 2 penY
+  $04 2 blankWidth     # width of a blank, pixels (letterGap is added)
+  $06 2 letterGap      # pixels between letters
+  $08 2 lineGap        # pixels between lines
+  $0A 2 marginX        # left margin of the text, pixels
+  $0C 2 marginY
+  $0E 2 textWidth      # width of the text, pixels
+  $10 2 textDepth      # texts inserted into the text at present
+  $12 2 textFlags      # state of the text printer
+  $14 2 row            # upper left corner on the BG3 map
+  $16 2 column
+  $18 2 pixels         # address in 7F of the tile pictures
+  $1A 2 vramAddr       # their word address in VRAM
+  $1C 2 columns        # size inside the frame, tiles
+  $1E 2 rows
+  $20 2 pixelHeight    # rows * 8
+  $26 2 fill           # address in bank $C4 of the tile that fills the window
+  $28 2 paletteBits    # added to the map words
+  $2A 2 state          # 1 = without a frame, 2 = open
+end

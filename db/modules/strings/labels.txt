@@ -1,0 +1,12 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C0:B149 routine Text_Copy
+C0:B15A routine Text_GetLength
+C0:B173 routine Text_FindSwearWord
+C0:B1D8 routine Number_ToHexText
+C0:B20F data HexDigits
+C0:B21F routine Number_ToTextWithCommas
+C0:B283 routine Number_ToBcd
+C0:B2DA data BcdOfBitsHigh
+C0:B2FA data BcdOfBitsMiddle
+C0:B33A data BcdOfBitsLow
+C0:B37A routine Text_NextBuffer

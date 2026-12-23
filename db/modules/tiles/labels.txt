@@ -1,0 +1,24 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C0:B74C data PackedTilesInBankC0
+CC:C88C routine Tiles_Unpack
+CC:CA44 routine Tiles_PutZero
+CC:CA54 routine Tiles_PutLowOnes
+CC:CA66 routine Tiles_PutHighOnes
+CC:CA78 routine Tiles_PutOnes
+CC:CA8A routine Tiles_PutLowByte
+CC:CAA0 routine Tiles_PutLowByteHighOnes
+CC:CAB6 routine Tiles_PutHighByte
+CC:CACD routine Tiles_PutHighByteLowOnes
+CC:CB00 routine Tiles_PutByteTwice
+CC:CB19 routine Tiles_PutByteAndInverse
+CC:CB34 routine Tiles_PutNewLow
+CC:CB4D routine Tiles_PutNewHigh
+CC:CB66 routine Tiles_RepeatLong
+CC:CB9D entry Tiles_RepeatStores
+CC:CC00 routine Tiles_Repeat1
+CC:CC0F routine Tiles_Repeat2
+CC:CC24 routine Tiles_Repeat3
+CC:CC40 table TileCommands
+CC:CC60 data ZeroTileWord
+CC:CC62 routine Tiles_FillWords
+CC:CC72 entry Tiles_FillStores

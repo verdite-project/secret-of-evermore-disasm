@@ -1,0 +1,19 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+CE:E0F3 .loword(sub_CEE0FA)  # ptrimm, seeds.txt:431
+CE:E196 .loword(data_CEE3E9)  # ptr24 low word to CE:E196, used by [$0026]
+CE:E19B ^data_CEE3E9  # ptr24 bank byte of the pointer at CE:E196
+CE:E1CD .loword(Zeros)  # ptr24 low word to CE:E1CD, used by [$0026]
+CE:E1D2 ^(Zeros) | $80  # ptr24 bank byte of the pointer at CE:E1CD
+CE:E27A .loword(data_C41924)  # ptrimm, trace.txt:89
+CE:E2C9 .loword(data_C441BA)  # ptrarg X of the call at CE:E2CC
+CE:E2EE .loword(data_CEE3F1)  # ptr24 low word to CE:E2EE, used by [$0022]
+CE:E2F3 ^data_CEE3F1  # ptr24 bank byte of the pointer at CE:E2EE
+CE:E311 .loword(Zeros)  # ptr24 low word to CE:E311, used by [$0026]
+CE:E316 ^(Zeros) | $80  # ptr24 bank byte of the pointer at CE:E311
+CE:E350 .loword(data_C43864)  # ptr24 low word to CE:E350, used by [$002A]
+CE:E355 ^data_C43864  # ptr24 bank byte of the pointer at CE:E350
+CE:E368 .loword(data_C4386C)  # ptr24 low word to CE:E368, used by [$002A]
+CE:E36D ^data_C4386C  # ptr24 bank byte of the pointer at CE:E368
+CE:E3A8 .loword(data_CEE41C)  # ptr24 low word to CE:E3A8, used by [$0022]
+CE:E3AD ^data_CEE41C  # ptr24 bank byte of the pointer at CE:E3A8

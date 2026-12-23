@@ -1,0 +1,4 @@
+# Types of data. Format: docs/database.md of the toolkit.
+CC:BBB0-CC:BC00 words cols=4
+CC:C168-CC:C16C words
+CC:C2E9-CC:C331 words cols=8

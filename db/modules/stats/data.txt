@@ -1,0 +1,3 @@
+# four addresses of 24 bits; the first entry of the second list is none
+CF:8704-CF:8710 ptr24
+CF:945D +2 words

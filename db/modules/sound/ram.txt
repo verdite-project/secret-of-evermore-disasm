@@ -1,0 +1,18 @@
+# RAM of module sound. The cells of the direct page also hold other things while none of these routines runs.
+7E:009A 1 musicVolume        in=CC:8000-CC:8658,CC:DC74-CC:DC9A,CC:E27B-CC:E295,CE:E124-CE:E3E9 note=volume of the songs, sent with SND_MUSIC_VOLUME
+7E:009B 1 musicFadeStep      in=CC:8000-CC:8658,CC:DC74-CC:DC9A,CC:E27B-CC:E295,CE:E124-CE:E3E9 note=added to it in every Sound_StepFade, 0 = no fade
+7E:009C 3 soundSource        in=CC:8000-CC:8658 note=Y is the offset; the low word stays 0
+7E:009F 1 soundTag           in=CC:8000-CC:8658 note=number of the last command, never 0; the driver answers with it in port 2
+7E:00A0 3 soundListPtr       in=CC:8000-CC:8362 note=list of the pack that is sent, or a pack number in the tables of the sound data
+7E:00A3 3 soundPackPtr       in=CC:8000-CC:8362
+7E:0E47 2 soundBlocksLeft
+7E:0E49 2 soundListOffset
+7E:0E4B 2 soundPack          note=pack in sound memory besides pack 0; 0 = none
+7E:0E4D 2 songNumber
+7E:0E4F 2 effectNumber
+7E:0E51 2 soundCallDepth     note=Sound_SendCommand runs; nothing reads it
+7E:0E65 2 soundPortsFree     note=0 while a routine uses the ports, else $FFFF since the start; nothing tests it
+7E:243B 2 scriptEffectPitch  note=added to the pitch of the next effect a script plays, 20 for a half tone
+7E:0002 2 placeX             in=CC:8589-CC:8619
+7E:0004 2 placeY             in=CC:8589-CC:8619
+7E:0006 2 placeOwner         in=CC:8589-CC:8619

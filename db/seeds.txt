@@ -11,39 +11,50 @@ hook $0125 m8 x16
 hook $012B m8 x16
 immarg 80:8523 X bank=A m8 x16
 immarg 80:8552 X bank=A m8 x16
+# byte code of the animations: command * 2; 103 addresses up to the first routine at 90:80CE, but the last two lead to
+# 90:8E5E, a command that was never finished (it runs into the table behind it), and to that table: no program uses them
 tablelen 90:80EC 101
 tablelen 90:80FC 101
+ptrfield D0:80CA ptr16 bank=90 stride=2 count=2
+# X = direction 0, 2 .. 14
 tablelen 8F:9ECA 8
 seed 8C:B3B7 m8 x16 t1
 hook $0128 m16 x16
+# X = (number & 7) * 2
 tablelen 8C:989E 8
 tablelen 8C:9BF0 8
+# entered in the middle: 2 bytes (8C:CC72) or 3 bytes (8C:CB9D) per word to copy, counted from the end
 seed 8C:CC72 m16 x16 t1
 seed 8C:CB9D m16 x16 t1
+ijump 8C:CB9C 8C:CB9D
+# no `ijump 8C:CC71 8C:CC72`: 8C:CC62 keeps D in Y (tdc : tay ... tya : tcd), which reloc.py does not follow, and with that line it
+# would lose D after every call of it. So `dispatch.py` goes on listing 8C:CC71 as open.
+# the string commands $80-$A9: four tables of 42 addresses, one per pass over the string; in three of them
+# seven commands are empty ($0000)
+tablelen 8C:9E5F 42
+tablelen 8C:9F8C 42
+tablelen 8C:A3C4 42
 
 # ---- found by `emu audit` in 4,000 frames of the original (inputs/power_on.inp): what the running game used
 # a script picks its command here; the table ends where its first routine starts (8C:A21F); empty entries are 0
 tablelen 8C:A1C8 42
 # the button codes: a list of addresses of (codes, 0, routine-1); the routine is entered by pha : rts at 8C:F17B
 ptrfield CC:F216 ptr16 bank=8C
-ptrfield CC:F21E ptr16 bank=8C
+unit CC:F216-CC:F220
 seed 8C:F17C m16 x16 t1 entry
+ijump 8C:F17B 8C:F17C
 ptrimm CC:F173 bank=8C
-# kinds of objects: 143 addresses of records of $4A bytes, up to the first record
-ptrfield CE:B55A ptr16 bank=8E stride=2 count=143
+# kinds of actors: 143 addresses of records of $4A bytes, up to the first record. Entries 0 and 1 (the two players) are
+# addresses in work RAM, 7E:0A26 and 7E:0A70, which bank 8E sees as well: they stay numbers
+ptrfield CE:B55E ptr16 bank=8E stride=2 count=141
 # records of 40 bytes from CF:936D: palette at +6
 ptrfield CF:9373 ptr16 bank=90 stride=40 count=6
 # palettes named in scripts (command $4B, routine 90:885A)
-ptrfield C9:33C9 ptr16 bank=90
-ptrfield C9:34CD ptr16 bank=90
-ptrfield C9:5DF5 ptr16 bank=90
 # addresses in constants
 ptrimm CC:B845 bank=90
 ptrimm CC:CCFC bank=91
 ptrimm CC:CDEE bank=91
 ptrimm CC:CE20 bank=91
-ptrfield C9:3352 ptr16 bank=90
-ptrfield C9:3477 ptr16 bank=90 stride=29 count=3
 # a record of 36 bytes from C4:38E6 (the first of 13 at C4:3876): palette at +4
 ptrfield C4:38EA ptr16 bank=90 stride=36 count=13
 wramstack 7E:1E00-7E:2000
@@ -51,30 +62,6 @@ wramstack 7E:1E00-7E:2000
 # The same kinds of fields, all of them. The palettes are 32 bytes each from 90:A7CB on, so an address of one is
 # told from a number by its place on that grid.
 # scripts: command $4B after (command, $xx52); all 58 places of bank C9 in which the word is on the grid
-ptrfield C9:0A9E ptr16 bank=90
-ptrfield C9:1559 ptr16 bank=90
-ptrfield C9:16CD ptr16 bank=90
-ptrfield C9:1726 ptr16 bank=90
-ptrfield C9:1801 ptr16 bank=90
-ptrfield C9:180C ptr16 bank=90
-ptrfield C9:24B0 ptr16 bank=90
-ptrfield C9:24CC ptr16 bank=90
-ptrfield C9:24E8 ptr16 bank=90
-ptrfield C9:2504 ptr16 bank=90
-ptrfield C9:250F ptr16 bank=90
-ptrfield C9:2526 ptr16 bank=90
-ptrfield C9:324E ptr16 bank=90
-ptrfield C9:3373 ptr16 bank=90
-ptrfield C9:3394 ptr16 bank=90
-ptrfield C9:3404 ptr16 bank=90
-ptrfield C9:3411 ptr16 bank=90
-ptrfield C9:342C ptr16 bank=90
-ptrfield C9:3465 ptr16 bank=90
-ptrfield C9:34E9 ptr16 bank=90
-ptrfield C9:3E11 ptr16 bank=90
-ptrfield C9:3E5C ptr16 bank=90
-ptrfield C9:586A ptr16 bank=90
-ptrfield C9:5D9D ptr16 bank=90
 # kinds of objects (CE:B55A): palette at +9 of the record, 0 = none
 ptrfield CE:B715 ptr16 bank=90
 ptrfield CE:B75F ptr16 bank=90
@@ -212,33 +199,6 @@ ptrfield D0:DAC8 ptr16 bank=90
 ptrfield D0:DAE0 ptr16 bank=90
 ptrfield D0:DAF8 ptr16 bank=90
 # the same three kinds, palettes from 90:C00B to 90:C6AB
-ptrfield C9:1791 ptr16 bank=90
-ptrfield C9:17B1 ptr16 bank=90
-ptrfield C9:17E1 ptr16 bank=90
-ptrfield C9:1817 ptr16 bank=90
-ptrfield C9:1822 ptr16 bank=90
-ptrfield C9:182D ptr16 bank=90
-ptrfield C9:58B2 ptr16 bank=90
-ptrfield C9:58FC ptr16 bank=90
-ptrfield C9:595F ptr16 bank=90
-ptrfield C9:59A9 ptr16 bank=90
-ptrfield C9:59F3 ptr16 bank=90
-ptrfield C9:5A56 ptr16 bank=90
-ptrfield C9:5AA0 ptr16 bank=90
-ptrfield C9:5AED ptr16 bank=90
-ptrfield C9:5B13 ptr16 bank=90
-ptrfield C9:5B6A ptr16 bank=90
-ptrfield C9:5B8B ptr16 bank=90
-ptrfield C9:5B9D ptr16 bank=90
-ptrfield C9:5BA8 ptr16 bank=90
-ptrfield C9:5BC9 ptr16 bank=90
-ptrfield C9:5BF3 ptr16 bank=90
-ptrfield C9:5C29 ptr16 bank=90
-ptrfield C9:5C47 ptr16 bank=90
-ptrfield C9:5C6D ptr16 bank=90
-ptrfield C9:5C78 ptr16 bank=90
-ptrfield C9:5C83 ptr16 bank=90
-ptrfield C9:5CB7 ptr16 bank=90
 ptrfield CE:BD27 ptr16 bank=90
 ptrfield CE:BD71 ptr16 bank=90
 ptrfield CE:CC2F ptr16 bank=90
@@ -250,3 +210,258 @@ ptrfield CE:DB81 ptr16 bank=90
 ptrfield D0:D9A8 ptr16 bank=90
 # 32 zero bytes at the end of an area are a table (read at 90:9E3F with X up to $1F), not free space
 unit D0:9E73-D0:9E93
+
+# ---- jumps through tables, the rest
+# commands of the effect scripts (word = command * 2): 83 addresses, then the addresses of the 53 scripts (read at
+# 91:9744), up to the first script at 91:8110
+tablelen 91:9755 83
+ptrfield D1:80A6 ptr16 bank=91 stride=2 count=53
+# buffs and ailments: 20 records of 8 bytes (routine of a frame, routine of the end, mask, class); reached by
+# 91:BC2F with X = number * 8 and by 91:B80A and 91:BB89 with X + 2
+codetable D1:AE31-D1:AECB bank=91 m16 x16 stride=8 site=91:BC2F
+codetable D1:AE33-D1:AECD bank=91 m16 x16 stride=8 site=91:B80A
+# steps of a damage number: records of 4 bytes (routine, frames). 7E:0ECA+$1B*n points 4 bytes in front of the
+# next one; it starts at 90:D657 or 90:D67B (90:D8DC, 90:D8BB)
+codetable D0:D65B-D0:D68D bank=90 m16 x16 stride=4 site=90:D7FD
+ptrimm D0:D8DB bank=90
+ptrimm D0:D8BA bank=90
+ptrimm D0:D871 bank=90
+
+# ---- a routine that returns although no path inside it seems to: the handlers of the world map take the address of
+# their caller off the stack (80:C6CF)
+returns 80:C192 m16 x16
+seed 80:BC1D m16 x16 t1 entry
+seed 8E:9888 m16 x16 t1 entry
+
+# ---- routines that nothing calls: no address of them stands anywhere in the ROM. They are whole routines, between
+# the last instruction of the routine in front and the first of the next one.
+# They are written for the direct page at 0, like every other one (`entry`).
+seed 80:85ED m16 x16 t1  # screen on
+entry 80:85ED D=$0000
+seed 80:8757 m16 x16 t1  # number to decimal digits
+entry 80:8757 D=$0000
+seed 80:87CB m16 x16 t1  # the same, five digits
+entry 80:87CB D=$0000
+seed 80:8821 m16 x16 t1  # the same, 32 bits
+entry 80:8821 D=$0000
+seed 80:8BA0 m16 x16 t1
+entry 80:8BA0 D=$0000
+seed 80:AC6F m16 x16 t1  # square root without the table
+entry 80:AC6F D=$0000
+seed 80:AD54 m16 x16 t1  # 32-bit subtraction
+entry 80:AD54 D=$0000
+seed 80:B1D8 m16 x16 t1  # number to hexadecimal digits
+entry 80:B1D8 D=$0000
+seed 80:B51A m16 x16 t1  # wait $12 frames
+entry 80:B51A D=$0000
+seed 80:C6D1 m16 x16 t1
+entry 80:C6D1 D=$0000
+seed 80:D1FF m16 x16 t1
+entry 80:D1FF D=$0000
+seed 80:DE4D m16 x16 t1  # fade in
+entry 80:DE4D D=$0000
+seed 80:DE70 m16 x16 t1  # fade in on the world map
+entry 80:DE70 D=$0000
+seed 80:E07F m16 x16 t1  # animated tiles
+entry 80:E07F D=$0000
+seed 8C:82E3 m16 x16 t1
+entry 8C:82E3 D=$0000
+seed 8C:8328 m16 x16 t1
+entry 8C:8328 D=$0000
+seed 8C:8589 m16 x16 t1  # volume and side of a sound from its place on the screen
+entry 8C:8589 D=$0000
+seed 8C:8A25 m16 x16 t1  # shows the values of a target
+entry 8C:8A25 D=$0000
+seed 8C:A29A m16 x16 t1
+entry 8C:A29A D=$0000
+seed 8C:A591 m16 x16 t1
+entry 8C:A591 D=$0000
+seed 8C:AC11 m16 x16 t1
+entry 8C:AC11 D=$0000
+seed 8C:B29E m16 x16 t1
+entry 8C:B29E D=$0000
+seed 8C:B311 m16 x16 t1
+entry 8C:B311 D=$0000
+seed 8C:B5ED m16 x16 t1
+entry 8C:B5ED D=$0000
+seed 8C:B819 m16 x16 t1
+entry 8C:B819 D=$0000
+seed 8C:D9C4 m16 x16 t1
+entry 8C:D9C4 D=$0000
+seed 8C:DE67 m16 x16 t1
+entry 8C:DE67 D=$0000
+seed 8D:896B m16 x16 t1
+entry 8D:896B D=$0000
+seed 8D:A07E m16 x16 t1
+entry 8D:A07E D=$0000
+seed 8E:881A m16 x16 t1
+entry 8E:881A D=$0000
+seed 8E:8BDD m16 x16 t1
+entry 8E:8BDD D=$0000
+seed 8E:8C6C m16 x16 t1
+entry 8E:8C6C D=$0000
+seed 8E:8C6F m16 x16 t1
+entry 8E:8C6F D=$0000
+seed 8E:96A7 m16 x16 t1
+entry 8E:96A7 D=$0000
+seed 8E:96B8 m16 x16 t1
+entry 8E:96B8 D=$0000
+seed 8E:9761 m16 x16 t1
+entry 8E:9761 D=$0000
+seed 8E:9764 m16 x16 t1
+entry 8E:9764 D=$0000
+seed 8E:978D m16 x16 t1
+entry 8E:978D D=$0000
+seed 8E:9796 m16 x16 t1
+entry 8E:9796 D=$0000
+seed 8E:97B1 m16 x16 t1
+entry 8E:97B1 D=$0000
+seed 8E:97CA m16 x16 t1
+entry 8E:97CA D=$0000
+seed 8E:97E3 m16 x16 t1
+entry 8E:97E3 D=$0000
+seed 8E:9802 m16 x16 t1
+entry 8E:9802 D=$0000
+seed 8E:983E m16 x16 t1
+entry 8E:983E D=$0000
+seed 8E:98C0 m16 x16 t1
+entry 8E:98C0 D=$0000
+seed 8E:AEFD m16 x16 t1
+entry 8E:AEFD D=$0000
+seed 8E:E0E5 m16 x16 t1
+entry 8E:E0E5 D=$0000
+seed 8E:E5DD m16 x16 t1  # fade in
+entry 8E:E5DD D=$0000
+seed 8F:9926 m16 x16 t1
+entry 8F:9926 D=$0000
+seed 8F:A90C m16 x16 t1
+entry 8F:A90C D=$0000
+seed 8F:A9D9 m16 x16 t1
+entry 8F:A9D9 D=$0000
+seed 8F:D133 m16 x16 t1
+entry 8F:D133 D=$0000
+seed 90:81D6 m16 x16 t1
+entry 90:81D6 D=$0000
+seed 90:8271 m16 x16 t1
+entry 90:8271 D=$0000
+seed 90:829B m16 x16 t1
+entry 90:829B D=$0000
+seed 90:CFBF m16 x16 t1
+entry 90:CFBF D=$0000
+seed 90:D0A4 m16 x16 t1  # palette fades with three places
+entry 90:D0A4 D=$0000
+seed 90:D10D m16 x16 t1
+entry 90:D10D D=$0000
+seed 91:988F m16 x16 t1
+entry 91:988F D=$0000
+seed 91:98CF m16 x16 t1
+entry 91:98CF D=$0000
+seed 91:9F69 m16 x16 t1
+entry 91:9F69 D=$0000
+seed 91:BC32 m16 x16 t1  # screen opens line by line
+entry 91:BC32 D=$0000
+seed 91:BCF9 m16 x16 t1  # screen closes line by line
+entry 91:BCF9 D=$0000
+seed 91:C410 m16 x16 t1
+entry 91:C410 D=$0000
+seed 91:C44A m16 x16 t1
+entry 91:C44A D=$0000
+seed 91:C4C4 m16 x16 t1
+entry 91:C4C4 D=$0000
+seed 91:CC25 m16 x16 t1
+entry 91:CC25 D=$0000
+seed 91:CC59 m16 x16 t1
+entry 91:CC59 D=$0000
+seed 91:CE91 m16 x16 t1
+entry 91:CE91 D=$0000
+seed 91:CE9F m16 x16 t1
+entry 91:CE9F D=$0000
+seed 91:CECF m16 x16 t1
+entry 91:CECF D=$0000
+tablelen 91:CC3A 8
+tablelen 91:C41E 3
+tablelen 91:C424 3
+codetable CF:C393-CF:C3A3 bank=8F m16 x16
+codetable CF:C3EF-CF:C3FF bank=8F m16 x16
+seed 8E:E0FA m16 x16 t1  # interrupt handler, set at 8E:E0F3
+entry 8E:E0FA D=$0000
+# instructions behind a jump that skips them; they run on into the code that follows
+seed 8C:9DFA m16 x16 t1 entry
+entry 8C:9DFA D=$0000
+seed 8D:9D17 m16 x16 t1 entry
+entry 8D:9D17 D=$0000
+seed 8E:A356 m16 x16 t1 entry
+entry 8E:A356 D=$0000
+seed 8F:A3D2 m16 x16 t1 entry
+entry 8F:A3D2 D=$0000
+seed 90:A268 m16 x16 t1 entry
+entry 90:A268 D=$0000
+# look like code, are data: the directory of the texts, and two places in tiles
+notcode D1:D000-D1:F32E
+notcode D3:5E59-D3:5E89
+notcode D8:475F-D8:477D
+
+# ---- addresses as arguments
+# Palettes: 8 or 16 words at 90:xxxx, sent by 90:CFC1 (`lda #$0090 / sta $28`); the four others look for a free slot and call it.
+ptrarg 90:CFB8 A bank=90
+ptrarg 90:CF3A A bank=90
+ptrarg 90:CEED A bank=90
+ptrarg 90:CE92 A bank=90
+# Entries of the animation directory, read as `lda $C40000,x`.
+ptrarg 90:80CE X bank=C4
+ptrarg 90:811B X bank=C4
+ptrarg 90:8124 X bank=C4
+ptrarg 90:817B X bank=C4
+# The same, kept in cells first (7E:0A58-0A6E, 1460, 1462: the animations of the boy with his weapon).
+ptrimm CF:92FD bank=C4
+ptrimm CF:9303 bank=C4
+ptrimm CF:9309 bank=C4
+ptrimm CF:930F bank=C4
+ptrimm CF:9315 bank=C4
+ptrimm CF:931B bank=C4
+ptrimm CF:8234 bank=C4
+# 41CA is taken as 3EEE while the boy holds nothing (90:8319-833E)
+ptrimm D0:8319 bank=C4
+ptrimm D0:832E bank=C4
+ptrimm D0:833B bank=C4
+# the palettes of the maps: number * 32, sent from bank 9C
+ptrimm D0:D065 bank=9C
+
+# the routine of the interrupt, handed to 80:8523 as `lda #$008E / ldx #$E0FA`
+ptrimm CE:E0F3 bank=8E
+# the row of dashes once more: the bank in 7E:0024 is still that of the first time (8D:A4C9, 8D:AD74)
+ptrimm CD:A4FD bank=8D
+ptrimm CD:ADA8 bank=8D
+
+# places on the map around an actor: a list of (x, y) for each of 8 directions, each ends with $8000 (90:85C1 puts the address
+# in 7E:0FCA, 90:A650 steps through it)
+ptrfield D0:85DC ptr16 bank=90 stride=2 count=8
+# 26 rows of 26 words up to 8F:C02B: the row is (+1F of the target's kind + 1) / 4, the word is compared with a random number
+# (8F:BA31, 8F:BA94)
+ptrfield CF:BAAF ptr16 bank=8F stride=2 count=26
+
+# the text for a name that ends with "s": the bank is set behind the branch, with the other text (8D:A2B8, 8D:AB63)
+ptrimm CD:A2AC bank=8D
+ptrimm CD:AB57 bank=8D
+# the pictures of the digits, three sizes and colours, number * 2 (90:D7A4); 30 ($1E) is the last (90:D8CC)
+ptrfield D0:D61D ptr16 bank=CC stride=2 count=31
+# behind `jsr ($0000,x)` at 90:D7FD: every routine of the table returns with rts
+seed 90:D800 m16 x16 t1 entry
+
+# the record of the ring that is shown (count, then the numbers of its lists): a 24-bit pointer at $97, bank 8E
+# (8E:A0BB on); CPX where the ring closes
+ptrimm CE:8D62 bank=8E
+ptrimm CE:91DE bank=8E
+ptrimm CE:92A4 bank=8E
+ptrimm CE:9916 bank=8E
+ptrimm CE:A34F bank=8E
+ptrimm CE:A359 bank=8E
+ptrimm CE:A3D0 bank=8E
+ptrimm CE:A3D5 bank=8E
+# headings of the save screen; the bank is still that of the text before them (8D:DD27)
+ptrimm CD:DD35 bank=8D
+ptrimm CD:DD41 bank=8D
+# the four tiles of the weather particles: the step of the animation comes from D1:C14B
+ptrimm D1:C133 bank=91
+# palettes by the word +$2E7 of the saved game, 0: none; the pictures of the same number are at CD:E00B
+ptrfield CD:DFAD ptr16 bank=90 stride=2 count=7

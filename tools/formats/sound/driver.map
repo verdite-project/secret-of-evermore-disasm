@@ -1,0 +1,1189 @@
+# Map of the SPC700 sound driver of Secret of Evermore (USA): $0700-$1EDF, sent by the main CPU from C1:80DC.
+# Input of driver.py (syntax: tools/snesdis/spc700/gensrc.py). Names say what the code shows.
+
+org 0700
+top driver.s
+inc spc700.inc
+
+ext F0 TEST
+ext F1 CONTROL
+ext F2 DSPADDR
+ext F3 DSPDATA
+ext F4 CPUIO0
+ext F5 CPUIO1
+ext F6 CPUIO2
+ext F7 CPUIO3
+ext FA T0DIV
+ext FB T1DIV
+ext FC T2DIV
+ext FD T0OUT
+ext FE T1OUT
+ext FF T2OUT
+
+const - Sizes. X or Y = voice (0-7), or track (0-19); words of a voice lie at voice * 2.
+const VOICES 8
+const TRACKS 20
+const LOOP_DEPTH 5            ; `play` inside `play`, for each track
+const -
+const - Bits of flags
+const PLAYING_EFFECT 0            ; Note_Start works for an effect: the length is known
+const RUNNING 1            ; host command $02 has been carried out
+const STOP_AFTER_FADE 2
+const LEGATO 3            ; the next note does not key the voice on
+const SONG_STOPPED 4
+const ENVELOPE_ENDED 5            ; result of Envelope_Step
+const SORT_TRACKS 6            ; a priority has changed
+const SLUR 7            ; the next note only changes the pitch
+const -
+const - Bits of flags2
+const ECHO_OVERRIDE 0            ; echoOverride replaces the echo number of the instrument
+const QUEUE_FULL 1
+const WORD_VALUES 2            ; Envelope_Step reads words
+const HOST_OPEN 3            ; ports may be read
+const ONE_SHOT 4            ; an effect ends by itself
+const WAVE_FIXED 5            ; Voices_Update: the wave does not come from a plain wave envelope
+const SONGS_MUTED 6            ; songs start with all tracks muted
+const REPLACING 7            ; replacedEffect holds an effect number
+const -
+const - Bits of an instrument's first byte, kept in voiceFlags
+const VOLUME_ENVELOPE 0
+const WAVE_ENVELOPE 1
+const PITCH_ENVELOPE 2
+const PAN_ENVELOPE 3
+const ECHO 4
+const PITCH_MODULATION 5
+const RAW_PITCH 6            ; the pitch goes to the DSP as it is
+const ENDS_WITH_SAMPLE 7
+const -
+const - Bits of searchMode
+const TAKE_LOWEST 0            ; of all voices the one with the lowest priority
+const FREE_ONLY 1
+const SEARCH_UP 2
+const OWN_VOICE 3            ; only the voice the search starts with
+const NO_VOICE 4
+const KEEP_VOICE 5            ; sets bit 1 of trackMute; nothing depends on it
+const NEXT_VOICE 6            ; the next search starts behind the voice found
+const -
+const - voiceState: 0 free
+const STATE_SONG $01
+const STATE_EFFECT $80
+const -
+const - voiceHold
+const HOLD_RELEASE $01          ; the sound is to end
+const HOLD_LONG $02          ; it lasts until it is told to end
+const -
+const - trackState: offset in Track_States
+const TRACK_IDLE $00
+const TRACK_WAIT $02
+const TRACK_READ $04
+const TRACK_BEND $06
+const TRACK_BEND_WAIT $08
+const -
+const - Offsets in Object_Directory
+const DIR_INSTRUMENTS $02
+const DIR_VOLUME_ENVELOPES $04
+const DIR_PITCH_ENVELOPES $06
+const DIR_PAN_ENVELOPES $08
+const DIR_WAVE_ENVELOPES $0A
+const DIR_ECHOES $0C
+const DIR_EFFECTS $0E
+const DIR_SONGS $1A
+const -
+const - Bytes of a track
+const FIRST_NOTE $80          ; below: step from the last note and length 1-8
+const FIRST_REST $C0
+const FIRST_COMMAND $E0
+const -
+const - Owner of a voice
+const SONG_OWNER $80          ; + track; an effect has the number it was started with, below $80
+const -
+const - Y of Voices_Stop
+const STOP_ALL $80
+const STOP_OWNED $FF          ; all but voices whose owner is $FF
+const STOP_EFFECT $00          ; only effect A
+const -
+const CENTRE_PITCH $04B0        ; 1200 = middle of a pitch envelope; 240 for an octave
+const GAIN_RELEASE $9F          ; exponential decrease, 2 ms
+const SMOOTH_REGISTERS 21
+const HOST_QUEUE_SIZE $10
+
+rcmt ---- direct page: work
+var 00 ptr 2
+var 02 loopSlot 1 track * LOOP_DEPTH + level
+var 03 zero 1 never written after the start
+var 05 forever 2 $FFFF: length of a note of a song
+var 07 flags
+var 08 flags2
+var 09 replacedEffect 1 host command $18
+var 0A searchMode
+var 0B effectVoices 1 voices that effects may take
+rcmt
+rcmt ---- direct page: speed of the envelopes of the note to start, in 1/32 (0 = as they are)
+var 0C envelopeTime 1 argument of Envelope_Start
+var 0D waveTime
+var 0E volumeTime
+var 0F pitchTime
+var 10 panTime
+var 11 voicePriority 8
+rcmt
+rcmt ---- direct page: ports and pointers
+var 19 transferPtr 2 host commands $1E and $22
+var 1B hostWord 2
+var 1F tablePtr 2
+var 21 instrumentPtr 2
+var 23 effectPtr 2
+var 25 sampleTablePtr 2 always Sample_Table
+var 29 voice
+var 2A objectPtr 2 result of Object_Find
+var 2C valuePtr 2 value of an envelope
+var 2E slot 1 envelope slot: 0-7 volume, 8-15 pitch, 16-23 wave, 24-31 pan of the voices 0-7
+var 2F pitchArg 2 pitch that Voices_SetPitch writes
+var 31 hostCommand
+var 32 hostParam 2
+rcmt
+rcmt ---- direct page: Envelope_Step and Voices_Update
+var 34 envCurrent 2
+var 36 envStep 2
+var 38 envSmoothFlag
+var 39 envWaitNow
+var 3A gainBase
+var 3B tmpA
+var 3C tmpB
+var 3D tmpC 2
+var 3F gainChange
+var 41 envTime 2
+var 43 pitchSum 2
+var 45 wavesChanged 1 only written
+var 46 voiceBit
+var 47 voiceBitOff 1 its complement
+var 48 noteVoice
+var 49 instrumentFlags
+rcmt
+rcmt ---- direct page: the note to start
+var 4A noteTime 2 length of an effect in steps of 20 ms
+var 4C notePitch 2
+var 4E effectVoicesLeft
+var 4F noteVoices 1 voices it may take
+var 50 notePriority
+var 51 searchBit
+rcmt
+rcmt ---- direct page: one bit for each voice
+var 52 freshVoices 1 the first volume of a note is still to be written
+var 53 legatoVoices
+var 54 endedVoices 1 the sample has ended (ENDX)
+var 55 rekeySame 1 a new note is keyed on although the sample is the same
+var 56 keyLater
+var 57 keyNow
+var 58 startedVoices
+var 59 keyMask
+var 5A keyMaskOff
+var 5B musicVolume
+var 5C effectVolume
+var 5D songPitch 2 added to every note of a song
+var 5F rekeyWave 1 a new sample inside a note is keyed on
+var 60 sampleFlags 1 third byte of a sample
+var 61 octave
+var 62 newBit
+var 63 newBitOff
+rcmt
+rcmt ---- direct page: voices
+var 64 voiceFlags 8 first byte of the instrument
+var 6C voiceState 8
+var 74 soundNumber
+var 75 voiceTime 16 words: time left of an effect
+rcmt
+rcmt ---- direct page: song and tracks
+var 85 trackCount
+var 86 tracksPlaying
+var 87 orderIndex
+var 88 track
+var 89 keyNote 1 0: a note changes only the pitch
+var 8A songPtr 2
+var 8C trackPtr 20
+var A0 trackPtrHigh 20
+var B4 trackWait 20
+var C8 foundVoice
+var C9 noteVolume
+var CA unusedLevel 1 only the unused code at Unused_AddLevel uses it
+var CB tempo 1 0: a tick every 20 ms; else tempo / 256 of that
+var CC tempoCount
+var CD fixedPan 1 $FF: none
+var CE fadeWait
+var CF fadeDirection
+var D0 fadeStep
+var D1 voiceOwner 8
+var D9 voicePitch 16 words: pitch of an effect
+var E9 queueCount
+var EA queueWrite
+var EB queueRead
+rcmt
+rcmt ---- pages 1 and 2
+var 0100 divideWork 4
+var 0104 sampleTuning 2 first two bytes of a sample
+var 0106 echoOverride
+var 0107 trackOrder 20 tracks by priority, the highest first; $FF = none
+var 011B voiceEffect 8 number of the effect
+var 0123 voiceFixedVolume 8 of an instrument without volume envelope
+var 012B voiceLevel 8 only written
+var 0133 dspPitch 8
+var 013B dspPitchHigh 8
+var 0143 voiceVolume 8
+var 014B voiceTuning 16 words
+var 015B voiceDetune 16 words
+rcmt
+rcmt The sample directory of the DSP: an entry for each voice, so that a note can change its sample.
+var 0200 dspDirectory 32
+var 0226 holdLoop 2 loop point of entry 9: where a voice stays while its own entry changes
+var 0228 smoothTarget 21 values the registers in Smooth_Registers move to
+var 023D noteUnused 1 only written
+var 023E nextOwner 1 values for the next effect
+var 023F nextVolume
+var 0240 nextPan
+var 0241 nextPitch 2
+var 0243 fadeTicks 1 0: no fade
+var 0244 echoVolume 2 echo volume of the last echo settings
+var 0246 voiceHold 8
+rcmt
+rcmt ---- tracks
+var 024E trackLevel 20 5: no loop; 0: five inside each other
+var 0262 trackUnused 20
+var 0276 trackNote 20
+var 028A trackNoteVolume 20
+var 029E trackPan 20
+var 02B2 trackPriority 20
+var 02C6 trackBend 20
+var 02DA trackBendHigh 20
+var 02EE trackDetune 20
+var 0302 trackDetuneHigh 20
+var 0316 trackVolumeTime 20
+var 032A trackPitchTime 20
+var 033E trackWaveTime 20
+var 0352 trackPanTime 20
+var 0366 trackState 20
+var 037A trackMute 20
+var 038E nextVolumeTime 1 speed of the envelopes of the next effect; never set
+var 038F nextPitchTime
+var 0390 nextWaveTime
+var 0391 nextPanTime
+var 0392 voiceScale 8
+var 039A voicePan 8
+var 03A2 monoPan 1 0: stereo; else the pan of every voice
+rcmt
+rcmt ---- envelopes, + slot
+var 03A3 envRate 32 added to envPhase; the envelope waits when it does not run over
+var 03C3 envMirror 32 $FF: the pan is mirrored
+var 03E3 envPhase 32
+var 0403 envCount 32
+var 0423 envSpeed 32
+var 0443 envRelease 32
+var 0463 envLoopStart 32
+var 0483 envLoopEnd 32
+var 04A3 envOn 32
+var 04C3 envSmooth 32
+var 04E3 envAlternate 32
+var 0503 envWait 32
+var 0523 envPosition 32
+var 0543 envValues 32
+var 0563 envValuesHigh 32
+var 0583 envLeft 32 time to the release
+var 05A3 envLeftHigh 32
+rcmt
+rcmt ---- tracks
+var 05C3 trackVolume 20
+var 05D7 trackInstrument 20
+var 05EB trackSearchMode 20
+var 05FF trackSearchVoice 20
+var 0613 trackVoices 20
+var 0627 trackVoice 20 the voice it played on last; $FF = none
+var 063B trackTranspose 20 from `play`
+var 064F trackTransposeHigh 20
+var 0663 trackTune 20 from `transpose`
+var 0677 trackTuneHigh 20
+var 068B skipTicks 2
+rcmt
+rcmt ---- behind the echo buffer. Five loop levels for each track.
+var FC04 loopInstrument 100
+var FC68 loopCount 100
+var FCCC gainWritten 8
+var FCD4 voiceNotePitch 16 words
+var FCE4 voiceFixedPan 8
+var FCEC voiceWave 8
+var FCF4 waveWritten 8
+var FD04 loopPtrHigh 100
+var FD68 loopPtr 100
+var FE04 loopVolume 100
+var FF04 envValue 32
+var FF24 envValueHigh 32
+var FF44 envValueStep 32
+var FF64 envValueStepHigh 32
+rcmt
+rcmt ---- sent by the main CPU
+var 1EE0 Object_Directory 32
+var 1F00 Sample_Table 4 start and loop point of each sample
+bit 07 0 PLAYING_EFFECT
+bit 07 1 RUNNING
+bit 07 2 STOP_AFTER_FADE
+bit 07 3 LEGATO
+bit 07 4 SONG_STOPPED
+bit 07 5 ENVELOPE_ENDED
+bit 07 6 SORT_TRACKS
+bit 07 7 SLUR
+bit 08 0 ECHO_OVERRIDE
+bit 08 1 QUEUE_FULL
+bit 08 2 WORD_VALUES
+bit 08 3 HOST_OPEN
+bit 08 4 ONE_SHOT
+bit 08 5 WAVE_FIXED
+bit 08 6 SONGS_MUTED
+bit 08 7 REPLACING
+bit 0A 0 TAKE_LOWEST
+bit 0A 1 FREE_ONLY
+bit 0A 2 SEARCH_UP
+bit 0A 3 OWN_VOICE
+bit 0A 4 NO_VOICE
+bit 0A 5 KEEP_VOICE
+bit 0A 6 NEXT_VOICE
+bit 49 0 VOLUME_ENVELOPE
+bit 49 1 WAVE_ENVELOPE
+bit 49 2 PITCH_ENVELOPE
+bit 49 3 PAN_ENVELOPE
+bit 49 4 ECHO
+bit 49 5 PITCH_MODULATION
+bit 49 6 RAW_PITCH
+bit 49 7 ENDS_WITH_SAMPLE
+
+# ---------------------------------------------------------------------------------- code
+file 0700 main.s Start, main loop, smooth volumes.
+file 0811 voices.s Every 20 ms: envelopes, pitch, volume and keys of the eight voices.
+file 0B44 host.s Commands of the main CPU.
+file 0D5C note.s Start of an effect or a note.
+file 101F object.s Tables in sound memory, start values.
+file 1184 envelope.s Envelopes.
+file 140F pitch.s Sample and pitch of a voice.
+file 1705 sequencer.s The tracks of a song.
+file 1A35 commands.s The commands of a track.
+file 1CCC song.s Start of a song and of its tracks.
+file 1D7E hostset.s Host commands that set values.
+file 1E35 tables.s Jump tables.
+
+entry 0700
+label 0700 Driver_Start
+cmt 0700 Entry after the upload. Timers: 0 and 1 count 20 ms, 2 counts 0.5 ms.
+imm 0704 $A0
+eol 0704 160 / 8000 s = 20 ms: voices
+eol 0707 20 ms: ticks of the song (host command $2A)
+eol 070A 32 / 64000 s = 0.5 ms: volumes
+imm 0713 <Sample_Table
+imm 0716 >Sample_Table
+eol 0719 tells the main CPU that the driver runs
+label 071E Driver_Loop
+cmt 071E Takes one host command; the rest waits until command $02 has started the sound.
+label 073E Driver_Tick
+label 0741 Driver_Voices
+
+label 074A Volumes_Smooth
+cmt 074A Moves the volume registers towards smoothTarget. In: Y = largest change of each. Out: A = 0 when all are there.
+cmt 074A Does nothing (A = 1) while timer 2 has not counted. Changes X, tmpA, tmpB.
+local 0751 run
+imm 0756 SMOOTH_REGISTERS-1
+local 0758 register
+local 075F open
+local 0769 step
+local 0771 count
+local 0778 up
+local 077C next
+label 0782 Host_StopDriver
+cmt 0782 Host command $0E, at once: silence, then back to the IPL ROM, which waits for an upload.
+imm 0784 STOP_ALL
+imm 078C DSP_FLG
+eol 078F mute, no echo writes, noise clock $1F
+eol 0792 jumps to $FFC0; the stop is not reached
+bytes 0795 21 Gain_Steps 21
+cmt 0795 Change of a volume -> number of a GAIN rate that needs 20 ms for it.
+bytes 07AA 22 Gain_Rates 22
+bytes 07C0 8 Dsp_Envx
+bytes 07C8 8 Dsp_Gain
+bytes 07D0 8 Dsp_Srcn
+bytes 07D8 8 Dsp_Pitch
+bytes 07E0 21 Smooth_Registers 8
+cmt 07E0 VOLL and VOLR of the voices, EVOLL, EVOLR, EFB, MVOLL, MVOLR.
+bytes 07F5 8 Voice_Bits
+bytes 07FD 8 Voice_BitsOff
+bytes 0805 12 Echo_Registers
+cmt 0805 The registers for the 12 bytes of echo settings.
+
+label 0811 Voices_Update
+cmt 0811 One step of 20 ms for all voices: wave, pan, pitch and volume envelopes, then keys on and off, then the
+cmt 0811 end of effects and the fade of the main volume. Changes A, X, Y and all work variables.
+imm 081A DSP_ENDX
+imm 0826 VOICES-1
+local 0828 wave
+local 084B waveEnvelope
+local 0854 waveStep
+local 0859 waveKnown
+local 086B newWave
+local 0890 rekeyPlain
+local 0893 rekeyInside
+local 08A1 noRekey
+local 08A4 keyIfStarted
+local 08AC keyOn
+local 08AF nextWave
+eol 0887 bit 5 of the sample's flags
+eol 0898 bit 6
+local 08B5 keys
+imm 08C3 DSP_KOF
+eol 08C6 the same voices are keyed on at the end of this step
+imm 08C8 VOICES-1
+local 08CA pan
+local 08EC panEnvelope
+local 08F1 panOffset
+local 08FD panOver
+local 0906 panLeft
+local 0908 panVolumes
+eol 08F9 pan: 0 (right) to 100 (left)
+eol 090E volume * pan / 100
+local 0926 mirrored
+local 092B storeVolumes
+opnd 0935 0 smoothTarget+8
+local 093E pitches
+imm 093E VOICES-1
+local 0940 pitch
+opnd 0952 0 voiceNotePitch+1
+eol 0968 pitch of the note + envelope - middle
+imm 096B <CENTRE_PITCH
+imm 0970 >CENTRE_PITCH
+local 0974 pitchTuning
+local 098B pitchRaw
+imm 09A6 DSP_KOF
+imm 09AC VOICES-1
+local 09AE volume
+local 09D0 volumeEnvelope
+eol 09DB its envelope has ended: the voice is free
+imm 09DD STATE_EFFECT
+local 09DD level
+local 09E6 songLevel
+local 09E8 scale
+imm 09F1 $C0
+eol 09F1 GAIN: linear increase
+eol 09F9 step from the present envelope (ENVX) to the wanted volume
+imm 09FF $80
+eol 09FF GAIN: linear decrease
+local 0A05 gain
+local 0A13 gainSteps
+eol 0A1C nearly there and to 0: slowest decrease
+local 0A20 findRate
+local 0A22 rate
+opnd 0A22 0 Gain_Steps-1
+local 0A29 rateFound
+local 0A2E compare
+local 0A36 attack
+local 0A47 attackSlow
+eol 0A43 GAIN: bent increase, fastest
+eol 0A4B GAIN: linear decrease, rate $1E
+local 0A4D writeGain
+opnd 0A64 0 smoothTarget+8
+local 0A69 gainOnly
+eol 0A60 the first volumes of a note are written at once
+local 0A74 writePitch
+local 0A8D keyVoices
+imm 0A8D DSP_KON
+imm 0AA5 VOICES-1
+imm 0AA7 VOICES*2-2
+local 0AA9 ends
+imm 0AC3 STATE_EFFECT
+imm 0ACA HOLD_LONG
+local 0AC0 effectTime
+local 0AD7 timeLeft
+imm 0ADD STATE_EFFECT
+local 0ADD ended
+local 0AE2 nextEnd
+label 0AEA Fade_Step
+cmt 0AEA The main volume, every fadeTicks steps of 20 ms.
+local 0B04 fadeFull
+local 0B08 fadeDown
+local 0B0F fadeSilent
+local 0B11 fadeEnd
+local 0B16 fadeStore
+local 0B1F echoLeft
+local 0B31 echoRight
+opnd 0B1F 0 smoothTarget+16
+opnd 0B31 0 smoothTarget+17
+opnd 0B23 0 smoothTarget+19
+opnd 0B26 0 smoothTarget+20
+opnd 0AF4 0 smoothTarget+19
+imm 0B3E STOP_ALL
+label 0B43 Fade_Return
+
+label 0B44 Host_NextCommand
+cmt 0B44 Carries out one command of the queue: A = low byte, Y = high byte of its parameter. Bit 0 of a command
+cmt 0B44 does not count, and numbers from $47 on do nothing.
+imm 0B61 HOST_QUEUE_SIZE
+local 0B67 take
+label 0B79 Host_NoCommand
+label 0B7A Host_Dispatch
+opnd 0B7A 0 Host_Commands
+
+label 0B7D Host_Poll
+cmt 0B7D Takes a command from the ports: 0 and 1 a word, 2 a number that is never 0, 3 the command. The driver
+cmt 0B7D clears the ports and answers with the same number in port 2. $02, $0C, $0E, $1E and $22 are carried out
+cmt 0B7D here, the others wait in the queue. Called from all long loops. Keeps A, X and Y.
+eol 0B83 no number: nothing was sent
+eol 0B8D it must be there twice
+imm 0B92 $1E
+eol 0B9E clears the ports, timers stay on
+local 0BA3 restoreA
+label 0BA4 Host_PollReturn
+label 0BA5 Host_ReadMemory
+cmt 0BA5 $0C: answers with the three bytes at the address of the parameter, in ports 0, 1 and 3.
+label 0BC6 Host_NotAddress
+eol 0BC6 below: the other commands
+local 0BD5 notStop
+local 0BEE queue
+opnd 0BF1 0 Host_QueueCommand
+opnd 0BF6 0 Host_QueueLow
+opnd 0BFB 0 Host_QueueHigh
+imm 0C06 HOST_QUEUE_SIZE
+imm 0C13 HOST_QUEUE_SIZE
+local 0C0C put
+label 0C19 Host_PollDone
+label 0C1C Host_Receive
+cmt 0C1C $22: takes parameter + 1 bytes and stores them at transferPtr, the last three first: each following
+cmt 0C1C message has three bytes in ports 0, 1 and 3. The message behind them sets transferPtr (port 3 = 1) or moves it
+cmt 0C1C behind the block. The addresses are written into the three stores.
+label 0C3E Host_ReceiveLoop
+label 0C52 Host_Store1
+opnd 0C52 0 a:$0C52
+label 0C5A Host_Store2
+opnd 0C5A 0 a:$0C5A
+label 0C61 Host_Store3
+opnd 0C61 0 a:$0C61
+label 0C67 Host_ReceiveEnd
+local 0C84 behind
+label 0C8D Host_ReceiveDone
+
+label 0C91 Host_Init
+cmt 0C91 $02, at once: DSP start values, echo buffer cleared, main volume $7F; from now on the driver plays.
+label 0C9A Host_SetMono
+cmt 0C9A $16: In: A = pan of all voices (50 is the middle), or 0 for stereo.
+label 0C9E Host_CancelFade
+cmt 0C9E $14.
+label 0CA4 Host_FadeIn
+cmt 0CA4 $12: In: A = steps of 20 ms between two changes, Y = change of the main volume.
+label 0CAA Host_FadeDown
+label 0CAC Host_SetFade
+label 0CB6 Host_PlayHeldEffect
+cmt 0CB6 $08: plays effect A until it is stopped. In: Y = number of its owner, for commands that change it.
+label 0CC2 Host_PlayEffect
+cmt 0CC2 $04: plays effect A once.
+label 0CC4 Host_StartEffect
+label 0CCA Host_PlaySong
+cmt 0CCA $06: starts song A. Word 14 of the directory is a number of ticks to run ahead without sound; it is 0.
+opnd 0CCD 0 Object_Directory+28
+opnd 0CD3 0 Object_Directory+29
+local 0CDE skip
+imm 0CF4 VOICES-1
+local 0CF8 quiet
+label 0CFE Host_PlayReturn
+label 0CFF Host_StopOwned
+cmt 0CFF $1A: stops all but the voices whose owner is $FF.
+imm 0CFF STOP_OWNED
+
+label 0D01 Voices_Stop
+cmt 0D01 Also host command $1C. In: Y = STOP_ALL, STOP_OWNED or STOP_EFFECT with A = effect number; any other Y stops
+cmt 0D01 all effects. The first two also end the song. Changes A, X, soundNumber.
+imm 0D01 VOICES-1
+imm 0D03 STOP_ALL
+imm 0D07 STOP_OWNED
+local 0D0B song
+local 0D10 start
+local 0D12 voice
+imm 0D12 STOP_ALL
+imm 0D18 STOP_OWNED
+imm 0D20 STOP_OWNED
+imm 0D26 STOP_EFFECT
+local 0D26 effect
+local 0D31 stop
+imm 0D36 GAIN_RELEASE
+eol 0D39 its result is not used
+local 0D4C next
+label 0D50 Host_FadeOut
+cmt 0D50 $10: like $12, but towards silence.
+label 0D55 Host_FadeOutStop
+cmt 0D55 $24: like $10; at the end everything stops.
+label 0D5A Host_PlayEffectPan
+cmt 0D5A $26: plays effect A with pan Y (0-100) in place of its own.
+
+label 0D5C Effect_Start
+cmt 0D5C In: A = effect number, fixedPan, ONE_SHOT, nextOwner to nextPitch. Starts each of its voices that finds
+cmt 0D5C a place, then sets the values for the next effect back.
+imm 0D5C DIR_EFFECTS
+label 0D6D Effect_StartVoice
+eol 0D71 byte 7: voices it may take
+eol 0D77 byte 6: priority
+imm 0D7E VOICES-1
+local 0D88 found
+imm 0D8B HOLD_LONG
+imm 0D92 ~HOLD_LONG&$FF
+local 0D92 oneShot
+local 0D97 hold
+imm 0D9A STATE_EFFECT
+opnd 0DCB 0 voiceDetune+1
+opnd 0DDA 0 voicePitch+1
+eol 0DE4 bytes 2 and 3: length
+eol 0DEF bytes 4 and 5: pitch
+eol 0DFA byte 1: volume
+eol 0DFF byte 0: instrument
+label 0E09 Effect_NextVoice
+eol 0E0A next 8 bytes
+local 0E11 count
+local 0E18 done
+eol 0E32 $FF
+
+label 0E37 Voice_FindAny
+cmt 0E37 Voice_Find with search mode 0: from voice X down, free or not more important.
+label 0E3A Voice_Find
+cmt 0E3A Looks for a voice. In: X = first voice, searchBit = its bit, noteVoices = voices allowed, notePriority,
+cmt 0E3A searchMode. Out: A = 0, X = voice, its priority set; or A = $FF (minus): none. Changes Y, tmpA, tmpB.
+imm 0E48 VOICES
+local 0E50 voice
+local 0E59 test
+local 0E68 lowest
+local 0E78 next
+local 0E84 up
+local 0E87 down
+local 0E90 downStep
+local 0E91 count
+label 0E97 Voice_None
+label 0E9A Voice_TakeLowest
+label 0E9E Voice_TakeFree
+local 0EA5 use
+
+label 0EAC Note_Start
+cmt 0EAC In: A = instrument, Y = volume, X = voice, notePitch, noteTime with PLAYING_EFFECT, fixedPan, LEGATO, and the
+cmt 0EAC times of the four envelopes. The voice begins to sound in the next Voices_Update. Changes everything.
+imm 0EB4 ~HOLD_RELEASE&$FF
+imm 0EC1 GAIN_RELEASE
+local 0EC4 keep
+opnd 0ED2 0 voiceNotePitch+1
+opnd 0EDB 0 voiceTime+1
+imm 0EDE DIR_INSTRUMENTS
+local 0EFA legato
+local 0EFD mode
+local 0F12 flags
+eol 0F0F a fixed pan switches the pan envelope off
+imm 0F17 DSP_PMON
+imm 0F1A 1<<PITCH_MODULATION
+imm 0F0A 1<<PAN_ENVELOPE
+imm 0F0F 1<<PAN_ENVELOPE
+local 0F23 noModulation
+local 0F26 echo
+local 0F36 ownEcho
+local 0F3A echoNumber
+imm 0F3A DIR_ECHOES
+local 0F41 echoRegister
+local 0F54 echoLimit
+opnd 0F54 0 echoVolume-1
+opnd 0F57 0 smoothTarget+19
+opnd 0F5C 0 smoothTarget+19
+local 0F5F echoSmooth
+opnd 0F5F 0 smoothTarget+15
+local 0F64 echoWrite
+local 0F66 echoNext
+imm 0F6B DSP_EON
+imm 0F73 DSP_EON
+local 0F73 noEcho
+local 0F79 volume
+eol 0F80 byte 1
+local 0F8F volumeEnvelope
+imm 0F8F DIR_VOLUME_ENVELOPES
+local 0F9A pitch
+eol 0FA4 byte 3
+imm 0FA8 DIR_PITCH_ENVELOPES
+local 0FB7 pan
+eol 0FC5 byte 4
+local 0FCC fixed
+local 0FD4 panEnvelope
+imm 0FD4 DIR_PAN_ENVELOPES
+eol 0FE6 the other side at every second note
+local 0FF0 plain
+local 0FF2 mirror
+local 0FF5 wave
+eol 0FFC byte 2
+local 100B waveEnvelope
+imm 100B DIR_WAVE_ENVELOPES
+local 1016 started
+label 101C Note_Done
+
+label 101F Object_Find
+cmt 101F In: A = number, Y = offset of the table in Object_Directory. Out: YA and objectPtr = address of the object.
+cmt 101F Keeps X.
+opnd 1029 1 Object_Directory
+opnd 1030 1 Object_Directory+1
+bytes 1043 16 Host_QueueCommand
+bytes 1053 16 Host_QueueLow
+bytes 1063 16 Host_QueueHigh
+
+label 1073 Memory_Clear
+cmt 1073 Waits for silence, clears all variables and the pages behind the echo buffer.
+imm 1076 DSP_ENVX
+eol 1076 only voice 0 is looked at
+local 1079 silent
+local 107F pages01
+local 1088 pages
+opnd 1097 0 a:$FC00
+opnd 109A 0 a:$FD00
+opnd 109D 0 a:$FE00
+opnd 10A0 0 a:$FF00
+opnd 107F 0 a:$0100
+opnd 1088 0 a:$0200
+opnd 108B 0 a:$0300
+opnd 108E 0 a:$0400
+opnd 1091 0 a:$0500
+opnd 1094 0 a:$0600
+
+label 10C2 Volumes_Off
+cmt 10C2 Moves all volumes to 0 and waits until they are there.
+imm 10C2 SMOOTH_REGISTERS-1
+local 10C6 clear
+label 10CC Volumes_Wait
+label 10D6 Volumes_On
+opnd 10D8 0 smoothTarget+19
+opnd 10DB 0 smoothTarget+20
+label 10E0 Dsp_Init
+cmt 10E0 Start values of the DSP; then clears the echo buffer, from the page in word 0 of the directory to $FBFF.
+imm 10E3 <Dsp_StartValues
+imm 10E5 >Dsp_StartValues
+opnd 10EA 1 Object_Directory+1
+imm 10ED DSP_ESA
+eol 10F2 $FF: no echo buffer
+local 10FD byte
+imm 1108 DSP_FLG
+imm 110B ~FLG_ECHO_OFF&$FF
+label 1111 Dsp_Return
+label 1112 Dsp_WriteList
+cmt 1112 In: X, Y = address of pairs of register and value, up to $FF. Changes ptr.
+local 1118 pair
+label 1128 Dsp_ListEnd
+bytes 1129 91 Dsp_StartValues
+
+label 1184 Envelope_Start
+cmt 1184 In: objectPtr = envelope, slot, envelopeTime, noteTime with PLAYING_EFFECT, WORD_VALUES. Writes the first value.
+cmt 1184 The length of an effect includes the release: that begins envRelease steps of the envelope before its end.
+eol 1186 byte 6, bytes for each value, is not read
+imm 11D1 5
+local 11D3 shift
+eol 11D3 speed * envelopeTime / 32
+local 11E7 slowest
+eol 11E3 below one step of 20 ms: the rest of the division
+local 11ED zero
+local 11EF rate
+local 1216 effect
+local 121E high
+local 1220 store
+local 1231 wait
+eol 1234 faster than three steps: no values in between
+local 123D begin
+
+label 1251 Envelope_Step
+cmt 1251 In: slot, voice = voice, WORD_VALUES. Out: YA = value (A alone for bytes, Y = 0); ENVELOPE_ENDED is set
+cmt 1251 when it has no more. The position counts up to the loop end and goes on at the loop start; the release
+cmt 1251 (HOLD_RELEASE, or the end of an effect) goes on behind the loop end.
+local 1275 reload
+local 1278 wait2
+local 1280 value
+local 1283 stand
+local 1288 next
+eol 1294 loop end = last value
+local 129C off
+label 12A1 Envelope_Last
+opnd 12AB 0 Envelope_Result
+label 12AE Envelope_Advance
+local 12CB held
+imm 12BE HOLD_LONG
+imm 12C2 STATE_SONG
+eol 12C8 a note of a song that was stopped
+imm 12D0 HOLD_RELEASE
+local 12D4 release
+opnd 12D9 0 voiceTime+1
+local 12E6 countdown
+local 1300 left
+local 1307 behindLoop
+local 1311 loop
+label 131D Envelope_LoopBack
+label 1320 Envelope_SetPosition
+label 1323 Envelope_Value
+label 1345 Envelope_Fetch
+local 135D word
+label 136D Envelope_Between
+cmt 136D With envSmooth the value moves to the next one in equal steps.
+local 139A divide
+local 13B6 step
+label 13C2 Envelope_Add
+label 13C6 Envelope_Store
+label 13D4 Envelope_Result
+eol 13D7 bytes are kept * 64
+label 13DE Envelope_Return
+
+label 13DF Divide
+cmt 13DF In: YA = dividend, X = divisor. Out: XA = quotient; XA = $FFFF for a divisor of 0. Changes divideWork.
+local 13E7 nonzero
+opnd 13E8 0 <divideWork+1
+opnd 13EA 1 <divideWork+1
+opnd 13F0 0 <divideWork
+opnd 13F6 0 <divideWork+2
+opnd 13FB 0 <divideWork+3
+opnd 13FD 1 <divideWork+1
+opnd 1400 1 <divideWork+3
+opnd 1403 1 <divideWork
+opnd 1406 1 <divideWork+2
+local 13F0 twice
+local 140A once
+
+label 140F Voice_SetSample
+cmt 140F In: X = voice, waveWritten = sample number, voiceBit, voiceBitOff. Copies its entry into the voice's place in
+cmt 140F dspDirectory. Out: sampleTuning, sampleFlags; noise is switched on or off. Keeps X.
+imm 142F 9
+eol 142F entry 9 while the own entry changes
+opnd 1436 0 dspDirectory
+opnd 143C 0 dspDirectory+1
+opnd 1442 0 dspDirectory+2
+opnd 1448 0 dspDirectory+3
+eol 1455 three bytes in front of the first block
+eol 146C bit 7: noise instead of the sample, bits 0-4 are its clock
+imm 1470 DSP_FLG
+imm 147A DSP_NON
+imm 1482 DSP_NON
+local 1482 noNoise
+local 1488 source
+
+label 1491 Pitch_Calculate
+cmt 1491 In: YA = pitch, 240 for each octave. Out: YA = value for the DSP. Changes X, octave, tmpA, tmpB.
+eol 1491 + 6 octaves
+local 14A4 top
+local 14AA range
+local 14BD middle
+local 14C0 divide2
+imm 14C0 240
+local 14CA table
+local 14DC half
+label 14E2 Pitch_Done
+bytes 14E5 240 Pitch_Low
+cmt 14E5 Low bytes, then high bytes, of the pitches of the highest octave: 240 steps of 1/20 half tone.
+bytes 15D5 240 Pitch_High
+bytes 16C5 32 Unused_StepsLow
+cmt 16C5 No code reads these 64 bytes: low and high bytes of 32 pitch steps.
+bytes 16E5 32 Unused_StepsHigh
+
+label 1705 Song_Tick
+cmt 1705 One tick of the song: each track in the order of trackOrder goes on by its trackState. Changes everything.
+label 1714 Song_TickTrack
+opnd 1725 0 Track_States
+label 1728 Track_Next
+label 172F Song_TickDone
+
+label 1730 Voice_LowerPriority
+cmt 1730 In: Y = voice, A = the state it must have. Halves its priority, so that a new sound can take it; an
+cmt 1730 instrument that ends with its sample only loses 1, whatever the state. Keeps X and Y.
+opnd 1732 1 a:voiceFlags
+imm 1735 1<<ENDS_WITH_SAMPLE
+local 1741 state
+local 174F return
+label 1750 Track_BendWait
+cmt 1750 State TRACK_BEND_WAIT: a step of a bend lasts.
+label 1758 Track_Wait
+cmt 1758 State TRACK_WAIT: a note, a rest or a hold lasts.
+label 175E Track_ReadOn
+imm 175E TRACK_READ
+label 1766 Cmd_ReleaseBend
+cmt 1766 Command $EC: releases the note, then like $EB.
+label 1769 Cmd_Bend
+cmt 1769 Command $EB: the bytes up to $00 move the pitch of the note (Track_Bend).
+label 1771 Track_BendOn
+imm 1771 TRACK_BEND
+
+label 1779 Tracks_Sort
+cmt 1779 Orders the tracks by priority when one has changed.
+local 1785 clear
+local 178E track
+local 1791 place
+imm 17A3 TRACKS
+local 17A8 next
+local 17AB return
+local 17AC insert
+local 17B0 shift
+opnd 17B0 1 <trackOrder
+opnd 17B3 0 <trackOrder
+
+label 17BF Track_Release
+cmt 17BF Lets the voice of the track end its sound, if the track still owns it. In: X = track. Keeps X.
+imm 17C6 SONG_OWNER
+imm 17CD HOLD_RELEASE
+imm 17D5 STATE_SONG
+label 17E1 Track_ReleaseDone
+eol 17DF without effect: both ways end here
+label 17E2 Loop_Slot
+cmt 17E2 In: X = track, A = level. Out: Y = loopSlot = X * 5 + A.
+imm 17E5 LOOP_DEPTH
+bytes 17EF 8 Search_Bits
+label 17F7 Track_Bend
+cmt 17F7 State TRACK_BEND. High digit 1-15: pitch by that - 8, then wait as long as the low digit says (0: not at all).
+cmt 17F7 $01: wait for the number that follows, $02: release, $00: the bend ends, else: pitch by the signed byte that
+cmt 17F7 follows, without a wait.
+eol 185A 0 here: the time of the state before has run down
+local 1814 move
+local 181B positive
+local 1839 special
+local 1842 notEnd
+local 1851 notWait
+local 185A byByte
+
+label 1862 Track_Read
+cmt 1862 State TRACK_READ: at the end of a loop's part back to its start; then the next byte of the track.
+imm 1867 LOOP_DEPTH
+label 1889 Track_ReadByte
+imm 188D FIRST_COMMAND
+opnd 1896 0 Track_Commands
+opnd 1899 0 Track_CommandJump+1
+opnd 189C 0 Track_Commands+1
+opnd 189F 0 Track_CommandJump+2
+label 18A4 Track_CommandJump
+opnd 18A4 0 $18A4
+eol 18A4 the address is written into the instruction
+label 18A7 Track_NoCommand
+imm 18A7 FIRST_REST
+imm 18AC FIRST_REST-1
+local 18B1 note
+imm 18B6 FIRST_NOTE-$20
+local 18BB step
+eol 18C0 bits 3-6: -8 to 7 half tones from the last note; bits 0-2: length - 1
+label 18CD Cmd_Note
+cmt 18CD Command $EF: note number, length.
+label 18D1 Note_ReadLength
+label 18D4 Note_Play
+local 18E9 key
+
+label 18F2 Track_PlayNote
+cmt 18F2 In: A = length, X = track, trackNote, keyNote. Track_ChangePitch does not touch the wait.
+label 18F7 Track_ChangePitch
+local 1901 sameVoice
+eol 1908 does it still belong to this track?
+local 1913 newVoice
+local 1917 search
+opnd 192F 0 Search_Bits
+local 194A keepVoice
+imm 1943 ~2&$FF
+local 1957 down
+local 1958 wrap
+local 195F noVoice
+local 1962 found
+label 1964 Note_OnVoice
+imm 196A SONG_OWNER
+label 1973 Note_SetVoice
+imm 1975 STATE_SONG
+opnd 198C 0 voiceDetune+1
+opnd 1986 0 voiceDetune
+eol 1994 note * 20 - $0384: middle = note 105
+imm 19CA <voiceNotePitch
+imm 19CD >voiceNotePitch
+imm 19D1 SONG_OWNER
+local 19D8 newNote
+local 19DF volume
+opnd 19EC 0 a:voicePitch+1
+opnd 19E9 0 a:voicePitch
+imm 19F5 HOLD_LONG
+label 1A30 Note_Played
+
+label 1A35 Track_Fetch
+cmt 1A35 Out: A = next byte of the track, X = track. Keeps Y. Track_FetchX: X is given.
+label 1A3A Track_FetchX
+opnd 1A3C 0 Track_FetchLoad+1
+opnd 1A41 0 Track_FetchLoad+2
+label 1A44 Track_FetchLoad
+opnd 1A44 1 $1A44
+eol 1A44 the address is written into the instruction
+local 1A4D return
+label 1A4E Cmd_EffectVoices
+cmt 1A4E Command $E9: voices that effects may take, one bit each.
+label 1A55 Cmd_OwnVoice
+cmt 1A55 Command $E6: the track plays on the voice with its own number.
+imm 1A55 1<<OWN_VOICE
+label 1A5E Track_ReadNext
+label 1A61 Cmd_SearchVoice
+cmt 1A61 Command $E5: search mode, first voice, voices allowed.
+label 1A75 Cmd_End
+cmt 1A75 Command $F0: the track ends.
+imm 1A78 TRACK_IDLE
+label 1A82 Cmd_ScaleVolume
+cmt 1A82 Command $F1: volume * the two bytes that follow.
+label 1A8D Volume_Scale
+cmt 1A8D In: A = volume, the track at a factor of two bytes: / 128 and whole number. Out: A = product, up to $7F.
+local 1AAA limit
+local 1AAC done
+label 1AAE Cmd_Volume
+cmt 1AAE Command $F2.
+label 1AB7 Track_Rest
+cmt 1AB7 $C0-$DF: releases the note and waits.
+label 1ABC Track_Hold
+label 1AC4 Cmd_Hold64
+label 1AC8 Cmd_Hold32
+label 1ACC Cmd_Hold128
+label 1AD0 Cmd_Hold256
+cmt 1AC4 Commands $FD, $F8, $FE and $FF: wait; the note goes on.
+label 1AD4 Cmd_Instrument
+cmt 1AD4 Command $F5. Inside a loop with a list of instruments each $F5 takes the next one of the list instead ($FF: its
+cmt 1AD4 own number).
+imm 1ADD LOOP_DEPTH
+eol 1AF1 byte 9: length of the list
+local 1AF9 next
+local 1B0C done
+label 1B0F Cmd_Play
+cmt 1B0F Command $F6: from, to (addresses), count (0: forever), transpose (word), volume factor (2 bytes), number of
+cmt 1B0F instruments, instruments. Plays the part `count` times, then goes on behind these bytes.
+eol 1B28 from
+eol 1B30 skips to and count
+label 1B6E Loop_End
+cmt 1B6E The part has been played: again, or back behind the command.
+eol 1B77 count
+local 1B84 again
+local 1B93 done
+label 1BD6 Cmd_Release
+cmt 1BD6 Command $EA.
+label 1BDB Cmd_Restart
+cmt 1BDB Command $F9: the track starts again, with the start values of Track_Start.
+label 1BDE Command_Done
+label 1BE1 Cmd_Tempo
+cmt 1BE1 Command $FA.
+label 1BE8 Cmd_Pan
+cmt 1BE8 Command $FB: added to the pan of the instrument.
+label 1BF0 Cmd_Detune
+cmt 1BF0 Command $E0: word added to the value for the DSP pitch.
+label 1BFE Cmd_Priority
+cmt 1BFE Command $F3.
+label 1C08 Cmd_NoteVolume
+cmt 1C08 Command $ED: factor / 256 for the volume of the following notes.
+label 1C10 Cmd_Legato
+cmt 1C10 Command $FC: the next note gets its instrument and pitch, but is not keyed.
+label 1C14 Cmd_Slur
+cmt 1C14 Command $F4: the next note only changes the pitch.
+label 1C18 Track_SetWait
+imm 1C18 TRACK_WAIT
+label 1C1E Track_SetBendWait
+imm 1C1E TRACK_BEND_WAIT
+entry 1C24
+label 1C24 Unused_AddLevel
+cmt 1C24 No caller: adds a signed byte to A, limited to 0 and $7F.
+local 1C31 up
+local 1C37 return
+label 1C38 Cmd_VolumeSpeed
+cmt 1C38 Command $E1: speed of the volume envelope in 1/32, 0 = as it is.
+label 1C40 Ext_SetUnused
+cmt 1C40 Command $EE 0: stores a byte that nothing reads.
+label 1C48 Cmd_PanSpeed
+cmt 1C48 Command $E2.
+label 1C4E Command_Done2
+label 1C50 Cmd_PitchSpeed
+cmt 1C50 Command $E4.
+label 1C58 Cmd_WaveSpeed
+cmt 1C58 Command $E3.
+label 1C60 Cmd_ResetTrack
+cmt 1C60 Command $E7: all values of the track as at the start.
+label 1C65 Cmd_Transpose
+cmt 1C65 Command $F7: word added to the pitch, 20 for a half tone.
+ptrs 1C73 32 Track_Commands 1
+ptrs 1CB3 1 Track_ExtendedCommands 1
+label 1CB5 Cmd_Extended
+cmt 1CB5 Command $EE and a second command byte. The byte is read, but the table is indexed by the old Y, so this command
+cmt 1CB5 does not work; no song has it.
+opnd 1CBB 0 Track_ExtendedCommands
+opnd 1CBE 0 Track_ExtendedJump+1
+opnd 1CC1 0 Track_ExtendedCommands+1
+opnd 1CC4 0 Track_ExtendedJump+2
+label 1CC9 Track_ExtendedJump
+opnd 1CC9 0 $1CC9
+
+label 1CCC Song_Start
+cmt 1CCC In: A = song. Stops everything, then starts each of its tracks. A song without tracks is silence.
+imm 1CD3 DIR_SONGS
+local 1CE6 track
+local 1CF2 mute
+local 1CFF return
+label 1D00 Track_Start
+cmt 1D00 In: track, songPtr. The track begins at its first byte.
+imm 1D15 LOOP_DEPTH
+imm 1D1A TRACK_READ
+label 1D1F Track_Reset
+cmt 1D1F In: track. Start values: own voice, volume $7F, note volume $FF, priority $40, the rest 0.
+imm 1D25 1<<OWN_VOICE
+imm 1D70 <voiceState
+imm 1D73 >voiceState
+imm 1D77 SONG_OWNER
+eol 1D7B frees the voices it owns
+
+label 1D7E Host_SetMusicVolume
+cmt 1D7E $28.
+label 1D81 Host_SetEffectVolume
+cmt 1D81 $2E.
+label 1D84 Host_SetSongPitch
+cmt 1D84 $2C: word added to the pitch of every note of a song, 20 for a half tone.
+label 1D87 Host_SetPitchArg
+cmt 1D87 $38: pitch for command $3A.
+label 1D8A Host_SetSpeed
+cmt 1D8A $2A: ticks of the song: every A / 8000 s ($A0 = 20 ms at the start).
+label 1D8D Host_SetNextOwner
+cmt 1D8D $32: owner of the next effect.
+label 1D93 Host_SetEcho
+cmt 1D93 $40: echo settings for effects in place of those of their instruments; $FF = none.
+local 1D9E return
+label 1D9F Host_SetNextVolume
+cmt 1D9F $34: volume of the next effect.
+label 1DA3 Host_SetNextPan
+cmt 1DA3 $3C: added to the pan of the next effect.
+label 1DA7 Host_SetNextPitch
+cmt 1DA7 $30: word added to the pitch of the next effect.
+label 1DAE Host_SetPan
+cmt 1DAE $3E: In: A = owner of voices, Y = value for their voicePan.
+imm 1DAE <voicePan
+imm 1DB1 >voicePan
+label 1DB6 Host_SetVolume
+cmt 1DB6 $36: In: A = owner of voices, Y = value for their voiceScale.
+imm 1DB6 <voiceScale
+imm 1DB9 >voiceScale
+label 1DBC Voices_SetByte
+cmt 1DBC In: A = owner, Y = value, ptr = table of 8 bytes. Writes the value for each voice of that owner. Changes X, Y.
+imm 1DC0 VOICES-1
+local 1DC3 voice
+local 1DCC next
+label 1DD0 Host_ReleaseEffect
+cmt 1DD0 $0A: In: A = owner. Its voices go on to the release of their envelopes.
+imm 1DD4 VOICES-1
+imm 1DDE HOLD_LONG|HOLD_RELEASE
+local 1DD6 voice
+local 1DE3 next
+label 1DE7 Host_SetPitch
+cmt 1DE7 $3A: In: A = owner. Its voices get pitchArg added to their pitch.
+imm 1DE7 <voicePitch
+imm 1DEA >voicePitch
+label 1DED Voices_SetWord
+cmt 1DED In: A = owner, pitchArg = value, ptr = table of 8 words.
+imm 1DEF VOICES*2-1
+imm 1DF2 VOICES-1
+local 1DF5 voice
+local 1E04 next
+label 1E0A Host_MuteTrack
+cmt 1E0A $42: In: A = track.
+label 1E10 Host_StoreMute
+label 1E14 Host_UnmuteTrack
+cmt 1E14 $44: In: A = track.
+label 1E1C Host_MuteSongs
+cmt 1E1C $46: In: A = 0: songs start as usual, else with all tracks muted.
+local 1E22 muted
+label 1E25 Host_ReplaceEffect
+cmt 1E25 $18: stops the effect that was named by the last $18. In: A = effect to remember for the next one.
+local 1E32 first
+
+ptrs 1E35 4 Track_States 1
+ptrs 1E3D 36 Host_Commands 1
+cmt 1E3D By command / 2. The first word also is the last of Track_States.
+bytes 1E85 79 Driver_Unused
+bytes 1ED4 12 Silence
+cmt 1ED4 Sample 0: head and one silent block. Its entry in Sample_Table is not sent.

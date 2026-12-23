@@ -1,0 +1,5 @@
+CC:CC67 .loword(loc_CCCCF2-1)      # returns into the unrolled loop, X words before its end
+CC:CB96 .loword(loc_CCCBD6)      # returns into the unrolled loop, 3 bytes per word before its end
+# lists of tiles (module gfx)
+CC:C898 BackgroundTiles
+CC:C8A1 BackgroundTiles+2

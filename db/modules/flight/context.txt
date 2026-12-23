@@ -1,0 +1,5 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+C0:BD38-C0:BD76 X=LandingPlace
+C0:C7BC-C0:C95B Y=Object
+C0:C9DB-C0:CA58 Y=Object
+C0:E01C-C0:E060 X=LandingPlace

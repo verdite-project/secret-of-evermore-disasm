@@ -1,0 +1,3 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0B57 2 nextTextBuffer       note=address of the buffer that Text_NextBuffer gives next
+7E:3074 $200 textBuffers       note=eight texts of $40 bytes

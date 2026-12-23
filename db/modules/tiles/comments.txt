@@ -1,0 +1,25 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C0:B74C head Packed background tiles, the first blocks of the table at EE:0000. Format: docs/formats/packing.md.
+CC:C88C head Unpacks four tiles of 4 bits a pixel (64 words) straight into VRAM. In: A = number of the block in the table at
+CC:C88C head EE:0000, vramArg = VRAM word address of the upper two tiles, the lower two go $100 further on; 16-bit A and
+CC:C88C head index; screen off, VMAIN = $80, DB = $80. Clobbers A, X, Y, 7E:0002-0014, vramArg. Bit 7 of the first byte tells
+CC:C88C head the two formats apart; docs/formats/packing.md.
+CC:CA44 head One of the 16 commands of the second format, reached through TileCommands: writes one word to VRAM and notes it
+CC:CA44 head as the last word (7E:0008); this one $0000. In: 16-bit A and index, DB = bank of the block, Y = next byte of it.
+CC:CA44 head All go on in the loop of Tiles_Unpack.
+CC:CA54 head Writes $00FF.
+CC:CA66 head Writes $FF00.
+CC:CA78 head Writes $FFFF.
+CC:CA8A head Writes a byte of the block, high byte $00.
+CC:CAA0 head Writes a byte of the block, high byte $FF.
+CC:CAB6 head Writes a byte of the block as the high byte, low byte $00.
+CC:CACD head Writes a byte of the block as the high byte, low byte $FF.
+CC:CB00 head Writes a byte of the block as both halves of the word.
+CC:CB19 head Writes a byte of the block, high byte = its inverse.
+CC:CB34 head Writes the last word with a new low byte.
+CC:CB4D head Writes the last word with a new high byte.
+CC:CB66 head Writes the last word 4-19 times: the next command nibble + 4. Jumps into Tiles_RepeatStores.
+CC:CB9D head 19 stores of X to VMDATA, entered so far in front of the end as there are words to write.
+CC:CC00 head Writes the last word once more.
+CC:CC62 head Writes X to VRAM A times (1-64). In: 16-bit A and index. Clobbers A, Y. Jumps into Tiles_FillStores with D =
+CC:CC62 head $2100.

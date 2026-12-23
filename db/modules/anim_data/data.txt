@@ -1,0 +1,7 @@
+C4:3E34 +2 words
+C4:3E3A-C4:3E3D ptr24
+C4:3E3D +1 bytes
+C4:3E3E-C4:3E41 ptr24
+C4:3E41 +1 bytes
+C4:3E42-C4:3E45 ptr24
+C4:3E45 +1 bytes
