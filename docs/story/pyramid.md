@@ -1,5 +1,7 @@
 # The pyramid, and the hideout of Tiny
 
+Before: [antiqua_forest.md](antiqua_forest.md). After: the ceremony in [Nobilia](nobilia.md#the-ceremony).
+
 South of the [forest and the camp](antiqua_forest.md). Rimsala keeps one of the two Diamond Eyes here; the other lies in the [Halls of Collosia](halls_of_collosia.md). Beside the pyramid a small cave leads to the hideout in which Tiny sits much later in the story.
 
 | Map | Name | What |
@@ -85,7 +87,7 @@ It can be entered once the moat is dry, but not finished: the rock of Tiny lies 
 
 ## Oddities
 
-- The guards of the axe are called once in a game (`axeGuardsCalled`). The script does not call them again when the players leave in the middle of the fight, with SELECT for example, and the Bronze Axe is given nowhere else. Read from the script, not tried.
+- The guards of the axe are called once in a game (`axeGuardsCalled`). The script does not call them again when the players leave in the middle of the fight, with SELECT for example, and the Bronze Axe is given nowhere else. So the axe can be lost for good (seen in a run: SELECT to the dog outside and back, and neither guards nor axe came any more).
 - In `PyramidRimsala_LetStatueCast` the test for number 1 is missing. As long as statue 2 is awake it takes the turn of all others but the first.
 - The hideout has two cells that would keep the partner back at a warp (`warpAlone1`, `warpAlone2`). They are always 0.
 - `plate3Down` of the hideout is read but never set.

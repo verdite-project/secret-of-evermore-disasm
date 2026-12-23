@@ -15,7 +15,8 @@ D3:975B  Quicksand_GoToBugmuckFromLedge
 D3:9769  Quicksand_GoToSellersCave
 D3:977B  Quicksand_GoToRiverLedge
 
-; 19 places where the sand can turn. Who comes near opens the whirl for three seconds.
+; 19 places where the sand can turn. Who comes near opens the whirl for three seconds. The number is that of the place, 0 to 18; the whirls 1 to 11 of
+; the other scripts and of the variables are those that can be open at the same time.
 D3:9785  Quicksand_StirWhirl0
 D3:97B5  Quicksand_StirWhirl1
 D3:97E5  Quicksand_StirWhirl3
@@ -74,7 +75,7 @@ D3:A4A8  Quicksand_SinkInWhirl11
 ; out of the other whirl; the camera is there already
 D3:A524  Quicksand_ThrowOut
 
-; The first time always whirl 0, near the way in. From whirl 4 on one with half the number or more, never beyond the one that swallowed them.
+; The first fall leads to whirl 0, from there to 1, from 1 back to 0. From 2 and 3 always to a lower number; from 4 on to half the number or more, but at least two lower.
 D3:A59A  Quicksand_ChooseWhirl
 
 ; The first three times the boy has something to say.

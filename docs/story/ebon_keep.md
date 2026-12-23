@@ -1,5 +1,7 @@
 # Ebon Keep and the Tinker
 
+Before: [dark_forest.md](dark_forest.md). After: the second visit to [Ivor Tower](ivor_tower.md#the-second-visit), then [omnitopia.md](omnitopia.md).
+
 The keep of the true queen: what it holds, how the players come to the Tinker, and how they leave Evermore. The town in front of it and the dungeon under it are shared with Ivor Tower; the end of the game is in [ending.md](ending.md).
 
 | Map | Name | What |

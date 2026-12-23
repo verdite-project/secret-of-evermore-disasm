@@ -5,10 +5,10 @@
 DB:BCD9  Lab_Intro
 
 ; At the beginning the Bazooka, on a later visit the Laser Lance.
-DB:C44C  Lab_FindWeapon
+DB:C44C  Lab_OpenWeaponChest
 
 ; With 100 Thunderballs. Two guards rise from the floor.
-DB:C497  Lab_FindBazooka
+DB:C497  Lab_OpenBazookaChest
 DB:C5D0  Lab_DefeatGuard
 
 ; The rest of the Thunderballs is taken away. Having none left is remembered.

@@ -16,7 +16,7 @@ D3:C7D3  Thraxx_DefeatMaggot3
 D3:C7E5  Thraxx_DefeatMaggot4
 D3:C7F7  Thraxx_SpawnMaggot
 
-; Each hit adds damage: the number of hits so far times 1 to 10.
+; Each hit adds damage: the number of hits so far times 1, 2, 9 or 10.
 D3:C8A1  Thraxx_HitHeart
 
 ; the same for the beetle after the eruption

@@ -1,5 +1,7 @@
 # From Antiqua to Gothica: the Oglin cave
 
+Before: [nobilia.md](nobilia.md#the-ceremony). After: [gothica_towns.md](gothica_towns.md).
+
 The way out of Antiqua after Aegis. It begins behind [Horace's camp](antiqua_forest.md) and ends in the well of [Gothica](gothica_towns.md).
 
 | Map | Name | What |

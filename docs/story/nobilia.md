@@ -1,6 +1,6 @@
 # Antiqua: Nobilia
 
-Before: [desert.md](desert.md). The trades of the market have a page of their own: [market.md](market.md).
+Before: [desert.md](desert.md). After: [antiqua_forest.md](antiqua_forest.md). The trades of the market have a page of their own: [market.md](market.md).
 
 | Map | Name | What |
 |---|---|---|
@@ -99,11 +99,11 @@ With `evermoreBreaksUp` the machine lands (`NobiliaLanding_LandForFarewell`), an
 
 In the title the boy and the dog run through the market once (`Market_ShowInTitleCredits`). While the names run at the end, `Square_ShowInCredits` shows Madronius in front of the people.
 
-## Oddities of the original
+## Oddities
 
 - `Meeting_CountMinutes` tests the same number twice. So nobody ever says 13 minutes.
 - Diving in the pool of the palace is finished, with bubbles and loss of health (`PalaceCourt_Dive`, `PalaceCourt_LoseAir`), but `PalaceCourt_Dive` ends at once without `testMode`.
-- `cellsArmorTaken`, `cellsBraceletTaken` and `cellsHelmetTaken` are tested and never set: these three chests can be opened as often as one likes. Four chests of `Cells_Enter` look at the flags of the four others.
+- `cellsArmorTaken`, `cellsBraceletTaken` and `cellsHelmetTaken` are tested and never set: these three chests are shut again each time the map is loaded, and give the next thing of their row (seen in a run that loaded the map five times). The story leads into the cells only once. Four chests of `Cells_Enter` look at the flags of the four others.
 - `PalaceGate_FindCallBead` copies the `giftTaken` of an earlier find into its own flag.
 - `Square_TalkToNobody1` and `Square_TalkToNobody2` belong to no one. Behind the `end` of `Square_HoldMeeting` stands a script that would let somebody walk up and down until `squareWalkerStops`.
 - `Square_Enter` turns the first woman twice and forgets the first man (`squareMan1`).

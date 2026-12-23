@@ -398,6 +398,8 @@ $283F s16 flightFrames
 $2841 u16 spellWait
 $2843 u16 grabWait
 [map_22]
+$2465 s16 forestEntryX          # where the two stand on the next piece of the forest
+$2467 s16 forestEntryY
 $2834.0   placeShown            # not the first place after entering
 $2835 s16 forestPlace           # the maze is a grid: right is 1 more, down 10 more
 $2837 s16 forestPlaceBefore

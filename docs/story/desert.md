@@ -55,7 +55,7 @@ there. The boy gets dizzier; when he has lost more than 120 points in one go he 
 
 With `evermoreBreaksUp` there is only `Desert_WatchMonstersVanish`: the monsters dissolve.
 
-## Oddities of the original
+## Oddities
 
 - `boatmanInsulted` would raise the fare to three amulets. The texts for it are complete, but nothing sets the flag.
 - Behind `Desert_GoToMarket` stand two loops for the brightness that nothing reaches.

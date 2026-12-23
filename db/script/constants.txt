@@ -367,7 +367,7 @@ $44   FORMULA_SUPER_HEAL
 24    WEAPON_LASER_LANCE
 26    WEAPON_BAZOOKA
 
-# arrivalWay: how Map_Arrive brings the players in. 6 to 9 and 15 have no name yet
+# arrivalWay: how Map_Arrive brings the players in
 [arrival]
 0     ARRIVE_AT_ONCE          # they stand and are free
 1     ARRIVE_RIGHT            # they walk in to the right, 3 cells
@@ -375,11 +375,16 @@ $44   FORMULA_SUPER_HEAL
 3     ARRIVE_DOWN
 4     ARRIVE_UP
 5     ARRIVE_STANDING         # as 0, after a moment
+6     ARRIVE_DOWN_SHORT2      # as ARRIVE_DOWN_SHORT
+7     ARRIVE_DOWN_STEP2       # as ARRIVE_DOWN_STEP
+8     ARRIVE_DOWN_STEP        # 1 cell
+9     ARRIVE_STANDING_LATE    # as ARRIVE_CONTINUED, but they wait before they are free
 10    ARRIVE_RIGHT_SHORT      # 2 cells
 11    ARRIVE_LEFT_SHORT
 12    ARRIVE_DOWN_SHORT
 13    ARRIVE_UP_SHORT
 14    ARRIVE_DOWN_THEN_LEFT
+15    ARRIVE_CONTINUED        # a saved game goes on: they stand, the dog stays stopped where it has to wait
 16    ARRIVE_DOWN_RIGHT
 17    ARRIVE_DOWN_LEFT
 18    ARRIVE_FALLING          # they come down from above, after the formula Escape

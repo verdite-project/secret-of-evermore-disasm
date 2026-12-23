@@ -14,9 +14,9 @@ DB:8E0A  Storage_GoToTunnels
 DB:8E40  Storage_OpenDryIceChest
 DB:8E65  Storage_OpenAcornChest
 DB:8E8A  Storage_OpenHoneyChest
-DB:8EAB  Storage_FindThunderballs
-DB:8EE8  Storage_FindProtectorRing
+DB:8EAB  Storage_OpenThunderballsChest
+DB:8EE8  Storage_OpenProtectorRingChest
 
-; Gives 30 bombs again and again until the faces are beaten. Then the test is the wrong way round and it gives Nectar again and again, as long as the bombs were taken before.
-DB:8F1F  Storage_FindParticleBombs
+; The test lets it give 30 bombs again until the faces are beaten. In the game it does not: the opened chest does not answer to the button.
+DB:8F1F  Storage_OpenParticleBombsChest
 DB:8F90  Storage_OpenMeteoriteChest

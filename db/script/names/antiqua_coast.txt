@@ -173,6 +173,14 @@ $2852 s16 horace
 $2854 s16 madronius
 $2856 s16 craterGuardTalk       # his two texts in turn
 [map_09]
+$2886 s16 placeX                # of the middle of the square, later of the edge the core flies to
+$2888 s16 placeY
+$2890 s16 leftEyeStartX         # the beams from the eyes of the statue
+$2892 s16 rightEyeStartX
+$2894 s16 eyesStartY
+$2896 s16 rightEyeEndX
+$2898 s16 leftEyeEndX
+$289A s16 eyesEndY
 $2836 s16 citizen1
 $2838 s16 citizen2
 $283A s16 citizen3
@@ -312,6 +320,10 @@ $2841 s16 rideBoyY
 $2843 s16 rideDogY
 $2845 s16 rideBoatY
 [map_1C]
+$283B s16 rockPlace1X           # where Tiny's rock lies and where he holds it
+$283D s16 rockPlace1Y
+$283F s16 rockPlace2X
+$2841 s16 rockPlace2Y
 $2834.0   talkAfterLift
 $2835 s16 gateMan
 $2837 s16 tiny
@@ -357,12 +369,20 @@ $2852 s16 explorerTalks
 [map_4C]
 $2834 s16 palaceGuardTalks
 [map_4D]
+$283C s16 runnerX
+$283E s16 runnerStartY          # nothing reads it
+$2840 s16 runnerGoalX
+$2842 s16 runnerY
 $2834 s16 ruler
 $2836 s16 brightness
 $2838 s16 dogSlideSpeed
 $283A s16 horace
 $2844 s16 runner
 [map_4F]
+$283B s16 gapEdgeX
+$283D s16 gapEdgeY              # who stands lower is moved up, the other down
+$283F s16 gapBottomX
+$2847 s16 gapLedgeY
 $2835 s16 brightness
 $2839 s16 landingRock
 $2841 s16 gapBottomY

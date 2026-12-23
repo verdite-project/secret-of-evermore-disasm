@@ -1,6 +1,8 @@
 # Chessboard, Dark Forest, Gomi's Tower
 
-The way from Ivor Tower to Ebon Keep and back again. Before and after: [ivor_tower.md](ivor_tower.md); between the clearing and the tower: [ebon_keep.md](ebon_keep.md).
+Before: [ivor_tower.md](ivor_tower.md). After: [ebon_keep.md](ebon_keep.md).
+
+The way from Ivor Tower to Ebon Keep and back again.
 
 | Map | Name | What |
 |---|---|---|

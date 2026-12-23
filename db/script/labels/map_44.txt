@@ -20,4 +20,4 @@ DB:87B9  Greenhouse_BiteBoy
 DB:87DC  Greenhouse_WatchTrap
 DB:882A  Greenhouse_GoToTunnelsB3
 DB:8860  Greenhouse_GoToTunnelsA3
-DB:889A  Greenhouse_FindCryoBlasts
+DB:889A  Greenhouse_OpenCryoBlastsChest

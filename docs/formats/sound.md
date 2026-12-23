@@ -288,7 +288,7 @@ encoded with the nearest values, and the build says how many blocks are not exac
 
 ## Where the songs play
 
-`python tools/formats/sound/where.py` lists for each song the maps whose scripts play it (it needs `tools/game/scripts.py`). Songs 12, 21, 23 and 38 are in no script of a map, but in the
+`python tools/formats/sound/where.py` lists for each song the maps whose scripts play it. Songs 12, 21, 23 and 38 are in no script of a map, but in the
 code. A name (`tools/formats/sound/songs.txt`) has only a song that was seen or read at one place:
 
 | Song | Name | Seen |

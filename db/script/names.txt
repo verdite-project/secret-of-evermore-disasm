@@ -89,6 +89,7 @@ $23AB s16 lootAmount3
 $2441 s16 weaponWanted  :weapon # the engine puts it in the hand of the boy; -1 = takes all weapons away
 $2443 s16 storyEraWanted :era   # the engine changes storyEra to it, and with it the dog
 $23BF s16 noAttack        # not 0: the players cannot strike, as in villages. 0 on every new map
+$23C1 s16 flyersInFront   # not 0: what only the edge of the map stops is drawn in front of everything
 $243D s16 charmWanted     # 2 * number of a charm: the engine gives it to the players. -1 = nothing to do
 $2360 u8  weaponKind      # what the boy holds: 0 sword, 2 axe, 4 spear, 6 bazooka
 $235F u8  weaponHeld      :weapon
@@ -97,6 +98,7 @@ $23E7 s16 dogStats
 $234A u8  callBeadLimit
 $23CD s16 boyPalette      # colours of a cave or cloud instead of their own, 0 = none
 $23CF s16 dogPalette
+$23D1 s16 shotPower       # for the next shoot, 0 = the power of its kind
 $2261.0   dogAway         # the boy is alone
 $2261.1   boyAway         # the dog is alone
 $2350 u8  partnerWaits    # not 0: the other one stays behind when the map is entered
@@ -141,11 +143,13 @@ $2477 s16 leadX           # the one who goes ahead, for the other to follow
 $2479 s16 leadY
 # --- texts, questions, shops
 $2551 u16 restAnswer      # 0 = the players want to sleep
+$2553 u16 lineChosen      # of a question with two answers: 0 = the first
 $254F u16 clockStart      # frames when a night began, or when the fire ash was taken
 $2537 u16 number1         # numbers that a text can show, {number1} to {number3} in assets/text/
 $2539 u16 number2
 $253B u16 number3
 $2545 u16 answer          # what was chosen
+$2547 u16 moneyChosen     # Exchange_Talk: its line, from 1; $FFFF = none
 $2455 s16 shopkeeper      # the ring menu opens around them
 $2457 s16 goodsList       # Shop_ListGoods: which list
 $2459 s16 ingredientList  # Shop_ListIngredients: which list
@@ -163,6 +167,7 @@ $22EB.3   testMode        # nothing sets it: scripts then report errors and set 
 $22EE.0   continued       # the map was entered from a saved game
 $22EA.1   smokeOff        # ends Smoke_Rise
 $22EF.4   explosionsOff   # ends Boss_Explode
+$22EF.0   flightToOmnitopia  # nothing reads it
 $2555 u16 cloudCount      # how many clouds of the two are there, at most 4
 $246D s16 cloudPlace      # 0-7: where the next one appears
 $23AD s16 lightX          # circle of light: middle, radius, how fast it grows, and what it does
@@ -183,6 +188,8 @@ $23C3 s16 partnerNear        # not 0: the other one keeps close
 $240F s16 cameraMarginLeft   # least distance of the player from the edges of the screen
 $2411 s16 cameraMarginRight
 $2417 s16 scrollOriginX      # place of the camera where the free layer has no shift against the map
+$241B s16 scrollShiftX       # added to the place of the free layer
+$241D s16 scrollShiftY
 $2419 s16 scrollOriginY
 $241F s16 scrollMode         # how the layers move, for one map only
 $23DD s16 newTerritory       # for the next object: how far it goes from its place

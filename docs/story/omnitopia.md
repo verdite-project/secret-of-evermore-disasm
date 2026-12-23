@@ -1,5 +1,7 @@
 # Omnitopia
 
+Before: [ebon_keep.md](ebon_keep.md#the-tinker). After: [ending.md](ending.md).
+
 The space station of Professor Ruffleberg, run by Carltron. The players see its laboratory in the first minutes of the game, come back by ship at the end, and fight the last fights here. What happens after the last fight: [ending.md](ending.md). How the ship is built: [ebon_keep.md](ebon_keep.md).
 
 | Map | Name | What |
@@ -28,7 +30,7 @@ The dog runs after a cat into the old mansion and finds the laboratory; the boy 
 
 1. The dog bites through the wires. The machine lifts it, shows it in its four shapes, and it is gone. Then the machine takes the boy.
 2. Carltron finds the boy in the laboratory of the station and leads him to the door of the pod.
-3. `Lab_FindBazooka`: the Bazooka with 100 Thunderballs, and two guards rise from the floor. `Lab_KeepBoyAlive` gives the boy 30 back whenever he would die: this fight cannot be lost.
+3. `Lab_OpenBazookaChest`: the Bazooka with 100 Thunderballs, and two guards rise from the floor. `Lab_KeepBoyAlive` gives the boy 30 back whenever he would die: this fight cannot be lost.
 4. `Lab_EscapeInPod` takes the rest of the Thunderballs away and drops the boy into `SOUTH_JUNGLE`. When not one is left it sets `thunderballsSpent`; the scene with Carltron in map `$68` then looks different.
 
 ## The way through the station on the second visit
@@ -99,7 +101,7 @@ The guard goes when it is free and everything else that was let out is dead. It 
 | storage | Dry Ice, Acorn, Honey, Meteorite | `storageDryIceTaken`, `storageAcornTaken`, `storageHoneyTaken`, `storageMeteoriteTaken` |
 | storage | 30 Thunderballs, 30 Particle Bombs, Protector Ring | `storageThunderballsTaken`, `storageParticleBombsTaken`, `storageProtectorRingTaken` |
 | laboratory | Laser Lance, where the Bazooka lay | `laserLanceTaken` |
-| zoo | Gunpowder, Grease, Iron, Brimstone (two each), Meteorite, Dry Ice, Crystal, Wax | `zooGunpowder1Taken` to `zooBrimstone2Taken` |
+| zoo | Gunpowder, Grease, Iron, Brimstone (two each), Meteorite, Dry Ice, Crystal, Wax | `zooGunpowder1Found` to `zooBrimstone2Found` |
 | arena | Jaguar Ring, for entering | |
 
 ## The last fights
@@ -122,12 +124,12 @@ After rounds 1 to 5 a cleaning robot fetches the dead (`Arena_SendCleaningRobot`
 
 The end sets `mungolaBeaten` once more and goes on in `Arena_CarltronIsSwitchedOff`.
 
-## Oddities and faults
+## Oddities
 
-- The secret door opens without a code when somebody presses the button at the door itself: `ControlRoom_OpenSecretDoor` does not ask. No text tells its code outside the test mode.
+- No text tells the code of the secret door outside the test mode. A button area lies at the door itself and would start `ControlRoom_OpenSecretDoor` without a code, but the blocks before the closed door do not answer to the button: nothing happens there (tried from all sides in a run).
 - The message after the faces speaks of 30 Particle Bombs, the script adds 50, up to 99.
-- `Storage_FindParticleBombs` gives 30 bombs again and again until the faces are beaten. After that it gives Nectar again and again.
-- The finds of the zoo write `giftExtra`, the number of extra pieces, after the thing was taken. One piece comes, and the number counts for the next find anywhere that does not set its own.
+- `Storage_OpenParticleBombsChest` does not stop at a chest that is open: it would give 30 bombs again until the faces are beaten, and Nectar after that. The player notices nothing of it, because an open chest does not answer to the button: 30 bombs, once, and never the Nectar (seen in a run).
+- The finds of the zoo have the fault with `giftExtra`; see the [forest](antiqua_forest.md#oddities).
 - `ClimateControl_ShowHeatingOff` and `ClimateControl_ShowHeatingOn` write map object 26 seven times and the objects 20 to 25 never.
 - `Greenhouse_HitFlower3` is given to the flowers 1 and 2, too, after their first hit; so one of them can wake flower 3 although it is not its turn.
 - After a saved game `Promenade_Enter` places the boy twice and the dog not at all.

@@ -1,5 +1,7 @@
 # The Halls of Collosia
 
+Before: [antiqua_forest.md](antiqua_forest.md). After: [pyramid.md](pyramid.md); the two can be done in either order.
+
 One of the two Diamond Eyes lies here, with Megataur. The way in is in the north of the [forest](antiqua_forest.md). The other eye is in the [pyramid](pyramid.md).
 
 | Map | Name | What |

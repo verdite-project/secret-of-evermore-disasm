@@ -52,6 +52,6 @@ Two heaps of rock in the forest can be broken for good, with an axe of bronze or
 
 ## Oddities
 
-- The finds on the ground write `giftExtra`, the number of extra pieces, after `Gift_PickUp`. One piece comes, and the number counts for the next find or chest that does not set its own. The same mistake is in front of the pyramid, in the Oglin cave and on the path to Ivor Tower.
-- Who beats the second boss without a talk to Madronius in between never gets Escape: with both eyes he only lets the formulas be chosen, and nobody else teaches it.
+- The finds on the ground write `giftExtra`, the number of extra pieces, after `Gift_PickUp`. One piece comes, and the number counts for the next find or chest that does not set its own. In a run five finds of the forest in a row gave 1, 2, 4, 3 and 1 pieces. The same mistake is in front of the pyramid, in the Oglin cave and on the path to Ivor Tower.
+- Who beats the second boss without a talk to Madronius in between never gets Escape: with both eyes he only lets the formulas be chosen, and nobody else teaches it (seen in a run: with one eye he teaches it, with both he does not).
 - `AntiquaForest_LetMonstersVanish` is a picture of the [end](ending.md), not a part of this story.
