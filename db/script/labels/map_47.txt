@@ -1,0 +1,22 @@
+# Names of the scripts in map_47.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DB:8CE6  Storage_Enter
+
+; The same switch as Greenhouse_SetLight, seen from the control room.
+DB:8D99  Storage_SetLight
+
+; Another fan takes off in its place.
+DB:8DF8  Storage_DefeatFan1
+DB:8E01  Storage_DefeatFan2
+DB:8E0A  Storage_GoToTunnels
+
+; All chests of this room open only with the light on.
+DB:8E40  Storage_OpenDryIceChest
+DB:8E65  Storage_OpenAcornChest
+DB:8E8A  Storage_OpenHoneyChest
+DB:8EAB  Storage_FindThunderballs
+DB:8EE8  Storage_FindProtectorRing
+
+; Gives 30 bombs again and again until the faces are beaten. Then the test is the wrong way round and it gives Nectar again and again, as long as the bombs were taken before.
+DB:8F1F  Storage_FindParticleBombs
+DB:8F90  Storage_OpenMeteoriteChest

@@ -1,0 +1,30 @@
+# Names of the scripts in map_42.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DB:BA21  ClimateControl_Enter
+
+; The glowing coils hurt the player for 50. These two scripts stand at the coils that the switch turns off, one at the upper and one at the lower half of a coil.
+DB:BA72  ClimateControl_BurnUpper
+DB:BA87  ClimateControl_BurnLower
+
+; The coils that the switch does not reach.
+DB:BA9C  ClimateControl_AlwaysBurnUpper
+DB:BAAB  ClimateControl_AlwaysBurnLower
+DB:BABA  ClimateControl_FlipSwitch
+
+; Object 26 is written seven times in a row, here and in ShowHeatingOn: the objects 20 to 25, the fans of the big machine, were probably meant. They never change.
+DB:BAD6  ClimateControl_ShowHeatingOff
+DB:BB53  ClimateControl_ShowHeatingOn
+DB:BBB1  ClimateControl_GoToTunnelsC2
+DB:BBE7  ClimateControl_GoToTunnelsC1
+DB:BC1C  ClimateControl_GoToTunnelsD1
+DB:BC51  ClimateControl_FindOldReliable
+
+; Parts of Lab_Intro: the boy looks around while the arcs lift him.
+DB:BC7E  Lab_BoyTurns
+DB:BC8E  Lab_ShowMachine
+
+; An arc between the two coils, until arcOff.
+DB:BC9A  Lab_ArcCrackles
+
+; During the fight with the two guards the boy gets 30 back when he would die.
+DB:BCD5  Lab_KeepBoyAlive
