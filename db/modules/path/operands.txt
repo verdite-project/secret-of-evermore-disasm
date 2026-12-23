@@ -1,4 +1,7 @@
 # Meaning of operands. Format: docs/database.md of the toolkit.
+CF:9849 PATH_STRAIGHT
+CF:98AD PATH_NEAR
+CF:995E PATH_NEAR
 CF:9989 .loword(pathSearches-$6)
 CF:9991 .loword(pathSearches-$3)
 CF:9996 .loword(pathSearches-$2)
@@ -9,23 +12,46 @@ CF:99DC .loword(pathSearches-$5)
 CF:99E1 .loword(pathSearches-$7)
 CF:9A12 .loword(pathSearches-$3)
 CF:9A17 .loword(pathSearches-$2)
+CF:9AA4 PATH_LEG1_DOUBLE
+CF:9AA6 .lobyte(~(PATH_LEG2_DOUBLE))
+CF:9AB1 PATH_LEG2_DOUBLE
+CF:9AB3 .lobyte(~(PATH_LEG1_DOUBLE))
+CF:9ABE .lobyte(~(PATH_LEG1_DOUBLE | PATH_LEG2_DOUBLE))
 CF:9B54 .loword(pathSearches-$3)
 CF:9B5A .loword(pathSearches-$1)
 CF:9BF0 .loword(pathSearches-$1)
 CF:9BF7 .loword(pathSearches-$3)
 CF:9C1C OBJ_NO_WALLS
+CF:9C2B PATH_STRAIGHT
 CF:9C3B .loword(~(OBJ_NO_WALLS))
 CF:9C7F .loword(~(OBJ_NO_WALLS))
+CF:9C89 OBJ2_NO_SLIDE
+CF:A4CF PATH_FOUND
+CF:A4DD .loword(~(PATH_USABLE))
+CF:A4FB PATH_FOUND | PATH_USABLE | PATH_STRAIGHT
 CF:A53A .loword(pathSearches-$3)
 CF:A53F .loword(pathSearches-$2)
 CF:A616 .loword(pathSearches-$3)
 CF:A61B .loword(pathSearches-$2)
+CF:A630 .loword(~(PATH_SIDE | PATH_WALL_LEFT | PATH_WALL_RIGHT))
+CF:A643 PATH_WALL_LEFT
+CF:A64B PATH_WALL_RIGHT
+CF:A65E PATH_SIDE
+CF:A67F .loword(~(PATH_SIDE))
+CF:A684 PATH_WALL_LEFT | PATH_WALL_RIGHT
+CF:A72A PATH_NEAR
 CF:A72F .loword(pathSearches-$3)
 CF:A737 .loword(pathSearches-$2)
+CF:A742 .loword(~(PATH_FOUND))
 CF:A750 .loword(pathSearches-$3)
 CF:A75B .loword(pathSearches-$2)
+CF:A76C PATH_FOUND | PATH_USABLE
+CF:A7DA PATH_STRAIGHT
 CF:A905 .loword(~(OBJ3_SCRIPT_RUNS))
 CF:AAAF OBJ_SCRIPTED
+CF:AAF6 PATH_FOUND | PATH_USABLE | PATH_STRAIGHT
 CF:AAFF OBJ_SCRIPTED
+CF:AB12 PATH_USABLE
 CF:ABB1 OBJ4_ERRATIC
 CF:ABC1 OBJ4_ERRATIC
+CF:ABC9 OBJ2_BLOCKED

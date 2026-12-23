@@ -1,3 +1,8 @@
+CD:B8EE messageWindow
+CD:B92B window1
+CD:B968 window2
+CD:B96F messageWindow
+CD:BAAD window2
 CD:BDB5 .loword(menuPictures)
 CD:BDCA $0010      # a step, no address
 CD:BA42 TEXT_COLOR3
@@ -7,13 +12,34 @@ CD:BDE9 .loword(menuPictures)
 CD:BE0F FormulaIconPlaces+1
 CD:BE64 IngredientPictures+1
 CD:BE9F IngredientPictures+1
+CD:BEDE window1
 CD:BF0D $7E0000
+CD:BF25 window1
 CD:BF2C TEXT_COLOR3
+CD:C16B window7
+CD:C180 messageWindow
+CD:C187 window1
+CD:C18E window2
+CD:C195 window3
 CD:C19C TEXT_RIGHT
 CD:C273 PAD_B | PAD_Y | PAD_START | PAD_A | PAD_X | PAD_L | PAD_R
 CD:C27C PAD_L | PAD_R
 CD:C30D IngredientPictures+1
+CD:C653 window7
+CD:C668 messageWindow
+CD:C66F window1
+CD:C676 window2
+CD:C67D window3
+CD:C684 window4
+CD:C68B window5
+CD:C692 window6
 CD:C6A7 TEXT_RIGHT
+CD:C730 messageWindow
+CD:C74C window1
+CD:C778 window2
+CD:C79F window3
+CD:C7CA window4
+CD:C7F4 window5
 CD:C835 PAD_B | PAD_Y | PAD_START | PAD_A | PAD_X | PAD_L | PAD_R
 CD:C83E PAD_L | PAD_R
 CD:BAC1 PAD_UP | PAD_LEFT

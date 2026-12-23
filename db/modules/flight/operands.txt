@@ -1,4 +1,40 @@
 C0:BD38 .loword(LandingPlaces)-5
+C0:C4C8 PAD_A
+C0:C4D1 PAD_RIGHT
+C0:C4E6 PAD_L | PAD_R
+C0:C4F6 PAD_Y
+C0:C56D .loword(~(PAD_Y))
+C0:C570 PAD_UP
+C0:C6EA .loword(flightAnimation3)
+C0:C6FE .loword(flightAnimation2)
+C0:C719 .loword(flightAnimation1)
+C0:C737 .loword(flightAnimation1)
+C0:C741 .loword(flightAnimation2)
+C0:C74D .loword(flightAnimation1)
+C0:C757 .loword(flightAnimation2)
+C0:C786 .loword(flightAnimation1)
+C0:C790 .loword(flightAnimation2)
+C0:C79A .loword(flightAnimation3)
+C0:C7A6 .loword(flightAnimation1)
+C0:C7B0 .loword(flightAnimation2)
+C0:C7DD .loword(flightAnimation2)
+C0:C801 .loword(flightAnimation3)
+C0:C831 .loword(flightAnimation1)
+C0:C85B .loword(flightAnimation2)
+C0:C8DB .loword(flightAnimation1)
+C0:C903 .loword(flightAnimation2)
+C0:C931 .loword(flightAnimation3)
+C0:C9DB .loword(flightAnimation2)
+C0:C9FE .loword(flightAnimation2)
+C0:CC83 PAD_B
+C0:CD01 .loword(~(PAD_Y))
+C0:CD04 PAD_UP
+C0:CE4C PAD_LEFT | PAD_RIGHT
+C0:CE57 PAD_UP | PAD_DOWN
+C0:CE62 PAD_UP
+C0:CE67 PAD_LEFT | PAD_RIGHT
+C0:CEB7 PAD_LEFT
+C0:CEBC PAD_RIGHT
 C0:D59F HorizonTilesRow1+15
 C0:D5A6 HorizonTilesRow1+14
 C0:D5AD HorizonTilesRow1+13

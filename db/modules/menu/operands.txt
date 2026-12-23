@@ -1,0 +1,19 @@
+# Meaning of operands. Format: docs/database.md of the toolkit.
+CC:B87F PAD_DIRECTIONS | PAD_B | PAD_Y | PAD_START
+CC:BD7C window7
+CC:BD91 messageWindow
+CC:BD98 window1
+CC:BD9F TEXT_RIGHT
+CC:BDCC messageWindow
+CC:BDE1 window1
+CC:BDEF messageWindow
+CC:BDF9 window1
+CC:BE61 PAD_Y | PAD_START | PAD_R
+CC:C0B3 window7
+CC:C0C8 messageWindow
+CC:C0CF window1
+CC:C0D6 window2
+CC:C0DD TEXT_NO_WRAP
+CC:C1CF PAD_DIRECTIONS | PAD_Y | PAD_START | PAD_L
+CC:C3B4 window2
+CC:C3C6 window2

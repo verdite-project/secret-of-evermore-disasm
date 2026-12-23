@@ -1,8 +1,14 @@
 # 24 bits of address in two stores of 16 (7E:0097 and 0098), the second half first
+CE:E286 messageWindow
+CE:E2B2 OBJ_SINGLE_ANIM
+CE:E2BB OBJ2_ANIM_AGAIN
 CE:E2C4 .loword(boy)
 CE:E2D0 .loword(boy)
 CE:E2D7 .loword(dog)
 CE:E2E3 .loword(dog)
+CE:E2EB messageWindow
+CE:E3A5 messageWindow
+CE:E436 PAD_START
 CE:E510 .loword((RingMenuBoy) >> 8)
 CE:E515 .loword(RingMenuBoy)
 CE:E51A .loword(boy)

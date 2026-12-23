@@ -47,6 +47,7 @@ CC:A4AA choiceMarks-4
 CC:A7EC choiceMarks-4
 CC:A7F4 choiceMarks-4
 CC:A801 choiceMarks-2
+CC:A81B PAD_DIRECTIONS | PAD_B | PAD_Y | PAD_START
 CC:A854 choiceMarks-4
 CC:A85C choiceMarks-4
 CC:A865 choiceMarks-2

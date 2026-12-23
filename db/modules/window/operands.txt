@@ -1,2 +1,9 @@
 # index 2 * number of the word, and the numbers of the short words begin at 1
+CC:C45C messageWindow
+CC:C4E3 messageWindow
+CC:C4EA TEXT_CENTER
+CC:C501 messageWindow
+CC:C54E messageWindow
+CC:C5CF messageWindow
+CC:C5D6 TEXT_CENTER
 CC:CDE9 TextShortWordOffsets-2

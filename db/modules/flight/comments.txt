@@ -52,9 +52,9 @@ C0:C681 head low RAM. Clobbers A.
 C0:C69E head L or R: goes to the view with the horizon unless descent is $80 or more.
 C0:C6A9 head Fades out and goes on in FlightHorizon_Run; takes the return address of FlightTop_Run's loop off the stack.
 C0:C6BF head Fades out, with the music if flightMode is below 10, and ends the flight.
-C0:C6D2 head Starts the animations for the view from above. In the modes 2 and 3: the boy (7E:683D) and the dog
-C0:C6D2 head (7E:682D, FallingDogAnimations), who fall without a machine. Else the machine (7E:681D), and for
-C0:C6D2 head the second machine its flames (7E:682D). In: 16-bit A and index. Clobbers A, X, Y, the scratch
+C0:C6D2 head Starts the animations for the view from above. In the modes 2 and 3: the boy (flightAnimation3) and the dog
+C0:C6D2 head (flightAnimation2, FallingDogAnimations), who fall without a machine. Else the machine (flightAnimation1), and
+C0:C6D2 head for the second machine its flames (flightAnimation2). In: 16-bit A and index. Clobbers A, X, Y, the scratch
 C0:C6D2 head cells 7E:0002-005F.
 C0:C707 head What the falling dog looks like, by storyEra, index 2-10; addresses in bank $C4.
 C0:C763 head The same for the view with the horizon. The first machine has three parts: wings, engine, funnel. 16-bit A and

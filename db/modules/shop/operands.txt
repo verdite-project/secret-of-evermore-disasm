@@ -1,2 +1,13 @@
 # Meaning of operand values. Format: docs/database.md of the toolkit.
+CE:8E06 window3
+CE:8E30 window3
+CE:8ED3 window3
+CE:8EFD window3
+CE:8F9D window3
+CE:8FC7 window3
+CE:9050 window3
+CE:907A window3
+CE:9101 window3
+CE:912B window3
+CE:917E TARGET_ALL_TOO | TARGET_FOES
 CE:91A2 $7E0000+Object::kind

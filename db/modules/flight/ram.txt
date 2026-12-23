@@ -56,6 +56,11 @@
 7E:2363 2 storyEra             note=script variable, 2-10
 7E:237D 2 landingPlace         note=script variable; $FFFF = none
 7E:246B 2 secondMachine        note=script variable: not 0 = the later machine
+7E:6819 2 hoverPhase           note=place in SineTable: the machine floats up and down in the view with the horizon
+7E:681B 2 hoverY               note=line on the screen where that puts it
+7E:681D 16 flightAnimation1    note=record of an animation (as the first 16 bytes of Object): the machine, or the wings of the first one
+7E:682D 16 flightAnimation2    note=the flames of the second machine, the engine of the first one, or the dog who falls
+7E:683D 16 flightAnimation3    note=the funnel of the first machine, or the boy who falls
 7F:D000 $380 matrixTableAB     in=C0:BC00-C0:E18F
 7F:D380 $380 matrixTableCD     in=C0:BC00-C0:E18F
 7F:D700 14 matrixHdmaLists     in=C0:BC00-C0:E18F
