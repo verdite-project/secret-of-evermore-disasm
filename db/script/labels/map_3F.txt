@@ -1,0 +1,27 @@
+# Names of the scripts in map_3F.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Shut until Magmar is beaten.
+D4:B4BE  Core_GoToPipeCaves
+D4:B4CE  Core_MeetEvilFireEyes
+D4:B621  Core_StartLava
+
+; The machine blows up and throws the players far away, to the river that ends in Crustacia.
+D4:B63A  Core_Erupt
+
+; She overheats the volcano instead of cooling it.
+D4:B7C3  Core_HearEvilFireEyes
+
+; Casts Lance at 750 and at 500 hit points.
+D4:B8CA  Core_HitMagmar
+
+; magmarPlace: where Magmar rises from the lava, and to which place on the rock he jumps
+D4:BA3B  Core_ChoosePlaceInLava
+D4:BAA9  Core_ChoosePlaceOnRock
+D4:BB17  Core_LetMagmarJumpOut
+
+; In the lava he heals himself: 61 to 116 points.
+D4:BC20  Core_LetMagmarJumpBack
+D4:BD40  Core_StartScene
+D4:BD53  Core_BeatMagmar
+D4:BD7C  Core_Enter

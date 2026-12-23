@@ -1,0 +1,111 @@
+# Names of the scripts in map_59.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:9671  Desert_OpenPetalChest
+D3:968B  Desert_OpenWaxChest
+D3:96A9  Desert_OpenCrystalChest
+D3:96C7  Desert_OpenClayChest1
+D3:96E1  Desert_OpenBiscuitChest
+D3:96FB  Desert_OpenClayChest2
+D3:9715  Desert_OpenWaterChest
+D3:972F  Desert_GoToLedgePath
+D3:973D  Desert_GoToDesertPath1
+D3:9747  Desert_GoToDesertPath2
+D3:9751  Desert_GoToBugmuck
+D3:975B  Desert_GoToBugmuckFromLedge
+D3:9769  Desert_GoToSellersCave
+D3:977B  Desert_GoToRiverLedge
+
+; 19 places where the sand can turn. Who comes near opens the whirl for three seconds.
+D3:9785  Desert_StirWhirl0
+D3:97B5  Desert_StirWhirl1
+D3:97E5  Desert_StirWhirl3
+D3:9815  Desert_StirWhirl7
+D3:9845  Desert_StirWhirl9
+D3:9875  Desert_StirWhirl6
+D3:98AF  Desert_StirWhirl11
+D3:98DF  Desert_StirWhirl12
+D3:990F  Desert_StirWhirl13
+D3:993F  Desert_StirWhirl14
+D3:9979  Desert_StirWhirl15
+D3:99A9  Desert_StirWhirl16
+D3:99D9  Desert_StirWhirl17
+D3:9A09  Desert_StirWhirl18
+D3:9A39  Desert_StirWhirl4
+D3:9A69  Desert_StirWhirl5
+D3:9A99  Desert_StirWhirl9FromEast
+D3:9AC9  Desert_StirWhirl10
+D3:9AF9  Desert_StirWhirl2
+
+; Eleven sets of variables, so that several whirls can turn at the same time. Each place has a fixed one; number 7 is not used.
+D3:9B29  Desert_OpenWhirl1
+D3:9B68  Desert_OpenWhirl2
+D3:9BA7  Desert_OpenWhirl3
+D3:9BE6  Desert_OpenWhirl4
+D3:9C25  Desert_OpenWhirl5
+D3:9C64  Desert_OpenWhirl6
+D3:9CE2  Desert_OpenWhirl8
+D3:9D21  Desert_OpenWhirl9
+D3:9D60  Desert_OpenWhirl10
+D3:9D9F  Desert_OpenWhirl11
+D3:9DDE  Desert_CloseWhirl1
+D3:9E09  Desert_CloseWhirl2
+D3:9E34  Desert_CloseWhirl3
+D3:9E5F  Desert_CloseWhirl4
+D3:9E8A  Desert_CloseWhirl5
+D3:9EB5  Desert_CloseWhirl6
+D3:9F0B  Desert_CloseWhirl8
+D3:9F36  Desert_CloseWhirl9
+D3:9F61  Desert_CloseWhirl10
+D3:9F8C  Desert_CloseWhirl11
+D3:9FB7  Desert_PullDown
+
+; Half a second on the whirl and it swallows the players.
+D3:9FD2  Desert_SinkInWhirl1
+D3:A04D  Desert_SinkInWhirl2
+D3:A0C8  Desert_SinkInWhirl3
+D3:A144  Desert_SinkInWhirl4
+D3:A1C0  Desert_SinkInWhirl5
+D3:A23C  Desert_SinkInWhirl6
+D3:A334  Desert_SinkInWhirl8
+D3:A3B0  Desert_SinkInWhirl9
+D3:A42C  Desert_SinkInWhirl10
+D3:A4A8  Desert_SinkInWhirl11
+
+; out of the other whirl; the camera is there already
+D3:A524  Desert_ThrowOut
+
+; The first time always whirl 0, near the way in. From whirl 4 on one with half the number or more, never beyond the one that swallowed them.
+D3:A59A  Desert_ChooseWhirl
+
+; The first three times the boy has something to say.
+D3:A817  Desert_Comment
+D3:A851  Desert_PlaceSplash
+D3:A865  Desert_FlyPlayer
+D3:A91B  Desert_FlyPartner
+
+; Is the other one in the picture? Only then they fly, too.
+D3:A994  Desert_CheckPartner
+D3:A9C8  Desert_FindClay1
+D3:A9E2  Desert_FindClay2
+D3:A9FC  Desert_FindClay3
+D3:AA34  Desert_FindClay4
+D3:AA4E  Desert_FindRoot1
+D3:AA68  Desert_FindRoot2
+D3:AA82  Desert_FindRoot3
+D3:AA9C  Desert_FindRoot4
+D3:AAB6  Desert_FindRoot5
+D3:AAD0  Desert_FindAsh1
+D3:AAEA  Desert_FindAsh2
+D3:AB04  Desert_FindAsh3
+D3:AB1E  Desert_FindAsh4
+D3:AB38  Desert_FindAsh5
+D3:AB52  Desert_FindAsh6
+D3:AB6C  Desert_FindAsh7
+D3:AB86  Desert_FindWax1
+D3:ABA0  Desert_FindWax2
+D3:ABBA  Desert_FindWax3
+D3:ABD4  Desert_FindWax4
+
+; Evermore breaks up.
+D3:ABEE  Desert_WatchMonstersVanish
+D3:ACB7  Desert_Enter

@@ -1,0 +1,25 @@
+# Names of the scripts in map_5B.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:AF64  DesertPath_GoToVillage
+
+; The upper way: the ledge along the desert, on which one gets past it to the Bugmuck.
+D3:AF6E  DesertPath_GoToLedge
+D3:AF7C  DesertPath_GoToDesert1
+D3:AF86  DesertPath_GoToDesert2
+D3:AF90  DesertPath_GoToLanding
+D3:AF9E  DesertPath_FindClay1
+D3:AFB8  DesertPath_FindClay2
+D3:AFD2  DesertPath_FindClay3
+D3:AFEC  DesertPath_FindClay4
+D3:B006  DesertPath_FindWater1
+D3:B020  DesertPath_FindWater2
+D3:B03A  DesertPath_FindWater3
+D3:B054  DesertPath_FindWater4
+D3:B06E  DesertPath_FindWater5
+D3:B088  DesertPath_FindRoot1
+D3:B0A2  DesertPath_FindRoot2
+D3:B0BC  DesertPath_FindRoot3
+D3:B0D6  DesertPath_FindRoot4
+D3:B0F0  DesertPath_FindRoot5
+D3:B10A  DesertPath_ShowInCredits
+D3:B1AC  DesertPath_Enter

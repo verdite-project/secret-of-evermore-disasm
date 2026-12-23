@@ -1,0 +1,41 @@
+# Names of the scripts in map_5C.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:86C7  Raptors_FindWater
+D3:86E5  Raptors_FindOil
+D3:8703  Raptors_FindCrystal1
+D3:8721  Raptors_FindCrystal2
+D3:873F  Raptors_GoToVillage
+
+; Shut from the beginning of the fight on.
+D3:874D  Raptors_GoToSouthJungle
+
+; Four raptors, one at a time out of one of four bushes.
+D3:875F  Raptors_StartFight
+
+; Chooses a bush for the raptor and another one where a decoy shows itself first.
+D3:887D  Raptors_SendNext
+D3:89D1  Raptors_ShowDecoy
+
+; The raptor disappears into the bush that is nearest.
+D3:8AE4  Raptors_SendBack
+
+; The decoy looks out of its bush: to the left, to the right, over it.
+D3:8B96  Raptors_PeepLeft
+D3:8C9B  Raptors_PeepRight
+D3:8DA0  Raptors_PeepUp
+
+; the bush with number raptorBush
+D3:8E68  Raptors_ShakeBush
+D3:8EA0  Raptors_ShakeBush1
+D3:8EF2  Raptors_ShakeBush2
+D3:8F44  Raptors_ShakeBush3
+D3:8F96  Raptors_ShakeBush4
+D3:8FE8  Raptors_CountDead
+
+; Not the end of the game here: the dog drags the boy into the village.
+D3:8FF2  Raptors_CarryBoyToInn
+D3:907E  Raptors_DarkenSlowly
+
+; Something small crosses the clearing before the fight.
+D3:909D  Raptors_WatchThingEnter
+D3:912C  Raptors_Enter

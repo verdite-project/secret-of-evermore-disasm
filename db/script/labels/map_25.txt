@@ -1,0 +1,91 @@
+# Names of the scripts in map_25.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:BE91  Village_GoToSouthJungle
+D4:BE9F  Village_GoToQuicksandPath
+
+; Shut while the report to Fire Eyes about Thraxx is still due.
+D4:BEAD  Village_GoToNorthJungle
+D4:BEE2  Village_GoToHiddenClearing
+D4:BEEA  Village_GoToArmorHut
+D4:BEF6  Village_GoToOldWomansHut
+D4:BF02  Village_GoToInn
+D4:BF0E  Village_GoToAlchemistsHut
+D4:BF1A  Village_GoToShop
+D4:BF26  Village_GoToVestHut
+
+; Before the first meeting the guard stops them, and the villagers gather to greet Fire Eyes.
+D4:BF32  Village_GoToFireEyesHut
+D4:BF4B  Village_GoToGourdHut
+
+; Ash of the fire that Fire Eyes lit. There is new ash 600 frames later.
+D4:BF57  Village_FindFireAsh1
+D4:BF7B  Village_FindFireAsh2
+D4:BF9F  Village_FindFireAsh3
+D4:BFC3  Village_FindAsh1
+D4:BFDD  Village_FindAsh2
+D4:BFF7  Village_FindAsh3
+D4:C011  Village_FindWater1
+D4:C02B  Village_FindWater2
+D4:C045  Village_FindWater3
+D4:C05F  Village_FindWater4
+D4:C079  Village_FindWater5
+D4:C096  Village_FindOil1
+D4:C0B0  Village_FindOil2
+D4:C0CA  Village_FindOil3
+D4:C0E4  Village_FindOil4
+D4:C0FE  Village_FindRoot1
+D4:C118  Village_FindRoot2
+D4:C132  Village_FindRoot3
+D4:C14C  Village_FindRoot4
+D4:C166  Village_OpenWaxChest
+D4:C184  Village_TalkToGuard
+
+; The guard makes the players wait in front of the hut.
+D4:C1C5  Village_StopAtFireEyesHut
+
+; The people come together and call for Fire Eyes, who leads the boy into the hut.
+D4:C213  Village_MeetFireEyes
+
+; Nobody goes to the desert before the first talk with Fire Eyes.
+D4:C37A  Village_StopAtQuicksandGate
+D4:C3B3  Village_TalkToElder
+
+; Says something else each time.
+D4:C3F9  Village_TalkToBeeBoy
+D4:C46A  Village_TalkToWoman
+D4:C4D7  Village_TalkToMan
+
+; From the second time on the lizard shows how it turns round; in one of four cases the girl turns with it all the time.
+D4:C532  Village_TalkToLizardGirl
+D4:C6A0  Village_TalkToGirl
+D4:C6E6  Village_TalkToBoy
+D4:C73B  Village_TalkToOldWoman
+
+; Before Thraxx is beaten: promises a formula when Strong Heart is safe.
+D4:C7B9  Village_TalkToOldAlchemist
+
+; After he has taught Defend in the hidden clearing.
+D4:C808  Village_TalkToThankfulAlchemist
+
+; Explains one of the goods each time.
+D4:C829  Village_TalkToAdviser
+
+; After the talk about the volcano Fire Eyes shows what a Call Bead does.
+D4:C89F  Village_WatchFireEyesLightFire
+
+; Four villagers look round until the farewell is over.
+D4:C99A  Village_LookAtBoyLoop1
+D4:C9B8  Village_LookAtBoyLoop2
+D4:C9E0  Village_LookAtBoyLoop3
+D4:C9FE  Village_LookAtBoyLoop4
+
+; Moves the person that was spawned last half a screen, to stand right for the scene.
+D4:CA26  Village_PlaceForScene
+
+; Evermore breaks up: the two fetch Fire Eyes, who takes leave of Strong Heart and the village.
+D4:CA42  Village_SayFarewell
+D4:CD21  Village_FetchFireEyes
+
+; During the names at the end: the people come together once more, and Strong Heart steps out of the hut.
+D4:CD25  Village_ShowInCredits
+D4:CDFB  Village_Enter

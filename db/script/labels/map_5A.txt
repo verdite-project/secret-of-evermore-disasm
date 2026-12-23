@@ -1,0 +1,8 @@
+# Names of the scripts in map_5A.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:AE09  Ledge_OpenWaterChest
+D3:AE27  Ledge_OpenAshChest
+D3:AE45  Ledge_GoToQuicksandField
+D3:AE4F  Ledge_TalkToAlchemist
+D3:AE82  Ledge_LearnAcidRain
+D3:AF06  Ledge_Enter

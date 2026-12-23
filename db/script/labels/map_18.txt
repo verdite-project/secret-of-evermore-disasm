@@ -1,0 +1,51 @@
+# Names of the scripts in map_18.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Both ways out open when Strong Heart is free, later when the wheel is found.
+D3:C6AE  Thraxx_GoToInnerShell
+D3:C6D8  Thraxx_GoToBugmuck
+D3:C702  Thraxx_FreeStrongHeart
+
+; 10 Wax and 10 Oil, or 300 talons when the boy cannot carry them.
+D3:C759  Thraxx_GiveReward
+D3:C7A5  Thraxx_LoseRightClaw
+D3:C7AA  Thraxx_LoseLeftClaw
+D3:C7AF  Thraxx_LoseMaggot1
+D3:C7C1  Thraxx_LoseMaggot2
+D3:C7D3  Thraxx_LoseMaggot3
+D3:C7E5  Thraxx_LoseMaggot4
+D3:C7F7  Thraxx_SpawnMaggot
+
+; Each hit adds damage: the number of hits so far times 1 to 10.
+D3:C8A1  Thraxx_HitHeart
+
+; the same for the beetle after the eruption
+D3:C900  Thraxx_HitColeoptera
+D3:C95F  Thraxx_PushPlayerAway
+D3:C9E4  Thraxx_PushPlayerAway2
+
+; the heart is in view and can be hit
+D3:CA69  Thraxx_OpenChest
+
+; Not after the fourth break: then thraxxChestMoves decides.
+D3:CA75  Thraxx_CloseChest
+D3:CA9F  Thraxx_Roar
+
+; In turns: 5 points for both, or Acid Rain.
+D3:CB12  Thraxx_Attack
+
+; In turns: Laser, Atlas, four shots that take 70 points.
+D3:CB65  Thraxx_AttackAsColeoptera
+
+; Three blows on the closed chest open it for a while; after four times it opens and closes by itself.
+D3:CCAA  Thraxx_HitChest
+D3:CD45  Thraxx_StartFight
+D3:CE25  Thraxx_FallApart
+
+; Leaves the Spider's Claw.
+D3:D036  Thraxx_BeatThraxx
+D3:D0D6  Thraxx_BeatColeoptera
+
+; Strong Heart is inside; after Coleoptera the wheel of the volcano machine.
+D3:D151  Thraxx_SearchRemains
+D3:D201  Thraxx_Enter

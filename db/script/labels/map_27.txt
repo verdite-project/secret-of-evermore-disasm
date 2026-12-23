@@ -1,0 +1,60 @@
+# Names of the scripts in map_27.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:D54C  Graveyard_GoToVolcanoSlope
+D3:D556  Graveyard_GoToNorthJungle
+D3:D560  Graveyard_CountDeadViper1
+D3:D577  Graveyard_CountDeadViper2
+D3:D58E  Graveyard_CountDeadViper3
+D3:D5A5  Graveyard_CountDeadViper4
+
+; All four are dead: the fight is won, or their commander jumps down for good.
+D3:D5BC  Graveyard_EndWhenVipersDead
+
+; Hit while in the air the commander does no harm when he lands.
+D3:D5DA  Graveyard_HitCommander
+
+; Down among the players and back up to his place. When the four are dead he stays below.
+D3:D5FA  Graveyard_LetCommanderJump
+D3:D85B  Graveyard_HurtByLanding
+
+; 9 to 16 seconds from now
+D3:D895  Graveyard_ChooseJumpTime
+
+; Is the player in the part below the commander?
+D3:D8AB  Graveyard_CheckReach
+D3:D8DD  Graveyard_RunCommander
+D3:D913  Graveyard_StartFight
+
+; The fight is won: the guardian of the graves steps out, teaches Heal and opens the gate.
+D3:DACD  Graveyard_TalkToGuardian
+D3:DCD3  Graveyard_FindWater1
+D3:DCF1  Graveyard_FindWater2
+D3:DD0B  Graveyard_FindWater3
+D3:DD29  Graveyard_FindWater4
+D3:DD43  Graveyard_FindClay1
+D3:DD5D  Graveyard_FindClay2
+D3:DD7B  Graveyard_FindClay3
+D3:DD99  Graveyard_FindClay4
+D3:DDB3  Graveyard_FindClay5
+D3:DDCD  Graveyard_FindClay6
+D3:DDEB  Graveyard_FindRoot1
+D3:DE09  Graveyard_FindRoot2
+D3:DE23  Graveyard_FindRoot3
+D3:DE41  Graveyard_FindRoot4
+D3:DE5B  Graveyard_FindRoot5
+D3:DE79  Graveyard_FindRoot6
+D3:DE93  Graveyard_FindOil1
+D3:DEAD  Graveyard_FindOil2
+D3:DECB  Graveyard_FindOil3
+D3:DEE5  Graveyard_FindOil4
+D3:DEFF  Graveyard_FindAsh1
+D3:DF1D  Graveyard_FindAsh2
+D3:DF37  Graveyard_FindAsh3
+D3:DF51  Graveyard_FindAsh4
+D3:DF6B  Graveyard_FindAsh5
+D3:DF89  Graveyard_FindAsh6
+D3:DFA3  Graveyard_FindAsh7
+D3:DFBD  Graveyard_FindAsh8
+D3:DFDB  Graveyard_FindWax1
+D3:DFF9  Graveyard_FindWax2
+D3:E017  Graveyard_Enter

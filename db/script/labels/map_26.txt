@@ -1,0 +1,12 @@
+# Names of the scripts in map_26.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:E4C9  HiddenClearing_GoToVillage
+
+; Teaches Defend.
+D4:E4D5  HiddenClearing_TalkToOldAlchemist
+
+; A Call Bead once Fire Eyes has handed some out, before that a Biscuit.
+D4:E518  HiddenClearing_OpenCharmChest
+D4:E541  HiddenClearing_OpenClayChest
+D4:E55F  HiddenClearing_OpenAshChest
+D4:E57D  HiddenClearing_Enter

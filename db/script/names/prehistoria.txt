@@ -1,0 +1,807 @@
+# Prehistoria: jungle, village of Fire Eyes, desert, Bugmuck, volcano, swamp. docs/story/prehistoria.md
+# --- the story, in this order
+$22AB.6   jungleLandingSeen     # the boy has found his dog again and has a weapon
+$225D.2   raptorClearingEntered # nothing reads it
+$225F.6   villageReached        # by the way through the raptor clearing or carried by the dog: the clearing is left out from now on
+$22ED.2   carriedToInn          # the boy fell to the raptors: he wakes up in the inn
+$228B.0   metFireEyes           # the dog has its name, the boy knows Flash; the guards of the village are gone
+$2260.3   thraxxAwake
+$2260.4   thraxxBeaten
+$22E9.3   strongHeartFreed
+$225F.7   volcanoTalkDone       # Fire Eyes has told about the volcano. Cleared when the players leave for Antiqua: later the report about Tinker's plan is due
+$225C.6   gotCallBeads
+$22ED.6   fireEyesShowedFire    # nothing reads it
+$22E8.2   strongHeartTaughtCure
+$22EC.7   dogMetStrongHeart     # the next time there is a collar for the dog
+$2288.3   oldAlchemistTaughtDefend
+$225F.2   graveyardVipersBeaten # the gate to the slope is open
+$2273.5   metCraterHermit
+$22E8.1   salabogAwake
+$225E.7   blimpGaveMudPepper
+$225E.5   jungleStoneMoved      # the caves into the volcano are open
+$225F.4   pipeCavesEntered      # the raptor that hides its gourd was seen
+$225F.3   coreGateOpen
+$22EE.2   coreGateHintGiven
+$2260.5   metEvilFireEyes
+$2260.6   magmarBeaten
+# --- after the eruption
+$22E9.2   shellFloorsMended
+$22E8.7   coleopteraAwake
+$22E8.6   coleopteraBeaten
+$22DF.7   slopeCaveRaptorsBeaten
+# --- on the way
+$22EC.3   thrownIntoCrater      # the vent throws the players up: VOLCANO_CRATER only shows the first half of the flight
+$22EF.6   thrownBehindVolcano   # after the eruption the crater throws them to the other side of the mountain
+$22EB.4   onDesertLedge         # the upper way past the desert; nothing reads it
+$22EC.2   shellSidesOpen        # the players have left the inner shell by a side: BUGMUCK shows its openings
+$22E5.7   metFriendlyViper
+$22EF.2   desertSellerGaveHint
+$22F2.1   swampPathPadsOpen
+$22F3.5   salabogUnderWater     # until it comes up again
+$22B2.1   swampWayAOpen         # the lily pads of the six ways
+$22B2.2   swampWayBOpen
+$22B2.3   swampWayCOpen
+$22B2.4   swampWayDOpen
+$22B2.5   swampWayEOpen
+$22B2.6   swampWayFOpen
+$225E.2   lavaStone1Moved       # with Levitate
+$225E.3   lavaStone2Moved
+$225E.4   lavaStone3Moved
+$225D.7   lavaBoulder1Sunk      # a bridge over the lava
+$225E.0   lavaBoulder2Sunk
+$225E.1   lavaBoulder3Sunk
+$225E.6   lavaCommanderWaits
+$226A.2   pipeCavesHole1WaxTaken
+$226A.4   pipeCavesHole4ClayTaken
+$226A.6   pipeCavesHole10ClayTaken
+$226A.7   pipeCavesHole7OilTaken
+$2266.7   hutsFireEyesChestTaken
+$2268.1   hiddenClearingCharmTaken
+$2288.4   shellFloor1Broken
+$2288.5   shellFloor2Broken
+$2288.6   shellFloor3Broken
+$2288.7   shellFloor4Broken
+$2289.0   shellFloor5Broken
+$2289.1   shellFloor6Broken
+$2289.2   shellFloor7Broken
+$2289.3   shellFloor8Broken
+$2289.4   shellFloor9Broken
+$2289.5   shellFloor10Broken
+$2289.6   shellFloor11Broken
+$2289.7   shellFloor12Broken
+$228A.0   shellFloor13Broken
+$228A.1   shellFloor14Broken
+$228A.2   shellFloor15Broken
+$228A.3   shellFloor16Broken
+# --- what the people of the village have said. Village_ForgetTalks clears them, not hutOldWomanGave and heardHutOldWoman
+$22E5.5   rescuedByDog          # the village talks about the fight with the raptors
+$22F1.5   metInnkeeper
+$22EF.7   heardElder
+$22F0.0   heardWoman
+$22F0.1   heardMan
+$22F0.2   heardLizardGirl
+$22F0.4   heardGirl
+$22F0.5   heardVestGiver        # also: the vest was given
+$22F0.6   heardStrongHeartsBrother
+$22F0.7   heardOldWoman
+$22F1.1   heardHutOldWoman
+$22F1.2   heardGourdWoman
+$2361 s16 oldAlchemistTalks     # how often
+$246F s16 beeBoyTalks
+$2471 s16 adviserTalks          # which of the goods is next
+$245F s16 volcanoTalkReminded   # the dog's master has said that Fire Eyes waits
+$2288.2   hutOldWomanGave       # Petal or Honey; cleared when the players leave for Antiqua
+# --- things that several maps of the volcano use
+$24C3 s16 pipeHole              # 1 to 10: through which hole the players fell; 0 = they came in by the front
+$245D s16 ventPose              # picture of the boy in the air
+$234D u8  caveOwner             # 1 the seller in the desert, 2 the alchemist in Bugmuck, 3 the healer, 4 the inn, 5 the raptors, 6 the alchemist at the river; 0 = armour cave of the north jungle
+$234E u8  caveRoom              # 1 to 5: part of map PREHISTORIA_CAVES
+$237F s16 whirlFalls            # how often the desert has swallowed the players
+$245B s16 blimp
+# --- things to find: South jungle
+$2268.6   junglePetal1Taken
+$2268.7   jungleOilTaken
+$2269.0   junglePetal2Taken
+$2269.1   jungleShellHatTaken
+$2269.2   jungleNectarTaken
+$2269.3   jungleMoneyTaken
+$228F.3   jungleClay1Found
+$228F.4   jungleClay2Found
+$228F.5   jungleRoot1Found
+$228F.6   jungleRoot2Found
+$228F.7   jungleRoot3Found
+$2290.0   jungleRoot4Found
+$2290.1   jungleRoot5Found
+$2290.2   jungleRoot6Found
+$2290.3   jungleRoot7Found
+$2290.4   jungleRoot8Found
+$2290.5   jungleAshFound        # the script for it cannot be reached
+$2290.6   jungleAsh1Found
+$2290.7   jungleAsh2Found
+$2291.0   jungleAsh3Found
+$2291.1   jungleAsh4Found
+$2291.2   jungleWater1Found
+$2291.3   jungleWater2Found
+$2291.4   jungleWater3Found
+$2291.5   jungleWater4Found
+$2291.6   jungleWater5Found
+$2291.7   jungleWater6Found
+$2292.0   jungleWater7Found
+$2292.1   jungleWater8Found
+$2292.2   jungleWater9Found
+$2292.3   jungleWater10Found
+# --- things to find: Raptor clearing
+$22B4.1   raptorsWaterFound
+$22B4.2   raptorsOilFound
+$22B4.3   raptorsCrystal1Found
+$22B4.4   raptorsCrystal2Found
+# --- things to find: Village of Fire Eyes
+$2292.4   villageFireAshFound
+$2292.5   villageAsh1Found
+$2292.6   villageAsh2Found
+$2292.7   villageAsh3Found
+$2293.0   villageWater1Found
+$2293.1   villageWater2Found
+$2293.2   villageWater3Found
+$2293.3   villageWater4Found
+$2293.4   villageWater5Found
+$2293.5   villageOil1Found
+$2293.6   villageOil2Found
+$2293.7   villageOil3Found
+$2294.0   villageOil4Found
+$2294.1   villageRoot1Found
+$2294.2   villageRoot2Found
+$2294.3   villageRoot3Found
+$2294.4   villageRoot4Found
+$2269.4   villageWaxTaken
+# --- things to find: The huts
+$2264.6   hutsRoot1Taken
+$2264.7   hutsWater1Taken
+$2265.1   hutsWater2Taken
+$2265.2   hutsMoney1Taken
+$2265.0   hutsWater3Taken
+$2265.3   hutsNectarTaken
+$2265.4   hutsWater4Taken
+$2265.5   hutsRoot2Taken
+$2265.7   hutsMoney2Taken
+$2266.0   hutsClay1Taken
+$2265.6   hutsClay2Taken
+$2266.1   hutsWater5Taken
+$2266.2   hutsWater6Taken
+$2266.3   hutsRoot3Taken
+$2266.6   hutsWater7Taken
+$2266.5   hutsRoot4Taken
+$2267.0   hutsWater8Taken
+$2267.1   hutsPetalTaken
+$2267.2   hutsClay3Taken
+$2267.3   hutsWater9Taken
+$2267.4   hutsWater10Taken
+$2267.5   hutsWater11Taken
+$2267.6   hutsWater12Taken
+$2268.0   hutsWater13Taken
+# --- things to find: Hidden clearing
+$2268.2   hiddenClearingClayTaken
+$2268.3   hiddenClearingAshTaken
+# --- things to find: Hut of Strong Heart
+$2273.0   strongHeartOilTaken
+$2273.1   strongHeartWax1Taken
+$2273.2   strongHeartWax2Taken
+# --- things to find: Way to the desert
+$2295.7   desertPathClay1Found
+$2296.0   desertPathClay2Found
+$2296.1   desertPathClay3Found
+$2296.2   desertPathClay4Found
+$2295.2   desertPathWater1Found
+$2295.3   desertPathWater2Found
+$2295.4   desertPathWater3Found
+$2295.5   desertPathWater4Found
+$2295.6   desertPathWater5Found
+$2294.5   desertPathRoot1Found
+$2294.6   desertPathRoot2Found
+$2294.7   desertPathRoot3Found
+$2295.0   desertPathRoot4Found
+$2295.1   desertPathRoot5Found
+# --- things to find: Desert of quicksand
+$226C.0   desertPetalTaken
+$226C.1   desertWaxTaken
+$226C.2   desertCrystalTaken
+$226C.3   desertClay1Taken
+$226C.4   desertBiscuitTaken
+$226C.5   desertClay2Taken
+$226C.6   desertWaterTaken
+$2298.3   desertClay1Found
+$2298.4   desertClay2Found
+$2298.5   desertClay3Found
+$2298.6   desertClay4Found      # the script for it cannot be reached
+$2298.7   desertClay4Found
+$2297.6   desertRoot1Found
+$2297.7   desertRoot2Found
+$2298.0   desertRoot3Found
+$2298.1   desertRoot4Found
+$2298.2   desertRoot5Found
+$2296.3   desertAsh1Found
+$2296.4   desertAsh2Found
+$2296.5   desertAsh3Found
+$2296.6   desertAsh4Found
+$2296.7   desertAsh5Found
+$2297.0   desertAsh6Found
+$2297.1   desertAsh7Found
+$2297.2   desertWax1Found
+$2297.3   desertWax2Found
+$2297.4   desertWax3Found
+$2297.5   desertWax4Found
+# --- things to find: Ledge at the river
+$226C.7   ledgeWaterTaken
+$226D.0   ledgeAshTaken
+# --- things to find: Five caves
+$226D.1   cavesWater1Taken
+$226D.2   cavesClay1Taken
+$226D.3   cavesWater2Taken
+$226D.4   cavesWater3Taken
+$226D.5   cavesWater4Taken
+$226D.6   cavesClay2Taken
+$22D8.3   cavesWater5Taken
+$22D8.4   cavesWater6Taken
+$22D9.1   cavesEthanolTaken
+$22D9.2   cavesRootTaken
+# --- things to find: Bugmuck
+$226F.7   bugmuckPetal1Taken
+$2270.0   bugmuckBiscuitTaken
+$2270.1   bugmuckClayTaken
+$2270.2   bugmuckWaterTaken
+$2270.3   bugmuckCrystal1Taken
+$2270.4   bugmuckPetal2Taken
+$2270.5   bugmuckMammothGuardTaken
+$2270.6   bugmuckCrystal2Taken
+$2299.0   bugmuckOil1Found
+$2299.1   bugmuckOil2Found
+$2299.2   bugmuckOil3Found
+$2299.3   bugmuckOil4Found
+$2299.4   bugmuckOil5Found
+$2299.5   bugmuckOil6Found
+$2299.6   bugmuckOil7Found
+$2299.7   bugmuckOil8Found
+$229A.0   bugmuckRoot1Found
+$229A.1   bugmuckRoot2Found
+$229A.2   bugmuckRoot3Found
+$229A.3   bugmuckRoot4Found
+$229A.4   bugmuckRoot5Found
+$229A.5   bugmuckRoot6Found
+$229A.6   bugmuckRoot7Found
+$229A.7   bugmuckAsh1Found
+$229B.0   bugmuckAsh2Found
+$229B.1   bugmuckAsh3Found
+$229B.2   bugmuckAsh4Found
+$229B.3   bugmuckAsh5Found
+$229B.4   bugmuckCrystal1Found
+$229B.5   bugmuckCrystal2Found
+$229B.6   bugmuckCrystal3Found
+$229B.7   bugmuckClay1Found
+$229C.0   bugmuckClay2Found
+$229C.1   bugmuckClay3Found
+$229C.2   bugmuckClay4Found
+$229C.3   bugmuckWax1Found
+$229C.4   bugmuckWax2Found
+$229C.5   bugmuckWax3Found
+$229C.6   bugmuckWax4Found
+$229C.7   bugmuckWax5Found
+$229D.0   bugmuckWax6Found
+$229D.1   bugmuckWax7Found
+# --- things to find: Shell of the bug
+$229D.2   shellWater1Found
+$229D.3   shellWater2Found
+$229D.4   shellClay1Found
+$229D.5   shellClay2Found
+$229D.6   shellClay3Found
+$229D.7   shellClay4Found
+$229E.0   shellClay5Found
+$229E.1   shellClay6Found
+$229E.2   shellRoot1Found
+$229E.3   shellRoot2Found
+$229E.4   shellRoot3Found
+$229E.5   shellRoot4Found
+$229E.6   shellOil1Found
+$229E.7   shellOil2Found
+$229F.0   shellOil3Found
+$229F.1   shellOil4Found
+$229F.2   shellOil5Found
+$229F.3   shellOil6Found
+$229F.4   shellOil7Found
+$229F.5   shellOil8Found
+$229F.6   shellAsh1Found
+$229F.7   shellAsh2Found
+$22A0.0   shellAsh3Found
+$22A0.1   shellAsh4Found
+# --- things to find: Inner shell
+$22A0.2   innerShellWater1Found
+$22A0.3   innerShellWater2Found
+$22A0.4   innerShellWater3Found
+$22A0.5   innerShellClay1Found
+$22A0.6   innerShellClay2Found
+$22A0.7   innerShellClay3Found
+$22A1.0   innerShellRoot1Found
+$22A1.1   innerShellRoot2Found
+$22A1.2   innerShellRoot3Found
+$22A1.3   innerShellOil1Found
+$22A1.4   innerShellOil2Found
+$22A1.5   innerShellOil3Found
+# --- things to find: North jungle
+$2268.4   northJungleNectarTaken
+$2268.5   northJungleClayTaken
+$22A1.6   northJungleWater1Found
+$22A1.7   northJungleWater2Found
+$22A2.0   northJungleWater3Found
+$22A2.1   northJungleWater4Found
+$22A2.2   northJungleWater5Found
+$22A2.3   northJungleWater6Found
+$22A2.4   northJungleOil1Found
+$22A2.5   northJungleOil2Found
+$22A2.6   northJungleRoot1Found
+$22A2.7   northJungleRoot2Found
+$22A3.0   northJungleRoot3Found
+$22A3.1   northJungleRoot4Found
+$22A3.2   northJungleRoot5Found
+$22A3.3   northJungleClay1Found
+$22A3.4   northJungleClay2Found
+$22A3.5   northJungleClay3Found
+$22A3.6   northJungleAsh1Found
+$22A3.7   northJungleAsh2Found
+$22A4.0   northJungleAsh3Found
+$22A4.1   northJungleWax1Found
+$22A4.2   northJungleWax2Found
+# --- things to find: Mammoth graveyard
+$22A4.3   graveyardWater1Found
+$22A4.4   graveyardWater2Found
+$22A4.5   graveyardWater3Found
+$22A4.6   graveyardWater4Found
+$22A4.7   graveyardClay1Found
+$22A5.0   graveyardClay2Found
+$22A5.1   graveyardClay3Found
+$22A5.2   graveyardClay4Found
+$22A5.3   graveyardClay5Found
+$22A5.4   graveyardClay6Found
+$22A5.5   graveyardRoot1Found
+$22A5.6   graveyardRoot2Found
+$22A5.7   graveyardRoot3Found
+$22A6.0   graveyardRoot4Found
+$22A6.1   graveyardRoot5Found
+$22A6.2   graveyardRoot6Found
+$22A6.3   graveyardOil1Found
+$22A6.4   graveyardOil2Found
+$22A6.5   graveyardOil3Found
+$22A6.6   graveyardOil4Found
+$22A6.7   graveyardAsh1Found
+$22A7.0   graveyardAsh2Found
+$22A7.1   graveyardAsh3Found
+$22A7.2   graveyardAsh4Found
+$22A7.3   graveyardAsh5Found
+$22A7.4   graveyardAsh6Found
+$22A7.5   graveyardAsh7Found
+$22A7.6   graveyardAsh8Found
+$22A7.7   graveyardWax1Found
+$22A8.0   graveyardWax2Found
+# --- things to find: Slope of the volcano
+$2269.5   slopeWaterTaken
+$2269.6   slopePetalTaken
+$2269.7   slopeRootTaken
+$226A.0   slopeClayTaken
+$22A8.1   slopeWater1Found
+$22A8.2   slopeWater2Found
+$22A8.3   slopeWater3Found
+$22A8.4   slopeWater4Found
+$22A8.5   slopeWater5Found
+$22A8.6   slopeWater6Found
+$22A8.7   slopeWater7Found
+$22A9.0   slopeWater8Found
+$22A9.1   slopeWater9Found
+$22A9.2   slopeClay1Found
+$22A9.3   slopeClay2Found
+$22A9.4   slopeClay3Found
+$22A9.5   slopeClay4Found
+$22A9.6   slopeClay5Found
+$22A9.7   slopeClay6Found
+$22AA.0   slopeClay7Found
+$22AA.1   slopeRoot1Found
+$22AA.2   slopeRoot2Found
+$22AA.3   slopeRoot3Found
+$22AA.4   slopeRoot4Found
+$22AA.5   slopeRoot5Found
+$22AA.7   slopeRoot6Found
+$22AA.6   slopeRoot7Found       # only tested: the script that finds this root sets slopeRoot1Found
+$22AB.0   slopeOil1Found
+$22AB.1   slopeOil2Found
+$22AB.2   slopeAsh1Found
+$22AB.3   slopeAsh2Found
+# --- things to find: Way to the swamp
+$227C.3   swampPathWater1Taken
+$227C.4   swampPathWater2Taken
+$228F.2   swampPathWater1Found
+$22B2.7   swampPathWater2Found
+$22B3.0   swampPathWater3Found
+$22B3.1   swampPathWater4Found
+$22B3.2   swampPathRoot1Found
+$22B3.3   swampPathRoot2Found
+$22B3.4   swampPathRoot3Found
+$22B3.5   swampPathOil1Found
+$22B3.6   swampPathOil2Found
+$22B3.7   swampPathWax1Found
+$22B4.0   swampPathWax2Found
+# --- things to find: Swamp
+$2274.6   swampNectarTaken
+$2274.7   swampWaxTaken
+$2275.0   swampBiscuitTaken
+$2275.1   swampOilTaken
+$2275.2   swampCallBeadTaken
+$2275.3   swampRootTaken
+$2275.4   swampClayTaken
+$228C.0   swampWater1Found
+$228C.1   swampWater2Found
+$228C.2   swampWater3Found
+$228C.3   swampWater4Found
+$228C.4   swampWater5Found
+$228C.5   swampWater6Found
+$228C.6   swampWater7Found
+$228C.7   swampWater8Found
+$228D.0   swampWater9Found
+$228D.1   swampWater10Found
+$228D.2   swampWater11Found
+$228D.3   swampWater12Found
+$228D.4   swampRoot1Found
+$228D.5   swampRoot2Found
+$228D.6   swampRoot3Found
+$228D.7   swampRoot4Found
+$228E.0   swampRoot5Found
+$228E.1   swampRoot6Found
+$228E.2   swampRoot7Found
+$228E.3   swampRoot8Found
+$228E.4   swampRoot9Found
+$228E.5   swampOil1Found
+$228E.6   swampOil2Found
+$228E.7   swampOil3Found
+$228F.1   swampOil4Found
+# --- things to find: Paths over the lava
+$226D.7   lavaMudPepper1Taken
+$226E.0   lavaMudPepper2Taken
+$226E.1   lavaPetalTaken
+$226E.2   lavaClayTaken
+$226E.3   lavaRoot1Taken
+$226E.4   lavaRoot2Taken
+$226E.5   lavaWaterTaken
+$226E.6   lavaMoneyTaken
+$22AB.7   lavaWater1Found
+$22AC.0   lavaWater2Found
+$22AC.1   lavaWater3Found
+$22AC.2   lavaWater4Found
+$22AC.3   lavaWater5Found
+$22AC.4   lavaClay1Found
+$22AC.5   lavaClay2Found
+$22AC.6   lavaClay3Found
+$22AC.7   lavaClay4Found
+$22AD.0   lavaClay5Found
+$22AD.1   lavaClay6Found
+$22AD.2   lavaClay7Found
+$22AD.3   lavaRootFound
+$22AD.4   lavaOil1Found
+$22AD.5   lavaOil2Found
+$22AD.6   lavaAsh1Found
+$22AD.7   lavaAsh2Found
+$22AE.0   lavaAsh3Found
+$22AE.1   lavaAsh4Found
+$22AE.2   lavaAsh5Found
+$22AE.3   lavaAsh6Found
+$22AE.4   lavaAsh7Found
+$22AE.5   lavaWax1Found
+$22AE.6   lavaWax2Found
+$22AE.7   lavaWax3Found
+# --- things to find: Caves between them
+$226E.7   lavaCavesAsh1Taken
+$226F.0   lavaCavesWax1Taken
+$226F.1   lavaCavesWater1Taken
+$226F.2   lavaCavesCallBeadTaken
+$226F.3   lavaCavesAsh2Taken
+$226F.4   lavaCavesAsh3Taken
+$226F.5   lavaCavesWax2Taken
+$226F.6   lavaCavesWater2Taken
+$22B1.7   lavaCavesWax3Taken
+$22B2.0   lavaCavesWax4Taken
+$22AF.0   lavaCavesWater1Found
+$22AF.1   lavaCavesWater2Found
+$22AF.2   lavaCavesClayFound
+$22AF.3   lavaCavesRoot1Found
+$22AF.4   lavaCavesRoot2Found
+$22AF.5   lavaCavesRoot3Found
+$22AF.6   lavaCavesRoot4Found
+$22AF.7   lavaCavesOil1Found
+$22B0.0   lavaCavesOil2Found
+$22B0.1   lavaCavesOil3Found
+$22B0.2   lavaCavesAshFound
+$22B0.3   lavaCavesWax1Found
+$22B0.4   lavaCavesWax2Found
+$22B0.5   lavaCavesWax3Found
+# --- things to find: Caves of the pipes
+$226A.1   pipeCavesWaxTaken
+$226A.3   pipeCavesOilTaken
+$226A.5   pipeCavesAshTaken
+$22B0.6   pipeCavesWater1Found
+$22B0.7   pipeCavesWater2Found
+$22B1.0   pipeCavesWater3Found
+$22B1.1   pipeCavesClayFound
+$22B1.2   pipeCavesRootFound
+$22B1.3   pipeCavesOilFound
+$22B1.4   pipeCavesAsh1Found
+$22B1.5   pipeCavesAsh2Found
+$22B1.6   pipeCavesWaxFound
+# --- things to find: Landing place
+$22D3.2   jungleLandingAshFound
+$22D3.3   jungleLandingClayFound
+$22D3.4   jungleLandingOil1Found
+$22D3.5   jungleLandingOil2Found
+$247B s16 whirl1Object
+$247D s16 whirl2Object
+$247F s16 whirl3Object
+$2481 s16 whirl4Object
+$2483 s16 whirl5Object
+$2485 s16 whirl6Object
+$2487 s16 whirl7Object
+$2489 s16 whirl8Object
+$248B s16 whirl9Object
+$248D s16 whirl10Object
+$248F s16 whirl11Object
+$2491 s16 whirlObjectNow
+
+[map_25]
+$283D s16 oldWoman
+$283F s16 woman
+$2841 s16 boyAtHut
+$2845 s16 boyComing             # those who come to greet Fire Eyes
+$2847 s16 girlComing
+$2849 s16 oldManComing
+$284B s16 oldWomanComing
+$284D s16 womanComing
+$284F s16 elder
+$2853 s16 beeBoy
+$2855 s16 bee
+$2857 s16 flash1
+$2859 s16 flash2
+$285F s16 watcher4              # those who watch the farewell
+$2861 s16 watcher1
+$2863 s16 watcher3
+$2865 s16 watcher2
+$2867 s16 personX
+$2869 s16 personY
+$2834.0   lizardGirlTurns       # both have to be set, else only the lizard turns
+$2834.1   lizardGirlTurnsToo
+$2834.2   farewellOver
+$2835 s16 fireEyes
+$2837 s16 lizard
+$2839 s16 lizardGirl
+$283B s16 guard
+$2843 s16 desertGuard
+$285B s16 strongHeart
+$285D s16 fireEyesLeaving
+[map_51]
+$2834.0   wokeAfterRaptors      # the innkeeper asks for no money
+$2834.1   firstRestAtBlimps
+$2835 s16 fireEyes
+$2837 s16 innkeeper
+[map_5C]
+$2834.0   fightBegun
+$2834.1   bush1Shakes
+$2834.2   bush2Shakes
+$2834.3   bush3Shakes
+$2834.4   bush4Shakes
+$2834.5   lastRaptorAlone
+$2835 s16 raptor1
+$2837 s16 raptor2
+$2839 s16 raptor3
+$283B s16 raptor4
+$283D s16 decoy
+$283F s16 decoyX
+$2841 s16 decoyY
+$2843 s16 bushX
+$2845 s16 bushY
+$2847 s16 raptorBush            # 1 to 4: upper left, upper right, lower left, lower right
+$2849 s16 raptorsLeft
+$284D s16 nextBush
+$284F s16 thisBush
+$2851 s16 decoyBush
+$2853 s16 raptorNow
+$285D s16 smallThing
+[map_41 map_3B]
+$2834.0   stoneMoves
+[map_41]
+$2835 s16 stone
+[map_3B]
+$2835 s16 boulderX              # times 16
+$2837 s16 boulderY
+$2839 s16 boulder1
+$283B s16 boulder2
+$283D s16 boulder3
+$283F s16 stone1
+$2841 s16 stone2
+$2843 s16 stone3
+[map_27]
+$24A5 s16 commander
+$2835 s16 guardian
+$2837 s16 commanderGroundY
+$283B s16 oilGift
+$283D s16 crystalGift
+$283F s16 commanderShown        # in the scene before the fight
+$2834.0   commanderHit          # in this jump
+$2834.1   vipersDead
+$2834.2   playerInReach
+$2834.3   commanderJumps
+$2834.4   commanderDead
+$2834.5   fightBegun
+$2834.6   commanderStaysDown
+$2839 s16 deadVipers
+$284B u16 nextJumpTime
+[map_69]
+$2834.0   caveFromAbove
+$2834.1   ventToCrater
+$2834.2   bothArrived           # the next cave or vent may take them
+$2835 s16 holeX                 # where they slide out: from holeTop down to holeBottom
+$2837 s16 holeTop
+$2839 s16 holeBottom
+[map_3F]
+$2836 s16 wayX
+$2838 s16 wayY
+$283A s16 magmarSpeedX
+$283C s16 magmarSpeedY
+$283E s16 magmarFrames          # how long the jump takes
+$2844 s16 explosion
+$2834.0   lance750Cast
+$2834.1   lance500Cast
+$2835 s8  magmarPlace
+$2840 s16 evilFireEyes
+$2842 s16 fireEyes
+$2846 s16 magmar
+$2848 s16 magmarShadow
+$284E s16 magmarHits
+$2852 s16 magmarHealth
+[map_35]
+$2834.0   boughtSomething
+$2835 s16 desertSeller
+$2839 s16 innkeeper
+$283B s16 petalsBefore
+$283D s16 nectarBefore
+$283F s16 pixieDustBefore
+$2841 s16 essenceBefore
+$2843 s16 biscuitsBefore
+$2845 s16 rock
+$2847 s16 deadRaptors
+[map_18]
+$283F s16 heartDamage
+$2841 s16 heartHealth
+$2865 s16 attackClock
+$2867 s16 chestClock
+$2873 s16 explosion1
+$2875 s16 explosion2
+$2877 s16 explosion3
+$2879 s16 explosion4
+$287B s16 explosion5
+$287D s16 chestOpenState        # of map object 0
+$287F s16 chestClosedState
+$249B s16 cocoonObject
+$2834.1   thraxxChestMoves      # after the fourth break the chest opens and closes by itself
+$2834.0   thraxxChestOpen
+$2853 s16 chestBreaks
+$2855 s16 maggot1
+$2857 s16 maggot2
+$2859 s16 maggot3
+$285B s16 maggot4
+$285D s16 maggotsAlive
+$2861 s16 chestBlows
+$2863 s16 heartHits
+$2869 s16 heart
+$286B s16 leftClawAlive
+$286D s16 rightClawAlive
+$286F s16 rightClaw
+$2871 s16 leftClaw
+$2881 s16 strongHeart
+[map_16]
+$2835 s16 floor6Crossings
+$2834.0   floor3Crossed
+$2834.1   floor4Crossed
+$2834.2   floor8Crossed
+$2837 s16 slideSide             # -1 left, 1 right
+[map_01]
+$24E5 s16 salabog
+$24D9 s16 salabogX
+$24DB s16 salabogY
+$24E1 s16 salabogPlace          # 0 to 4, from the left
+$24E3 s16 salabogPlaceBefore
+$24DD s16 wispX
+$24DF s16 wispY
+$2837 s16 explosion1
+$2839 s16 explosion2
+$2834.0   wispsFull
+$283B s16 wispStep
+$283F s16 wispPlace
+$2841 s16 wispsAlive
+$2843 s16 wisp1
+$2845 s16 wisp2
+$2847 s16 wisp3
+[map_59]
+$2845 s16 whirl1Area
+$2895 u16 whirl1SinkStart
+$2847 s16 whirl2Area
+$2897 u16 whirl2SinkStart
+$2849 s16 whirl3Area
+$2899 u16 whirl3SinkStart
+$284B s16 whirl4Area
+$289B u16 whirl4SinkStart
+$284D s16 whirl5Area
+$289D u16 whirl5SinkStart
+$284F s16 whirl6Area
+$289F u16 whirl6SinkStart
+$2851 s16 whirl7Area
+$28A1 u16 whirl7SinkStart
+$2853 s16 whirl8Area
+$28A3 u16 whirl8SinkStart
+$2855 s16 whirl9Area
+$28A5 u16 whirl9SinkStart
+$2857 s16 whirl10Area
+$28A7 u16 whirl10SinkStart
+$2859 s16 whirl11Area
+$28A9 u16 whirl11SinkStart
+$2834.2   partnerInPicture
+$2834.3   partnerFlies
+$287B s16 whirlPlace            # 0 to 18
+$287D s16 whirlSplash
+$2836.7   whirl1Swallows
+$285F s16 whirl1Place
+$287F u16 whirl1Start
+$2837.0   whirl2Swallows
+$2861 s16 whirl2Place
+$2881 u16 whirl2Start
+$2837.1   whirl3Swallows
+$2863 s16 whirl3Place
+$2883 u16 whirl3Start
+$2837.2   whirl4Swallows
+$2865 s16 whirl4Place
+$2885 u16 whirl4Start
+$2837.3   whirl5Swallows
+$2867 s16 whirl5Place
+$2887 u16 whirl5Start
+$2837.4   whirl6Swallows
+$2869 s16 whirl6Place
+$2889 u16 whirl6Start
+$2837.5   whirl7Swallows
+$286B s16 whirl7Place
+$288B u16 whirl7Start
+$2837.6   whirl8Swallows
+$286D s16 whirl8Place
+$288D u16 whirl8Start
+$2837.7   whirl9Swallows
+$286F s16 whirl9Place
+$288F u16 whirl9Start
+$2838.0   whirl10Swallows
+$2871 s16 whirl10Place
+$2891 u16 whirl10Start
+$2838.1   whirl11Swallows
+$2873 s16 whirl11Place
+$2893 u16 whirl11Start
+# someone flies in a curve: from jumpUp to the top and on to jumpDown, 1/16 pixel a frame
+[map_27 map_3B map_3D map_3E map_52 map_59 map_69]
+$24B3 s16 jumpUp
+$24B5 s16 jumpDown
+$24B7 s16 jumpSide
+$24A7 s16 jumpSpeed             # now
+[map_3E map_52 map_69]
+$24B9 s16 jumpSide2             # of the second player
+$24A9 s16 jumpSpeed2
+[map_36]
+$2834 s16 machine
+$2836 s16 fireEyes
+[map_3E]
+$2834 s16 raptor
+$2836 s16 raptorY
+[map_65]
+$24BB s16 padObject
+[map_66]
+$2835 s16 padSounds
+[map_53]
+$2838 s16 splash
+[map_6A]
+$2834 s16 fallFrames

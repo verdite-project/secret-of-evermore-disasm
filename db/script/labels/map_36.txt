@@ -1,0 +1,19 @@
+# Names of the scripts in map_36.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; to the side of the jungle over which the flight went
+D7:C73A  JungleLanding_GoOut
+D7:C756  JungleLanding_GoToQuicksandPath
+D7:C760  JungleLanding_GoToSwampPath
+D7:C76A  JungleLanding_FindAsh
+D7:C788  JungleLanding_FindClay
+D7:C7A6  JungleLanding_FindOil1
+D7:C7C4  JungleLanding_FindOil2
+D7:C7E2  JungleLanding_BoardMachine
+D7:C87F  JungleLanding_WalkToMachine
+D7:C8E5  JungleLanding_FreePlayers
+D7:C8FE  JungleLanding_LandForFarewell
+D7:C966  JungleLanding_WalkOutForFarewell
+D7:C9A9  JungleLanding_TakeOffWithFireEyes
+D7:CB03  JungleLanding_BringFireEyes
+D7:CB63  JungleLanding_Enter

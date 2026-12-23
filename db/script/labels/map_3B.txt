@@ -1,0 +1,51 @@
+# Names of the scripts in map_3B.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:92E2  Lava_GoToVolcanoPipeCaves
+D4:92EC  Lava_GoToWestCaves1
+D4:92F8  Lava_GoToWestCaves2
+D4:9304  Lava_GoToWestCaves3
+
+; Leaves a Mud Pepper.
+D4:9310  Lava_BeatCommander
+D4:9341  Lava_LevitateStone
+
+; The boulder rolls into the lava and cools: a new piece of path.
+D4:9424  Lava_PushBoulder1
+D4:94BF  Lava_PushBoulder2
+D4:9564  Lava_PushBoulder3
+
+; Only from the lower level.
+D4:9627  Lava_OpenMudPepperChest2
+D4:964A  Lava_OpenMudPepperChest
+D4:9664  Lava_OpenPetalChest
+D4:967E  Lava_OpenClayChest
+D4:9698  Lava_OpenRootChest1
+D4:96B2  Lava_OpenRootChest2
+D4:96CC  Lava_OpenWaterChest
+D4:96E6  Lava_OpenMoneyChest
+D4:970C  Lava_FindWater1
+D4:9726  Lava_FindWater2
+D4:9740  Lava_FindWater3
+D4:975A  Lava_FindWater4
+D4:9774  Lava_FindWater5
+D4:978E  Lava_FindClay1
+D4:97A8  Lava_FindClay2
+D4:97C2  Lava_FindClay3
+D4:97DC  Lava_FindClay4
+D4:97F6  Lava_FindClay5
+D4:9810  Lava_FindClay6
+D4:982A  Lava_FindClay7
+D4:9844  Lava_FindRoot
+D4:985E  Lava_FindOil1
+D4:9878  Lava_FindOil2
+D4:9892  Lava_FindAsh1
+D4:98AC  Lava_FindAsh2
+D4:98C6  Lava_FindAsh3
+D4:98E0  Lava_FindAsh4
+D4:98FA  Lava_FindAsh5
+D4:9914  Lava_FindAsh6
+D4:992E  Lava_FindAsh7
+D4:9948  Lava_FindWax1
+D4:9962  Lava_FindWax2
+D4:997C  Lava_FindWax3
+D4:9996  Lava_Enter

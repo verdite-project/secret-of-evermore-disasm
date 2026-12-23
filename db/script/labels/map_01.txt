@@ -1,0 +1,21 @@
+# Names of the scripts in map_01.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:86E4  BlimpsHut_GoToSwamp
+D7:86EC  BlimpsHut_GoInside
+D7:86F8  BlimpsHut_KillWisps
+
+; Blimp thanks the two, builds the bridge and takes them in.
+D7:8741  BlimpsHut_BeatSalabog
+D7:89BE  BlimpsHut_ChooseWispPlace
+D7:8AFA  BlimpsHut_LoseWisp1
+D7:8B20  BlimpsHut_LoseWisp2
+D7:8B46  BlimpsHut_LoseWisp3
+
+; up to three, where Salabog went down
+D7:8B6C  BlimpsHut_SpawnWisps
+
+; After a hit, and when the wisps are dead, it dives and comes up at another of five places.
+D7:8C0C  BlimpsHut_HitSalabog
+D7:8D5F  BlimpsHut_SkipSalabog
+D7:8D6A  BlimpsHut_StartFight
+D7:8E34  BlimpsHut_Enter

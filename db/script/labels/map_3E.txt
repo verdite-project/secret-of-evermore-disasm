@@ -1,0 +1,42 @@
+# Names of the scripts in map_3E.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:AD4C  PipeCaves_OpenWax
+
+; Under hole 1 Wax, under hole 7 Oil.
+D4:AD6E  PipeCaves_OpenLeftGourd
+D4:ADA6  PipeCaves_OpenOil
+
+; Under holes 4 and 10 Clay.
+D4:ADC0  PipeCaves_OpenRightGourd
+D4:AE00  PipeCaves_OpenAsh
+D4:AE1A  PipeCaves_TalkToFriendlyViper
+D4:AE56  PipeCaves_HintAtSwitch
+
+; Opens the gate to the core for good.
+D4:AE9D  PipeCaves_PressSwitch
+
+; From the end of the pipe to the floor, one after the other.
+D4:AEE6  PipeCaves_JumpDown1
+D4:AF0D  PipeCaves_JumpDown2
+D4:AF34  PipeCaves_JumpDown3
+D4:AF59  PipeCaves_JumpPlayer
+D4:AFD4  PipeCaves_JumpPartner
+D4:B04F  PipeCaves_GoToLava
+D4:B05D  PipeCaves_GoToPipes1
+D4:B065  PipeCaves_GoToPipes2
+D4:B06D  PipeCaves_GoToCore
+
+; Through the wall, to the pipe of the first cave from where the hole can be reached again.
+D4:B077  PipeCaves_ReturnToFrontCave1
+D4:B09C  PipeCaves_ReturnToFrontCave2
+D4:B0AD  PipeCaves_ReturnToFrontCave3
+D4:B0BE  PipeCaves_FindWater1
+D4:B0D8  PipeCaves_FindWater2
+D4:B0F2  PipeCaves_FindWater3
+D4:B10C  PipeCaves_FindClay
+D4:B126  PipeCaves_FindRoot
+D4:B140  PipeCaves_FindOil
+D4:B15A  PipeCaves_FindAsh1
+D4:B174  PipeCaves_FindAsh2
+D4:B18E  PipeCaves_FindWax
+D4:B1A8  PipeCaves_Enter

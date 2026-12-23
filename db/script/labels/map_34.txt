@@ -1,0 +1,10 @@
+# Names of the scripts in map_34.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:E637  StrongHeart_GoToClearing
+D4:E644  StrongHeart_OpenOilChest
+D4:E65E  StrongHeart_OpenWaxChest1
+D4:E678  StrongHeart_OpenWaxChest2
+
+; Teaches Cure after his rescue, Miracle Cure after the eruption; gives the dog two collars.
+D4:E692  StrongHeart_TalkToStrongHeart
+D4:E795  StrongHeart_Enter

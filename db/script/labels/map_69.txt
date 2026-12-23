@@ -1,0 +1,92 @@
+# Names of the scripts in map_69.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:E102  Slope_OpenWaterChest
+D3:E11C  Slope_OpenPetalChest
+D3:E136  Slope_OpenRootChest
+D3:E150  Slope_OpenClayChest
+
+; An axe or a spear frees the vent under the undergrowth.
+D3:E16A  Slope_ClearVent
+D3:E192  Slope_SlideOutPlayer
+D3:E1A7  Slope_SlideOutPartner
+
+; The caves of the slope: whoever goes in slides out of a round hole in the rock.
+D3:E1BC  Slope_SlideThroughCave1
+D3:E206  Slope_SlideThroughCave2
+D3:E250  Slope_SlideThroughCave3
+D3:E29A  Slope_SlideThroughCave4
+D3:E2E2  Slope_SlideThroughCave5
+D3:E328  Slope_SlideThroughCave6
+D3:E37C  Slope_SlideThroughCave7
+
+; out of the hole at holeX, holeTop
+D3:E3C6  Slope_DropPlayerOut
+D3:E432  Slope_DropPartnerOut
+
+; The vents: hot air throws the players up to the next ledge.
+D3:E49F  Slope_RideVent1
+D3:E4DA  Slope_RideVent2
+D3:E515  Slope_RideVent3
+D3:E551  Slope_RideVent4
+D3:E58D  Slope_RideVent5
+D3:E5C9  Slope_RideVent6
+D3:E605  Slope_RideVent7
+D3:E641  Slope_RideVent8
+D3:E67D  Slope_RideVent9
+
+; the one of Slope_ClearVent
+D3:E6B8  Slope_RideVent10
+
+; This one throws them high into the air, down on the edge of the crater.
+D3:E6F4  Slope_RideVentToCrater
+D3:E74D  Slope_WaitForPartner
+D3:E758  Slope_ThrowPlayer
+D3:E795  Slope_ThrowPartner
+D3:E7A4  Slope_FlyPlayer
+D3:E811  Slope_FlyPartner
+D3:E88B  Slope_PosePlayerInAir
+D3:E8B2  Slope_PosePartnerInAir
+D3:E8D9  Slope_GoToSwampPath
+D3:E8E3  Slope_GoToMammothGraveyard
+D3:E8ED  Slope_GoToHealersCave
+D3:E8FF  Slope_GoToCaveInn
+D3:E911  Slope_GoToRaptorCave
+D3:E923  Slope_FindWater1
+D3:E93D  Slope_FindWater2
+D3:E957  Slope_FindWater3
+D3:E971  Slope_FindWater4
+D3:E98B  Slope_FindWater5
+D3:E9A5  Slope_FindWater6
+D3:E9BF  Slope_FindWater7
+D3:E9D9  Slope_FindWater8
+D3:E9F3  Slope_FindWater9
+D3:EA0D  Slope_FindClay1
+D3:EA27  Slope_FindClay2
+D3:EA41  Slope_FindClay3
+D3:EA5B  Slope_FindClay4
+D3:EA75  Slope_FindClay5
+D3:EA8F  Slope_FindClay6
+D3:EAA9  Slope_FindClay7
+D3:EAC3  Slope_FindRoot1
+D3:EADD  Slope_FindRoot2
+D3:EAF7  Slope_FindRoot3
+D3:EB11  Slope_FindRoot4
+D3:EB2B  Slope_FindRoot5
+
+; Sets the flag of another root by mistake: slopeRoot1Found. So this one is back on every visit.
+D3:EB45  Slope_FindRoot6
+D3:EB5F  Slope_FindRoot7
+D3:EB79  Slope_FindOil1
+D3:EB93  Slope_FindOil2
+D3:EBAD  Slope_FindAsh1
+
+; Part of the volcano machine, lies here after the eruption.
+D3:EBC7  Slope_FindGauge
+
+; Behind the mountain, where the crater throws the players after the eruption.
+D3:EBE8  Slope_SlideThroughCave8
+D3:EC32  Slope_FindAsh2
+
+; Evermore breaks up.
+D3:EC4C  Slope_WatchMonstersVanish
+D3:ED19  Slope_Enter

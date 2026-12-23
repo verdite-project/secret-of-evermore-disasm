@@ -1,0 +1,24 @@
+# Names of the scripts in map_52.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:8000  Crater_LearnLevitate
+D4:812E  Crater_TalkToHermit
+
+; Back to the slope.
+D4:8198  Crater_JumpDown
+D4:81FE  Crater_DropPlayer
+D4:823B  Crater_DropPartner
+D4:827E  Crater_FlyPlayerOut
+D4:82D5  Crater_FlyPartnerOut
+
+; On the edge; after the eruption the players fall past it to the other side of the mountain.
+D4:832C  Crater_LandPlayer
+D4:83CB  Crater_LandPartner
+D4:8455  Crater_Enter
+D4:8593  Crater_ArcPlayer
+
+; for map CRATER_FLIGHT
+D4:85F6  Crater_ThrowPlayer
+D4:8613  Crater_ThrowPartner
+D4:8632  Crater_ArcPartner
+D4:8687  Crater_PoseBoyInAir
+D4:8694  Crater_PoseDogInAir
