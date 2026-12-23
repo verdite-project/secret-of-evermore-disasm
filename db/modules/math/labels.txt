@@ -1,0 +1,20 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C0:88A3 data SineTable
+C0:8923 data CosineTable
+C0:8B25 data ArctanTable
+C0:A87F data BitMasks
+C0:A887 data BitMasksInverted
+C0:A8A1 data WordBitMasks
+C0:A927 data SquareRoots
+C0:AA27 data Squares
+C0:AC27 routine Math_SquareRoot
+C0:AC6F routine Math_SquareRootBySteps
+C0:ACF5 routine Math_Mul8x16
+C0:AD28 routine Math_Mul16x16
+C0:AD54 routine Math_Sub32
+C0:AD62 routine Random_Below
+C0:ADF0 routine Math_Direction8
+C0:AE5C routine Math_DirectionDiagonal
+C0:AE78 routine Math_Direction4
+C0:AEAC routine Math_Angle
+C0:B01D routine Math_FromAngle

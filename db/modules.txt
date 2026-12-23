@@ -1,35 +1,59 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
 C0:0000-C0:8000  unsorted  unsorted/bank_c0_lo.s
-C0:8000-C0:FFB0  system  system/bank_c0_hi.s  run=80
-C0:FFB0-C1:0000  system  system/header.s  run=00  fixed
+C0:8000-C0:8507  system  system/boot.s  run=00
+C0:8507-C0:885E  system  system/queues.s  run=80
+C0:885E-C0:8860  system  system/stop.s  run=00
+C0:8860-C0:88A3  system  system/upload.s  run=80
+C0:88A3-C0:8B66  math  math/tables.s  run=80
+C0:8B66-C0:8DB2  system  system/main.s  run=80
+C0:8DB2-C0:95A5  sprite  sprite/draw.s  run=80
+C0:95A5-C0:96FE  sprite  sprite/order.s  run=80
+C0:96FE-C0:A87F  sprite  sprite/pictures.s  run=80
+C0:A87F-C0:B149  math  math/math.s  run=80
+C0:B149-C0:B394  strings  strings/strings.s  run=80
+C0:B394-C0:B74C  splash  splash/splash.s  run=80
+C0:B74C-C0:BC00  tiles  tiles/blocks_c0.s  run=80
+C0:BC00-C0:CE35  flight  flight/control.s  run=80
+C0:CE35-C0:E18F  flight  flight/draw.s  run=80
+C0:E18F-C0:FFB0  flight  flight/tables.s  run=80
+C0:FFB0-C1:0000  system  system/header.s  fixed  run=00
 C1:0000-C1:8000  unsorted  unsorted/bank_c1_lo.s
 C1:8000-C1:9900  sound  sound/programs.s  run=81
-C1:9900-C2:0000  sound  sound/data_c1.s  run=81  fixed
+C1:9900-C2:0000  sound  sound/data_c1.s  fixed  run=81
 C2:0000-C2:8000  unsorted  unsorted/bank_c2_lo.s
-C2:8000-C3:0000  sound  sound/data_c2.s  run=82  fixed
+C2:8000-C3:0000  sound  sound/data_c2.s  fixed  run=82
 C3:0000-C3:8000  unsorted  unsorted/bank_c3_lo.s
-C3:8000-C4:0000  sound  sound/data_c3.s  run=83  fixed
+C3:8000-C4:0000  sound  sound/data_c3.s  fixed  run=83
 C4:0000-C4:8000  unsorted  unsorted/bank_c4_lo.s
-C4:8000-C5:0000  sound  sound/data_c4.s  run=84  fixed
+C4:8000-C5:0000  sound  sound/data_c4.s  fixed  run=84
 C5:0000-C5:8000  unsorted  unsorted/bank_c5_lo.s
-C5:8000-C6:0000  sound  sound/data_c5.s  run=85  fixed
+C5:8000-C6:0000  sound  sound/data_c5.s  fixed  run=85
 C6:0000-C6:8000  unsorted  unsorted/bank_c6_lo.s
-C6:8000-C7:0000  sound  sound/data_c6.s  run=86  fixed
+C6:8000-C7:0000  sound  sound/data_c6.s  fixed  run=86
 C7:0000-C7:8000  unsorted  unsorted/bank_c7_lo.s
-C7:8000-C8:0000  sound  sound/data_c7.s  run=87  fixed
+C7:8000-C8:0000  sound  sound/data_c7.s  fixed  run=87
 C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
-C8:8000-C9:0000  sound  sound/data_c8.s  run=88  fixed
+C8:8000-C9:0000  sound  sound/data_c8.s  fixed  run=88
 C9:0000-C9:8000  unsorted  unsorted/bank_c9_lo.s
-C9:8000-CA:0000  sound  sound/data_c9.s  run=89  fixed
+C9:8000-CA:0000  sound  sound/data_c9.s  fixed  run=89
 CA:0000-CA:8000  unsorted  unsorted/bank_ca_lo.s
-CA:8000-CB:0000  sound  sound/data_ca.s  run=8A  fixed
+CA:8000-CB:0000  sound  sound/data_ca.s  fixed  run=8A
 CB:0000-CB:8000  unsorted  unsorted/bank_cb_lo.s
-CB:8000-CB:8EF2  sound  sound/data_cb.s  run=8B  fixed
+CB:8000-CB:8EF2  sound  sound/data_cb.s  fixed  run=8B
 CB:8EF2-CC:0000  unsorted  unsorted/bank_cb_hi.s  run=8B
 CC:0000-CC:8000  unsorted  unsorted/bank_cc_lo.s
 CC:8000-CC:8658  sound  sound/calls.s  run=8C
-CC:8658-CD:0000  unsorted  unsorted/bank_cc_hi.s  run=8C
+CC:8658-CC:AB10  unsorted  unsorted/bank_cc_hi.s  run=8C
+CC:AB10-CC:B5F2  window  window/window.s  run=8C
+CC:B5F2-CC:BBB0  menu  menu/name_entry.s  run=8C
+CC:BBB0-CC:C436  menu  menu/goods.s  run=8C
+CC:C436-CC:C5E2  window  window/messages.s  run=8C
+CC:C5E2-CC:C88C  window  window/portraits.s  run=8C
+CC:C88C-CC:CCF5  tiles  tiles/unpack.s  run=8C
+CC:CCF5-CC:CE2A  window  window/text_lookup.s  run=8C
+CC:CE2A-CC:CE99  tasks  tasks/start.s  run=8C
+CC:CE99-CD:0000  unsorted  unsorted/bank_cc_hi_2.s  run=8C
 CD:0000-CD:8000  unsorted  unsorted/bank_cd_lo.s
 CD:8000-CE:0000  unsorted  unsorted/bank_cd_hi.s  run=8D
 CE:0000-CE:8000  unsorted  unsorted/bank_ce_lo.s

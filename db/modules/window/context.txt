@@ -1,0 +1,7 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+CC:AC8A-CC:AF23 Y=Window
+CC:AF2B-CC:AFD0 Y=Window
+CC:B05F-CC:B068 Y=Window
+CC:B29E-CC:B3A5 Y=Window
+CC:B55B-CC:B5F2 Y=Window
+CC:C6CB-CC:C88C X=Object

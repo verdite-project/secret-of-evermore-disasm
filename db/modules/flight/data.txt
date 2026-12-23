@@ -1,0 +1,10 @@
+# Types of data. Format: docs/database.md of the toolkit.
+C0:CAC9-C0:CBD1 words cols=8
+C0:E061-C0:E07F struct of=LandingPlace
+C0:E127-C0:E141 words cols=8
+C0:E163-C0:E18F bytes cols=4
+C0:E1CF-C0:EA93 words cols=16
+C0:F293-C0:F693 words cols=16
+C0:F6D3-C0:F893 words cols=16
+C0:F933-C0:F973 words cols=16
+C0:CAB1-C0:CAC1 words cols=8

@@ -1,0 +1,4 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0D0D 2 charmCursor          note=2 * place among the items shown
+7E:0D0F 2 charmShown           note=item whose description stands on the screen
+7E:2517 $1A tradeGoods         note=number of each of the 13 trade goods, words

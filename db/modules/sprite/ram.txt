@@ -1,0 +1,32 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:00CB 2 smallUploadsEnd      note=offset of the next entry in smallUploads
+7E:00CD 2 bigUploadsEnd
+7E:00CF 2 smallPicturesEnd     note=offset of the next picture in smallPictures
+7E:00D1 2 bigPicturesEnd
+7E:00D3 2 oamEnd               note=offset of the next sprite in oamBuffer
+7E:00D5 2 oamHighEnd           note=offset of the byte for its two high bits; starts one in front of them
+7E:00D7 1 oamHighBit           note=bit for the next sprite in that byte
+7E:00D8 1 uploadBudget         note=what may still be loaded in this frame: an 8 x 8 picture costs 3, a 16 x 16 one 7
+7E:00D9 2 spritesReady         note=1: the NMI shows the sprite list
+7E:00DB 2 pictureSlot          note=slot of the part in work
+7E:00DD 2 pictureNumber        note=its picture
+7E:00DF 1 partAttr             note=its attributes
+7E:00E0 1 partsLeft
+7E:00E1 1 partOffset
+7E:1276 2 nextRequest          note=address of the free DrawRequest
+7E:1438 2 oamLastEnd           note=oamEnd of the frame before
+7E:15D6 $66 smallUploads       note=VRAM word addresses for smallPictures, 0 ends the list
+7E:163C $2C bigUploads         note=the same for bigPictures
+7E:50A7 $88 requestMarks       note=17 marks of 8 bytes in the list of drawing requests: next, prev, depth ($FFFF, the last $FFFE), last request of the class
+7E:512F $104A drawRequests     of=DrawRequest note=room for 278, nothing tests the end; other buffers follow from 7E:6183
+7E:6C91 $640 smallPictures     note=up to 50 pictures of 32 bytes for the NMI
+7E:72D1 $A80 bigPictures       note=up to 21 pictures of 128 bytes
+7E:7D51 $1854 smallSlotOf      note=slot by number of the 8 x 8 picture; true only if smallSlotPicture says so too
+7E:95A5 $100 smallSlotPicture  note=picture in each of the 128 slots, $FFFF = none
+7E:96A5 $82 smallSlotPrev      note=links of the slots; entry $80 is the end of the list of reusable slots, $81 of the list of those in use
+7E:9727 $82 smallSlotNext
+7E:97A9 $12AF bigSlotOf        note=the same for the 96 slots of 16 x 16 pictures
+7E:AA58 $C0 bigSlotPicture
+7E:AB18 $62 bigSlotPrev        note=ends of the lists: $60, $61
+7E:AB7A $62 bigSlotNext
+7E:ABDE $220 oamBuffer

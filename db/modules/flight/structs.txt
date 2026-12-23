@@ -1,0 +1,10 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# Part of the world map where the machine can land; all in 8 pixels.
+struct LandingPlace size=$5
+  $00 1 minX
+  $01 1 minY
+  $02 1 maxX
+  $03 1 maxY
+  $04 1 number         # bit 7: end of the list
+end

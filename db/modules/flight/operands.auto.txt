@@ -1,0 +1,42 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C0:BC63 .loword(Zeros)  # ptr24 low word to C0:BC63, used by [$4312]
+C0:BC69 ^(Zeros) | $80  # ptr24 bank byte of the pointer at C0:BC63
+C0:BCE8 .loword(data_C50000)  # ptrimm, trace.txt:14
+C0:BCEE ^data_C50000  # ptrimm bank, trace.txt:14
+C0:BCF4 .loword(data_C4785D)  # ptrimm, trace.txt:15
+C0:BCFA ^data_C4785D  # ptrimm bank, trace.txt:15
+C0:BD00 .loword(data_C47A5D)  # ptrimm, trace.txt:16
+C0:BD06 ^data_C47A5D  # ptrimm bank, trace.txt:16
+C0:BD0C .loword(data_C537DA)  # ptrimm, trace.txt:17
+C0:BD12 ^data_C537DA  # ptrimm bank, trace.txt:17
+C0:BD1B .loword(TileAnimationTimes)  # ptr24 low word to C0:BD1B, used by [$0026]
+C0:BD20 ^TileAnimationTimes  # ptr24 bank byte of the pointer at C0:BD1B
+C0:BE85 .loword(data_C56BBB)  # ptr24 low word to C0:BE85, used by [$0026]
+C0:BE8A ^data_C56BBB  # ptr24 bank byte of the pointer at C0:BE85
+C0:BE9E .loword(data_C4781D)  # ptr24 low word to C0:BE9E, used by [$0026]
+C0:BEA3 ^data_C4781D  # ptr24 bank byte of the pointer at C0:BE9E
+C0:BEB7 .loword(data_C56FBB)  # ptr24 low word to C0:BEB7, used by [$0026]
+C0:BEBC ^data_C56FBB  # ptr24 bank byte of the pointer at C0:BEB7
+C0:BEF2 .loword(data_D0AD0B)  # ptrarg A of the call at C0:BEF8
+C0:BF20 .loword(data_D0C8AB)  # ptrarg A of the call at C0:BF26
+C0:BF2A .loword(data_D0C8EB)  # ptrarg A of the call at C0:BF30
+C0:BF34 .loword(data_D0C8CB)  # ptrarg A of the call at C0:BF3A
+C0:BF47 .loword(data_D0BB8B)  # ptrarg A of the call at C0:BF4D
+C0:BF51 .loword(data_D0BBAB)  # ptrarg A of the call at C0:BF57
+C0:C0B7 .loword(data_C51800)  # ptr24 low word to C0:C0B7, used by [$0036]
+C0:C0BC ^data_C51800  # ptr24 bank byte of the pointer at C0:C0B7
+C0:C6ED .loword(data_C441BE)  # ptrarg X of the call at C0:C6F0
+C0:C71C .loword(data_C4544A)  # ptrarg X of the call at C0:C71F
+C0:C723 .loword(data_D0BB6B)  # ptrarg A of the call at C0:C729
+C0:C73A .loword(data_C45436)  # ptrarg X of the call at C0:C73D
+C0:C744 .loword(data_C4543E)  # ptrarg X of the call at C0:C747
+C0:C750 .loword(data_C4543A)  # ptrarg X of the call at C0:C753
+C0:C75A .loword(data_C45442)  # ptrarg X of the call at C0:C75D
+C0:C77C .loword(data_D0C8AB)  # ptrarg A of the call at C0:C782
+C0:C789 .loword(data_C456D2)  # ptrarg X of the call at C0:C78C
+C0:C793 .loword(data_C456D6)  # ptrarg X of the call at C0:C796
+C0:C79D .loword(data_C456DA)  # ptrarg X of the call at C0:C7A0
+C0:C7A9 .loword(data_C45436)  # ptrarg X of the call at C0:C7AC
+C0:C7B3 .loword(data_C4543E)  # ptrarg X of the call at C0:C7B6
+C0:E01C .loword(LandingPlaces)  # xptr X holds the address, used as the index of C0:E02A

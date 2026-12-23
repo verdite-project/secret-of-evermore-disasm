@@ -1,0 +1,30 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C0:88A3 head Sine of 256 angles for a full turn, amplitude $100, signed words; 65 more follow, so that CosineTable has a full
+C0:88A3 head turn too. Angle 0 points right, $40 down the screen.
+C0:8B25 head Angle (0-$20) of the slope i/64 for i = 0-64, bytes.
+C0:A87F head Bit n of a byte, for n = 0-7.
+C0:A887 head The same inverted; behind them bytes with the low n bits set and with them clear, which nothing reads.
+C0:A8A1 head Bit n of a word, for n = 0-15 (index 2n); behind them the same three variants, which nothing reads.
+C0:A927 head Square root of 0-255, rounded down.
+C0:AA27 head Squares of 0-255 as words.
+C0:AC27 head A = square root of A, rounded down, by a search in Squares. In: 16-bit A and index. Clobbers X, Y, 7E:0012.
+C0:AC27 head Nothing calls it.
+C0:AC6F head A = square root of A by subtracting odd numbers. In: 16-bit A and index. Clobbers X, 7E:0014. Nothing calls it.
+C0:ACF5 head 24-bit product. In: A = 0-255 (16-bit), 7E:0006 = word. Out: 7E:0002-0004 = A * word, 7E:0005 = 0. DB must show
+C0:ACF5 head the multiplier. Clobbers A, 7E:0012.
+C0:AD28 head 32-bit product. In: A and 7E:0006, both without sign, 16-bit A. Out: 7E:0002-0005. DB must show the multiplier.
+C0:AD28 head Clobbers A, 7E:0012-0019.
+C0:AD54 head 7E:000A-000D = 7E:0002-0005 - 7E:0006-0009. Nothing calls it.
+C0:AD62 head Random number below a limit. In: 7E:0002 = n, 16-bit A and index. Out: 7E:0002 = 0 to n-1, 7E:0004 = 0 (random
+C0:AD62 head number times n, upper word). Clobbers A, X, Y, 7E:000A-0011.
+C0:ADF0 head Direction of a vector in eight steps. In: 7E:0002 = dx, 7E:0004 = dy, signed, 16-bit A. Out: A = 0 up, 2 up-
+C0:ADF0 head right, 4 right, 6 down-right, 8 down, $A down-left, $C left, $E up-left. A slanting one is chosen when the
+C0:ADF0 head smaller part is more than half of the larger. Clobbers nothing else.
+C0:AE5C head Slanting direction of a vector: A = 2, 6, $A or $E by the signs of 7E:0002 (dx) and 7E:0004 (dy). In: 16-bit A.
+C0:AE78 head Direction of a vector in four steps: A = 0, 4, 8 or $C by the larger part of 7E:0002 (dx), 7E:0004 (dy). In:
+C0:AE78 head 16-bit A.
+C0:AEAC head Angle of a vector. In: 7E:0002 = dx, 7E:0004 = dy, each -255 to 255, 16-bit A and index. Out: A = 0-255: 0
+C0:AEAC head right, $40 down, $80 left, $C0 up. Clobbers X, 7E:0012-0015.
+C0:B01D head Vector of an angle and a length. In: A = angle (low byte), 7E:0006 = length 0-255, 16-bit A and index. Out:
+C0:B01D head 7E:0002 = length * cosine (x), 7E:0004 = length * sine (y), signed. An odd length counts length/256 more, so
+C0:B01D head that a full sine gives the full length. Clobbers A, X.
