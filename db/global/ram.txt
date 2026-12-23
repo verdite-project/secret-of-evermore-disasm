@@ -30,7 +30,7 @@
 7E:0044 2 levelArg             note=height level (Object::level) for the collision and placing routines
 7E:0046 2 xArg                 note=map position in pixels
 7E:0048 2 yArg
-7E:0050 2 cellAttrArg          note=attribute word that Map_GetSolidShape tests
+7E:0050 2 cellAttrArg          note=attribute word that D0:9DE8 tests
 7E:005D 3 animCursor           note=next byte of the animation script that runs
 7E:0022 3 textPtr              note=text to print; target of the text builders
 7E:0026 3 sourcePtr            note=source of the copy and draw routines
@@ -41,7 +41,7 @@
 7E:0100 2 frameCount           note=counted up by the NMI
 7E:0102 2 frameCountHigh
 7E:0106 2 screenBrightness     note=INIDISP, written by the NMI; bit 7 = screen off
-7E:0B83 2 brightnessGoal       note=bit 15: Screen_StepFade moves screenBrightness to the low byte
+7E:0B83 2 brightnessGoal       note=bit 15: CE:E5FC moves screenBrightness to the low byte
 7E:0125 3 nmiHook              note=called at the end of each NMI
 7E:0128 3 nextNmiHook          note=the NMI takes it as nmiHook when it is not 0
 7E:012B 3 irqHook              note=called by the IRQ

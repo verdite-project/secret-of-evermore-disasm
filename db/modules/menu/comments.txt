@@ -1,14 +1,14 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 CC:B5F2 head Letters of the name entry in the order of the grid, then a space, $7F = delete, $7E = end; 0 ends the list.
-CC:B63B head One frame of a menu: Screen_StepFade, step of the music volume (CC:8619), Frame_Wait. In: 16-bit A and index.
-CC:B63B head Clobbers A, X, Y.
+CC:B63B head One frame of a menu: CE:E5FC, step of the music volume (CC:8619), Frame_Wait. In: 16-bit A and index. Clobbers
+CC:B63B head A, X, Y.
 CC:B647 head Draws the frame of a box into textMap. In: 7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows, all with
 CC:B647 head the frame, 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0012.
 CC:B6C5 head The same turned by 180 degrees, so that light and shadow change places. In and clobbers: as Menu_DrawBox.
 CC:B743 head PPU for the full-screen menus: BG mode 4, colours, tiles and background picture from bank C4. Clears the
 CC:B743 head messages, turns the IRQ off. Only with the screen off. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the
 CC:B743 head scratch cells 7E:0002-005F.
-CC:B81D head Entry of a name. In: X = window with the letter grid (Menu_DrawLetterGrid), Y = window with the name, textPtr =
+CC:B81D head Entry of a name. In: X = window with the letter grid (NameEntry_DrawGrid), Y = window with the name, textPtr =
 CC:B81D head text, A = place of the cursor in the grid, 16-bit A and index, DB = $80. The direction pad moves the cursor and
 CC:B81D head wraps, B takes the letter, Y deletes, Start or the end mark ends. Clobbers A, X, Y, the scratch cells
 CC:B81D head 7E:0002-005F.

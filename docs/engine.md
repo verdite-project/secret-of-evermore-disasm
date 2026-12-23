@@ -32,8 +32,8 @@ The numbers of 7E:2258-2558 are what a saved game keeps, 7E:2834-28FB are script
 2. `Main_Start`: reads settings from save RAM, `Main_PlayIntro` runs `Intro_Play`: the intro is a map with a script like all others.
 3. Start screens: choice of a saved game (CD:CD5E) or `NameEntry_Run`.
 4. `Game_ResetState` starts the first script task (`Task_StartFirst`).
-5. `Map_Play` (CE:E4E2) loads the map `mapNumber` (D0:8E90, [scene.md](scene.md#loading-and-changing)), starts its script (CC:CE99) and loops over frames. It comes back when bits 3-5
-   of 7E:22EA are all set: the end of the intro. Game over is CE:E124.
+5. CE:E4E2 loads the map `mapNumber` (D0:8E90, [scene.md](scene.md#loading-and-changing)), starts its script (CC:CE99) and loops over frames. It comes back when bits 3-5
+   of 7E:22EA are all set: Start sets bit 5 while bit 3 is set, which skips the intro. Game over is CE:E124.
 
 A change of the map is a script command: it fades out, loads the next map inside the loop and goes on.
 
@@ -56,11 +56,11 @@ CE:E4BB is a shorter one, in which only camera, objects' pictures and portraits 
 | 10 | D0:9839 | colour cycles, moving parts, animated tiles, cut blocks, earthquake; camera; scroll mode; new columns and rows of the map |
 | 11 | CF:C61E | a DrawRequest for each object |
 | 12 | D1:98EE, D0:DB9E, D0:D7DD | effects, missiles, numbers of damage |
-| 13 | `Message_Step` | message window at the top |
+| 13 | `Message_Step` | message window at the bottom |
 | 14 | `Sprite_DrawRequests`, `Sprite_FinishList` | sprites in the order of depth, end of the list |
 | 15 | CF:9817 | the rest of the time until the NMI goes to long calculations of the behaviours (six records from 7E:3C12, in slices); then `Sprite_RecycleSlots` |
 
-Steps 3 to 5 are left out while 7E:143C is $FFFF. The ring menus are not in this list: `Map_Play` looks at bits 1 and 2 of 7E:05A9 between two frames and
+Steps 3 to 5 are left out while 7E:143C is $FFFF. The ring menus are not in this list: CE:E4E2 looks at bits 1 and 2 of 7E:05A9 between two frames and
 runs the menu of the boy or the dog, which has a loop of its own.
 
 A frame that takes longer than 1/60 second simply shows later. `Sprite_FinishList` sets `spritesReady` only when the list is complete, so the NMI never shows half of it.
@@ -199,7 +199,7 @@ Sprite palettes: slots 6 and 7 belong to the players, the others are given out b
 ## Text windows
 
 BG3 holds up to eight windows (`Window`, from 7E:034D on). `Window_Open`, `Window_ShowRows` (unrolls it, a row a frame) and `Window_Close` make them, the text printer CC:9E03 draws letters of
-varying width into tile pictures in bank $7F. `Message_Add` queues texts for the window at the top, which `Message_Step` shows one after the other. Texts are found
+varying width into tile pictures in bank $7F. `Message_Add` queues texts for the window at the bottom, which `Message_Step` shows one after the other. Texts are found
 by number with `Text_Find` and are packed (`Text_Unpack`).
 
 ## The flying machine

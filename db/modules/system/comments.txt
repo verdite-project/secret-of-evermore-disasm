@@ -1,6 +1,5 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C0:8000 head 32 zero bytes: the source of the DMA fills of the reset, of the state resets and of Map_DrawLayer (fixed
-C0:8000 head address).
+C0:8000 head 32 zero bytes: the source of the DMA fills of the reset, of the state resets and of a map layer (fixed address).
 C0:8020 head Cold start, entered in bank 00 with 8-bit registers in emulation mode; goes on in bank 80. Stack at $1FFF, then
 C0:8020 head falls into Reset_Start with 0 on the stack.
 C0:8034 head Common part of cold start and soft reset. In: a word on the stack, 0 = cold start, 1 = soft reset
@@ -68,7 +67,7 @@ C0:8BA0 head Sets bit 1 of 7E:22EB and goes to the start screens without the int
 C0:8BB1 head Runs the intro (Intro_Play), then (unless bit 2 of 7E:22EB is set) the start screens: default names (7E:2210,
 C0:8BB1 head 7E:2234), then either the name entry (no saved game, or bit 6 of 7E:22EA after a round) or the choice of a saved
 C0:8BB1 head game (CD:CD5E, carry set = one was loaded, goes on at CD:B492). Then the game: Game_ResetState, first map from
-C0:8BB1 head the table at D2:8000, Map_Play until it comes back. Bit 2 of 7E:22EB asks for the start screens, otherwise the
+C0:8BB1 head the table at D2:8000, CE:E4E2 until it comes back. Bit 2 of 7E:22EB asks for the start screens, otherwise the
 C0:8BB1 head next round starts with bit 1 set.
 C0:8CAD head Text, ends with 0.
 C0:8CB5 head Prepares the PPU for a screen of text windows: Screen_Off, font 0, Window_InitAll, Menu_SetUpPpu. In: 16-bit A
