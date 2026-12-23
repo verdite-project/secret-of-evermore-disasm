@@ -1,7 +1,6 @@
 # Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
-C4:3874 +$1A ptr16 bank=C4  # loaded at CD:942C, used as the index of CD:9431
-C4:3876 +$1E ptr16 bank=C4  # numbers of the fights
+C4:3874 +$72 ptr16 bank=C4  # numbers of the fights
 C4:3876 +$2 ptr16 bank=C4  # ptrfield, trace.txt:3
 C4:3878 +$2 ptr16 bank=C4  # ptrfield, trace.txt:4
 C4:387A +$2 ptr16 bank=C4  # ptrfield, trace.txt:5
@@ -17,9 +16,7 @@ C4:388C +$2 ptr16 bank=C4  # ptrfield, trace.txt:14
 C4:388E +$2 ptr16 bank=C4  # ptrfield, trace.txt:15
 C4:3890 +$2 ptr16 bank=C4  # ptrfield, trace.txt:16
 C4:3892 +$2 ptr16 bank=C4  # ptrfield, trace.txt:17
-C4:3894 +$52 ptr16 bank=C4  # loaded at CE:A693, used as the index of CE:A698
 C4:3896 +$2 ptr16 bank=C4  # ptrfield, trace.txt:18
-C4:3896 +$50 ptr16 bank=C4  # numbers of the fights
 C4:3898 +$2 ptr16 bank=C4  # ptrfield, trace.txt:19
 C4:389A +$2 ptr16 bank=C4  # ptrfield, trace.txt:20
 C4:389C +$2 ptr16 bank=C4  # ptrfield, trace.txt:21

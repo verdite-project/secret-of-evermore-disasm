@@ -15,7 +15,7 @@ D1:CC57 routine Formula_Bit0
 D1:CC59 routine Formula_FindKnown
 D1:CC90 routine Formula_AddSet
 D1:CCAB routine Formula_PushSet
-D1:CCC3 routine Formula_RemoveSet
+D1:CCC3 routine Formula_FindSet
 D1:CCD8 routine Formula_Cast
 D1:CE2C data FormulaLevelText
 D1:CE38 routine Formula_CountCasts
