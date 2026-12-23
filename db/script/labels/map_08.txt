@@ -1,0 +1,37 @@
+# Names of the scripts in map_08.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:D770  Square_GoToPalaceGate
+D5:D77A  Square_GoToMarket1
+D5:D784  Square_GoToMarket2
+D5:D78E  Square_GoToShop
+D5:D7AD  Square_GoToLanding
+D5:D7B7  Square_TalkToStatueGuard1
+D5:D7D2  Square_TalkToStatueGuard2
+D5:D7ED  Square_TalkToRulesGuard
+D5:D817  Square_TalkToPalaceGuard
+D5:D832  Square_TalkToCraterGuard
+D5:D864  Square_TalkToBoy
+D5:D88B  Square_TalkToGirl
+D5:D8B2  Square_TalkToMan
+D5:D8E8  Square_TalkToWoman1
+D5:D90F  Square_TalkToOldMan
+D5:D936  Square_TalkToWoman2
+
+; No one on the map gets this talk.
+D5:D94E  Square_TalkToNobody1
+
+; Those who come early for the meeting. They stand here when the clock gets low.
+D5:D97A  Square_TalkToWaiting1
+D5:D9A1  Square_TalkToWaiting2
+D5:D9B1  Square_TalkToWaiting3
+
+; No one on the map gets this talk.
+D5:D9BC  Square_TalkToNobody2
+D5:D9C7  Square_TalkToWaiting4
+D5:D9D2  Square_TalkToWaiting5
+
+; The dog on the statue picks the challenger. Behind the end stands a script that nothing reaches.
+D5:D9DD  Square_HoldMeeting
+D5:DCE5  Square_SayFarewell
+D5:E054  Square_ShowInCredits
+D5:E090  Square_Enter

@@ -1,0 +1,28 @@
+# Names of the scripts in map_07.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D6:B90E  Crossing_GoToCrustacia
+D6:B918  Crossing_GoToAntiquaForest
+D6:B922  Crossing_GoToRiverCave
+
+; Needs an axe, the Bronze Axe or a better one.
+D6:B934  Crossing_OpenRiverCave
+D6:B970  Crossing_RideRopeLeft
+D6:B9F9  Crossing_RideRopeRight
+D6:BA82  Crossing_MoveRope
+
+; Only the dog gets over the broken bridge.
+D6:BB10  Crossing_JumpBridgeLeft
+D6:BB42  Crossing_JumpBridgeRight
+D6:BB74  Crossing_FindEthanol1
+D6:BB92  Crossing_FindEthanol2
+D6:BBB0  Crossing_FindVinegar
+D6:BBCE  Crossing_FindLimestone1
+D6:BBEC  Crossing_FindLimestone2
+D6:BC0A  Crossing_FindBrimstone1
+D6:BC24  Crossing_FindBrimstone2
+D6:BC42  Crossing_FindWax
+D6:BC60  Crossing_FindAsh
+D6:BC7E  Crossing_FindRoot
+D6:BC9C  Crossing_FindWater1
+D6:BCBA  Crossing_FindWater2
+D6:BCD8  Crossing_Enter

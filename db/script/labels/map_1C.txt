@@ -1,0 +1,39 @@
+# Names of the scripts in map_1C.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:C358  ColosseumGate_GoToMarket1
+D5:C363  ColosseumGate_GoToMarket2
+D5:C36E  ColosseumGate_GoToMarket3
+D5:C379  ColosseumGate_FindWater1
+D5:C397  ColosseumGate_FindWater2
+D5:C3B5  ColosseumGate_FindWater3
+D5:C3CF  ColosseumGate_FindOil1
+D5:C3ED  ColosseumGate_FindOil2
+D5:C40B  ColosseumGate_FindCrystal1
+D5:C429  ColosseumGate_FindCrystal2
+D5:C447  ColosseumGate_FindClay1
+D5:C465  ColosseumGate_FindClay2
+D5:C483  ColosseumGate_FindClay3
+D5:C49D  ColosseumGate_FindVinegar1
+D5:C4BB  ColosseumGate_FindVinegar2
+D5:C4D5  ColosseumGate_FindVinegar3
+D5:C4F3  ColosseumGate_FindAtlasAmulet
+D5:C50D  ColosseumGate_TryDoor
+D5:C51E  ColosseumGate_MeetGuardFromRight
+D5:C528  ColosseumGate_MeetGuardFromLeft
+D5:C532  ColosseumGate_TalkToGuard
+D5:C53C  ColosseumGate_SendBoyAway
+D5:C54B  ColosseumGate_TouchChicken
+D5:C54E  ColosseumGate_TalkToFeedSeller
+D5:C55B  ColosseumGate_TalkToBoy
+D5:C582  ColosseumGate_TalkToWoman
+D5:C5B8  ColosseumGate_TalkToGirl
+D5:C5D0  ColosseumGate_TalkToMan
+
+; Levitate on the rock brings Tiny.
+D5:C609  ColosseumGate_LiftTinysRock
+
+; For a tapestry he throws the rock to the plateau.
+D5:C752  ColosseumGate_TalkToTiny
+D5:CA14  ColosseumGate_SendPeopleToPlaces
+D5:CA27  ColosseumGate_ThrowRock
+D5:CA73  ColosseumGate_Enter

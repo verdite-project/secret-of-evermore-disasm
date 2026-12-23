@@ -1,0 +1,12 @@
+# Names of the scripts in map_4D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:D065  Palace_BringDogBeforeRuler
+D5:D1EA  Palace_RunAcross
+D5:D240  Palace_SeatDog
+
+; After the fight with Vigor: the ruler and the adviser speak of the Diamond Eyes and of the boy. The players are not there.
+D5:D248  Palace_OverhearRuler
+
+; After the return: Horace rules. Teaches Barrier.
+D5:D31B  Palace_TalkWithHorace
+D5:D422  Palace_Enter

@@ -31,12 +31,12 @@ These maps have only scenes, all started by the enter scripts.
 - **Podunk.** The boy comes out of the cinema with a head full of films. The dog runs after a cat.
 - **Mansion.** The boy follows through the open door. The dog gnaws at things, a panel in the wall gives way: a secret entrance. `sceneGoesOn` takes the scene
   into the lab.
-- **Lab** (`map_46_sub_1` to `_3`). The boy looks at the machine, the dog chews on the wires. Sparks turn the dog into its form of each world in turn and back again
+- **Lab** (`Lab_Intro`, `Lab_FindBazooka`, `Lab_EscapeInPod`). The boy looks at the machine, the dog chews on the wires. Sparks turn the dog into its form of each world in turn and back again
   (`storyEraWanted`), and it is gone. The boy follows, and arrives in the same lab of another place, where a tall butler, Carltron, calls him an
   intruder and has him brought to a hall. There a Bazooka lies ready. Two guard robots come
   (`KIND_GUARDBOT_LAB`). When they are dead the boy climbs into a capsule, in which the dog already sits, breaks its controls, and they fall.
 
-The Bazooka has 100 shots. Whoever fires them all sets `$22E9.4`, and Carltron then shows himself in a scene of Crustacia. The boy cannot die here: his death only gives him 30 hit points.
+The Bazooka has 100 shots. Whoever fires them all sets `thunderballsSpent`, and Carltron then shows himself in a scene of Crustacia. The boy cannot die here: his death only gives him 30 hit points.
 
 ## The landing
 
