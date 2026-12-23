@@ -1,0 +1,9 @@
+# Seeds and address constants of this module. Format: docs/database.md of the toolkit.
+ptrimm CE:92A4 bank=CE   # menus of rings
+ptrimm CE:9916 bank=CE
+ptrimm CE:A34F bank=CE
+ptrimm CE:A359 bank=CE
+ptrimm CE:A3D0 bank=CE
+ptrimm CE:A3D5 bank=CE
+ptrimm CE:E515 bank=CE   # in the main loop
+ptrimm CE:E534 bank=CE

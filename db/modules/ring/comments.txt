@@ -1,0 +1,82 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+CE:8000 head Addresses of the things that can stand in a ring, 162; a ring holds 2 * number.
+CE:8144 head 162 records RingEntry: name, picture, palette, and a number that means something to the routine of its ring.
+CE:9297 head The entry "Equipment": the rings for what the owner wears instead of the present menu (docs/alchemy.md). Shape
+CE:9297 head of the routines of the action ring: 16-bit A and index, D = 0, DB with low RAM. Out: C = 0: the ring goes on; C
+CE:9297 head = 1: A for Ring_Run. Those that open a screen of their own do not return to the ring: they take the stack back
+CE:9297 head to where it was before (ringStack), show the screen, build the map again and end the menu.
+CE:92AE head Screen with the figures of the boy.
+CE:939C head Screen with the levels of the weapons, by the class of the one in his hand.
+CE:9450 head Screen on which the behaviour of the partner is set.
+CE:95A6 head Screen of the known formulas.
+CE:9618 head The trade goods, or when he has none the charms.
+CE:96A7 head The next ones belong to a ring for tests, whose list (7E:0F5A) nothing fills any more.
+CE:96B8 head The alchemist's screen, on which formulas are chosen for the ring, without the alchemist; without a known
+CE:96B8 head formula only a message. The entry for it stands in no ring.
+CE:990A head The powers of the helper X (2 * number) as a ring. 16-bit A and index, D = 0. Out: C = 1, A = 8 = open the menu
+CE:990A head in ringMenu. Clobbers X, Y.
+CE:9920 head For each kind of ring (offset RING_*): its list (RingList) in RAM, the routine that serves it, and its flags
+CE:9920 head (RINGFLAG_*).
+CE:9944 head In: D = 0, 16-bit A and index, DB with low RAM; ring = the list. Out: A = what comes next (RINGEXIT_*), 0 =
+CE:9944 head leave.
+CE:998C head Menus: number of rings, then their kinds. This one: actions, formulas, weapons, (test ring,) items. Up and down
+CE:998C head go from one ring to the next.
+CE:99D2 head The weapons he owns (WeaponFlagCells, WeaponFlagMasks) into weaponRing. 16-bit A and index, any DB. Clobbers A,
+CE:99D2 head X, Y, 7E:0012, 7E:0014.
+CE:9A2F head The shells of which he has one into shotRing. 16-bit A and index, any DB. Clobbers A, X.
+CE:9A86 head The actions of both players: formulas only when one is known, equipment only when there is some. 16-bit A and
+CE:9A86 head index. Clobbers A, X, Y.
+CE:9B3A head setFormulas into formulaRing. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
+CE:9B6F head The items there are, and the pouch when he has trade goods or charms. 16-bit A and index, DB with low RAM.
+CE:9B6F head Clobbers A, X, Y, 7E:0012, 7E:0042.
+CE:9BC1 head shopGoods of a shop into shopRing. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
+CE:9C68 head What he can sell. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012, 7E:0042.
+CE:9CA1 head At most 16 pieces.
+CE:9CE5 head The powers of a helper into helperPowerRing. 16-bit A and index, DB with low RAM. Clobbers A.
+CE:9D10 head Three, and two more by bits 7 and 6 of 7E:22DB.
+CE:9DAE head Armour, helmets and arm guards of the boy or the collars of the dog into their four rings; the chosen one is
+CE:9DAE head what he wears. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
+CE:9EBE head A shop that buys from the player: window of the money, coin, the ring. 16-bit A and index, D = 0. ringResult =
+CE:9EBE head $20 when there is nothing to sell. Clobbers all.
+CE:9FA8 head A shop that sells: kind of goods in shopKinds, goods in shopGoods, prices in shopPrices.
+CE:A091 head The menu ringMenu around ringOwner, unless the screen is dark or one is open. Messages wait meanwhile. 16-bit A
+CE:A091 head and index. Clobbers all.
+CE:A0B3 head The whole ring menu; the game stands still until it ends. In: ringMenu, ringOwner; 16-bit A and index, D = 0.
+CE:A0B3 head Fills the rings, opens the one that was open the last time (Player::ringPlace), lets its routine work and then
+CE:A0B3 head does what A says: next or previous ring, the ring of the other player, another menu, the menu before, or the
+CE:A0B3 head end. Clobbers all.
+CE:A0B3 head 
+CE:A0B3 head Stack: place in the menu (2 * number of the ring); in a second menu also the address and place of the first.
+CE:A3EB head The routine of a ring draws a frame, writes the name of the chosen thing into the window, waits for a button
+CE:A3EB head (Ring_WaitButton) and starts over when the ring was turned. On B it calls the routine of the thing; with C = 0
+CE:A3EB head the ring goes on.
+CE:A444 head By RingEntry::value. In: 16-bit A and index, D = 0, DB with low RAM.
+CE:A456 head Shows the attack of the weapon in his hand and of the chosen one.
+CE:A6CC head Shows how often the ingredients suffice.
+CE:A777 head By 2 * number of the formula.
+CE:AD43 head By 2 * number of the power.
+CE:AD67 head Ends the whole menu from any depth: the stack goes back to ringStack and it returns to the caller of Ring_Run.
+CE:AD67 head 16-bit A and index, D = 0. Clobbers A, X, Y.
+CE:ADBC head Draws until a button is pressed. 16-bit A and index, D = 0, DB with low RAM. Out: C = 0: the ring was turned; C
+CE:ADBC head = 1: A = RINGEXIT_NEXT (down), _PREVIOUS (up), _CHOSEN (B), _SWITCH (X; not in shops, and only when the other
+CE:ADBC head player is there and free), 0 = Y. With RINGFLAG_CONFIRM the first press of B only marks the thing (ringMarked),
+CE:ADBC head the second one chooses it, and Y takes the mark away. Clobbers X, Y.
+CE:AE85 head One frame: objects, ring, sprites; the coin in shops. 16-bit A and index, D = 0, DB with low RAM. Clobbers A, X,
+CE:AE85 head Y.
+CE:AEBC head Palettes and animations of the pictures of the ring. 16-bit A and index, D = 0, DB with low RAM. Clobbers A, X,
+CE:AEBC head Y, 7E:0032.
+CE:AEFD head The palettes alone. Called by nothing.
+CE:AF1E head To the thing before: ringAngle runs by 4 of 256 a frame to ringGoal; goes on while the button stays down. 16-bit
+CE:AF1E head A and index, D = 0, DB with low RAM. Clobbers A, X, Y, 7E:0012.
+CE:AFF4 head To the thing behind.
+CE:B0CF head The ring comes from outside and turns, radius $FC to $2A.
+CE:B19B head One frame with a smaller radius before the next ring.
+CE:B1DA head The ring flies apart.
+CE:B232 head Three frames with the radii $15, $2A, $2C.
+CE:B33D head The things of the ring around ringX, ringY by ringRadius and ringAngle, 3/4 as high as wide; a mark on what is
+CE:B33D head worn or held, the marked one blinks. 16-bit A and index, D = 0, DB with low RAM. Clobbers A, X, Y, 7E:0002-0012,
+CE:B33D head 7E:0032, sourcePtr.
+CE:B506 head Bits for the attribute of the mark, by 0, 3, 6, ... as the marks in PouchMarks.
+CE:B512 head Offset of the mark for each age (storyEra).
+CE:B520 head The frame at the lower end of the ring in which the chosen thing stands. 16-bit A and index, D = 0. Clobbers A,
+CE:B520 head X, Y, 7E:0002-0012, sourcePtr.
