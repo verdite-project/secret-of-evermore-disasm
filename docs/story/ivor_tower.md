@@ -1,6 +1,6 @@
 # Ivor Tower
 
-The castle of the false queen, in two visits. The first one ends with her order to go to Ebon Keep, the second one with her end. What lies between them is in [dark_forest.md](dark_forest.md) and on the page of Ebon Keep.
+The castle of the false queen, in two visits. The first one ends with her order to go to Ebon Keep, the second one with her end. What lies between them is in [dark_forest.md](dark_forest.md) and [ebon_keep.md](ebon_keep.md).
 
 | Map | Name | What |
 |---|---|---|
@@ -53,8 +53,8 @@ Seven cells, each with a plate in front of it that opens it (`Dungeon_StepOnPlat
 
 Three pipes drip on the floor. Whoever stands there loses 13 to 19 points every 120 frames (`Dungeon_StepIntoSlime`). A hole in the wall holds the **Iron Bracer**, for the boy only.
 
-Under Ebon Keep (`$22DD.6` is set) the same map is another dungeon. The players come from the sewer of the keep, out of cell 3, which shuts behind them. The enemies are two Wood Mites, two Raptors and a Guardbot, they can come out of cell 1 as well, and the slime does no harm.
-The way out goes into `ebonExitCell` and leads to the town; cell 3 leads back to the sewer. In the hole something bites. The stairs lead to the hall of the keep, once Verminator is beaten.
+Under Ebon Keep (`atEbonKeep`) the same map is another dungeon. The players come from the sewer of the keep, out of cell 3, which shuts behind them. The enemies are two Wood Mites, two Raptors and a Guardbot, they can come out of cell 1 as well, and the slime does no harm.
+The way out goes into `ebonExitCell` and leads to the town; cell 3 leads back to the sewer. In the hole something bites. The stairs lead to the hall of the keep, once Verminator is beaten (`verminatorBeaten`).
 
 ## The vents
 
@@ -114,6 +114,8 @@ Behind the side show the owner offers the boy a job with a false beard (`beardOf
 
 An old man in the sewer teaches **Corrosion** (`IvorSewer_TalkToOldMan`).
 
+The slime in the channels of the sewer carries along who stands in it. `Sewer_HurtInSlime` looks every 240 frames; who stands in it for the second time in a row, and each time after that, loses 13 to 20 points.
+
 Places to save: 29 in the ruined banquet, 14 with Gomi at the opening of the sewer.
 
 ## Oddities
@@ -126,5 +128,5 @@ Places to save: 29 in the ruined banquet, 14 with Gomi at the opening of the sew
 - `18 + randomWord & 7` in `Theater_StepOnStageStairs` gives 0 to 7 points, not 18 to 25, because `&` binds weaker than `+`.
 - The owner of the show has a text for the dog after the race, but he is there only before it.
 - `exhibitionSeen` is read by nothing.
-- `Balcony_WatchEronioSent` is not seen by going there: the telescope of the Tinker shows it (`$22EF.3`), then the picture goes back to `TINKERS_WORKSHOP`.
+- `Balcony_WatchEronioSent` is not seen by going there: the telescope of the Tinker shows it (`lookingThroughTelescope`), then the picture goes back to `TINKERS_WORKSHOP`.
 - At the end of the game `Exhibit_ShowCredits` shows who stands in the exhibition then.

@@ -91,7 +91,7 @@ clears `volcanoTalkDone` and `hutOldWomanGave`, so that Fire Eyes and the old wo
 
 ## After the eruption
 
-With a flying machine the two come back for parts of the volcano machine (`$22DC.3`). They land in `JUNGLE_LANDING`, a clearing that stands for two places:
+With a flying machine the two come back for parts of the volcano machine (`mungolaBeaten`). They land in `JUNGLE_LANDING`, a clearing that stands for two places:
 `JungleLanding_GoOut` leads to the desert when `landingPlace` is 0, to the swamp when it is 1.
 
 | Where | What is new |
