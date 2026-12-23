@@ -267,7 +267,7 @@ expr 28      binary &&                  | both sides are always worked out
 expr 29      push                       |
 expr 2A      value randomWord           | a random word
 expr 2B      function random            | a random number from 0 to the value - 1
-expr 2C      function choice            | the player chooses one of so many lines of the message window
+expr 2C      function choice            | the player chooses one of the marks in the message window; the value is where the hand starts
 expr 2D      value lastSpawned          | the object made last; it is kept until `release` or `remove`
 expr 2E      value self                 | the object of this script
 expr 2F      -                          |

@@ -15,8 +15,8 @@ D1:B10C .loword(data_D1B153)  # ptr24 low word to D1:B10C, used by [$0022]
 D1:B111 ^data_D1B153  # ptr24 bank byte of the pointer at D1:B10C
 D1:B1B6 .loword(data_D1B1E4)  # ptr24 low word to D1:B1B6, used by [$0022]
 D1:B1BB ^data_D1B1E4  # ptr24 bank byte of the pointer at D1:B1B6
-D1:B1D5 .loword(data_D1B1FC)  # ptr24 low word to D1:B1D5, used by [$0022]
-D1:B1DA ^data_D1B1FC  # ptr24 bank byte of the pointer at D1:B1D5
+D1:B1D5 .loword(data_D1B1E4+24)  # ptr24 low word to D1:B1D5, used by [$0022]
+D1:B1DA ^(data_D1B1E4+24)  # ptr24 bank byte of the pointer at D1:B1D5
 D1:B242 .loword(data_D1B278)  # ptr24 low word to D1:B242, used by [$0022]
 D1:B247 ^data_D1B278  # ptr24 bank byte of the pointer at D1:B242
 D1:B2AE .loword(data_D1B2D3)  # ptr24 low word to D1:B2AE, used by [$0022]

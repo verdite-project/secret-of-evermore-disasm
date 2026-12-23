@@ -257,40 +257,6 @@ def csv_words(path):
 
 BITS = {"2": 4, "4": 16, "8": 256}
 UNIT = {"2": 16, "4": 32, "8": 64}
-FONT_COUNT, FONT_FIRST, FONT_ACROSS, FONT_WIDTH, FONT_HEIGHT = 128, 0x20, 16, 16, 12
-FONT_COLORS = [(24, 24, 40), (248, 248, 248), (96, 32, 32), (248, 128, 128)]        # inside the width: paper, ink; behind it: the same
-
-
-def _glyph(row):
-    return FONT_WIDTH * FONT_ACROSS * FONT_HEIGHT * (row // FONT_ACROSS) + FONT_WIDTH * (row % FONT_ACROSS)
-
-
-def font_out(path, data):
-    """Header of 2 bytes, 128 glyphs of 24 bytes (left half, right half), 128 widths."""
-    stride = FONT_WIDTH * FONT_ACROSS
-    pixels = bytearray(stride * FONT_HEIGHT * (FONT_COUNT // FONT_ACROSS))
-    for g in range(FONT_COUNT):
-        width = data[2 + 24 * FONT_COUNT + g]
-        for y in range(FONT_HEIGHT):
-            bits = data[2 + 24 * g + y] << 8 | data[2 + 24 * g + 12 + y]
-            for x in range(FONT_WIDTH):
-                pixels[_glyph(g) + stride * y + x] = (bits >> (15 - x) & 1) + 2 * (x >= width)
-    png.write(path, stride, len(pixels) // stride, bytes(pixels), FONT_COLORS)
-
-
-def font_in(path):
-    stride = FONT_WIDTH * FONT_ACROSS
-    pixels = read_png(path, stride, FONT_HEIGHT * (FONT_COUNT // FONT_ACROSS))
-    glyphs, widths = bytearray(), bytearray()
-    for g in range(FONT_COUNT):
-        rows = [pixels[_glyph(g) + stride * y:_glyph(g) + stride * y + FONT_WIDTH] for y in range(FONT_HEIGHT)]
-        wide = [sum(v < 2 for v in row) for row in rows]
-        if len(set(wide)) > 1 or any(v >= 2 for row in rows for v in row[:wide[0]]):
-            raise GfxError("%s: character $%02X: colours 0 and 1 must fill the columns of its width from the left, 2 and 3 the rest" % (path, FONT_FIRST + g))
-        bits = [sum((v & 1) << (15 - x) for x, v in enumerate(row)) for row in rows]
-        glyphs += bytes(b >> 8 for b in bits) + bytes(b & 0xFF for b in bits)
-        widths.append(wide[0])
-    return bytes((FONT_HEIGHT, FONT_WIDTH // 8)) + bytes(glyphs + widths)
 
 
 def world_out(rom, base, data):
@@ -353,8 +319,6 @@ def object_out(rom, directory, o):
         write_text(path, head + "".join(lines))
     elif o.kind == "colors":
         write_text(path, colortext.to_text(data, args.get("across", 16)))
-    elif o.kind == "font":
-        font_out(path, data)
     elif o.kind == "tiles":
         count, first = BITS[args["fmt"]], args.get("first", 0)
         colors = R.rgb_row(rom, R.offset(args["colors"]), 64 if first else min(count, 16)) if args["colors"] else R.GREY[::5]
@@ -374,8 +338,6 @@ def object_in(directory, o):
             data = colortext.from_text(read_text(path))
         except ValueError as e:
             raise GfxError("%s: %s" % (path, e))
-    elif o.kind == "font":
-        data = font_in(path)
     elif o.kind == "tiles":
         size = packed_size(o) if args.get("packed") else o.size
         data = sheets_in(path, args["fmt"], size // UNIT[args["fmt"]], args["across"])

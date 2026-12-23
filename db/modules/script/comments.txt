@@ -351,8 +351,9 @@ CC:EC03 head Operation $24, &.
 CC:EC0C head Operation $26, ^.
 CC:EC15 head Operation $27, ||: 1 when one of the values is not 0.
 CC:EC2A head Operation $28, &&: 1 when both values are not 0.
-CC:EC3F head Operation $2C, choice: lets the player choose one of the last lines of messageWindow; the value says how many. Result:
-CC:EC3F head number of the line, from 0. The whole game waits.
+CC:EC3F head Operation $2C, choice: lets the player choose one of the marks that the text in messageWindow has made (Choice_Run); the
+CC:EC3F head value is the mark at which the hand starts. Result:
+CC:EC3F head number of the mark, from 0. The whole game waits.
 CC:EC56 head Operation $2A: a random word (Random_Next).
 CC:EC61 head Operation $2D: lastSpawned. When no task refers to the object yet, Object::scriptRefs = 1, so that it stays until
 CC:EC61 head Script_Release or Script_Remove.

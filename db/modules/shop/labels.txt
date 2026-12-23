@@ -1,0 +1,11 @@
+# Names of the module shop. Format: docs/database.md of the toolkit.
+CE:8D05 routine Shop_OpenHelpers
+CE:8D6C routine Shop_BuyIngredients
+CE:8E39 routine Shop_BuyItem
+CE:8F06 routine Shop_BuyEquipment
+CE:8FD0 routine Shop_SellEquipment
+CE:90CA routine Shop_SellItem
+CE:917A routine Menu_ChooseTarget
+CE:91AC routine Menu_ChooseWeapon
+CE:91EF routine Menu_ChooseShot
+CE:922B routine Menu_ChooseEquipment

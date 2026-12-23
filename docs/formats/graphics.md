@@ -1,11 +1,11 @@
-# Pictures, palettes, fonts
+# Pictures and palettes
 
 The codec in `tools/formats/gfx/` turns every picture of the game into a PNG or a table and back. The packings are in [packing.md](packing.md), the
 frames that sprite pictures are put together to in [anims.md](anims.md), the maps in [maps.md](maps.md).
 
 ```
 python tools/formats/gfx/cli.py extract | build
-python tools/formats/gfx/cli.py verify      # 204 ranges, 1385818 bytes: all as in the ROM
+python tools/formats/gfx/cli.py verify      # 200 ranges, 1379414 bytes: all as in the ROM
 python tools/formats/gfx/cli.py stats       # the table below
 ```
 
@@ -44,7 +44,6 @@ some cycles more or less, and a map can come one frame earlier or later. In a co
 | `*/palettes.txt` | the palettes of each sheet, and the pictures without a known one |
 | `palettes/maps.txt` | the 365 palettes at DC:C322, a line each |
 | `palettes/sprites.txt` | the 270 palettes from D0:A7EB on |
-| `fonts/font_a.png`, `font_b.png` | the two fonts |
 | `windows/` | frames, fillings and colours of the windows, status bar |
 | `name_entry/` | the screen for the names: tiles with 256 colours, map, colours; `box.png` is the frame that menus draw |
 | `flight/` | the flight over the world: `world/` (tiles, colours, map; `view.png` only for looking at), `perspective.csv`, sky, sprites |
@@ -70,8 +69,6 @@ A palette has 16 words: red in bits 0-4, green 5-9, blue 10-14. In the files eac
 
 | Place | Bytes | What | File |
 |---|---|---|---|
-| C4:0000 | 3,202 | `FontA`: height 12, bytes in a row 2; 128 letters of 24 bytes (left half, right half); 128 widths | `fonts/font_a.png` |
-| C4:0C82 | 3,202 | `FontB`, the same | `fonts/font_b.png` |
 | C4:1904 | 32 | 16 colours without a reader | `windows/unused_colors.txt` |
 | C4:1924 | 144 | 9 fillings, a tile of 4 colours each; the last is the first choice at the start | `windows/fills.png` |
 | C4:19B4 | 1,232 | 11 frames of 7 tiles: corners and edges | `windows/frames.png` |
@@ -88,7 +85,7 @@ A palette has 16 words: red in bits 0-4, green 5-9, blue 10-14. In the files eac
 | C5:6BBB, C5:6FBB | 1,024, 2,048 | sprites of the flight | `flight/sprites.png` |
 | C6:0000 to C6:20B2 | 8,371 | first screen | `splash/` |
 
-In the fonts a letter is one cell of the PNG: colours 0 and 1 inside its width, 2 and 3 outside of it. The border between them **is** the width.
+The two fonts at C4:0000 and C4:0C82 are files of the text codec: [text.md](text.md).
 
 Several of the loaders copy more than there is: $2000 bytes for the sky, $800 for the first part of the flight sprites, $200 for the colours of the first
 screen. What follows goes to memory too and is not used. These ranges stay together with what follows them (`unit` lines in `db/modules/gfx/trace.txt`).

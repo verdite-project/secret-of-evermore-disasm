@@ -27,7 +27,7 @@ MAPS, MAPS_N = 0x1FFDE7, 127            # 24 bits and a 0
 TEXTS, TEXTS_N = 0x11D000, 3002         # 15 bits of address, the bank from C0, the packed flag
 PALETTES = ((0x1CC322, 365), (0x10A7EB, 269))      # 16 colours each: of the maps (90:D065), of the actors and menus (90:CFB8)
 DIGRAMS, LETTERS = 0x11F32E, 0x11F3AE   # what the packed texts use
-STRINGS = 0x0460AD, 0x047A7D            # the texts of menus, items and formulas: each ends with a 0 (or where the tiles start)
+STRINGS = 0x0460AD, 0x04781D            # the texts of menus, items and formulas: each ends with a 0 (or where the tiles start)
 MORE = ((0x11F32E, 0xB5A), (effects.SCRIPTS - 0xA6, 0x110), (0x0E8000, 0x144), (0x10D986, 32))   # the dictionary; lists of addresses
 KINDS = ("code", "bg tile", "sprite 16", "sprite 8", "actor picture", "animation", "effect script", "map", "palette", "text", "list")
 # how many bytes of the second stream each command of a packed background tile takes, and how many words it makes (8C:CC40)

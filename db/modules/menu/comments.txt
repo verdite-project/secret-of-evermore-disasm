@@ -48,3 +48,4 @@ CC:C3F8 head A = 7E:0012 = number of charms and rare items the player has; the f
 CC:C3F8 head index. Clobbers X, 7E:0014.
 CC:C41B head A = 7E:0012 = sum of the numbers of all trade goods; the flags show whether it is 0. In: 16-bit A and index.
 CC:C41B head Clobbers X.
+CC:B819 head A single rtl; nothing reaches it.
