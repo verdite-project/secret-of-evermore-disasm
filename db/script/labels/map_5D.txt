@@ -1,0 +1,16 @@
+# Names of the scripts in map_5D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Down to the houses, which from then on are the ones of Ebon Keep.
+D9:EDB0  KeepGate_GoToTown
+D9:EDBC  KeepGate_GoToDarkLeft
+D9:EDC4  KeepGate_GoToDarkRight
+D9:EDCC  KeepGate_GoToEntrance
+
+; The three doors of the court stand open for two seconds when somebody steps in front of them.
+D9:EDD6  KeepGate_OpenMainDoor
+D9:EDEE  KeepGate_OpenLeftDoor
+D9:EE06  KeepGate_OpenRightDoor
+
+; shopResult says which door the players come out of: 1 left, 2 right, 3 the main one.
+D9:EE1E  KeepGate_Enter

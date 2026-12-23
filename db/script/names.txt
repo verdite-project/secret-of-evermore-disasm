@@ -142,8 +142,9 @@ $2479 s16 leadY
 # --- texts, questions, shops
 $2551 u16 restAnswer      # 0 = the players want to sleep
 $254F u16 clockStart      # frames when a night began, or when the fire ash was taken
-$2537 u16 number2         # numbers that a text can show
-$2539 u16 number3
+$2537 u16 number1         # numbers that a text can show, {number1} to {number3} in assets/text/
+$2539 u16 number2
+$253B u16 number3
 $2545 u16 answer          # what was chosen
 $2455 s16 shopkeeper      # the ring menu opens around them
 $2457 s16 goodsList       # Shop_ListGoods: which list
@@ -169,3 +170,10 @@ $23AF s16 lightY
 $23B1 s16 lightRadius
 $23B3 s16 lightGrowth
 $23B5 s16 lightMode
+# --- told by several parts of the story
+$22FE s8  friendsFetched     # at the end: how many of Fire Eyes, Horace and Camellia are on board
+$22EC.4   sceneFromOtherMap  # set before a change of the map: the next map goes on with a scene
+$2345 u8  thunderballCount   # ammunition of the Bazooka
+$2346 u8  particleBombCount
+$2347 u8  cryoBlastCount
+$2349 u8  shotKind           # what the Bazooka fires: 0 thunderballs, 2 particle bombs, 4 cryo blasts

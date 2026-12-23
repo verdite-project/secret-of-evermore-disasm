@@ -1,0 +1,21 @@
+# Names of the scripts in map_12.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:8D97  KeepSewer_PlayMusic
+
+; Eight heaps of rubble. The boy breaks them with the Knight Basher in his hand and with no other weapon. Nothing remembers it, on the next visit they stand again.
+D9:8D9C  KeepSewer_BreakWall1
+D9:8DDA  KeepSewer_BreakWall2
+D9:8E18  KeepSewer_BreakWall3
+D9:8E56  KeepSewer_BreakWall4
+D9:8E94  KeepSewer_BreakWall5
+D9:8ED2  KeepSewer_BreakWall6
+D9:8F10  KeepSewer_BreakWall7
+D9:8F4E  KeepSewer_BreakWall8
+D9:8F8C  KeepSewer_OpenAcornChest
+D9:8FAA  KeepSewer_OpenWaterChest
+D9:8FC8  KeepSewer_OpenEthanolChest
+D9:8FE6  KeepSewer_OpenAshChest
+D9:9004  KeepSewer_OpenPixieDustChest
+D9:901E  KeepSewer_GoToDungeon
+D9:9028  KeepSewer_GoToExit
+D9:9032  KeepSewer_Enter

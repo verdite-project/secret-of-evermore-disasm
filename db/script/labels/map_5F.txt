@@ -1,0 +1,9 @@
+# Names of the scripts in map_5F.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:825A  KeepDark_GoToGateLeft
+DA:8268  KeepDark_GoToGateRight
+
+; The left passage ends at the left door of the entrance hall.
+DA:8276  KeepDark_GoToEntranceLeft
+DA:827E  KeepDark_GoToEntranceRight
+DA:8286  KeepDark_Enter

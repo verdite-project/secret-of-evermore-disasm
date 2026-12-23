@@ -1,0 +1,15 @@
+# Names of the scripts in map_32.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Beginning of the game: the film is over, the dog sees the cat.
+D2:E7C7  Podunk1995_LeaveCinema
+D2:E8F4  Podunk1995_BoyFlickers
+
+; End of the game: boy and dog drop out of an arc of light onto the street.
+D2:E942  Podunk1995_ComeHome
+D2:EC33  Podunk1995_ArcLong
+D2:ECBD  Podunk1995_ArcShort
+D2:ED4C  Podunk1995_Enter
+
+; Belongs to map MANSION_1995.
+D2:ED63  Mansion1995_CatRunsPast

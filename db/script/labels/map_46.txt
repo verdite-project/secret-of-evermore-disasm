@@ -1,0 +1,50 @@
+# Names of the scripts in map_46.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Boy and dog find the machine. The dog bites through the wires, goes through its four shapes and is gone, then the machine takes the boy. Carltron finds him in the other laboratory and shows him the door.
+DB:BCD9  Lab_Intro
+
+; At the beginning the Bazooka, on a later visit the Laser Lance.
+DB:C44C  Lab_FindWeapon
+
+; With 100 Thunderballs. Two guards rise from the floor.
+DB:C497  Lab_FindBazooka
+DB:C5D0  Lab_DefeatGuard
+
+; The rest of the Thunderballs is taken away. Having none left is remembered.
+DB:C5E7  Lab_EscapeInPod
+DB:C766  Lab_OpenLowerDoor
+DB:C77E  Lab_OpenUpperDoor
+
+; The way back to Evermore, with the pod as the second flying machine.
+DB:C796  Lab_TakePod
+DB:C83A  Lab_ComeByPod
+
+; He tells of Carltron and of the Energy Core; then a view of the place where it lies, in map CHESSBOARD.
+DB:C8D5  Lab_MeetProfessor
+
+; Teaches Call Up, fills the Call Beads up to 6, offers to save.
+DB:CDDA  Lab_AfterChessboardView
+
+; Teaches Energize when the players bring the core.
+DB:CF23  Lab_TalkToProfessor
+DB:CF67  Lab_CatRunsPast
+DB:CFD6  Lab_BuyArmor
+DB:D066  Lab_GoToTunnels
+
+; End of the game: the machine sends Carltron, the friends and the professor to Podunk, then boy and dog. The second half, for who is home already, only passes on to the mansion.
+DB:D074  Lab_SendFriendsHome
+DB:D892  Lab_HoraceComesDown
+DB:D8ED  Lab_CamelliaGoesHome
+DB:D959  Lab_ElizabethGoesHome
+DB:D9CC  Lab_HoraceGoesHome
+DB:DA4B  Lab_QuakeShort
+DB:DA5C  Lab_QuakeLonger
+DB:DA77  Lab_QuakeLong
+
+; Like Lab_ArcCrackles, without its sound.
+DB:DA92  Lab_ArcFlickers
+
+; Behind the names at the end: Carltron dusts the laboratory for the professor.
+DB:DAC9  Lab_LastScene
+DB:DC6C  Lab_Enter

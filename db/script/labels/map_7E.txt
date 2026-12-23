@@ -1,0 +1,39 @@
+# Names of the scripts in map_7E.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DB:92E1  Zoo_Enter
+
+; Which switch opens which cage is new on every visit.
+DB:93ED  Zoo_ShuffleSwitches
+
+; It goes only when it is free and every creature that was let out is dead. Gives the Neutron Blade.
+DB:947D  Zoo_TalkToGuard
+DB:9509  Zoo_DefeatRaptor
+
+; Three jelly balls come one after the other out of the same cage.
+DB:950E  Zoo_DefeatJelly1
+DB:9521  Zoo_DefeatJelly2
+DB:9534  Zoo_DefeatJelly3
+DB:9539  Zoo_GiveNeutronBlade
+
+; Raises a barrier in front of the switches and takes it away: a shelter from what comes out of the cages.
+DB:9556  Zoo_FlipBarrierSwitch
+DB:957E  Zoo_FlipSwitch1
+DB:95DA  Zoo_FlipSwitch2
+DB:9636  Zoo_FlipSwitch3
+DB:9692  Zoo_ComeFromJunkyard
+DB:9738  Zoo_GoToTunnels
+DB:976E  Zoo_GoToJunkyard
+
+; Fault of the finds in this map: how many pieces more there are is written after the thing was taken. So one piece comes, and the number counts for the next thing the players find.
+DB:97E8  Zoo_FindGunpowder1
+DB:9806  Zoo_FindGunpowder2
+DB:9824  Zoo_FindGrease1
+DB:9842  Zoo_FindGrease2
+DB:9860  Zoo_FindMeteorite
+DB:987E  Zoo_FindDryIce
+DB:989C  Zoo_FindIron1
+DB:98BA  Zoo_FindIron2
+DB:98D4  Zoo_FindCrystal
+DB:98F2  Zoo_FindWax
+DB:9910  Zoo_FindBrimstone1
+DB:992E  Zoo_FindBrimstone2

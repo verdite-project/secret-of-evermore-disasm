@@ -1,0 +1,33 @@
+# Names of the scripts in map_54.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; 100 Credits for full health; saving is free and needs no healing.
+DB:994C  Promenade_UseHealingBeam
+DB:9A42  Promenade_RefuseDog
+
+; Also ten shells of a kind for the bazooka: 300, 600 and 1,000 Credits. Not for who has 90 or more.
+DB:9A5D  Promenade_VisitWeaponShop
+DB:9BC6  Promenade_VisitIngredientShop
+DB:9C14  Promenade_VisitItemShop
+
+; The same as ControlRoom_ChooseCodes; the map that is entered first does it.
+DB:9C9E  Promenade_ChooseCodes
+
+; Its three colours are the code of the alarm: red 1, blue 2, green 3.
+DB:9CD9  Promenade_TalkToCodeRobot
+DB:9D6D  Promenade_TalkToRobot1
+DB:9D7C  Promenade_TalkToRobot2
+
+; The tunnel between the two halls is a lock: a player inside shuts the one door, when it is open, and opens the other.
+DB:9D8B  Promenade_OpenUpperDoor
+DB:9D9C  Promenade_LockToUpperHall
+DB:9DD6  Promenade_LockToLowerHall
+DB:9E10  Promenade_OpenLowerDoor
+DB:9E21  Promenade_GoToTunnelsA2
+DB:9E57  Promenade_GoToTunnelsB2
+
+; Background of the names after the title.
+DB:9E8D  Promenade_TitleCredits
+
+; After a saved game the boy is placed twice and the dog not at all.
+DB:9F33  Promenade_Enter

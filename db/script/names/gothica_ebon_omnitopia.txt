@@ -1,0 +1,366 @@
+# Ebon Keep, Omnitopia and the end of the game: what the scripts of maps 0D-14, 39, 5D-60, 00, 42-4A, 54, 7E, 03 and 32 remember.
+
+# --- Ebon Keep
+$22DD.6   atEbonKeep            # the players came to the keep last, not to the town: the two look alike, and the shared rooms ask for it
+$22DD.0   verminatorBeaten
+$22DE.0   windowFoesBeaten      # the six that jump through the windows of the hall
+$22DF.6   metCamellia
+$225D.0   camelliaTalkDone      # nothing reads it
+$22F5.2   comeFromThroneRoom    # to the Tinker, behind Camellia
+$22F5.6   narisVisitOdd         # changes with every visit after the wait
+$22F5.7   narisGrownUp
+$2557 u16 narisPlayedAt         # frames at the last visit
+$2272.6   sewerExitOpen
+# --- the Tinker
+$2356 u8  tinkerStage           # 0 unknown, 1 sends the players to the queen, 2 has lent the Windwalker and waits for the parts, 3 has the parts, 4 the ship was launched
+$22DC.4   gaugeGiven            # the three parts of the ship
+$22DC.5   wheelGiven
+$22DC.6   diamondEyesGiven
+$22EF.3   lookingThroughTelescope# map 70 shows the sky only
+$22F8.1   shipArriving          # the ship is on its way to Omnitopia: TUNNELS and JUNKYARD show the crash
+# --- chests and finds of the keep
+$2286.5   sewerAcornTaken
+$2286.6   sewerWaterTaken
+$2286.7   sewerEthanolTaken
+$2287.0   sewerAshTaken
+$2287.1   sewerPixieDustTaken
+$2287.2   keepStoreFeatherTaken
+$2287.3   keepStoreBrimstoneTaken
+$2287.4   keepStoreAcornTaken
+$2287.7   keepRoomsOilTaken
+$2288.0   keepRoomsGoldTaken
+$2288.1   keepDiningCallBeadTaken
+
+# --- Omnitopia: codes, switches, doors
+$22E6.3   codesChosen
+$236D s16 alarmCode1            # 1 red, 2 blue, 3 green
+$236F s16 alarmCode2
+$2371 s16 alarmCode3
+$2373 s16 secretDoorCode1       # no text tells it outside the test mode
+$2375 s16 secretDoorCode2
+$2377 s16 secretDoorCode3
+$22E6.4   alarmOff              # by the code or after the eight guards
+$22F9.1   secretDoorOpen        # the way from the control room to the two faces
+$22E6.2   heatingOff
+$22E6.5   storageLight          # always the same as greenhouseLight
+$22E6.6   greenhouseLight
+$22F8.3   watchingScreen        # the players are in another room only to show what the screen of the control room shows
+$22F8.4   watchingAlarmRoom     # and the code is asked for afterwards
+$22F9.2   comeFromFaceHall
+$22F8.2   comeByLift            # from the tunnels
+$24FD s16 tunnelDoor            # where the players come out: 1 A1, 2 A2, 3 A3, 4 A4, 5 B4, 6 B3, 7 B2, 9 C1, 10 C2, 12 C4, 13 D4, 14 D3, 16 D1, 17 the middle; 8, 11 and 15 have no door and lead to A1
+$24F9 s16 liftDoorObject        # map objects of the lift that goes
+$24FB s16 liftCabinObject
+$24FF s16 keptBoyX              # for the way back from a screen; TUNNELS uses the four cells for the way of the dog
+$2501 s16 keptBoyY
+$2503 s16 keptDogX
+$2505 s16 keptDogY
+# --- Omnitopia: who is beaten
+$22F8.0   sphereBotsPlaced
+$22F6.1   sphereBot1Alive       # as long as it sits in its joint the tunnel is blocked
+$22F6.2   sphereBot2Alive
+$22F6.3   sphereBot3Alive
+$22F6.4   sphereBot4Alive
+$22F6.5   sphereBot5Alive
+$22F6.6   sphereBot6Alive
+$22F6.7   sphereBot7Alive
+$22F7.0   sphereBot8Alive
+$22F7.1   sphereBot9Alive
+$22F7.2   sphereBot10Alive
+$22F7.3   sphereBot11Alive
+$22F7.4   sphereBot12Alive
+$22F7.5   sphereBot13Alive
+$22F7.6   sphereBot14Alive
+$22F7.7   sphereBot15Alive
+$22F8.5   controlFan1Beaten
+$22F8.6   controlFan2Beaten
+$22F8.7   controlFan3Beaten
+$22F9.0   controlFan4Beaten
+$22E6.7   facesBeaten
+$22E7.0   guardReleased         # the guard of the zoo is back in the junkyard
+$22F9.3   junkyardByLift        # never cleared
+$22F9.6   comeFromJunkyard
+# --- Omnitopia: chests and finds
+$22E9.0   titaniumVestTaken
+$22E9.1   oldReliableTaken
+$2284.1   greenhouseCryoBlastsTaken
+$2284.2   storageDryIceTaken
+$2284.3   storageAcornTaken
+$2284.4   storageHoneyTaken
+$2284.5   storageThunderballsTaken
+$2284.6   storageProtectorRingTaken
+$2284.7   storageParticleBombsTaken
+$2285.0   storageMeteoriteTaken
+$2287.5   laserLanceTaken
+$22C2.0   zooGunpowder1Taken
+$22C2.1   zooGunpowder2Taken
+$22C2.2   zooGrease1Taken
+$22C2.3   zooGrease2Taken
+$22C2.4   zooMeteoriteTaken
+$22C2.5   zooDryIceTaken
+$22C2.6   zooIron1Taken
+$22C2.7   zooIron2Taken
+$22C3.0   zooCrystalTaken
+$22C3.1   zooWaxTaken
+$22C3.2   zooBrimstone1Taken
+$22C3.3   zooBrimstone2Taken
+
+# --- the professor and the end
+$22E9.4   thunderballsSpent     # the boy left the laboratory at the beginning without a single one of the 100; changes the scene in map 68
+$225D.1   metProfessor
+$22F9.4   watchingEnergyCore    # CHESSBOARD only shows where the core lies
+$22F9.5   energyCoreUsed        # the tube to the arena is open
+$22F1.7   friendsAtHome         # the journey to Podunk is done: LAB leads on to the mansion
+$2507 s16 labKeptDogX           # for the way back from CHESSBOARD
+$2509 s16 labKeptDogY
+$250B s16 labKeptProfessorX
+$250D s16 labKeptProfessorY
+$250F s16 labKeptBoyX
+$2511 s16 labKeptBoyY
+
+[map_5D]
+$2834.0   mainDoorOpen
+$2834.1   leftDoorOpen
+$2834.2   rightDoorOpen
+
+[map_5E]
+$2834.0   verminatorMet
+$2835 s16 verminator
+$2837 s16 explosionPlace
+$2839 u16 castDelay             # frames to its next formula
+$283D u16 explosionCount
+
+[map_0D]
+$2834 s16 tinker
+$2836 s16 brightness
+
+[map_10]
+$2834.0   nextFoeNow            # the one before is dead: no more waiting
+$2835 s16 foesBeaten
+
+[map_11]
+$2834 s16 tinker
+$2836 s16 camellia
+$2838 s16 king
+$283A s16 tinkerStops           # ends his walk to and fro
+$283C s16 camelliaWalks         # nothing reads it
+$283E s16 kingStops
+
+[map_14]
+$2834 s16 brightness
+$2836 s16 partCount             # how many of the three parts the players carry
+
+[map_39]
+$2834.0   shipSmokeOff
+$2835 s16 machine
+$2839 s16 ship
+$283B s16 shipCloudPlace
+$283D s16 brightness
+$283F s16 countdown
+$2841 s16 camellia
+$2843 u16 shipCloudCount
+
+[map_00]
+$2834.0   barriersShut          # nothing reads it
+$2834.1   guard1Beaten
+$2834.2   guard2Beaten
+$2834.3   guard3Beaten
+$2834.4   guard4Beaten
+$2834.5   guard5Beaten
+$2834.6   guard6Beaten
+$2834.7   guard7Beaten
+$2835.0   guard8Beaten
+$2835.1   guards1Called
+$2835.2   guards2Called
+$2835.3   guards3Called
+$2835.4   guards4Called
+$2836 s16 guard1
+$2838 s16 guard2
+$283A s16 guard3
+$283C s16 guard4
+$283E s16 guard5
+$2840 s16 guard6
+$2842 s16 guard7
+$2844 s16 guard8
+
+[map_43]
+$2834.0   alarmRoomLookDue      # the desk first shows the alarm room, then takes the code
+$2835 s16 keptCameraX
+$2837 s16 keptCameraY
+$2839 s16 digit1
+$283B s16 digit2
+$283D s16 digit3
+
+[map_44]
+$2834.0   trapFlowerOff
+$2835 s16 liveFlower            # which of the three is alive from the start
+$2837 s16 flower1
+$2839 s16 flower2
+$283B s16 flower3
+$283D s16 trapFlower
+
+[map_45]
+$2834.0   leftFaceBeaten
+$2834.1   rightFaceBeaten
+$2834.2   facesMet
+$2834.3   leftFaceAwake
+$2834.4   rightFaceAwake
+$2835 s16 leftFace
+$2837 s16 rightFace
+
+[map_48]
+$2834.0   dogOutside
+$2834.1   sceneRuns             # the doors stay shut
+$2834.2   openA1South           # doors between station and tunnel
+$2834.3   openA2South
+$2834.4   openA3South
+$2834.5   openA4South
+$2834.7   openB3South
+$2835.0   openB2South
+$2835.1   openB1South
+$2835.2   openC1South
+$2835.4   openC3South
+$2835.5   openC4South
+$2836.4   openB2North
+$2836.5   openB1North
+$2836.6   openC1North
+$2836.7   openC2North
+$2837.1   openC4North
+$2837.2   openD4North
+$2837.3   openD3North
+$2837.4   openD2North
+$2838 s16 cleaningRobot
+$283A s16 ship
+$283C s16 sphereBot1
+$283E s16 sphereBot2
+$2840 s16 sphereBot3
+$2842 s16 sphereBot4
+$2844 s16 sphereBot5
+$2846 s16 sphereBot6
+$2848 s16 sphereBot7
+$284A s16 sphereBot8
+$284C s16 sphereBot9
+$284E s16 sphereBot10
+$2850 s16 sphereBot11
+$2852 s16 sphereBot12
+$2854 s16 sphereBot13
+$2856 s16 sphereBot14
+$2858 s16 sphereBot15
+
+[map_49]
+$2834.0   tentacles1Raised
+$2834.1   tentacles2Raised
+$2834.2   tentacles3Raised
+$2835 s16 ship
+$2837 s16 guard
+$2839 s16 guardTalk
+
+[map_54]
+$2834.0   upperLockDoorOpen
+$2834.1   lowerLockDoorOpen
+$2835 s16 codeRobot
+
+[map_7E]
+$2834.0   raptorBeaten
+$2834.1   jelly1Beaten
+$2834.2   jelly2Beaten
+$2834.3   jelly3Beaten
+$2834.4   jellyCageOpen
+$2834.5   raptorCageOpen
+$2834.6   guardCageOpen
+$2835 s16 guard
+$2837 s16 switchBarrierUp
+$2839 s16 switch1Cage           # 1 jelly balls, 2 raptor, 3 guard, 0 used
+$283B s16 switch2Cage
+$283D s16 switch3Cage
+$283F s16 raptor
+$2841 s16 jelly1
+$2843 s16 jelly2
+$2845 s16 jelly3
+
+[map_46 map_42]
+$2834.0   arcOff
+$2835 s16 leftCoilX             # the arcs start at the two coils
+$2837 s16 leftCoilY
+$2839 s16 rightCoilX
+$283B s16 rightCoilY
+
+[map_46]
+$2834.1   lowerDoorOpen
+$2834.2   upperDoorOpen
+$283D s16 arcGoalX
+$283F s16 arcGoalY
+$2841 s16 liftedY
+$2843 s16 horaceToX             # in the last scenes: where each of them goes
+$2845 s16 horaceToY
+$2847 s16 horaceNowY
+$2849 s16 elizabethToX
+$284B s16 elizabethToY
+$284D s16 camelliaToX
+$284F s16 camelliaToY
+$2851 s16 professorToX
+$2853 s16 professorToY
+$2855 s16 boyToX
+$2857 s16 boyToY
+$2859 s16 carltron
+$285B s16 professor
+$285D s16 brightness
+$285F s16 cat
+$2861 s16 guard1
+$2863 s16 guard2
+$2865 s16 guardsBeaten
+$2867 s16 camellia
+$2869 s16 elizabeth
+$286B s16 horace
+
+[map_4A]
+$2834.0   pushRuns
+$2835 s16 pushSpeed
+$2837 s16 pushTime
+$2839 s16 magmarHit
+$283B s16 robotShoots
+$283D s16 cleaningRobotsKilled
+$283F s16 foe1
+$2841 s16 foe2
+$2843 s16 foe3
+$2845 s16 switch1Object         # map objects of the eight parts of the wall
+$2847 s16 switch2Object
+$2849 s16 switch3Object
+$284B s16 switch4Object
+$284D s16 switch5Object
+$284F s16 switch6Object
+$2851 s16 switch7Object
+$2853 s16 switch8Object
+$2857 s16 professor
+$2859 s16 carltron
+$285B s16 brightness
+$285D s16 dogAtX
+$285F s16 dogAtY
+$2861 s16 boyAtX
+$2863 s16 boyAtY
+$2865 u16 wallBeaten            # one bit each: $5A the fans, $A5 the speakers
+$2867 u16 switchesOn            # one bit each; 255 = all, the last fight begins
+
+[map_03]
+$2836 s16 brightness
+
+[map_32 map_03]
+$2834 s16 mansionCat
+
+[map_32 map_02]
+$2837 s16 cat
+$2839 s16 girl
+$283D s16 skater
+$283F s16 skaterX               # times 16
+$2841 s16 skaterY
+$2843 s16 skaterGoalX
+
+[map_32]
+$2834.0   flickerPhase
+$2835 s16 brightness
+$283B s16 prop2
+$2845 s16 arcX
+$2847 s16 arcY
+$284D s16 boyToX
+$284F s16 boyToY
+$2851 s16 streetY
