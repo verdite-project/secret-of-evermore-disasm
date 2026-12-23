@@ -37,7 +37,8 @@ C0:95F9 head Sprite_InsertRequest with depth - 1, for the shadow of an object: d
 C0:960A head Puts the DrawRequest at nextRequest into the list by depth and moves nextRequest to the next free record. The
 C0:960A head search starts at the last one inserted in the same class of 64 lines. In: 16-bit A and index; the caller has
 C0:960A head filled depth, xPos, yPos, attr and frame. Clobbers A, X, Y, 7E:0012, 7E:0014.
-C0:9618 head A = depth, Y = first request at or behind it. Goes from there to its place in the list.
+C0:9618 head A = depth, Y and 7E:0014 = the new request, DB of the caller on the stack. The new request takes the place of
+C0:9618 head the old mark in requestMarks for its class of depth; from the old one on it goes to its place in the list.
 C0:9685 head Empties the list of drawing requests: 17 marks, one between two classes of depth, and nextRequest behind them.
 C0:9685 head In: 16-bit A and index. Clobbers A, X, Y.
 C0:96BB head Draws all requests, the largest depth first, so that it gets the front sprites; then empties the list. In:

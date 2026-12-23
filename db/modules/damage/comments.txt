@@ -9,8 +9,8 @@ CF:B5F2 head sourcePtr, vramArg.
 CF:B5F2 head
 CF:B5F2 head Left out: the own side, the dead, OBJ4_NO_HIT, those it has hit already (attacker, 20 frames), those with
 CF:B5F2 head OBJ3_AURA, OBJ3_BARRIER, OBJ3_REVIVING, OBJ3_UNTOUCHABLE, OBJ3_STRONG_ATTACK or OBJ3_JUST_HIT, with
-CF:B5F2 head OBJ_NO_FIGHT, OBJ_FROZEN or OBJ_INVULNERABLE, and those that a script leads (OBJ_SCRIPTED) unless they are
-CF:B5F2 head players. The box is met when the distance of the body in x and y, less its radius, is below half the size.
+CF:B5F2 head OBJ_NO_FIGHT, OBJ_FROZEN or OBJ_INVULNERABLE, and those that a script leads (OBJ_SCRIPTED) unless currentObject
+CF:B5F2 head is a player. The box is met when the distance of the body in x and y, less its radius, is below half the size.
 CF:B5F2 head Heights may differ by -40 to +29 pixels, levels must be equal unless one is on a stair. The handler in
 CF:B5F2 head AttackTypes ends the search with C = 0.
 CF:B68E eol same level

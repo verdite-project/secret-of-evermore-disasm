@@ -21,9 +21,9 @@ CC:99C9 head A = copy: upper 12 bits place in the ring buffer + 1, 0 = the end; 
 CC:99C9 head source goes on at the beginning of the ring buffer.
 CC:99C9 pre Bits 4-15 = place in the ring, from 1 on; bits 0-3 = length - 2. Near the end of the ring the copy looks for it.
 CC:9A46 head Word mask for the bit 0-15 of a byte pair, highest first.
-CC:9A66 head By 2 * lzssBit, the bits of the byte Y that are used already: the next 8 of the 16 bits of a copy into the high
-CC:9A66 head byte of A, for Lzss_TakeHigh. In: 16-bit A and index, DB = $7F. Clobbers A, X, Y, 7E:0002, 7E:0008-000A,
-CC:9A66 head 7E:000E, 7E:0012.
+CC:9A66 head By 2 * lzssBit, the place of the flag bit in the byte Y (it and those before it are used): the next 8 of the 16
+CC:9A66 head bits of a copy into the high byte of A, for Lzss_TakeHigh. In: 16-bit A and index, DB = $7F. Clobbers A, X, Y,
+CC:9A66 head 7E:0002, 7E:0008-000A, 7E:000E, 7E:0012.
 CC:9A76 head The upper 8 bits of a copy behind the flag bit; the number is the bit where they begin.
 CC:9A7D head Two bits of this byte are used.
 CC:9A85 head Three bits.
@@ -43,8 +43,8 @@ CC:9AF2 head Five bits.
 CC:9AFC head Six bits.
 CC:9B05 head Seven bits.
 CC:9B0D head The byte begins here.
-CC:9B12 head By 2 * lzssBit: the byte behind a flag bit of 1 into the high byte of A, for Lzss_PutByte. In: 16-bit A and
-CC:9B12 head index, DB = $7F. Clobbers A, X, Y, 7E:0002, 7E:0008-000A, 7E:000E, 7E:0012.
+CC:9B12 head By 2 * lzssBit, the place of the flag bit: the byte behind a flag bit of 1 into the high byte of A, for
+CC:9B12 head Lzss_PutByte. In: 16-bit A and index, DB = $7F. Clobbers A, X, Y, 7E:0002, 7E:0008-000A, 7E:000E, 7E:0012.
 CC:9B22 head A byte behind the flag bit.
 CC:9B29 head Two bits of this byte are used.
 CC:9B31 head Three bits.

@@ -71,9 +71,9 @@ D0:D10D head A step every second frame: 16 steps to the colour, 16 back. 16-bit 
 D0:D10D head Clobbers A, X, Y, 7E:0002-0008, 7E:0012, 7E:0030, sourcePtr, vramArg.
 D0:D29A head Addresses in bank $7E.
 D0:D2A6 head Out: A = colour between 7E:0016 and 7E:0018 by the share 7E:0012 of the second one, 0-$100. In: 16-bit A and
-D0:D2A6 head index, DB with the PPU registers, DB with the CPU registers. Clobbers 7E:001A-001D.
+D0:D2A6 head index, DB with the PPU registers. Clobbers 7E:001A-001D.
 D0:D34C head The same for a row: 7E:0014 colours from [sourcePtr] to [7E:002A] by 7E:0012 into [vramArg]. In: 16-bit A and
-D0:D34C head index, DB with the PPU registers, DB with the CPU registers. Clobbers A, X, Y.
+D0:D34C head index, DB with the PPU registers. Clobbers A, X, Y.
 D0:D408 head Begins to fade all colours of the background from those in cgramCopy toward others. In: 7E:0002 = address (24
 D0:D408 head bits, as two words) of 16 colours that are the goal of every palette, 7E:0006 = share to begin with, 7E:0008 =
 D0:D408 head share at the end, 7E:000A = step, all 0-$100. In: 16-bit A and index. Clobbers A, X, Y.

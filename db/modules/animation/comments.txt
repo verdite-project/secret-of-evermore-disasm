@@ -57,7 +57,8 @@ D0:83AC head others are free for the next animation.
 D0:8418 head Commands 22-2B: a picture in bank $CA to $D3.
 D0:842F head Command 2C: second picture, on the ground.
 D0:8447 head Command 5A: Object::drawKind.
-D0:8453 head Command 52: clears state, place of the body, pictures; with OBJ4_HAS_HIT in the old state also the target.
+D0:8453 head Command 52: clears state, place of the body, pictures; with OBJ4_HAS_HIT in the old state also the charge and
+D0:8453 head OBJ3_STRONG_ATTACK.
 D0:8485 head Command 4D: Object::flags4.
 D0:8495 head Command 4E: no target and no strong attack any more.
 D0:84A7 head Command 4F: for somebody without hit points. A script for death comes first. A player with reviveCharge gets 60

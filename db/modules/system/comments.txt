@@ -11,16 +11,17 @@ C0:823A head Vertical blank. In the order of the code: screenBrightness; if vram
 C0:823A head (spritesReady) the new sprite pictures (smallUploads: 32 bytes each, bigUploads: 2 * 64 bytes each) and OAM; IRQ
 C0:823A head position, scroll registers, window registers; cgramQueue unless cgramLock; vramQueue and the tile queue unless
 C0:823A head vramLock; frameCount; hdmaChannels; reads the pads; takes nextNmiHook as nmiHook and calls it, which comes back
-C0:823A head through Nmi_Return. Gives everything back but the cells that the hook writes.
+C0:823A head through Nmi_Return. Clobbers nothing but the cells that the hook writes.
 C0:846A pre @readPads: a button stays in padPressed as long as it is held and nobody took it with Pad_UsePresses.
 C0:8486 pre Pad 1; if none is plugged in, pad 2.
-C0:84C1 head The RTL of the NMI hook comes back here: restores the registers and ends the NMI. Any widths. Clobbers A, X, Y.
+C0:84C1 head The RTL of the NMI hook comes back here: gives the registers that Vector_Nmi has saved back to the interrupted
+C0:84C1 head program and ends the NMI. Any widths. Clobbers nothing.
 C0:84C9 head Starts the game again without the sound upload: brightness 0, interrupts and HDMA off, new stack, word 1 for
 C0:84C9 head Reset_Start. Does not return. 16-bit A, DB with the PPU registers.
 C0:84EA head Saves A, X, Y and DB, acknowledges the interrupt and calls irqHook with 8-bit A and 16-bit index, DB = $80; its
-C0:84EA head RTL comes back through Irq_Return. Gives everything back but the cells that the hook writes.
-C0:8502 head Restores the registers and ends the IRQ. Expects 16-bit A and index from the hook, as they were pushed so.
-C0:8502 head Clobbers A, X, Y.
+C0:84EA head RTL comes back through Irq_Return. Clobbers nothing but the cells that the hook writes.
+C0:8502 head Gives the registers that Vector_Irq has saved back to the interrupted program and ends the IRQ. Expects 16-bit A
+C0:8502 head and index from the hook, as they were pushed so. Clobbers nothing.
 C0:8507 head Turns the timer interrupt off (NMITIMEN = $81: NMI and pads stay on) and makes Hook_Empty the irqHook. Any
 C0:8507 head widths, DB with the PPU registers; keeps P. Clobbers A, X.
 C0:8523 head Like Irq_SetHandler, but waits for the next frame before it turns the interrupt on. Only routines that nothing

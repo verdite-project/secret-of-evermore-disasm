@@ -50,7 +50,7 @@ CF:9EE9 head Fails when stepX is 255.
 CF:9EF1 head Fails when stepY is 255 or stepX is 0.
 CF:9EF6 head Fails when stepX is 0.
 CF:9EFA head 16-bit A again; goes on in Path_WalkFromHere.
-CF:9EFF head Takes both words of Path_StepFrom off the stack: C = 0.
+CF:9EFF head Takes both words of Path_TryStep off the stack: C = 0.
 CF:9F05 head As many blocks as the upper byte of A in the direction in its lower byte (Path_DirectionOf).
 CF:9F05 head 16-bit A and index, DB = $7E. Out: C = 0 = stopped before, stepX, stepY, stepLevel = last block
 CF:9F05 head that was possible. Clobbers A, X, Y, 7E:0002-0008, 7E:0044, 7E:0050-0056.

@@ -1,8 +1,8 @@
 # Headers of the module shop. Format: docs/database.md of the toolkit.
 CE:8D05 head B on the call beads: makes the ring of the four helpers (helperRing: number, chosen one, entries of the ring
 CE:8D05 head table CE:8000) - the first is always there, the others by 7E:225C bit 7, 7E:225D bit 0 and bit 1 - and goes one
-CE:8D05 head ring further. In: 16-bit A and index, DB = $80. Out: A = 8, X = 0, Y = ring menu so far, ringMenuPtr = the ring
-CE:8D05 head of the helpers, carry set. Clobbers nothing else.
+CE:8D05 head ring further. In: 16-bit A and index, DB = $80. Out: A = RINGEXIT_MENU, X = 0, Y = ring menu so far, ringMenuPtr
+CE:8D05 head = the ring of the helpers, carry set. Clobbers nothing else.
 CE:8D6C head B in the ring of a trader with ingredients: five pieces of the chosen one for its price (shopPrices), into
 CE:8D6C head ingredients, at most 99. In: 7E:0095 = ring (number, chosen one, entries), 16-bit A and index, DB = $80. Out:
 CE:8D6C head carry clear, new sum in window3. Without enough money it sets bit $10 of ringResult, with too many pieces bit

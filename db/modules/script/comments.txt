@@ -341,7 +341,7 @@ CC:EA43 head one; scriptPtr behind it. Clobbers X, Y, 7E:0006-0010, scriptLastOp
 CC:EA43 head player (choice, shopBuy, shopSell) runs frames and clobbers the scratch cells 7E:0002-005F. docs/script.md
 CC:EA43 head explains the operations.
 CC:EA49 head Goes on with the expression: all handlers of ScriptOperations end here. Bit 7 of an operation says that it is the last.
-CC:EA4F head A = byte: bit 7 goes to scriptLastOperation, the rest chooses the handler.
+CC:EA4F head Takes the next byte: bit 7 goes to scriptLastOperation, the rest chooses the handler. 8-bit A and index.
 CC:EA60 head Bit 7 was set: the expression ends.
 CC:EA62 head Operation 0, and end of an expression. Out: A = value. Ends with RTL.
 CC:EA65 head Operations $40-$4F: the numbers -16 to -1.

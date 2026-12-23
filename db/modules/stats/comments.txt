@@ -36,9 +36,10 @@ CF:936D head Six records of 40 bytes (DogShape): the dog of each era.
 CF:945D head Their addresses by storyEra; 0 for number 0.
 CF:946B head If a script has asked for another shape (storyEraWanted): animations, pictures, palette and stats of the dog.
 CF:946B head 16-bit A and index, DB = $7E. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
-CF:9535 head The palette of the controlled player during the charge: a mix with black every 16 frames below 100 %; white with
-CF:9535 head a sound when chargeFlash runs, which a new level of the charge starts. 16-bit A and index, DB with the PPU
-CF:9535 head registers when the screen is off. Clobbers A, X, Y, 7E:0012-0014, 7E:002A-002C, 7E:0030, sourcePtr, vramArg.
+CF:9535 head The palette of the controlled player during the charge: below 100 % 8 frames of 16 a mix with black; a mix with
+CF:9535 head white for the 15 frames of chargeFlash, which a new level of the charge starts, then a sound and the normal
+CF:9535 head colours. 16-bit A and index, DB with the PPU registers when the screen is off. Clobbers A, X, Y, 7E:0012-0014,
+CF:9535 head 7E:002A-002C, 7E:0030, sourcePtr, vramArg.
 CF:9720 head 15 colours.
 CF:973E head A kill with the boy's weapon: 4 points below level 2, then 2; 256 make a level, 3 is the highest.
 CF:973E head A new level raises the highest charge and gives a message. The bazooka gets none. 16-bit A and

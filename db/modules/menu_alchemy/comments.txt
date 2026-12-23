@@ -12,7 +12,7 @@ CD:BCE9 head in the window. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 
 CD:BCE9 head sourcePtr.
 CD:BD72 head Draws the two signs that name the buttons. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006,
 CD:BD72 head 7E:0012-0018, sourcePtr.
-CD:BDAC head Starts the animations of the pictures of the set formulas, records of 16 bytes from ringIcons on, the last
+CD:BDAC head Starts the animations of the pictures of the set formulas, records of 16 bytes from menuPictures on, the last
 CD:BDAC head formula first. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CD:BDE6 head Draws these pictures at the places of FormulaIconPlaces. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the
 CD:BDE6 head scratch cells 7E:0002-005F.

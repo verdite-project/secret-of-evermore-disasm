@@ -35,6 +35,8 @@ NAMED = ("textPtr", "sourcePtr", "vramArg", "levelArg", "xArg", "yArg", "current
 # These come back although the computation finds no end: a routine that they call takes its return address off the stack, or the end is
 # a hook (nmiHook, irqHook). Their headers are compared by hand.
 UNSEEN_END = ("Vector_Nmi", "Vector_Irq", "Flight_Run", "Flight_Start", "Script_Fly", "Ring_DebugFlight")
+# The registers they take off the stack are those of the interrupted program, saved by the vectors.
+GIVE_BACK = ("Nmi_Return", "Irq_Return")
 
 
 def rows(pattern):
@@ -182,6 +184,8 @@ class Headers:
     # ---------------------------------------------------------------- the comparison
     def computed(self, a):
         s = self.f.sum[to_off(a)]
+        if self.labels[a] in GIVE_BACK:
+            return set(), set()
         return {r for r in "AXY" if s.lost(r)}, {c for c in s.cells(LO, HI + 1)}
 
     def check(self, a):
@@ -265,6 +269,9 @@ def main():
             t = h.holder(a)
             if t not in (None, a):
                 print("  contract of %s: %s" % (h.labels[t], h.text[t]))
+            if to_off(a) not in h.f.sum:
+                print("  a table: nothing is computed")
+                continue
             print("  computed: clobbers " + ", ".join(h.write(*h.computed(a))))
             for k, d in h.check(a):
                 print("  %s %s" % (k, d))

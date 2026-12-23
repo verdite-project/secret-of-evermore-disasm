@@ -32,8 +32,8 @@ CE:96B8 head scratch cells 7E:0002-005F.
 CE:96EF head The screen, from any depth of the menu.
 CE:9761 head Only ends the menu. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y, the scratch cells
 CE:9761 head 7E:0002-005F.
-CE:9764 head Lets the player choose a target and notes its number in 7E:0F7E, which nothing reads; then ends the menu. 16-bit
-CE:9764 head A and index, DB with the PPU registers. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CE:9764 head Lets the player choose a target and notes it in 7E:0F7E, which nothing reads; then ends the menu. 16-bit A and
+CE:9764 head index, DB with the PPU registers. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CE:978D head Path_DebugShow, then ends the menu. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y, the scratch
 CE:978D head cells 7E:0002-005F.
 CE:9796 head Only BG3 and sprites on the main screen; the menu ends. 16-bit index, DB with the PPU registers. Clobbers A, X,

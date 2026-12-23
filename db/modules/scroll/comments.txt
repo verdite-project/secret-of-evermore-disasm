@@ -31,8 +31,8 @@ D0:9876 head 7E:0012-0018, 7E:0030, sourcePtr, vramArg, xArg, yArg, screenX, scr
 D0:987A head Camera, scroll values, new edges, the stamp of a moving part.
 D0:988E head In: any widths. Clobbers nothing.
 D0:9897 head An earthquake without an end, 4 pixels to each side. In: 16-bit A. Clobbers A.
-D0:98A5 head While quakeOn: shakeX, shakeY by chance, up to shakeWidth and shakeHeight to each side. In: DB with the CPU
-D0:98A5 head registers, 16-bit A and index, DB with the PPU registers. Clobbers A.
+D0:98A5 head While quakeOn: shakeX, shakeY by chance, up to shakeWidth and shakeHeight to each side. In: 16-bit A and index,
+D0:98A5 head DB with the PPU registers. Clobbers A.
 D0:98ED head Counts quakeTime down and ends the earthquake with it; 0 = no end. In: 16-bit A. Clobbers A.
 D0:98FA head Compares the scroll values with the shown range and gives new rows and columns of both layers to vramQueue, at
 D0:98FA head most one of each. In: DB with the PPU registers and the CPU registers, 16-bit A and index. Clobbers A, X, Y,

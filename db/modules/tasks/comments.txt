@@ -2,7 +2,7 @@
 CC:CE2A head Makes the script of the address at D2:800C the only task of taskList. In: 16-bit A and index. Clobbers A, X, Y,
 CC:CE2A head sourcePtr.
 CC:CE4D head Starts Object::scriptId of an object as a new task and tells it why. In: Y = object, A = bit of
-CC:CE4D head Object::scriptFlags for the reason (word at +9 of the task), 16-bit A and index. Out: X = task, Y as before.
+CC:CE4D head Object::scriptFlags for the reason (ScriptTask::events), 16-bit A and index. Out: X = task, Y as before.
 CC:CE4D head Clobbers sourcePtr.
 CC:CE5C head Starts a script as a new task at the end of taskList. In: X = offset of the script in the script table at
 CC:CE5C head D2:8000 (the first word there is added), Y = object it belongs to or 0, 16-bit A and index. Out: X = task.
