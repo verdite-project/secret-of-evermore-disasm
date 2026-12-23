@@ -141,7 +141,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | C1, C2 | packed texts | sound: programs and songs (C1:9900), samples |
 | C3 | packed texts up to 2DB4, background tiles | sound |
 | C4 | two fonts, letters and borders of windows, records of weapons and items, animation directory, menu texts, tiles | sound |
-| C5 | pictures of the flight (from 1800; what stands in front of them is no picture, but goes to VRAM with them: 80:BE4B sends $2000 bytes from C5:0000) | sound |
+| C5 | pictures of the flight: tiles of the sky (from 0000), then world and perspective ([formats/graphics.md](formats/graphics.md)) | sound |
 | C6 | title pictures, tiles | sound |
 | C7-C9 | animation programs, tiles | sound |
 | CA, CB | pictures of actors | sound up to CB:8EF2, then tiles |

@@ -1,0 +1,210 @@
+# db/assets/gfx.txt -- ROM ranges rebuilt by tools/formats/gfx/cli.py from assets/gfx/.
+# Contents of each range: docs/formats/graphics.md.
+!build {python} tools/formats/gfx/cli.py build --build-dir {build}
+
+C0:B74C  +$4B4  {build}/assets/gfx/bgtiles_c0_b74c.bin  note=background tiles
+C0:F973  +$63D  {build}/assets/gfx/bgtiles_c0_f973.bin  note=background tiles
+C0:FFE0  +$3  {build}/assets/gfx/bgtiles_c0_ffe0.bin  note=background tiles
+C0:FFF0  +$9  {build}/assets/gfx/bgtiles_c0_fff0.bin  note=background tiles
+C3:2DB4  +$2A4C  {build}/assets/gfx/bgtiles_c3_2db4.bin  note=background tiles
+C3:5800  +$2800  {build}/assets/gfx/bgtiles_c3_5800.bin  note=background tiles
+# In three pieces: D0:817B and CF:9775 read pointers from C4:0000,x and C4:0002,x with an address in X. A range that ends before a
+# whole pointer keeps reloc.py from taking the font for a table of them.
+C4:0000  +$2  {build}/assets/gfx/font_a_head.bin  label=FontA  note=font: height, bytes in a row
+C4:0002  +$1  {build}/assets/gfx/font_a_first.bin  note=font, its first byte
+C4:0003  +$C7F  {build}/assets/gfx/font_a.bin  note=font, the rest
+C4:0C82  +$C82  {build}/assets/gfx/font_b.bin  label=FontB  note=font
+C4:1904  +$20  {build}/assets/gfx/window_unused_colors.bin  note=16 colours, no reader
+C4:1924  +$80  {build}/assets/gfx/window_fills.bin  label=WindowFills  note=8 tiles that fill windows
+C4:19A4  +$10  {build}/assets/gfx/window_fill_default.bin  label=WindowFillDefault  note=the ninth, set at the start
+C4:19B4  +$70  {build}/assets/gfx/window_frame_0.bin  label=WindowFrame0  note=corners and edges of a window, 7 tiles
+C4:1A24  +$70  {build}/assets/gfx/window_frame_1.bin  label=WindowFrame1  note=corners and edges of a window, 7 tiles
+C4:1A94  +$70  {build}/assets/gfx/window_frame_2.bin  label=WindowFrame2  note=corners and edges of a window, 7 tiles
+C4:1B04  +$70  {build}/assets/gfx/window_frame_3.bin  label=WindowFrame3  note=corners and edges of a window, 7 tiles
+C4:1B74  +$70  {build}/assets/gfx/window_frame_4.bin  label=WindowFrame4  note=corners and edges of a window, 7 tiles
+C4:1BE4  +$70  {build}/assets/gfx/window_frame_5.bin  label=WindowFrame5  note=corners and edges of a window, 7 tiles
+C4:1C54  +$70  {build}/assets/gfx/window_frame_6.bin  label=WindowFrame6  note=corners and edges of a window, 7 tiles
+C4:1CC4  +$70  {build}/assets/gfx/window_frame_7.bin  label=WindowFrame7  note=corners and edges of a window, 7 tiles
+C4:1D34  +$70  {build}/assets/gfx/window_frame_8.bin  label=WindowFrame8  note=corners and edges of a window, 7 tiles
+C4:1DA4  +$70  {build}/assets/gfx/window_frame_9.bin  label=WindowFrame9  note=corners and edges of a window, 7 tiles
+C4:1E14  +$70  {build}/assets/gfx/window_frame_10.bin  label=WindowFrame10  note=corners and edges of a window, 7 tiles
+C4:1E84  +$8  {build}/assets/gfx/window_colors_0.bin  label=WindowColors0  note=4 colours of a window
+C4:1E8C  +$8  {build}/assets/gfx/window_colors_1.bin  label=WindowColors1  note=4 colours of a window
+C4:1E94  +$8  {build}/assets/gfx/window_colors_2.bin  label=WindowColors2  note=4 colours of a window
+C4:1E9C  +$8  {build}/assets/gfx/window_colors_3.bin  label=WindowColors3  note=4 colours of a window
+C4:1EA4  +$40  {build}/assets/gfx/text_colors.bin  label=TextColors  note=colours of BG3
+C4:1EE4  +$8  {build}/assets/gfx/menu_colors.bin  label=MenuTextColors  note=4 colours
+C4:1EEC  +$8  {build}/assets/gfx/name_entry_text_colors.bin  label=NameEntryTextColors  note=4 colours
+C4:1EF4  +$80  {build}/assets/gfx/menu_box.bin  label=MenuBoxTiles  note=8 tiles, the frame of a box (Menu_DrawBox)
+C4:1F74  +$1000  {build}/assets/gfx/name_entry_tiles.bin  label=NameEntryTiles  note=64 tiles of 256 colours
+C4:2F74  +$80  {build}/assets/gfx/name_entry_colors.bin  label=NameEntryColors  note=64 colours
+C4:2FF4  +$700  {build}/assets/gfx/name_entry_map.bin  label=NameEntryMap  note=32 x 28 cells
+C4:3704  +$160  {build}/assets/gfx/status_bar_tiles.bin  label=StatusBarTiles  note=22 tiles
+C4:3864  +$8  {build}/assets/gfx/status_bar_colors_1.bin  label=StatusBarColors1  note=4 colours
+C4:386C  +$8  {build}/assets/gfx/status_bar_colors_2.bin  label=StatusBarColors2  note=4 colours
+C4:781D  +$40  {build}/assets/gfx/flight_sprite_colors.bin  label=FlightSpriteColors  note=2 palettes
+C4:785D  +$200  {build}/assets/gfx/sky_map.bin  label=SkyMap  note=32 x 8 cells
+C4:7A5D  +$20  {build}/assets/gfx/sky_colors.bin  label=SkyColors  note=16 colours
+C4:7A7D  +$583  {build}/assets/gfx/bgtiles_c4_7a7d.bin  note=background tiles
+C5:0000  +$1800  {build}/assets/gfx/sky_tiles.bin  label=SkyTiles  note=192 tiles; the loader copies $2000 bytes
+C5:1800  +$1FDA  {build}/assets/gfx/perspective.bin  label=PackedPerspective  note=packed: matrix values of the flight view
+C5:37DA  +$33E1  {build}/assets/gfx/world.bin  label=PackedWorldMap  note=three packed blocks: tiles, colours, map
+C5:6BBB  +$400  {build}/assets/gfx/flight_sprites_1.bin  label=FlightSprites1  note=the loader copies $800 bytes
+C5:6FBB  +$800  {build}/assets/gfx/flight_sprites_2.bin  label=FlightSprites2  note=64 tiles
+C5:77BB  +$845  {build}/assets/gfx/bgtiles_c5_77bb.bin  note=background tiles
+C6:0000  +$100  {build}/assets/gfx/splash_colors.bin  label=SplashColors  note=128 colours; the loader copies $200 bytes
+C6:0100  +$164D  {build}/assets/gfx/splash_tiles.bin  label=PackedSplashTiles  note=packed: tiles
+C6:174D  +$298  {build}/assets/gfx/splash_map.bin  label=PackedSplashMap  note=packed: map
+C6:19E5  +$8  {build}/assets/gfx/splash_text_colors.bin  label=SplashTextColors  note=4 colours
+C6:19ED  +$666  {build}/assets/gfx/splash_text_tiles.bin  label=PackedSplashTextTiles  note=packed: tiles
+C6:2053  +$60  {build}/assets/gfx/splash_text_map.bin  label=SplashTextMap  note=16 x 3 cells
+C6:20B3  +$364D  {build}/assets/gfx/bgtiles_c6_20b3.bin  note=background tiles
+C6:5700  +$2900  {build}/assets/gfx/bgtiles_c6_5700.bin  note=background tiles
+C7:5C1A  +$23E6  {build}/assets/gfx/bgtiles_c7_5c1a.bin  note=background tiles
+C8:15A3  +$405D  {build}/assets/gfx/bgtiles_c8_15a3.bin  note=background tiles
+C8:5600  +$2A00  {build}/assets/gfx/bgtiles_c8_5600.bin  note=background tiles
+C9:5E3B  +$6C5  {build}/assets/gfx/bgtiles_c9_5e3b.bin  note=background tiles
+C9:6500  +$1B00  {build}/assets/gfx/bgtiles_c9_6500.bin  note=background tiles
+CA:7FE8  +$18  {build}/assets/gfx/bgtiles_ca_7fe8.bin  note=background tiles
+CB:7FFD  +$3  {build}/assets/gfx/bgtiles_cb_7ffd.bin  note=background tiles
+CB:8EF2  +$280E  {build}/assets/gfx/bgtiles_cb_8ef2.bin  note=background tiles
+CB:B700  +$700  {build}/assets/gfx/bgtiles_cb_b700.bin  note=background tiles
+CB:BE00  +$4200  {build}/assets/gfx/bgtiles_cb_be00.bin  note=background tiles
+CC:7FEE  +$12  {build}/assets/gfx/bgtiles_cc_7fee.bin  note=background tiles
+CC:F220  +$DE0  {build}/assets/gfx/bgtiles_cc_f220.bin  note=background tiles
+CD:E0A9  +$1F57  {build}/assets/gfx/bgtiles_cd_e0a9.bin  note=background tiles
+CE:7FD7  +$29  {build}/assets/gfx/bgtiles_ce_7fd7.bin  note=background tiles
+CE:E632  +$19CE  {build}/assets/gfx/bgtiles_ce_e632.bin  note=background tiles
+CF:7FDB  +$25  {build}/assets/gfx/bgtiles_cf_7fdb.bin  note=background tiles
+CF:DF4F  +$20B1  {build}/assets/gfx/bgtiles_cf_df4f.bin  note=background tiles
+D0:440A  +$3BF6  {build}/assets/gfx/bgtiles_d0_440a.bin  note=background tiles
+D0:A7EB  +$21C0  {build}/assets/gfx/palettes_sprites.bin  note=palettes of the sprites
+D0:E081  +$1F7F  {build}/assets/gfx/bgtiles_d0_e081.bin  note=background tiles
+D1:0000  +$4300  {build}/assets/gfx/sprites8_d1_0000.bin  note=sprite pictures 8x8
+D1:4300  +$16AE  {build}/assets/gfx/sprites8_d1_4300.bin  note=sprite pictures 8x8
+D1:59AE  +$2652  {build}/assets/gfx/bgtiles_d1_59ae.bin  note=background tiles
+D1:CF13  +$ED  {build}/assets/gfx/bgtiles_d1_cf13.bin  note=background tiles
+D1:FE88  +$178  {build}/assets/gfx/bgtiles_d1_fe88.bin  note=background tiles
+D2:0000  +$3F00  {build}/assets/gfx/sprites8_d2_0000.bin  note=sprite pictures 8x8
+D2:3F00  +$1CB0  {build}/assets/gfx/sprites8_d2_3f00.bin  note=sprite pictures 8x8
+D2:5BB0  +$2450  {build}/assets/gfx/bgtiles_d2_5bb0.bin  note=background tiles
+D2:F05C  +$FA4  {build}/assets/gfx/bgtiles_d2_f05c.bin  note=background tiles
+D3:0000  +$3F00  {build}/assets/gfx/sprites8_d3_0000.bin  note=sprite pictures 8x8
+D3:3F00  +$2324  {build}/assets/gfx/sprites8_d3_3f00.bin  note=sprite pictures 8x8
+D3:6224  +$1DDC  {build}/assets/gfx/bgtiles_d3_6224.bin  note=background tiles
+D3:F02C  +$FD4  {build}/assets/gfx/bgtiles_d3_f02c.bin  note=background tiles
+D4:0000  +$4D00  {build}/assets/gfx/sprites8_d4_0000.bin  note=sprite pictures 8x8
+D4:4D00  +$11DA  {build}/assets/gfx/sprites8_d4_4d00.bin  note=sprite pictures 8x8
+D4:5EDA  +$2126  {build}/assets/gfx/bgtiles_d4_5eda.bin  note=background tiles
+D4:F07E  +$F82  {build}/assets/gfx/bgtiles_d4_f07e.bin  note=background tiles
+D5:0000  +$3500  {build}/assets/gfx/sprites8_d5_0000.bin  note=sprite pictures 8x8
+D5:3500  +$283E  {build}/assets/gfx/sprites8_d5_3500.bin  note=sprite pictures 8x8
+D5:5D3E  +$22C2  {build}/assets/gfx/bgtiles_d5_5d3e.bin  note=background tiles
+D5:F0A3  +$F5D  {build}/assets/gfx/bgtiles_d5_f0a3.bin  note=background tiles
+D6:0000  +$3E00  {build}/assets/gfx/sprites8_d6_0000.bin  note=sprite pictures 8x8
+D6:3E00  +$11BC  {build}/assets/gfx/sprites8_d6_3e00.bin  note=sprite pictures 8x8
+D6:4FBC  +$3044  {build}/assets/gfx/bgtiles_d6_4fbc.bin  note=background tiles
+D6:F08E  +$F72  {build}/assets/gfx/bgtiles_d6_f08e.bin  note=background tiles
+D7:0000  +$A8C  {build}/assets/gfx/sprites8_d7_0000.bin  note=sprite pictures 8x8
+D7:0A8C  +$3D74  {build}/assets/gfx/bgtiles_d7_0a8c.bin  note=background tiles
+D7:4800  +$3800  {build}/assets/gfx/bgtiles_d7_4800.bin  note=background tiles
+D7:F008  +$FF8  {build}/assets/gfx/bgtiles_d7_f008.bin  note=background tiles
+D8:0000  +$496B  {build}/assets/gfx/list_sprites8.bin  note=addresses of the sprite pictures 8x8
+D8:496B  +$1E95  {build}/assets/gfx/bgtiles_d8_496b.bin  note=background tiles
+D8:6800  +$1800  {build}/assets/gfx/bgtiles_d8_6800.bin  note=background tiles
+D8:F00E  +$FF2  {build}/assets/gfx/bgtiles_d8_f00e.bin  note=background tiles
+D9:0000  +$3A00  {build}/assets/gfx/sprites16_d9_0000.bin  note=sprite pictures 16x16
+D9:3A00  +$368A  {build}/assets/gfx/sprites16_d9_3a00.bin  note=sprite pictures 16x16
+D9:708A  +$F76  {build}/assets/gfx/bgtiles_d9_708a.bin  note=background tiles
+D9:F08F  +$F71  {build}/assets/gfx/bgtiles_d9_f08f.bin  note=background tiles
+DA:0000  +$500  {build}/assets/gfx/sprites16_da_0000.bin  note=sprite pictures 16x16
+DA:0500  +$6092  {build}/assets/gfx/sprites16_da_0500.bin  note=sprite pictures 16x16
+DA:6592  +$1A6E  {build}/assets/gfx/bgtiles_da_6592.bin  note=background tiles
+DA:F050  +$FB0  {build}/assets/gfx/bgtiles_da_f050.bin  note=background tiles
+DB:0000  +$1C00  {build}/assets/gfx/sprites16_db_0000.bin  note=sprite pictures 16x16
+DB:1C00  +$4B96  {build}/assets/gfx/sprites16_db_1c00.bin  note=sprite pictures 16x16
+DB:6796  +$186A  {build}/assets/gfx/bgtiles_db_6796.bin  note=background tiles
+DB:E385  +$1C7B  {build}/assets/gfx/bgtiles_db_e385.bin  note=background tiles
+DC:0000  +$4D00  {build}/assets/gfx/sprites16_dc_0000.bin  note=sprite pictures 16x16
+DC:4D00  +$16AE  {build}/assets/gfx/sprites16_dc_4d00.bin  note=sprite pictures 16x16
+DC:63AE  +$1C52  {build}/assets/gfx/bgtiles_dc_63ae.bin  note=background tiles
+DC:C322  +$2DA0  {build}/assets/gfx/palettes_maps.bin  note=palettes of the maps
+DD:0000  +$2E00  {build}/assets/gfx/sprites16_dd_0000.bin  note=sprite pictures 16x16
+DD:2E00  +$3856  {build}/assets/gfx/sprites16_dd_2e00.bin  note=sprite pictures 16x16
+DD:6656  +$19AA  {build}/assets/gfx/bgtiles_dd_6656.bin  note=background tiles
+DD:FFF1  +$F  {build}/assets/gfx/bgtiles_dd_fff1.bin  note=background tiles
+DE:0000  +$5600  {build}/assets/gfx/sprites16_de_0000.bin  note=sprite pictures 16x16
+DE:5600  +$10E2  {build}/assets/gfx/sprites16_de_5600.bin  note=sprite pictures 16x16
+DE:66E2  +$191E  {build}/assets/gfx/bgtiles_de_66e2.bin  note=background tiles
+DE:FFB7  +$49  {build}/assets/gfx/bgtiles_de_ffb7.bin  note=background tiles
+DF:0000  +$5D8C  {build}/assets/gfx/sprites16_df_0000.bin  note=sprite pictures 16x16
+DF:5D8C  +$574  {build}/assets/gfx/bgtiles_df_5d8c.bin  note=background tiles
+DF:6300  +$1D00  {build}/assets/gfx/bgtiles_df_6300.bin  note=background tiles
+DF:FFE3  +$1D  {build}/assets/gfx/bgtiles_df_ffe3.bin  note=background tiles
+E0:0000  +$4900  {build}/assets/gfx/sprites16_e0_0000.bin  note=sprite pictures 16x16
+E0:4900  +$1C30  {build}/assets/gfx/sprites16_e0_4900.bin  note=sprite pictures 16x16
+E0:6530  +$1AD0  {build}/assets/gfx/bgtiles_e0_6530.bin  note=background tiles
+E0:FFD0  +$30  {build}/assets/gfx/bgtiles_e0_ffd0.bin  note=background tiles
+E1:0000  +$5A00  {build}/assets/gfx/sprites16_e1_0000.bin  note=sprite pictures 16x16
+E1:5A00  +$D0E  {build}/assets/gfx/sprites16_e1_5a00.bin  note=sprite pictures 16x16
+E1:670E  +$18F2  {build}/assets/gfx/bgtiles_e1_670e.bin  note=background tiles
+E1:FF94  +$6C  {build}/assets/gfx/bgtiles_e1_ff94.bin  note=background tiles
+E2:0000  +$4500  {build}/assets/gfx/sprites16_e2_0000.bin  note=sprite pictures 16x16
+E2:4500  +$2EA4  {build}/assets/gfx/sprites16_e2_4500.bin  note=sprite pictures 16x16
+E2:73A4  +$C5C  {build}/assets/gfx/bgtiles_e2_73a4.bin  note=background tiles
+E2:FE9C  +$164  {build}/assets/gfx/bgtiles_e2_fe9c.bin  note=background tiles
+E3:0000  +$6A00  {build}/assets/gfx/sprites16_e3_0000.bin  note=sprite pictures 16x16
+E3:6A00  +$946  {build}/assets/gfx/sprites16_e3_6a00.bin  note=sprite pictures 16x16
+E3:7346  +$CBA  {build}/assets/gfx/bgtiles_e3_7346.bin  note=background tiles
+E3:FFDC  +$24  {build}/assets/gfx/bgtiles_e3_ffdc.bin  note=background tiles
+E4:0000  +$C00  {build}/assets/gfx/sprites16_e4_0000.bin  note=sprite pictures 16x16
+E4:0C00  +$625A  {build}/assets/gfx/sprites16_e4_0c00.bin  note=sprite pictures 16x16
+E4:6E5A  +$11A6  {build}/assets/gfx/bgtiles_e4_6e5a.bin  note=background tiles
+E4:FF7C  +$84  {build}/assets/gfx/bgtiles_e4_ff7c.bin  note=background tiles
+E5:0000  +$6E1E  {build}/assets/gfx/sprites16_e5_0000.bin  note=sprite pictures 16x16
+E5:6E1E  +$3E2  {build}/assets/gfx/bgtiles_e5_6e1e.bin  note=background tiles
+E5:7200  +$E00  {build}/assets/gfx/bgtiles_e5_7200.bin  note=background tiles
+E5:FED3  +$12D  {build}/assets/gfx/bgtiles_e5_fed3.bin  note=background tiles
+E6:0000  +$4E00  {build}/assets/gfx/sprites16_e6_0000.bin  note=sprite pictures 16x16
+E6:4E00  +$1B50  {build}/assets/gfx/sprites16_e6_4e00.bin  note=sprite pictures 16x16
+E6:6950  +$16B0  {build}/assets/gfx/bgtiles_e6_6950.bin  note=background tiles
+E6:FF2A  +$D6  {build}/assets/gfx/bgtiles_e6_ff2a.bin  note=background tiles
+E7:0000  +$200  {build}/assets/gfx/sprites16_e7_0000.bin  note=sprite pictures 16x16
+E7:0200  +$6FA4  {build}/assets/gfx/sprites16_e7_0200.bin  note=sprite pictures 16x16
+E7:71A4  +$E5C  {build}/assets/gfx/bgtiles_e7_71a4.bin  note=background tiles
+E7:FFE8  +$18  {build}/assets/gfx/bgtiles_e7_ffe8.bin  note=background tiles
+E8:0000  +$2600  {build}/assets/gfx/sprites16_e8_0000.bin  note=sprite pictures 16x16
+E8:2600  +$4682  {build}/assets/gfx/sprites16_e8_2600.bin  note=sprite pictures 16x16
+E8:6C82  +$137E  {build}/assets/gfx/bgtiles_e8_6c82.bin  note=background tiles
+E8:FFF1  +$F  {build}/assets/gfx/bgtiles_e8_fff1.bin  note=background tiles
+E9:0000  +$200  {build}/assets/gfx/sprites16_e9_0000.bin  note=sprite pictures 16x16
+E9:0200  +$568C  {build}/assets/gfx/sprites16_e9_0200.bin  note=sprite pictures 16x16
+E9:588C  +$2774  {build}/assets/gfx/bgtiles_e9_588c.bin  note=background tiles
+E9:FE75  +$18B  {build}/assets/gfx/bgtiles_e9_fe75.bin  note=background tiles
+EA:0000  +$5938  {build}/assets/gfx/sprites16_ea_0000.bin  note=sprite pictures 16x16
+EA:5938  +$16C8  {build}/assets/gfx/bgtiles_ea_5938.bin  note=background tiles
+EA:7000  +$1000  {build}/assets/gfx/bgtiles_ea_7000.bin  note=background tiles
+EA:FF88  +$78  {build}/assets/gfx/bgtiles_ea_ff88.bin  note=background tiles
+EB:0000  +$3F00  {build}/assets/gfx/sprites16_eb_0000.bin  note=sprite pictures 16x16
+EB:3F00  +$18CC  {build}/assets/gfx/sprites16_eb_3f00.bin  note=sprite pictures 16x16
+EB:57CC  +$2834  {build}/assets/gfx/bgtiles_eb_57cc.bin  note=background tiles
+EB:FDD2  +$22E  {build}/assets/gfx/bgtiles_eb_fdd2.bin  note=background tiles
+EC:0000  +$38E2  {build}/assets/gfx/list_sprites16.bin  note=addresses of the sprite pictures 16x16
+EC:38E2  +$91E  {build}/assets/gfx/bgtiles_ec_38e2.bin  note=background tiles
+EC:4200  +$3E00  {build}/assets/gfx/bgtiles_ec_4200.bin  note=background tiles
+EC:FFC0  +$40  {build}/assets/gfx/bgtiles_ec_ffc0.bin  note=background tiles
+ED:0000  +$403D  {build}/assets/gfx/bgtiles_ed_0000.bin  note=background tiles
+ED:403D  +$31C3  {build}/assets/gfx/bgtiles_ed_403d.bin  note=background tiles
+ED:7200  +$E00  {build}/assets/gfx/bgtiles_ed_7200.bin  note=background tiles
+ED:D1BE  +$2E42  {build}/assets/gfx/bgtiles_ed_d1be.bin  note=background tiles
+EE:0000  +$4E60  {build}/assets/gfx/list_tiles.bin  note=addresses of the background tiles
+EE:4E60  +$31A0  {build}/assets/gfx/bgtiles_ee_4e60.bin  note=background tiles
+EE:8000  +$2100  {build}/assets/gfx/bgtiles_ee_8000.bin  note=background tiles
+EE:A100  +$1F3C  {build}/assets/gfx/bgtiles_ee_a100.bin  note=background tiles
+EE:C03C  +$3FC4  {build}/assets/gfx/bgtiles_ee_c03c.bin  note=background tiles
+EF:0000  +$2000  {build}/assets/gfx/bgtiles_ef_0000.bin  note=background tiles
+EF:2000  +$46DD  {build}/assets/gfx/bgtiles_ef_2000.bin  note=background tiles
+EF:66DD  +$923  {build}/assets/gfx/spare.bin  label=SpareRoom  note=old bytes that nothing reads; room for pictures that grew
+EF:8000  +$4023  {build}/assets/gfx/bgtiles_ef_8000.bin  note=background tiles
+EF:C023  +$25DD  {build}/assets/gfx/bgtiles_ef_c023.bin  note=background tiles
+EF:E600  +$1A00  {build}/assets/gfx/bgtiles_ef_e600.bin  note=background tiles

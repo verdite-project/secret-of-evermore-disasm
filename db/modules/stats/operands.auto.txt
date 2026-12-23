@@ -15,7 +15,7 @@ CF:9309 .loword(data_C43F1E)  # ptrimm, seeds.txt:418
 CF:930F .loword(data_C43F2E)  # ptrimm, seeds.txt:419
 CF:9315 .loword(data_C4414E)  # ptrimm, seeds.txt:420
 CF:931B .loword(data_C43EAE)  # ptrimm, seeds.txt:421
-CF:934D .loword(data_D0AD0B)  # ptrarg A of the call at CF:9359
+CF:934D .loword(Palettes+1312)  # ptrarg A of the call at CF:9359
 CF:9588 .loword(Zeros)  # ptr24 low word to CF:9588, used by [$002A]
 CF:958D ^(Zeros) | $80  # ptr24 bank byte of the pointer at CF:9588
 CF:95F0 .loword(data_CF9720)  # ptr24 low word to CF:95F0, used by [$002A]

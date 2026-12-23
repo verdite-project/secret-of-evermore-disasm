@@ -8,6 +8,9 @@ the bytes of the ROM. The build uses the files; without a change it gives the or
 | `script` | event scripts as text, one file for each map | [script.md](script.md), language: [../script.md](../script.md) |
 | `sound` | songs and effects as text, samples as WAV, driver as source | [sound.md](sound.md) |
 | `animation` | animation scripts of everything on the map as text, one file for each bank | [animation.md](animation.md) |
+| `frames` | the frames of the animations: sprite pictures put together, as text | [anims.md](anims.md) |
+| `gfx` | tiles, sprite pictures, fonts, windows, single screens as PNG; palettes as text | [graphics.md](graphics.md) |
+| `maps` | the maps, for the map editor Tiled, with pictures of the whole maps | [maps.md](maps.md) |
 
 The packings that several of them share: [packing.md](packing.md).
 
