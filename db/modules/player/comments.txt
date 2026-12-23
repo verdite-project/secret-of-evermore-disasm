@@ -19,7 +19,7 @@ CF:CD88 head The boy by the pad. 16-bit A and index, DB = $7E, currentObject = b
 CF:CD88 head 
 CF:CD88 head Attack button (attackButton): talks to somebody in front (Player_Talk) or looks at the block before him
 CF:CD88 head (Trigger_Look), else strikes and OBJ2_CHARGING is set; while the button stays down the charge rises from $400 to
-CF:CD88 head chargeLimit of the weapon. Released above $400: the charged blow. runButton with a direction: runs. $4000: own
+CF:CD88 head maxCharge of the weapon. Released above $400: the charged blow. runButton with a direction: runs. $4000: own
 CF:CD88 head ring; $40: the ring of the dog. No button: stands; when idleTimer has run out he plays with his weapon.
 CF:CECC head The same for the dog. With L or R it sniffs: turns by the pad, or goes to the place it has found (Dog_Sniff).
 CF:CECC head Without hit points it only walks and lies down.

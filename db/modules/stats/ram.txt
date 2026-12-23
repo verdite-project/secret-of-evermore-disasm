@@ -29,3 +29,7 @@
 7E:243F 2 charmTaken
 7E:2441 2 weaponWanted          note=script variable: Stats_ApplyPending puts it in the boy's hand; 0 = nothing to do, negative = takes all weapons away
 7E:2443 2 dogShapeGiven         note=script variable: number in DogShapeList, 0 = none
+7E:0B09 2 boyDistance           note=0-6, set by the player: entry of DistanceRanges, how near a monster must be for the boy as partner; 0 = he fights none
+7E:0B0B 2 boyChargeGoal         note=offset in ChargeLevels: charge at which he strikes when he is the partner
+7E:0B0D 2 dogDistance           note=the same for the dog
+7E:0B0F 2 dogChargeGoal

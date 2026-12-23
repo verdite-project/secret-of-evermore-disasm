@@ -5,7 +5,7 @@ D1:AE31 head The routines: Y = object, 7E:0060 = address of the word that counts
 D1:AE31 head both in Object::statuses, 7E:006C = effect slot that brought it; 16-bit A and index, D = 0, DB = $7E; X,
 D1:AE31 head 7E:0012-0018 and A are free. `step` runs once a frame, `end` once when it is taken away or replaced: then
 D1:AE31 head 7E:15D2 is not 0 and it gives no message.
-D1:AED1 head 3600 frames: the charge rises by $3C a frame up to chargeLimit.
+D1:AED1 head 3600 frames: the charge rises by $3C a frame up to maxCharge.
 D1:AF2C head 480 frames: OBJ_FROZEN and a grey palette.
 D1:AF68 head 5400 frames: the power is added to attackBonus of the boy, whoever has the effect.
 D1:AFD0 head 2700 frames: OBJ3_BARRIER, nothing hits it.

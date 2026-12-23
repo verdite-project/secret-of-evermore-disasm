@@ -4,7 +4,8 @@ CHARM_ARMOR          $0020 CHARM     # a 16th more armour
 CHARM_HIT_POINTS     $0040 CHARM
 CHARM_SAFE           $0080 CHARM     # no poison or plague from attacks
 CHARM2_HIT_RATE      $0001 CHARM2
-CHARM2_RUN           $0004 CHARM2    # the boy can run
+CHARM2_RUN           $0002 CHARM2    # the boy can run
+CHARM2_HEALING       $0008 CHARM2    # healing effects give a quarter more
 CHARM2_DODGE         $0020 CHARM2    # the attacks of enemies miss more often
 CHARM2_DEFENSE       $0080 CHARM2
 CHARM3_ATTACK        $0001 CHARM3
