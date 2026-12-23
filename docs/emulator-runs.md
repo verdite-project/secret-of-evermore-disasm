@@ -127,6 +127,14 @@ another speed. There `verdict.py` asks whether all pictures, maps, sound command
 
 RESULTS
 
-**What was found this way** is in `db/play/trace.txt` and, put back one at a time for `tools/emu/faults.py`, in `tools/emu/joblists/faults.tsv`. Two of the faults were tables of records that are read with one base and a step: the
-steps of the numbers over a figure (D0:D657, 4 bytes) and the table of what works on a figure for a while (D1:AE31, 8 bytes). Each routine address in them was known, so the
-tables moved, but in pieces. `rotate` keeps neighbours together and does not see this.
+**What was found this way** is in `db/play/trace.txt` and, put back one at a time for `tools/emu/faults.py`, in `tools/emu/joblists/faults.tsv`. Three of the faults were tables of records that are
+read with one base and a step, and that were moved in pieces: the steps of the numbers over a figure (D0:D657, 4 bytes), the table of what works on a figure for a while (D1:AE31, 8 bytes) and the
+nine patterns of the windows (C4:1924, 16 bytes; D0:8CFC takes the first address off to get the number). `rotate` keeps neighbours together and does not see such a fault; `shuffle` does.
+
+**A frame at offset 0 is no frame.** `90:81BD`, `90:81D6` and `90:81F0` take a frame address with the low word 0 for "none". The original has an empty frame of one byte at offset 0 of each bank
+$CA to $D0. When a build moves these blocks, a real frame can come to lie at offset 0, and is not drawn: `formula_19` (CC:4000) and `formula_34` (CF:4A00) on `rotate=256`. The first byte of
+those seven banks has to stay where it is.
+
+**What a shuffled ROM does otherwise and no address is to blame for** are cells that a start state brings along and that depend on how long the way to it took. The plug-in gives them fixed
+values with the action (`LEFT_OVER`, `equal`). The counter of the NMI, `$0100`, is one: the colours of a poisoned figure change in odd frames. `Frame_Wait` compares it with a register, so
+nothing outside may write it: the program of `steady` does it, in the main loop.

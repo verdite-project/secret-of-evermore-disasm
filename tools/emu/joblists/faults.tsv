@@ -11,3 +11,4 @@ weather	known	shf	old D1:C133 2	pictures of the weather
 digit_last	known	shf	old D0:D659 2	last of the pictures of the digits
 number_steps	known	shf	db db/play/trace.txt - unit D0:D61D	the steps of a number over a figure, a list walked by adding 4, was cut
 buff_table	known	shf	db db/play/trace.txt - unit D1:AE31	the records of what works on a figure for a while were cut
+window_fills	known	shf	db db/play/trace.txt - unit C4:1924	the nine patterns of the windows, numbered by their distance from the first, were cut
