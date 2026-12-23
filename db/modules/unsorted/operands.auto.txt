@@ -42,10 +42,6 @@ CC:C8FE ^data_CCCC60  # ptr24 bank byte of the pointer at CC:C8F8
 CC:CCFC .loword(data_D1D000)  # ptrimm, seeds.txt:42
 CC:CDEE .loword(data_D1F66C)  # ptrimm, seeds.txt:43
 CC:CE20 .loword(data_D1F7D5)  # ptrimm, seeds.txt:44
-CC:E1BC .loword(data_C460AC)  # ptr24 low word to CC:E1BC, used by [$0026]
-CC:E1C1 ^data_C460AC  # ptr24 bank byte of the pointer at CC:E1BC
-CC:E615 .loword(data_C456E6)  # xptr X holds the address, used as the index of D0:817B
-CC:F173 .loword(loc_CCF16C+1)  # ptrimm, seeds.txt:31
 CD:8168 .loword(data_CD824F)  # ptr24 low word to CD:8168, used by [$0022]
 CD:816D ^data_CD824F  # ptr24 bank byte of the pointer at CD:8168
 CD:8240 .loword(data_CD8264)  # ptr24 low word to CD:8240, used by [$0022]

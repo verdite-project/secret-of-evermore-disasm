@@ -1,0 +1,13 @@
+# Names in the files of the event scripts (assets/script/, docs/script.md).
+#   $<address> <s8|u8|s16|u16> <name>    a variable       $<address>.<bit> <name>    a flag       +$<offset> <name>    a field of an object
++$10  flags
++$12  flags2
++$14  flags3
++$18  layer
++$1A  x
++$1C  y
++$22  direction
++$2A  health
++$66  script
++$68  events
++$76  damage

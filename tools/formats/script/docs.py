@@ -12,7 +12,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 PAGE = os.path.join(ROOT, "docs", "script-commands.md")
 sys.path.insert(0, HERE)
 
-import language as L          # noqa: E402
+import scriptlang as L          # noqa: E402
 
 GOES_ON = (("end", "ends"), ("jump", "elsewhere"), ("turn", "later"))
 

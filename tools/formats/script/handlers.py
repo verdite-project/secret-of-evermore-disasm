@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path[:0] = [HERE, os.path.join(ROOT, "tools")]
 
-import language as L                          # noqa: E402
+import scriptlang as L                          # noqa: E402
 from snesdis.c816 import OPS, OPLEN           # noqa: E402
 
 COMMANDS, OPERATIONS = 0xE8BD, 0xF041         # ScriptCommands, ScriptOperations (bank CC)
