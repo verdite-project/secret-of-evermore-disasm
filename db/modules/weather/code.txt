@@ -8,7 +8,10 @@
 #   (minus1: of the byte before it)
 code D1:BDC4-D1:C14B m16 x16 t1
 code D1:C15B-D1:C179 m16 x16 t1
-code D1:C179-D1:C410 m16 x16 t1
+code D1:C179-D1:C428 m16 x16 t1
+jumptable D1:C428-D1:C42E site=D1:C41E bank=91 m16 x16 call
+jumptable D1:C42E-D1:C434 site=D1:C424 bank=91 m16 x16 call
+code D1:C434-D1:C52E m16 x16 t1
 code D1:C73F-D1:C85A m16 x16 t1
 code D1:C85A-D1:C964 m16 x16 t1
 code D1:C964-D1:CAB4 m8 x16 t1

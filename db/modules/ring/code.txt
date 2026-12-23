@@ -10,13 +10,13 @@ code CE:9297-CE:93D8 m16 x16 t1
 jumptable CE:93D8-CE:93E0 site=CE:93D5 bank=8E m16 x16
 code CE:93E0-CE:9404 m16 x16 t1
 jumptable CE:9404-CE:940C site=CE:9401 bank=8E m16 x16
-code CE:940C-CE:96A7 m16 x16 t1
+code CE:940C-CE:96DA m16 x16 t1
+code CE:96EF-CE:990A m16 x16 t1
 code CE:990A-CE:9920 m16 x16 t1
 jumptable CE:9944-CE:9968 site=CE:A20E bank=8E m16 x16 call
 jumptable CE:99CA-CE:99D2 site=CE:990E bank=8E m16 x16 call
 code CE:99D2-CE:A0B3 m16 x16 t1
-code CE:A0B3-CE:A356 m16 x16 t1
-code CE:A359-CE:A444 m16 x16 t1
+code CE:A0B3-CE:A444 m16 x16 t1
 jumptable CE:A444-CE:A456 site=CE:A43E bank=8E m16 x16 call
 code CE:A456-CE:A774 m16 x16 t1
 jumptable CE:A777-CE:A7BF site=CE:A76B bank=8E m16 x16 call
@@ -26,6 +26,5 @@ code CE:A885-CE:ABB4 m16 x16 t1
 code CE:ABB4-CE:AC96 m8 x16 t1
 code CE:AC96-CE:AD43 m8 x16 t1
 jumptable CE:AD43-CE:AD67 site=CE:AD3D bank=8E m16 x16 call
-code CE:AD67-CE:AEFD m16 x16 t1
-code CE:AF1E-CE:B506 m16 x16 t1
+code CE:AD67-CE:B506 m16 x16 t1
 code CE:B520-CE:B55A m16 x16 t1

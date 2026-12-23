@@ -10,10 +10,7 @@ jumptable D0:8000-D0:80CA site=D0:80EC bank=90 m8 x16 call
 jumptable D0:8000-D0:80CA site=D0:80FC bank=90 m8 x16 call
 code D0:80CE-D0:8108 m16 x16 t1
 code D0:8108-D0:815B m8 x16 t1
-code D0:817B-D0:81D6 m16 x16 t1
-code D0:81EF-D0:8271 m16 x16 t1
-code D0:8279-D0:829B m16 x16 t1
-code D0:82A8-D0:835A m16 x16 t1
+code D0:817B-D0:835A m16 x16 t1
 code D0:835A-D0:8401 m8 x16 t1
 code D0:8401-D0:840D m16 x16 t1
 code D0:840D-D0:84DF m16 x16 t1

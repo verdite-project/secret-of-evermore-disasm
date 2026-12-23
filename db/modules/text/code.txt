@@ -6,20 +6,17 @@
 #   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
-code CC:9DAF-CC:9DFA m16 x16 t1
-code CC:9E03-CC:9EFA m16 x16 t1
-jumptable CC:9EFA-CC:9F2E site=CC:9E5F bank=8C m16 x16
+code CC:9DAF-CC:9EFA m16 x16 t1
+jumptable CC:9EFA-CC:9F4E site=CC:9E5F bank=8C m16 x16
 code CC:9F4E-CC:9F8F m16 x16 t1
-jumptable CC:9F8F-CC:9FC3 site=CC:9F8C bank=8C m16 x16
-code CC:A01D-CC:A087 m16 x16 t1
+jumptable CC:9F8F-CC:9FE3 site=CC:9F8C bank=8C m16 x16
+code CC:9FE3-CC:A087 m16 x16 t1
 code CC:A090-CC:A0AF m16 x16 t1
 code CC:A0B8-CC:A1CB m16 x16 t1
 jumptable CC:A1CB-CC:A21F site=CC:A1C8 bank=8C m16 x16
-code CC:A21F-CC:A29A m16 x16 t1
-code CC:A2B8-CC:A3C7 m16 x16 t1
-jumptable CC:A3C7-CC:A3FB site=CC:A3C4 bank=8C m16 x16
-code CC:A41B-CC:A591 m16 x16 t1
-code CC:A5A2-CC:A619 m16 x16 t1
+code CC:A21F-CC:A3C7 m16 x16 t1
+jumptable CC:A3C7-CC:A41B site=CC:A3C4 bank=8C m16 x16
+code CC:A41B-CC:A619 m16 x16 t1
 jumptable CC:A619-CC:A62B site=CC:A616 bank=8C m16 x16
 code CC:A62B-CC:A6E8 m16 x16 t1
 code CC:A6E8-CC:A99D m8 x16 t1

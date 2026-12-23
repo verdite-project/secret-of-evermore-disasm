@@ -11,16 +11,16 @@ code CC:80B8-CC:810D m16 x16 t1
 code CC:810D-CC:818C m16 x16 t1
 code CC:818C-CC:819E m16 x16 t1
 code CC:819E-CC:81D4 m8 x16 t1
-code CC:81D4-CC:82E3 m16 x16 t1
-code CC:831D-CC:8328 m16 x16 t1
-code CC:8619-CC:8623 m16 x16 t1
+code CC:81D4-CC:8362 m16 x16 t1
+code CC:8590-CC:8623 m16 x16 t1
 code CC:8623-CC:863B m8 x16 t1
 code CC:863B-CC:8658 m8 x16 t1
-code CC:AB10-CC:AC11 m16 x16 t1
+code CC:AB10-CC:AC12 m16 x16 t1
 code CC:AC16-CC:AC5E m16 x16 t1
 code CC:AC8A-CC:AF21 m16 x16 t1
 code CC:AF23-CC:B04F m16 x16 t1
-code CC:B05F-CC:B29E m16 x16 t1
+code CC:B05F-CC:B3B6 m16 x16 t1
+immptr CC:B3A9 CC:B3B7
 code CC:B3B7-CC:B3EB m8 x16 t1
 immptr CC:B3D1 CC:B3EB
 code CC:B3EB-CC:B41F m8 x16 t1
@@ -35,9 +35,9 @@ code CC:B4C0-CC:B4F8 m8 x16 t1
 immptr CC:B4DA CC:B4F8
 code CC:B4F8-CC:B52C m8 x16 t1
 immptr CC:B512 CC:B52C
-code CC:B52C-CC:B5ED m8 x16 t1
+code CC:B52C-CC:B5F2 m8 x16 t1
 immptr CC:B544 CC:B3B7
-code CC:B63B-CC:B819 m16 x16 t1
+code CC:B63B-CC:B81A m16 x16 t1
 code CC:B81D-CC:BBB0 m16 x16 t1
 code CC:BC42-CC:BE1C m16 x16 t1
 code CC:BE28-CC:C156 m16 x16 t1
@@ -70,15 +70,13 @@ code CC:CE99-CC:D029 m16 x16 t1
 jumptable CC:D029-CC:D037 site=CC:D018 bank=8C m16 x16 call
 code CC:D037-CC:D082 m16 x16 t1
 code CC:D082-CC:D880 m8 x16 t1
-code CC:D890-CC:D9C4 m16 x16 t1
-code CC:D9FD-CC:DE67 m16 x16 t1
-code CC:DE77-CC:E100 m16 x16 t1
+code CC:D890-CC:D9D5 m16 x16 t1
+code CC:D9FD-CC:E100 m16 x16 t1
 jumptable CC:E100-CC:E10C site=CC:E0FD bank=8C m16 x16
 code CC:E10C-CC:E1FD m16 x16 t1
 code CC:E203-CC:E311 m16 x16 t1
 code CC:E357-CC:E37B m16 x16 t1
-code CC:E385-CC:E6B4 m16 x16 t1
-code CC:E6CF-CC:E6E6 m16 x16 t1
+code CC:E385-CC:E6E6 m16 x16 t1
 code CC:E6EA-CC:E6F8 m16 x16 t1
 jumptable CC:E6F8-CC:E730 site=CC:E6F5 bank=8C m16 x16
 code CC:E730-CC:E8BD m16 x16 t1

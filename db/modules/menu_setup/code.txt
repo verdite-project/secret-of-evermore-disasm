@@ -13,13 +13,11 @@ code CD:862A-CD:86B9 m16 x16 t1
 jumptable CD:86B9-CD:86C1 site=CD:86B6 bank=8D m16 x16
 code CD:86C1-CD:8738 m16 x16 t1
 jumptable CD:8738-CD:8740 site=CD:8735 bank=8D m16 x16
-code CD:8740-CD:896B m16 x16 t1
+code CD:8740-CD:896C m16 x16 t1
 code CD:9B2A-CD:9C74 m16 x16 t1
-code CD:9CD1-CD:9D17 m16 x16 t1
-code CD:9D19-CD:9DB4 m16 x16 t1
+code CD:9CD1-CD:9DB4 m16 x16 t1
 code CD:9DB4-CD:9F35 m16 x16 t1
 code CD:9FB6-CD:A040 m16 x16 t1
 jumptable CD:A040-CD:A044 site=CD:A03D bank=8D m16 x16
-code CD:A044-CD:A07E m16 x16 t1
-code CD:A07F-CD:A091 m16 x16 t1
+code CD:A044-CD:A091 m16 x16 t1
 code CD:A099-CD:A0E3 m16 x16 t1

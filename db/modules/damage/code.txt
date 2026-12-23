@@ -14,15 +14,10 @@ code CF:B6CC-CF:B856 m16 x16 t1
 code CF:B85E-CF:B8CF m16 x16 t1
 code CF:B8E3-CF:BAAF m16 x16 t1
 code CF:C02B-CF:C1BB m16 x16 t1
-code CF:C1BB-CF:C377 m16 x16 t1
-code CF:C379-CF:C37E m16 x16 t1
-code CF:C382-CF:C385 m16 x16 t1
-code CF:C387-CF:C38C m16 x16 t1
-code CF:C390-CF:C393 m16 x16 t1
+code CF:C1BB-CF:C393 m16 x16 t1
+jumptable CF:C393-CF:C3A3 bank=8F m16 x16
 jumptable CF:C3A3-CF:C3B3 site=CF:CE36 bank=8F m16 x16 call
 jumptable CF:C3A3-CF:C3B3 site=CF:CF69 bank=8F m16 x16 call
-code CF:C3BA-CF:C3C2 m16 x16 t1
-code CF:C3C9-CF:C3D1 m16 x16 t1
-code CF:C3D8-CF:C3E0 m16 x16 t1
-code CF:C3E7-CF:C3EF m16 x16 t1
+code CF:C3B3-CF:C3EF m16 x16 t1
+jumptable CF:C3EF-CF:C3FF bank=8F m16 x16
 jumptable CF:C3FF-CF:C40F site=CF:AC98 bank=8F m16 x16 call

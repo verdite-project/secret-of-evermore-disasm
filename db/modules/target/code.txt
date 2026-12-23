@@ -7,3 +7,4 @@
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
 code CC:8658-CC:8A1C m16 x16 t1
+code CC:8A25-CC:8B7A m16 x16 t1

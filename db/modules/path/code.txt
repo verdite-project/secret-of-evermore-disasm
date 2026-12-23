@@ -8,8 +8,7 @@
 #   (minus1: of the byte before it)
 code CF:9821-CF:9867 m16 x16 t1
 jumptable CF:9867-CF:9877 site=CF:985E bank=8F m16 x16
-code CF:9877-CF:9926 m16 x16 t1
-code CF:9937-CF:9A54 m16 x16 t1
+code CF:9877-CF:9A54 m16 x16 t1
 code CF:9A54-CF:9A8F m8 x16 t1
 code CF:9A8F-CF:9AAE m8 x16 t1
 code CF:9AAE-CF:9ABB m8 x16 t1
@@ -25,8 +24,7 @@ code CF:9EA3-CF:9EB5 m8 x16 t1
 code CF:9EB5-CF:9EC3 m16 x16 t1
 code CF:9EC3-CF:9EFF m16 x16 t1
 code CF:9EFF-CF:9F0F m8 x16 t1
-code CF:9F0F-CF:A3D2 m8 x8 t1
-code CF:A3D4-CF:A3D8 m16 x16 t1
+code CF:9F0F-CF:A3D8 m8 x8 t1
 jumptable CF:A3D8-CF:A3E8 site=CF:9F46 bank=8F m16 x16
 jumptable CF:A3E8-CF:A3F8 site=CF:9ECA bank=8F m8 x16
 code CF:A458-CF:A4B9 m8 x16 t1
@@ -35,10 +33,9 @@ code CF:A4C9-CF:A5B5 m16 x16 t1
 code CF:A5B5-CF:A5FE m8 x16 t1
 code CF:A5FE-CF:A6A8 m16 x16 t1
 code CF:A710-CF:A74A m16 x16 t1
-code CF:A74A-CF:A90C m8 x16 t1
-code CF:A914-CF:A963 m16 x16 t1
+code CF:A74A-CF:A963 m8 x16 t1
 code CF:A963-CF:A9D9 m8 x16 t1
-code CF:AA05-CF:AA51 m16 x16 t1
+code CF:A9D9-CF:AA51 m16 x16 t1
 code CF:AA51-CF:AA82 m8 x16 t1
 code CF:AA82-CF:AB69 m16 x16 t1
 code CF:AB69-CF:ABED m8 x16 t1

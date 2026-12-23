@@ -20,7 +20,10 @@ CD:858D ^data_CD85FF  # ptr24 bank byte of the pointer at CD:853A
 CD:85A7 .loword(data_CD85FF)  # ptr24 low word to CD:85A7, used by [$0022]
 CD:85C1 .loword(data_CD8602)  # ptr24 low word to CD:85C1, used by [$0022]
 CD:85DB .loword(data_CD8605)  # ptr24 low word to CD:85DB, used by [$0022]
-CD:864E .loword(data_C456C6)  # xptr X holds the address, used as the index of D0:817B
+CD:862A .loword(data_D0AA6B)  # ptrarg A of the call at CD:8630
+CD:8634 .loword(data_D0A8CB)  # ptrarg A of the call at CD:863A
+CD:8644 .loword(data_D0A98B)  # ptrarg A of the call at CD:864A
+CD:864E .loword(data_C456C6)  # ptrarg X of the call at CD:8654
 CD:87C3 .loword(data_CC37B3)  # ptr24 low word to CD:87C3, used by [$0026]
 CD:87C8 ^data_CC37B3  # ptr24 bank byte of the pointer at CD:87C3
 CD:88BD .loword(data_CC39FB)  # ptr24 low word to CD:88BD, used by [$0026]
@@ -39,6 +42,7 @@ CD:9C17 .loword(data_CD9C74)  # ptr24 low word to CD:9C17, used by [$0022]
 CD:9C1C ^data_CD9C74  # ptr24 bank byte of the pointer at CD:9C17
 CD:9C65 .loword(data_CD9C81)  # ptr24 low word to CD:9C65, used by [$0022]
 CD:9C6A ^data_CD9C81  # ptr24 bank byte of the pointer at CD:9C65
+CD:9CD1 .loword(data_D0A98B)  # ptrarg A of the call at CD:9CD7
 CD:9D7A .loword(data_CC36D3)  # ptr24 low word to CD:9D7A, used by [$0026]
 CD:9D7F ^data_CC36D3  # ptr24 bank byte of the pointer at CD:9D7A
 CD:9D97 .loword(data_CC3729)  # ptr24 low word to CD:9D97, used by [$0026]
@@ -47,6 +51,7 @@ CD:9E86 .loword(data_CD9F35)  # ptr24 low word to CD:9E86, used by [$0022]
 CD:9E8B ^data_CD9F35  # ptr24 bank byte of the pointer at CD:9E86
 CD:9F0E .loword(data_CD9F63)  # ptr24 low word to CD:9F0E, used by [$0022]
 CD:9F13 ^data_CD9F63  # ptr24 bank byte of the pointer at CD:9F0E
+CD:9FB6 .loword(data_D0A98B)  # ptrarg A of the call at CD:9FBC
 CD:A01D .loword(data_CC35EF)  # ptr24 low word to CD:A01D, used by [$0026]
 CD:A022 ^data_CC35EF  # ptr24 bank byte of the pointer at CD:A01D
 CD:A044 .loword(data_CC34CB)  # ptr24 low word to CD:A044, used by [$0026]

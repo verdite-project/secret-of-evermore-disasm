@@ -2,8 +2,13 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 CD:B7D6 .loword(data_C41EE4)  # ptr24 low word to CD:B7D6, used by [$0026]
 CD:B7DB ^data_C41EE4  # ptr24 bank byte of the pointer at CD:B7D6
+CD:B7EC .loword(data_D0AA6B)  # ptrarg A of the call at CD:B7F2
 CD:B972 .loword(data_CDB981)  # ptr24 low word to CD:B972, used by [$0022]
 CD:B977 ^data_CDB981  # ptr24 bank byte of the pointer at CD:B972
+CD:B9A2 .loword(data_D0C30B)  # ptrarg A of the call at CD:B9A8
+CD:B9AC .loword(data_D0C32B)  # ptrarg A of the call at CD:B9B2
+CD:B9B6 .loword(data_D0AA4B)  # ptrarg A of the call at CD:B9BC
+CD:B9C0 .loword(data_D0A98B)  # ptrarg A of the call at CD:B9C6
 CD:BB55 .loword(data_CDBD70)  # ptr24 low word to CD:BB55, used by [$4312]
 CD:BB5B ^data_CDBD70  # ptr24 bank byte of the pointer at CD:BB55
 CD:BC02 .loword(data_CDBD70)  # ptr24 low word to CD:BC02, used by [$4312]
@@ -22,6 +27,8 @@ CD:BF95 .loword(data_C41EA4)  # ptr24 low word to CD:BF95, used by [$0026]
 CD:BF9A ^data_C41EA4  # ptr24 bank byte of the pointer at CD:BF95
 CD:C172 .loword(data_CDC21F)  # ptr24 low word to CD:C172, used by [$0022]
 CD:C177 ^data_CDC21F  # ptr24 bank byte of the pointer at CD:C172
+CD:C23F .loword(data_D0AA4B)  # ptrarg A of the call at CD:C245
+CD:C249 .loword(data_D0A98B)  # ptrarg A of the call at CD:C24F
 CD:C2A2 .loword(data_CC3831)  # ptr24 low word to CD:C2A2, used by [$0026]
 CD:C2A7 ^data_CC3831  # ptr24 bank byte of the pointer at CD:C2A2
 CD:C369 .loword(data_C41EA4)  # ptr24 low word to CD:C369, used by [$0026]
@@ -30,5 +37,7 @@ CD:C65A .loword(data_CDC6CE)  # ptr24 low word to CD:C65A, used by [$0022]
 CD:C65F ^data_CDC6CE  # ptr24 bank byte of the pointer at CD:C65A
 CD:C699 .loword(data_CDC6DF)  # ptr24 low word to CD:C699, used by [$0022]
 CD:C69E ^data_CDC6DF  # ptr24 bank byte of the pointer at CD:C699
+CD:C80F .loword(data_D0AA4B)  # ptrarg A of the call at CD:C815
+CD:C819 .loword(data_D0A98B)  # ptrarg A of the call at CD:C81F
 CD:C86A .loword(data_CC38B5)  # ptr24 low word to CD:C86A, used by [$0026]
 CD:C86F ^data_CC38B5  # ptr24 bank byte of the pointer at CD:C86A

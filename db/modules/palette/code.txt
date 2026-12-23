@@ -9,8 +9,7 @@
 code D0:C9AB-D0:CBB3 m16 x16 t1
 code D0:CBB3-D0:CED6 m16 x16 t1
 code D0:CED6-D0:CEED m8 x16 t1
-code D0:CEED-D0:CFBF m16 x16 t1
-code D0:CFC1-D0:D0A4 m16 x16 t1
+code D0:CEED-D0:D29A m16 x16 t1
 code D0:D2A6-D0:D441 m16 x16 t1
 code D0:D481-D0:D596 m16 x16 t1
 code D0:D596-D0:D61D m8 x16 t1

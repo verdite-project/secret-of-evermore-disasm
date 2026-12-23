@@ -1,0 +1,3 @@
+EE:0000 table BackgroundTiles
+EC:0000 table SpriteTiles16
+D8:0000 table SpriteTiles8

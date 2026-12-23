@@ -4,7 +4,7 @@ CE:E196 .loword(data_CEE3E9)  # ptr24 low word to CE:E196, used by [$0026]
 CE:E19B ^data_CEE3E9  # ptr24 bank byte of the pointer at CE:E196
 CE:E1CD .loword(data_C08000)  # ptr24 low word to CE:E1CD, used by [$0026]
 CE:E1D2 ^data_C08000  # ptr24 bank byte of the pointer at CE:E1CD
-CE:E2C9 .loword(data_C441BA)  # xptr X holds the address, used as the index of D0:8124
+CE:E2C9 .loword(data_C441BA)  # ptrarg X of the call at CE:E2CC
 CE:E2EE .loword(data_CEE3F1)  # ptr24 low word to CE:E2EE, used by [$0022]
 CE:E2F3 ^data_CEE3F1  # ptr24 bank byte of the pointer at CE:E2EE
 CE:E311 .loword(data_C08000)  # ptr24 low word to CE:E311, used by [$0026]

@@ -9,8 +9,8 @@ C0:8160 ^data_C08000  # ptr24 bank byte of the pointer at C0:815A
 C0:84BB .loword(sub_C084C1-1)  # retaddr pushed for RTS/RTL, $84C0+1 is the instruction after the jump
 C0:84FC .loword(sub_C08502-1)  # retaddr pushed for RTS/RTL, $8501+1 is the instruction after the jump
 C0:8582 .loword((sub_C0858B) >> 8)  # upper two bytes of the code address stored at $0128
-C0:8BC7 .loword(data_C460AB)  # ptr24 low word to C0:8BC7, used by [$0026]
-C0:8BCC ^data_C460AB  # ptr24 bank byte of the pointer at C0:8BC7
+C0:8BC7 .loword(data_C4601F+140)  # ptr24 low word to C0:8BC7, used by [$0026]
+C0:8BCC ^(data_C4601F+140)  # ptr24 bank byte of the pointer at C0:8BC7
 C0:8BDF .loword(data_C08CAD)  # ptr24 low word to C0:8BDF, used by [$0026]
 C0:8BE4 ^data_C08CAD  # ptr24 bank byte of the pointer at C0:8BDF
 C0:8D4F .loword(data_C08000)  # ptr24 low word to C0:8D4F, used by [$4312]
@@ -21,6 +21,7 @@ C0:8E9E .loword(data_C08DB2)  # ptr24 low word to C0:8E9E, used by [$4312]
 C0:8EA4 ^data_C08DB2  # ptr24 bank byte of the pointer at C0:8E9E
 C0:8EE4 .loword(data_C08DB3)  # ptr24 low word to C0:8EE4, used by [$4312]
 C0:8EEA ^data_C08DB3  # ptr24 bank byte of the pointer at C0:8EE4
+C0:AC41 .loword(data_C0AB25)  # xptr X holds the address, used as the index of C0:AC4B
 C0:B406 .loword(data_C60100)  # ptr24 low word to C0:B406, used by [$0036]
 C0:B40B ^data_C60100  # ptr24 bank byte of the pointer at C0:B406
 C0:B439 .loword(data_C6174D)  # ptr24 low word to C0:B439, used by [$0036]
@@ -33,6 +34,8 @@ C0:B4CF .loword(data_C60000)  # ptr24 low word to C0:B4CF, used by [$0026]
 C0:B4D4 ^data_C60000  # ptr24 bank byte of the pointer at C0:B4CF
 C0:B4EA .loword(data_C619E5)  # ptr24 low word to C0:B4EA, used by [$0026]
 C0:B4EF ^data_C619E5  # ptr24 bank byte of the pointer at C0:B4EA
+C0:BC63 .loword(data_C08000)  # ptr24 low word to C0:BC63, used by [$4312]
+C0:BC69 ^data_C08000  # ptr24 bank byte of the pointer at C0:BC63
 C0:BD1B .loword(data_C0E127)  # ptr24 low word to C0:BD1B, used by [$0026]
 C0:BD20 ^data_C0E127  # ptr24 bank byte of the pointer at C0:BD1B
 C0:BE85 .loword(data_C56BBB)  # ptr24 low word to C0:BE85, used by [$0026]
@@ -41,6 +44,25 @@ C0:BE9E .loword(data_C4781D)  # ptr24 low word to C0:BE9E, used by [$0026]
 C0:BEA3 ^data_C4781D  # ptr24 bank byte of the pointer at C0:BE9E
 C0:BEB7 .loword(data_C56FBB)  # ptr24 low word to C0:BEB7, used by [$0026]
 C0:BEBC ^data_C56FBB  # ptr24 bank byte of the pointer at C0:BEB7
+C0:BEF2 .loword(data_D0AD0B)  # ptrarg A of the call at C0:BEF8
+C0:BF20 .loword(data_D0C8AB)  # ptrarg A of the call at C0:BF26
+C0:BF2A .loword(data_D0C8EB)  # ptrarg A of the call at C0:BF30
+C0:BF34 .loword(data_D0C8CB)  # ptrarg A of the call at C0:BF3A
+C0:BF47 .loword(data_D0BB8B)  # ptrarg A of the call at C0:BF4D
+C0:BF51 .loword(data_D0BBAB)  # ptrarg A of the call at C0:BF57
 C0:C0B7 .loword(data_C51800)  # ptr24 low word to C0:C0B7, used by [$0036]
 C0:C0BC ^data_C51800  # ptr24 bank byte of the pointer at C0:C0B7
+C0:C6ED .loword(data_C441BE)  # ptrarg X of the call at C0:C6F0
+C0:C71C .loword(data_C4544A)  # ptrarg X of the call at C0:C71F
+C0:C723 .loword(data_D0BB6B)  # ptrarg A of the call at C0:C729
+C0:C73A .loword(data_C45436)  # ptrarg X of the call at C0:C73D
+C0:C744 .loword(data_C4543E)  # ptrarg X of the call at C0:C747
+C0:C750 .loword(data_C4543A)  # ptrarg X of the call at C0:C753
+C0:C75A .loword(data_C45442)  # ptrarg X of the call at C0:C75D
+C0:C77C .loword(data_D0C8AB)  # ptrarg A of the call at C0:C782
+C0:C789 .loword(data_C456D2)  # ptrarg X of the call at C0:C78C
+C0:C793 .loword(data_C456D6)  # ptrarg X of the call at C0:C796
+C0:C79D .loword(data_C456DA)  # ptrarg X of the call at C0:C7A0
+C0:C7A9 .loword(data_C45436)  # ptrarg X of the call at C0:C7AC
+C0:C7B3 .loword(data_C4543E)  # ptrarg X of the call at C0:C7B6
 C0:E01C .loword(data_C0E061)  # xptr X holds the address, used as the index of C0:E02A

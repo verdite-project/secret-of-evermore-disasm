@@ -15,4 +15,4 @@ immptr D0:9C73 D0:9C3B
 immptr D0:9C85 D0:9C3B
 code D0:9D45-D0:9DC5 m16 x16 t1
 code D0:9DE8-D0:9E73 m16 x16 t1
-code D0:9E93-D0:A0B1 m16 x16 t1
+code D0:9E93-D0:A0B2 m16 x16 t1
