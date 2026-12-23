@@ -15,8 +15,8 @@ CF:B094 head to add; 16-bit A and index, any DB. The cells newFoe, newTerritory,
 CF:B094 head first values and are set back. Out: X = currentObject = the object. Clobbers A, Y, 7E:0002-0008,
 CF:B094 head 7E:0012, 7E:0044, 7E:004C-0056, sourcePtr, vramArg. Stops with BRK when all 30 records are used.
 CF:B0A4 head Object_Create for a record that is already in the idle list: fills currentObject and activates it when it is
-CF:B0A4 head near the screen. Same arguments, DB = $7E. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-0008,
-CF:B0A4 head 7E:0012, 7E:004E-0056, sourcePtr, vramArg, levelArg.
+CF:B0A4 head near the screen. Same arguments. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-0008, 7E:0012,
+CF:B0A4 head 7E:004E-0056, sourcePtr, vramArg, levelArg.
 CF:B1AC head New game: no object, no missile, number, generator, walk or trigger; all records of `objects` and `pathSearches`
 CF:B1AC head in their free lists. 16-bit A and index, any DB. Clobbers A, X, Y.
 CF:B229 head New map: the active list is dog, boy; everything else is free. The first of the pathSearches stays the dog's.
