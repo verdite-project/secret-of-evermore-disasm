@@ -1,0 +1,72 @@
+# Written by `python tools/formats/text/cli.py manifest`; docs/formats/text.md describes the codec.
+!build {python} tools/formats/text/cli.py build --build-dir {build}
+C0:0000  +$8000  {build}/assets/text/bank_C0.bin  label=TextBankC0
+C1:0000  +$8000  {build}/assets/text/bank_C1.bin  label=TextBankC1
+C2:0000  +$8000  {build}/assets/text/bank_C2.bin  label=TextBankC2
+C3:0000  +$2DB4  {build}/assets/text/bank_C3.bin  label=TextBankC3
+D1:D000  +$232E  {build}/assets/text/directory.bin  label=TextDirectory
+D1:F32E  +$80  {build}/assets/text/pairs.bin  label=TextPairs
+D1:F3AE  +$40  {build}/assets/text/letters.bin  label=TextLetters
+D1:F3EE  +$7E  {build}/assets/text/short_offsets.bin  label=TextShortWordOffsets
+D1:F46C  +$200  {build}/assets/text/long_offsets.bin  label=TextLongWordOffsets
+D1:F66C  +$169  {build}/assets/text/short_words.bin  label=TextShortWords
+D1:F7D5  +$6B3  {build}/assets/text/long_words.bin  label=TextLongWords
+C4:60AE  +$176F  {build}/assets/text/menu.bin  label=MenuTexts
+C4:0000  +$2  {build}/assets/text/font_normal_0.bin  label=FontNormal
+C4:0002  +$1  {build}/assets/text/font_normal_2.bin
+C4:0003  +$C7F  {build}/assets/text/font_normal.bin
+C4:0C82  +$C82  {build}/assets/text/font_small.bin  label=FontSmall
+C0:8CAD  +$8  {build}/assets/text/code_C08CAD.bin
+CC:8A1C  +$9  {build}/assets/text/code_CC8A1C.bin
+CC:8B7A  +$53  {build}/assets/text/code_CC8B7A.bin
+CC:A087  +$9  {build}/assets/text/code_CCA087.bin
+CC:A0AF  +$9  {build}/assets/text/code_CCA0AF.bin
+CC:BE1C  +$C  {build}/assets/text/code_CCBE1C.bin
+CC:C156  +$12  {build}/assets/text/code_CCC156.bin
+CC:D9D5  +$28  {build}/assets/text/code_CCD9D5.bin
+CD:824F  +$7C  {build}/assets/text/code_CD824F.bin
+CD:85EB  +$3F  {build}/assets/text/code_CD85EB.bin
+CD:8DF8  +$7  {build}/assets/text/code_CD8DF8.bin
+CD:8FD1  +$5  {build}/assets/text/code_CD8FD1.bin
+CD:91A8  +$7  {build}/assets/text/code_CD91A8.bin
+CD:9C74  +$5D  {build}/assets/text/code_CD9C74.bin
+CD:9F35  +$7D  {build}/assets/text/code_CD9F35.bin
+CD:A491  +$4  {build}/assets/text/code_CDA491.bin
+CD:A692  +$64  {build}/assets/text/code_CDA692.bin
+CD:AD3C  +$4  {build}/assets/text/code_CDAD3C.bin
+CD:AF68  +$72  {build}/assets/text/code_CDAF68.bin
+CD:B981  +$E  {build}/assets/text/code_CDB981.bin
+CD:C21F  +$C  {build}/assets/text/code_CDC21F.bin
+CD:C6CE  +$3F  {build}/assets/text/code_CDC6CE.bin
+CD:CD3F  +$1F  {build}/assets/text/code_CDCD3F.bin
+CD:CEB2  +$10  {build}/assets/text/code_CDCEB2.bin
+CD:D2E3  +$20  {build}/assets/text/code_CDD2E3.bin
+CD:D460  +$15  {build}/assets/text/code_CDD460.bin
+CD:D8B8  +$21  {build}/assets/text/code_CDD8B8.bin
+CD:DEF3  +$14  {build}/assets/text/code_CDDEF3.bin
+CE:96DA  +$15  {build}/assets/text/code_CE96DA.bin
+CE:E3E9  +$35  {build}/assets/text/code_CEE3E9.bin
+CF:82FD  +$13  {build}/assets/text/code_CF82FD.bin
+CF:8388  +$10  {build}/assets/text/code_CF8388.bin
+CF:856D  +$10  {build}/assets/text/code_CF856D.bin
+CF:86FA  +$A  {build}/assets/text/code_CF86FA.bin
+CF:97B1  +$F  {build}/assets/text/code_CF97B1.bin
+CF:9801  +$16  {build}/assets/text/code_CF9801.bin
+CF:B856  +$8  {build}/assets/text/code_CFB856.bin
+CF:B8CF  +$14  {build}/assets/text/code_CFB8CF.bin
+CF:DEF0  +$24  {build}/assets/text/code_CFDEF0.bin
+D1:A7A4  +$E  {build}/assets/text/code_D1A7A4.bin
+D1:A867  +$12  {build}/assets/text/code_D1A867.bin
+D1:AF16  +$16  {build}/assets/text/code_D1AF16.bin
+D1:AFBD  +$13  {build}/assets/text/code_D1AFBD.bin
+D1:B015  +$15  {build}/assets/text/code_D1B015.bin
+D1:B088  +$1C  {build}/assets/text/code_D1B088.bin
+D1:B0E9  +$15  {build}/assets/text/code_D1B0E9.bin
+D1:B153  +$14  {build}/assets/text/code_D1B153.bin
+D1:B1E4  +$2E  {build}/assets/text/code_D1B1E4.bin
+D1:B278  +$13  {build}/assets/text/code_D1B278.bin
+D1:B2D3  +$12  {build}/assets/text/code_D1B2D3.bin
+D1:B37D  +$14  {build}/assets/text/code_D1B37D.bin
+D1:B4A6  +$14  {build}/assets/text/code_D1B4A6.bin
+D1:CB8A  +$10  {build}/assets/text/code_D1CB8A.bin
+D1:CE2C  +$C  {build}/assets/text/code_D1CE2C.bin

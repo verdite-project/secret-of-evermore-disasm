@@ -127,3 +127,5 @@ Bit 7 is not worked out.
 6. The entry script (D2:801B) makes the objects, sets the camera and turns the brightness up.
 
 After a full-screen menu D0:92C7 brings palettes, tiles and layers back from the same record; cells, blocks and objects have stayed in memory.
+
+E1:FE96 holds 127 words, one for each map: offsets of the map names that stand at EC:8000. Nothing in the game reads them, and the names are in alphabetical order.

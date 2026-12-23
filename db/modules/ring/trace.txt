@@ -1,0 +1,8 @@
+# Hand-written lines for trace.py. Format: docs/database.md of the toolkit.
+# rings of a menu, for ringMenuPtr
+ptrimm CE:92A4 bank=CE
+ptrimm CE:9916 bank=CE
+ptrimm CE:A34F bank=CE
+ptrimm CE:A359 bank=CE
+ptrimm CE:A3D0 bank=CE
+ptrimm CE:A3D5 bank=CE

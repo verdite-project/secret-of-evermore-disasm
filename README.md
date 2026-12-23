@@ -40,7 +40,8 @@ make check                                     # everything that has to stay tru
 |---|---|
 | [docs/engine.md](docs/engine.md), [docs/scene.md](docs/scene.md) | main loop, objects, maps and how they are loaded |
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
-| [docs/formats/](docs/formats/README.md) | the data formats: packings, sound, scripts, animations |
+| [docs/formats/](docs/formats/README.md) | the data formats: packings, pictures, maps, frames, sound, scripts, animations |
+| [docs/menus.md](docs/menus.md) | windows, texts on the screen, menus, saving, shops |
 | [docs/survey.md](docs/survey.md) | what lies in each bank |
 
 The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
@@ -51,9 +52,9 @@ callers, or every use of a RAM address.
 | | | Printed by |
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
-| Data | 149 ranges (631,518 bytes) rebuilt from decoded files: event scripts, animation scripts, all sound | the same |
-| Code found | 130,350 bytes, sorted into modules | `python tools/dis/trace.py` |
-| Names | 3,849 labels, in the engine, the script interpreter and the sound; the other modules have automatic names | `python tools/lint.py` |
-| Moved ROM | with 176,384 bytes elsewhere the game has the picture, sound and video memory of the original on both input scripts | `tools/build.py --shift rotate=256`, `tools/emu/compare.py` |
+| Data | 475 ranges (2,886,069 of 3,145,728 bytes of the ROM) rebuilt from decoded files: texts, fonts, pictures, palettes, 127 maps, animation frames, event and animation scripts, sound. The rest is source; nothing is copied from the ROM | the same |
+| Code found | 130,357 bytes, sorted into modules | `python tools/dis/trace.py` |
+| Names | 4,193 labels, in the engine, the script interpreter, the menus and the sound; the other modules have automatic names | `python tools/lint.py` |
+| Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus | `tools/build.py --shift rotate=256`, `tools/emu/compare.py` |
 
-Graphics, maps, texts, menus, fights and the other subsystems are not done yet.
+Fights and the other subsystems are not done yet.

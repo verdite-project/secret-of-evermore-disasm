@@ -6,8 +6,12 @@ CC:8328  code   Sound_FindPack
 CC:8589  code   Sound_PlaceOwner
 CC:D9C4  code   ScriptErrorNoObject
 CC:DE67  code   ScriptUnusedSetMapObject
-CC:F21E  table  data_CCF21E
 C4:3E3A  raw  AnimStarts
 C7:0000  codec  AnimScriptsC7
 C8:0000  codec  AnimScriptsC8
-C9:0000  codec  AnimScriptsC9
+CD:9D17  code  WindowScreen_LoopNear
+CD:896B  code  ActionScreen_Unused
+CD:A07E  code  ControlScreen_Unused
+CD:E077  raw  CoinPictures
+CC:AC11  code  Window_Unused
+CC:B819  code  Menu_Unused

@@ -41,7 +41,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | C2:8000 | - | - | - | - | - | - | - | - | - | - | - | 32768 |
 | C3:0000 | - | 21003 | - | - | - | - | - | - | - | 11234 | - | 531 |
 | C3:8000 | - | - | - | - | - | - | - | - | - | - | - | 32768 |
-| C4:0000 | - | 1402 | - | - | - | - | - | - | - | 6608 | 8996 | 15762 |
+| C4:0000 | - | 1402 | - | - | - | - | - | - | - | 6000 | 8996 | 16370 |
 | C4:8000 | - | - | - | - | - | - | - | - | - | - | - | 32768 |
 | C5:0000 | - | 2113 | - | - | - | - | - | - | - | - | - | 30655 |
 | C5:8000 | - | - | - | - | - | - | - | - | - | - | - | 32768 |
@@ -129,7 +129,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | EE:8000 | - | 32685 | - | - | - | - | - | - | - | - | - | 83 |
 | EF:0000 | - | 26257 | - | - | - | - | - | - | - | - | - | 6511 |
 | EF:8000 | - | 32651 | - | - | - | - | - | - | - | - | - | 117 |
-| all | 130357 | 607778 | 502986 | 142818 | 213901 | 52526 | 5678 | 561033 | 20288 | 110632 | 88380 | 709351 |
+| all | 130357 | 607778 | 502986 | 142818 | 213901 | 52526 | 5678 | 561033 | 20288 | 110024 | 88380 | 709959 |
 
 "rest" is mainly sound (C1 to CB, upper halves), the scripts (D2 to DB, upper halves), and in C0 to C6 the tables that are described below. In the banks of tiles it is a byte or a few between two packed tiles, which nothing reads.
 
@@ -141,7 +141,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | C1, C2 | packed texts | sound: programs and songs (C1:9900), samples |
 | C3 | packed texts up to 2DB4, background tiles | sound |
 | C4 | two fonts, letters and borders of windows, records of weapons and items, animation directory, menu texts, tiles | sound |
-| C5 | pictures of the flight (from 1800; what stands in front of them is no picture, but goes to VRAM with them: 80:BE4B sends $2000 bytes from C5:0000) | sound |
+| C5 | pictures of the flight: tiles of the sky (from 0000), then world and perspective ([formats/graphics.md](formats/graphics.md)) | sound |
 | C6 | title pictures, tiles | sound |
 | C7-C9 | animation programs, tiles | sound |
 | CA, CB | pictures of actors | sound up to CB:8EF2, then tiles |
@@ -169,7 +169,7 @@ All data is found through these lists, or through a constant in the code. Each a
 | EE:0000 | 6688 | 24 bits | 90:934B | background tiles 16x16, packed |
 | EC:0000 | 4854 | 16 bits, then the bank from D9; bit 7: packed | by number in a picture | sprite tiles 16x16 |
 | D8:0000 | 6265 | the same, bank from D1 | by number in a picture | sprite tiles 8x8 |
-| D1:D000 | 3002 | 15 bits, the bank from C0, bit 23: packed | 8C:CCF5 (`Text_Find`) | texts of the scripts |
+| D1:D000 | 3002 | 15 bits, 8 bits bank from C0, bit 23: packed ([text.md](formats/text.md)) | 8C:CCF5 (`Text_Find`) | texts of the scripts |
 | D1:F32E, D1:F3AE | | what the packed texts consist of | 8C:CCF5 and behind | letters, pairs, words |
 | C4:3E3A | 1752 | program (24 bits), flags | 90:817B, address of the entry in X | animation programs |
 | C4:3C92 | 212 | entry of C4:3E3A | 8C:E13C | animations that scripts name by number |
@@ -233,7 +233,7 @@ No list, constant or program leads to them. The survey counts the pictures by th
 
 ## Moving
 
-`python tools/build.py --build-dir build/sh1 --shift shuffle=1` puts the blocks of each bank in another order; `shuffle=1,labels` cuts at every name in untyped data as well. What stays in its place is marked `fixed` in `db/modules.txt`: the first font, the header, and what the database has no addresses for (packed texts, sound data, some scripts). The directory D1:D000 names the texts.
+`python tools/build.py --build-dir build/sh1 --shift shuffle=1` puts the blocks of each bank in another order; `shuffle=1,labels` cuts at every name in untyped data as well. What stays in its place is marked `fixed` in `db/modules.txt`: the first font, the header, sound data, some scripts, and the packed texts, whose directory counts from C0:0000 (the [codec](formats/text.md) writes both).
 
 **What must stay in one piece** has a `unit` line with its reason in `db/seeds.txt`:
 

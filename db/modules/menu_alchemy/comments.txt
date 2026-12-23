@@ -1,0 +1,46 @@
+# Headers of the module menu_alchemy. Format: docs/database.md of the toolkit.
+CD:B7D6 head Draws the screen for setting the formulas up: heading in messageWindow, the list in window1, the description in
+CD:B7D6 head window2, the box with the set formulas at the right. Only with the screen off. In: 16-bit A and index, DB = $80.
+CD:B7D6 head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:B98F head Loop of this screen. The list shows ten of the known formulas; up and down move menuCursor and scroll the pixels
+CD:B98F head of window1 by a line. B sets the formula or takes it back (Formula_Add, Formula_Remove; at most nine), Y or
+CD:B98F head Start leaves. Set formulas are printed in colour 3. Without a formula it returns at once. In: 7E:2445 = formula
+CD:B98F head (2 * number) at which the cursor starts, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells
+CD:B98F head 7E:0002-005F.
+CD:BCE9 head Draws the cursor and the arrows for more lines above and below. Out: charmCursor = y of the line in the window.
+CD:BCE9 head In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CD:BD72 head Draws the two signs that name the buttons. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CD:BDAC head Starts the animations of the pictures of the set formulas, records of 16 bytes from 7E:06A3 on, the last formula
+CD:BDAC head first. In: 16-bit A and index. Clobbers A, X, Y.
+CD:BDE6 head Draws these pictures at the places of FormulaIconPlaces. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the
+CD:BDE6 head scratch cells 7E:0002-005F.
+CD:BE30 head x and y on the screen, a byte each, for nine pictures.
+CD:BE42 head Draws the pictures of the two ingredients of each formula in the ten lines shown. In: 16-bit A and index, DB =
+CD:BE42 head $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:BEC8 head y of the ten lines, the last one first.
+CD:BED2 head Prints a formula in window1: name, then the numbers of its two ingredients at the tab stops. Takes TEXT_COLOR3
+CD:BED2 head away afterwards. In: X = 2 * formula, pen of window1, 16-bit A and index, DB = $80. Out: Y = window1. Clobbers
+CD:BED2 head A, X, the scratch cells 7E:0002-005F, numberText.
+CD:BF33 head Makes the list of the formulas the boy knows (one bit for each in the first bytes of savedVariables). Out:
+CD:BF33 head formulaList, $FFFF behind the last one; Y = formulaListEnd = 2 * number of them; formulaListStart = place of the
+CD:BF33 head formula 7E:2445, else 0. In: 16-bit A and index. Clobbers A, X, 7E:0012.
+CD:BF71 head Draws the screen with the ingredients: number and name of each that is not 0, in two columns, the last
+CD:BF71 head ingredient first. Only with the screen off. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch
+CD:BF71 head cells 7E:0002-005F.
+CD:C22B head Windows for number and name in the left and the right column.
+CD:C233 head Loop of this screen. L or R goes over to the levels of the formulas (FormulaLevels_Run), any other button leaves
+CD:C233 head (Y, Start, B, A, X). In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:C2A2 head Draws the sign at the upper edge. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CD:C2BF head Draws the pictures of the ingredients in both columns, in the order of IngredientScreen_Open. In: 16-bit A and
+CD:C2BF head index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:C321 head Draws the screen with the nine set formulas: how often the ingredients are enough for it, name, level and
+CD:C321 head progress to the next level, numbers of the two ingredients. Only with the screen off. In: 16-bit A and index, DB
+CD:C321 head = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:C70D head Prints one line of it, a cell in each of messageWindow and window1-window5. In: X = 2 * formula, 16-bit A and
+CD:C70D head index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F, numberText.
+CD:C803 head Loop of this screen. L or R goes over to the ingredients (IngredientScreen_Run), any other button leaves. In:
+CD:C803 head 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:C86A head Draws the sign at the upper edge. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CD:C887 head Draws the pictures of the two ingredients in each line. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the
+CD:C887 head scratch cells 7E:0002-005F.
+CD:C8FC head y of the nine lines, the last one first.

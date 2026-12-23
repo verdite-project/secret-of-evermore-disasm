@@ -69,6 +69,8 @@ struct ObjectKind size=$4A
   $23 4 experience     # for the player who wins
   $27 2 money
   $29 1 otherDeathChance # chance / 128 of death2Anim
+  $2A 2 level          # of the two players
+  $2C 2 chargeLimit    # Object::charge stops there: $0400 for each level of the weapon
   $2E 2 chargeSpeed    # added to Object::charge each frame
   $30 2 attackType     # offset in the table CF:B6AE
   $32 2 standAnim      # animation descriptors in bank $C4
@@ -87,6 +89,13 @@ end
 # The boy (7E:4E89) and the dog (7E:4F37): an Object with $20 more bytes.
 struct Player size=$AE include=Object
   $8E 2 statusBox      # address of its StatusBox, 0 = none
+  $94 3 nextLevel      # experience for the next level
+  $9A 2 colorStates    # reasons why its colours flash (D0:C9AB)
+  $A0 2 attackBonus    # added to the values of the level, by formulas that last
+  $A2 2 defenseBonus
+  $A4 2 evadeBonus
+  $A6 2 hitRateBonus
+  $A8 2 magicDefenseBonus
   $AA 2 lastDamage     # damage of the last hit
   $AC 2 reviveCharge   # not 0: comes back to life once when hitPoints reach 0
 end

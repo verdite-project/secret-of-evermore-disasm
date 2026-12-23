@@ -1,2 +1,0 @@
-# Maps: 127 entries of 4 bytes, by the number of the map (7E:0ADB; read at 90:8F69): the address of its data and a 0.
-ptrfield DF:FDE7 ptr24 stride=4 count=127
