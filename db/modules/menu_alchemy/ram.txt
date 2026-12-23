@@ -1,0 +1,14 @@
+# RAM of this module. Format: docs/database.md of the toolkit. A formula is counted as 2 * number.
+7E:0AD2 9 setFormulas          note=a byte each, the formulas that are ready for the ring; $FF = free
+7E:0B27 2 formulaScreenOn      note=not 0 while FormulaScreen_Run works
+7E:0D17 2 formulaListTop       in=CD:B7D6-CD:BF71 note=offset in formulaList of the first line shown
+7E:0D17 2 pictureRow           in=CD:BF71-CD:C905 note=y of the picture on the screen
+7E:0D19 2 formulaListStart     in=CD:B7D6-CD:BF71 note=offset of the formula with the cursor at first
+7E:0D1B 2 formulaListEnd       in=CD:B7D6-CD:BF71 note=offset behind the last formula
+7E:0D1D $48 formulaList        in=CD:B7D6-CD:BF71 note=the known formulas, a word each, $FFFF ends it
+7E:2445 2 lastFormulaLearned   note=script variable: where the cursor of the list starts
+# --- saved
+7E:22FF $16 ingredients        note=number of each of the 22 ingredients
+7E:2F52 $46 formulaProgress    note=per cent to the next level for each of the 35 formulas, a word each
+7E:2F98 $46 formulaLevels      note=0-9, a word each
+7E:2FDE $16 ingredientsUsed    note=how many of each ingredient were used up, modulo 256

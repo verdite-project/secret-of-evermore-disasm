@@ -1,0 +1,3 @@
+# Seeds and address constants of this module. Format: docs/database.md of the toolkit.
+ptrimm CD:A2AC bank=CD   # the bank follows behind the branch
+ptrimm CD:AB57 bank=CD

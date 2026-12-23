@@ -1,0 +1,55 @@
+# Headers of the module save. Format: docs/database.md of the toolkit.
+CD:B1D2 head Writes the state of the game into a slot of the save RAM (record SaveSlot, docs/menus.md) and puts the checksum
+CD:B1D2 head in front. In: vramArg = address of the slot in bank $30, textPtr = name of the place, 16-bit A and index, DB =
+CD:B1D2 head $80. Clobbers A, X, Y, textPtr, sourcePtr, the registers of DMA channel 1.
+CD:B478 head Checksum over Y bytes from X on. The sum starts at $043F; for each byte the sum goes one bit to the left and the
+CD:B478 head byte is added to the low half, with the bit that fell out at the top as carry; the carry of the low half is
+CD:B478 head dropped. The first byte is added without the shift. In: X = address, Y = number of bytes, DB = $30, 16-bit A and
+CD:B478 head index. Out: A = sum, Y = 0, X = the last byte.
+CD:B492 head Goes on with the saved game of saveSlot: clears the variables, sets the values of a new game, loads the slot
+CD:B492 head over them (SaveSlot_Read) and goes on at CE:E4E2. Bit 1 of 7E:22EB lives on. In: 16-bit A and index, DB = $80.
+CD:B492 head Does not come back.
+CD:B4FA head Copies the slot saveSlot from the save RAM into the game; the counterpart of SaveSlot_Write. The experience for
+CD:B4FA head the next level comes from the tables of the levels. Sets bit 0 of scriptState22EE. In: 16-bit A and index, DB =
+CD:B4FA head $80. Clobbers A, X, Y, 7E:0012, textPtr, sourcePtr, the registers of DMA channel 1.
+CD:C905 head Compares the checksums of the four slots. Out: A = validSlots, bits 0-3 for the slots, zero flag set when there
+CD:C905 head is none. In: 16-bit A and index, DB = $80. Clobbers X, Y, slotBit, slotAddr.
+CD:C953 head Draws the start screen for the choice of a saved game: new game in messageWindow, the four slots in
+CD:C953 head window1-window4 with place, name, level, hit points and experience, or the word for an empty one. Only with the
+CD:C953 head screen off. In: validSlots, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F,
+CD:C953 head numberText.
+CD:CD35 head Windows of the new game and the four slots.
+CD:CD5E head Loop of this screen. The direction pad moves saveSlot, negative = new game. B: on a slot the page with its
+CD:CD5E head details (SlotDetails_Open) and the question whether it is right; on the new game NameScreen_Open and
+CD:CD5E head NameScreen_Run. Out: carry set: saveSlot is to be loaded, its number is in lastSlot; carry clear: a new game,
+CD:CD5E head name entered. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:CEC2 head Draws the box at saveSlot pressed in (Menu_DrawBoxFlipped). In: 16-bit A and index, DB = $80. Clobbers A, X, Y,
+CD:CEC2 head 7E:0002-0012.
+CD:CEE4 head Draws it as the others again. In and clobbers: as LoadScreen_PressBox.
+CD:CF06 head First row and number of rows of the boxes: slots 0-3, then the new game.
+CD:CF1A head Draws the screen for the choice of a slot to save in; as LoadScreen_Open without the new game. Only with the
+CD:CF1A head screen off. In: validSlots, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F,
+CD:CF1A head numberText.
+CD:D303 head Loop of this screen. The direction pad moves saveSlot; B saves there, after a question with the details if the
+CD:D303 head slot holds a game; Y leaves without saving. After saving it shows the slots once more (SavedScreen_Run). In:
+CD:D303 head textPtr = name of the place, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:D475 head Draws the box at saveSlot pressed in. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0012.
+CD:D491 head Draws it as the others again. In and clobbers: as SaveScreen_PressBox.
+CD:D4B5 head Draws the two signs that name the buttons. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CD:D4EF head As SaveScreen_Open with another heading: the slots after saving.
+CD:D8D9 head Shows this screen until B, Y or Start is pressed. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the
+CD:D8D9 head scratch cells 7E:0002-005F.
+CD:D932 head Draws the sign for leaving. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CD:D94F head Draws the page with the details of the slot saveSlot: level, experience and hit points of boy and dog, their
+CD:D94F head names, the four purses, and a question with two answers. Only with the screen off. In: textPtr = question,
+CD:D94F head 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F, numberText.
+CD:DF07 head Loop of this page. The direction pad changes the answer (charmCursor 0 or 2), B takes it, Y is the second
+CD:DF07 head answer. Out: carry set = the first answer. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells
+CD:DF07 head 7E:0002-005F.
+CD:DFAD head Colours of the dog for each value of SaveSlot::dogShape.
+CD:DFBB head Draws the boy and the dog, the dog in its shape of the slot (SlotDogPictures). In: 16-bit A and index, DB = $80.
+CD:DFBB head Clobbers A, X, Y, 7E:0002-0012, sourcePtr.
+CD:E00B head Frames, 24-bit addresses, for the values 0, 2, 4, ... of SaveSlot::dogShape; 0 = there is none.
+CD:E020 head Draws the coins of the four purses. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CD:E077 head Frames of the four coins; nothing names this list.
+CD:E083 head Draws the cursor beside the answer. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.

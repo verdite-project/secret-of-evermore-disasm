@@ -6,16 +6,16 @@ CD:B7EC .loword(data_D0AA6B)  # ptrarg A of the call at CD:B7F2
 CD:B8E2 .loword(data_C41924)  # ptrimm, trace.txt:47
 CD:B91F .loword(data_C41924)  # ptrimm, trace.txt:48
 CD:B95C .loword(data_C41924)  # ptrimm, trace.txt:49
-CD:B972 .loword(data_CDB981)  # ptr24 low word to CD:B972, used by [$0022]
-CD:B977 ^data_CDB981  # ptr24 bank byte of the pointer at CD:B972
+CD:B972 .loword(FormulaScreenText)  # ptr24 low word to CD:B972, used by [$0022]
+CD:B977 ^FormulaScreenText  # ptr24 bank byte of the pointer at CD:B972
 CD:B9A2 .loword(data_D0C30B)  # ptrarg A of the call at CD:B9A8
 CD:B9AC .loword(data_D0C32B)  # ptrarg A of the call at CD:B9B2
 CD:B9B6 .loword(data_D0AA4B)  # ptrarg A of the call at CD:B9BC
 CD:B9C0 .loword(data_D0A98B)  # ptrarg A of the call at CD:B9C6
-CD:BB55 .loword(data_CDBD70)  # ptr24 low word to CD:BB55, used by [$4312]
-CD:BB5B ^data_CDBD70  # ptr24 bank byte of the pointer at CD:BB55
-CD:BC02 .loword(data_CDBD70)  # ptr24 low word to CD:BC02, used by [$4312]
-CD:BC08 ^data_CDBD70  # ptr24 bank byte of the pointer at CD:BC02
+CD:BB55 .loword(FormulaBlankWord)  # ptr24 low word to CD:BB55, used by [$4312]
+CD:BB5B ^FormulaBlankWord  # ptr24 bank byte of the pointer at CD:BB55
+CD:BC02 .loword(FormulaBlankWord)  # ptr24 low word to CD:BC02, used by [$4312]
+CD:BC08 ^FormulaBlankWord  # ptr24 bank byte of the pointer at CD:BC02
 CD:BD01 .loword(data_CC36B9)  # ptr24 low word to CD:BD01, used by [$0026]
 CD:BD06 ^data_CC36B9  # ptr24 bank byte of the pointer at CD:BD01
 CD:BD36 .loword(data_CC36C5)  # ptr24 low word to CD:BD36, used by [$0026]
@@ -33,8 +33,8 @@ CD:C0A1 .loword(data_C41924)  # ptrimm, trace.txt:51
 CD:C0D7 .loword(data_C41924)  # ptrimm, trace.txt:52
 CD:C10D .loword(data_C41924)  # ptrimm, trace.txt:53
 CD:C143 .loword(data_C41924)  # ptrimm, trace.txt:54
-CD:C172 .loword(data_CDC21F)  # ptr24 low word to CD:C172, used by [$0022]
-CD:C177 ^data_CDC21F  # ptr24 bank byte of the pointer at CD:C172
+CD:C172 .loword(IngredientScreenText)  # ptr24 low word to CD:C172, used by [$0022]
+CD:C177 ^IngredientScreenText  # ptr24 bank byte of the pointer at CD:C172
 CD:C23F .loword(data_D0AA4B)  # ptrarg A of the call at CD:C245
 CD:C249 .loword(data_D0A98B)  # ptrarg A of the call at CD:C24F
 CD:C2A2 .loword(data_CC3831)  # ptr24 low word to CD:C2A2, used by [$0026]
@@ -49,10 +49,10 @@ CD:C5A5 .loword(data_C41924)  # ptrimm, trace.txt:59
 CD:C5DB .loword(data_C41924)  # ptrimm, trace.txt:60
 CD:C611 .loword(data_C41924)  # ptrimm, trace.txt:61
 CD:C647 .loword(data_C41924)  # ptrimm, trace.txt:62
-CD:C65A .loword(data_CDC6CE)  # ptr24 low word to CD:C65A, used by [$0022]
-CD:C65F ^data_CDC6CE  # ptr24 bank byte of the pointer at CD:C65A
-CD:C699 .loword(data_CDC6CE+17)  # ptr24 low word to CD:C699, used by [$0022]
-CD:C69E ^(data_CDC6CE+17)  # ptr24 bank byte of the pointer at CD:C699
+CD:C65A .loword(FormulaLevelsTexts)  # ptr24 low word to CD:C65A, used by [$0022]
+CD:C65F ^FormulaLevelsTexts  # ptr24 bank byte of the pointer at CD:C65A
+CD:C699 .loword(FormulaLevelsTexts+17)  # ptr24 low word to CD:C699, used by [$0022]
+CD:C69E ^(FormulaLevelsTexts+17)  # ptr24 bank byte of the pointer at CD:C699
 CD:C80F .loword(data_D0AA4B)  # ptrarg A of the call at CD:C815
 CD:C819 .loword(data_D0A98B)  # ptrarg A of the call at CD:C81F
 CD:C86A .loword(data_CC38B5)  # ptr24 low word to CD:C86A, used by [$0026]

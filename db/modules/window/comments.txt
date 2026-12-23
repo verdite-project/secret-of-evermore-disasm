@@ -73,3 +73,4 @@ CC:CD84 head Unpacks a text. In: textPtr = packed text, Y = target in bank 7F, 1
 CC:CD84 head Clobbers A, X, Y, textPtr, sourcePtr. A byte below $40: a letter from the first table; $40-$7F: that many bytes
 CC:CD84 head follow as they are; $80-$BF: a pair of letters; $C1-$FF: a word of the short list; $C0 and a byte: a word of the
 CC:CD84 head long list. Ends with the byte 0.
+CC:AC11 head A single rtl; nothing reaches it.

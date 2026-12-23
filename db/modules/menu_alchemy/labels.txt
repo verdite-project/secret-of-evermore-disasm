@@ -1,0 +1,27 @@
+# Names of the module menu_alchemy. Format: docs/database.md of the toolkit.
+CD:B7D6 routine FormulaScreen_Open
+CD:B981 data FormulaScreenText
+CD:B98F routine FormulaScreen_Run
+CD:BCE9 routine FormulaScreen_DrawCursor
+CD:BD70 data FormulaBlankWord
+CD:BD72 routine FormulaScreen_DrawSigns
+CD:BDAC routine FormulaScreen_StartIcons
+CD:BDE6 routine FormulaScreen_DrawIcons
+CD:BE30 data FormulaIconPlaces
+CD:BE42 routine FormulaScreen_DrawIngredients
+CD:BEC8 data FormulaLineRows
+CD:BED2 routine FormulaScreen_PrintLine
+CD:BF33 routine FormulaScreen_CollectKnown
+CD:BF71 routine IngredientScreen_Open
+CD:C21F data IngredientScreenText
+CD:C22B data IngredientWindows
+CD:C233 routine IngredientScreen_Run
+CD:C2A2 routine IngredientScreen_DrawSign
+CD:C2BF routine IngredientScreen_DrawPictures
+CD:C321 routine FormulaLevels_Open
+CD:C6CE data FormulaLevelsTexts
+CD:C70D routine FormulaLevels_PrintLine
+CD:C803 routine FormulaLevels_Run
+CD:C86A routine FormulaLevels_DrawSign
+CD:C887 routine FormulaLevels_DrawIngredients
+CD:C8FC data FormulaLevelsRows
