@@ -1,0 +1,10 @@
+# PathSearch::state. Format: docs/database.md of the toolkit.
+PATH_SIDE           $000E PATH    # direction along the wall
+PATH_FOUND          $0010 PATH    # the search is over
+PATH_USABLE         $0020 PATH    # the route leads to the goal
+PATH_LEG1_DOUBLE    $0040 PATH    # how the lengths of the legs compare when they are straightened
+PATH_LEG2_DOUBLE    $0080 PATH
+PATH_STRAIGHT       $0200 PATH    # no search: straight to the goal
+PATH_WALL_LEFT      $0400 PATH    # side on which the wall is followed
+PATH_WALL_RIGHT     $0800 PATH
+PATH_NEAR           $1000 PATH    # a block beside the goal will do

@@ -6,6 +6,10 @@
 #   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
+jumptable D0:D967-D0:D985 site=D0:DCBC bank=90 m16 x16 call
+jumptable D0:D967-D0:D985 site=D0:DCE4 bank=90 m16 x16
+jumptable D0:D967-D0:D985 site=D0:DE6D bank=90 m16 x16 call
+code D0:D985-D0:D986 m16 x16 t1
 code D0:DB9E-D0:DD88 m16 x16 t1
 jumptable D0:DD88-D0:DD98 site=D0:DD85 bank=90 m16 x16
 code D0:DD98-D0:E081 m16 x16 t1

@@ -1,0 +1,13 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:3BC3 2 pathInWork            note=offset in pathSearches of the record whose turn it is
+7E:3BC5 2 pathPhase             note=offset in PathPhases, one further after each round over the six records
+7E:3BC7 2 firstFreePath         note=offset of a free record, negative = none
+7E:3BC9 $216 pathSearches       of=PathSearch note=6 records
+7E:004E 2 currentPath           note=offset in pathSearches for the routines Path_*
+7E:0066 1 stepX                 in=CF:9817-CF:ABED note=block where a step begins and ends
+7E:0067 1 stepY                 in=CF:9817-CF:ABED
+7E:0068 1 stepLevel             in=CF:9817-CF:ABED
+7E:0069 1 stepGoalX             in=CF:9817-CF:ABED note=block of the goal
+7E:006A 1 stepGoalY             in=CF:9817-CF:ABED
+7E:006B 1 stepGoalLevel         in=CF:9817-CF:ABED
+7E:0056 3 stepCell              in=CF:9817-CF:ABED note=address of the cell of the map under stepX, stepY

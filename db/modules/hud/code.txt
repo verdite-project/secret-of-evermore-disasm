@@ -24,7 +24,3 @@ jumptable D0:D68B-D0:D68D site=D0:D7FD bank=90 m16 x16
 code D0:D68D-D0:D6F9 m16 x16 t1
 code D0:D6F9-D0:D7C7 m16 x16 t1
 code D0:D7C7-D0:D967 m8 x16 t1
-jumptable D0:D967-D0:D985 site=D0:DCBC bank=90 m16 x16 call
-jumptable D0:D967-D0:D985 site=D0:DCE4 bank=90 m16 x16
-jumptable D0:D967-D0:D985 site=D0:DE6D bank=90 m16 x16 call
-code D0:D985-D0:D986 m16 x16 t1

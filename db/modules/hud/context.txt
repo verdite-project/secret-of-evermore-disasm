@@ -1,0 +1,56 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
+CF:8821-CF:8853 X=Player
+CF:88CF-CF:8901 X=Player
+CF:8985-CF:898B X=Player
+CF:8996-CF:899C X=Player
+CF:8A27-CF:8A36 Y=Player
+CF:8A39-CF:8A48 Y=Player
+CF:8A72-CF:8A95 Y=Player
+CF:8A95-CF:8AB4 X=ObjectKind Y=Player
+CF:8AB4-CF:8AC8 X=ObjectKind
+CF:8AC8-CF:8AE4 X=ObjectKind Y=Player
+CF:8AE4-CF:8AE7 Y=Player
+CF:8AE7-CF:8AEB X=StatusBox Y=Player
+CF:8AEB-CF:8B6B Y=Player
+CF:8B6E-CF:8B78 Y=Player
+CF:8B78-CF:8B80 Y=Object
+CF:8B85-CF:8B88 Y=Object
+CF:8BEE-CF:8C00 Y=Player
+CF:8C00-CF:8C0B X=StatusBox Y=Player
+CF:8C0B-CF:8C7A X=StatusBox
+CF:8C7A-CF:8C8B Y=Player
+CF:8C8B-CF:8CB6 X=Object Y=Player
+CF:8CB6-CF:8CCB X=Object
+CF:8CCB-CF:8CCE X=Object Y=Player
+CF:8CCE-CF:8CD9 X=StatusBox Y=Player
+CF:8CD9-CF:8D67 X=StatusBox
+CF:8D7E-CF:8D8E Y=Player
+CF:8D8E-CF:8D99 X=StatusBox Y=Player
+CF:8D99-CF:8E08 X=StatusBox
+CF:8E08-CF:8E19 Y=Player
+CF:8E19-CF:8E44 X=Object Y=Player
+CF:8E44-CF:8E59 X=Object
+CF:8E59-CF:8E5C X=Object Y=Player
+CF:8E5C-CF:8E67 X=StatusBox Y=Player
+CF:8E67-CF:8F01 X=StatusBox
+CF:8F22-CF:8F2F Y=Player
+CF:8F2F-CF:8F3A X=StatusBox Y=Player
+CF:8F3A-CF:8FD9 X=StatusBox
+CF:8FD9-CF:8FED Y=Player
+CF:8FED-CF:8FF8 X=StatusBox Y=Player
+CF:8FF8-CF:9097 X=StatusBox
+D0:D68D-D0:D6F4 Y=HitNumber
+D0:D6F4-D0:D6F9 X=HitNumber Y=HitNumber
+D0:D6F9-D0:D6FD Y=HitNumber
+D0:D6FD-D0:D700 X=HitNumber Y=HitNumber
+D0:D72C-D0:D730 X=HitNumber Y=HitNumber
+D0:D730-D0:D733 Y=HitNumber
+D0:D733-D0:D743 X=HitNumber Y=HitNumber
+D0:D743-D0:D744 Y=HitNumber
+D0:D744-D0:D749 X=HitNumber Y=HitNumber
+D0:D749-D0:D765 Y=HitNumber
+D0:D765-D0:D782 X=Object Y=HitNumber
+D0:D782-D0:D7AE Y=HitNumber
+D0:D7AF-D0:D7CB Y=HitNumber
+D0:D858-D0:D90A Y=Object

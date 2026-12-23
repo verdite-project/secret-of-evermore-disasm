@@ -1,0 +1,13 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A place that makes monsters again and again, made by scripts.
+struct Generator size=$10
+  $00 2 kind           # address of the ObjectKind in bank $8E, 0 = free
+  $02 2 xPos             # pixels
+  $04 2 yPos
+  $06 2 flags          # Object::flags of the monster
+  $08 2 timeLeft       # frames to the next one
+  $0A 2 period
+  $0C 2 countLeft      # monsters still to make
+  $0E 2 territory
+end

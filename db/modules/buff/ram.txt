@@ -1,0 +1,5 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0FB2 2 anyStatus             note=not 0 = an object has a lasting effect
+7E:15D2 2 statusSilent          note=not 0 = the end routines give no message
+7E:0B85 2 curtainStrip          note=line / 16 of the next IRQ
+7E:0B89 2 curtainEdge           note=how far the light or the darkness has come, 1/16 of the lines, from -15

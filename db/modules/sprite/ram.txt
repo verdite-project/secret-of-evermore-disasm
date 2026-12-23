@@ -18,7 +18,7 @@
 7E:15D6 $66 smallUploads       note=VRAM word addresses for smallPictures, 0 ends the list
 7E:163C $2C bigUploads         note=the same for bigPictures
 7E:50A7 $88 requestMarks       note=17 marks of 8 bytes in the list of drawing requests: next, prev, depth ($FFFF, the last $FFFE), last request of the class
-7E:512F $104A drawRequests     of=DrawRequest note=room for 278, nothing tests the end; other buffers follow from 7E:6183
+7E:512F $780 drawRequests      of=DrawRequest note=room for 128; partLists follows
 7E:6C91 $640 smallPictures     note=up to 50 pictures of 32 bytes for the NMI
 7E:72D1 $A80 bigPictures       note=up to 21 pictures of 128 bytes
 7E:7D51 $1854 smallSlotOf      note=slot by number of the 8 x 8 picture; true only if smallSlotPicture says so too
