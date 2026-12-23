@@ -1,0 +1,52 @@
+# Runs of the game under the emulator
+
+What there is to run, how it is run, and what the runs have proved. The tools are described in the toolkit (`docs/emulator.md` there); the
+plug-in for this game is `tools/game/emu.py`, and its first lines say how each action works. Everything below works from the tracked files and the ROM.
+
+## Work RAM that the runs rely on
+
+Addresses are in bank 7E. "Word" is 16 bits.
+
+| place | meaning | evidence |
+|---|---|---|
+| `$0ADB` | number of the map, 00-7E | script command $22 (8C:DB71) stores its word there and calls the loader 90:8E90; 127 records at 92:8019 and DF:FDE7 are read with it |
+| `$0106` | brightness as in INIDISP; $80: blank | 80:85D8 darkens with $8F, the end of each menu writes the target $800F to `$0B83` |
+| `$0F42` | the actor the player controls: `$4E89` boy, `$4F37` dog | 8C:F1A7 exchanges the two |
+| `$0F3E`, `$0F40` | boy, dog (0 when not there) | expressions $50, $51 |
+| `$4E89`, `$4F37` | records of the boy and the dog, $AE bytes apart | |
+| actor +$10 | flags; bit $20: a script has the actor, the pad does nothing | 8F:CD78 sets, 8F:CD4D clears (commands $2A and $2B); it is 0 from the first moment of control on |
+| actor +$1A, +$1C | place in pixels, x and y | the jobs write them, the actor stands there; the picture follows |
+| actor +$22 | looks to: 0 up, 4 right, 8 down, C left | 8C:DF33 |
+| actor +$2A | life | HUD |
+| actor +$2E | stamina, $400 full | 8C:F1A7 |
+| actor +$5E | next in the list that begins at `$3DDF`; 29 records of $8E bytes from `$3DE5` | 8F:B1AC |
+| actor +$60 | address in bank 8E of its kind (record of $4A bytes, table CE:B55A) | 8F:B0A4 |
+| actor +$66, +$68 | script that belongs to it (offset in the table of command $A4) and when it starts; $40: B pressed at it | 8F:AC0E; the jobs talk to people this way |
+| `$0A26`, `$0A70` | figures of boy and dog; +$0F most life (`$0A35`, `$0A7F`), +$2A level (`$0A50`) | 8F:8398; status screen |
+| `$0ABA` | weapon in use, 2-1A | 8E:99D2 |
+| `$2441` | weapon wanted, 2-1A; the menu writes it | 8E:91E8, status screen |
+| `$0ABE`, `$0AC0`, `$0AC2`, `$0AC4` | collar, armour, helmet, arm guard worn (addresses) | 8E:922B |
+| `$0AC6` + 3 n | money, 3 bytes for each of the currencies; `$2348`: the one that counts here, times 3 | 8E:8D6C (a shop takes from it) |
+| `$2210`, `$2234` | names of boy and dog | the naming screen |
+| `$2258` on | variables of the scripts that are saved; flag n is bit n of it | commands $0C, $14, $18; expression 5 |
+| flag 048, 049 | no dog, no boy | command $2B for the other one is left out when set |
+| `$2258`-`$225C` | formulas known, one bit each | 8E:9AAB opens the ring of formulas when one is set |
+| `$22DA`, `$22DB` | weapons owned, from bit 1 of the first on 13 bits | 84:59A4 and 84:59C0: byte and mask for each weapon |
+| `$22FF`-`$2314` | ingredients, 22 bytes, at most 99 | common script $3E: things $200-$215 |
+| `$2315`-`$231C` | things to use, 8 bytes | things $800-$807 |
+| `$231D`-`$2344` | armour, 40 bytes | things $401-$428 |
+| `$2345`-`$2347`, `$2349` | the three kinds of shells, the one in use | 8E:9A2F |
+| `$2363` | shape of the dog: 2 ..., copied to `$2443` when a map is loaded | 90:8F51 |
+| `$238F` | how the player comes into the next map (0-12) | common script $36 |
+| `$2391`, `$2395`, `$2461` | thing found, its number, how many more | common scripts $39, $3A |
+| `$2834` on | variables of the scripts of this map; empty after each change | 80:8D82 |
+| `$28FC` | 20 script records of $4F bytes: +0 next command (3 bytes), +3 state (0 free), +5 what it waits for, +$0B who started it, +$0D its actor, +$0F its own variables | 8C:CF18 |
+| `$2F28`, `$86` | list of running scripts (words, 0 at the end), its length in bytes | 8C:CFFD |
+| `$1436`, `$143C` | not 0 while the script machine runs; when the boy has fallen | 8C:CFFD, 8E:E45C |
+| `$1700`-`$1AFF` | used by nothing; the actions of the jobs stand there | no operand in the code, 0 after all runs |
+
+## Scripts
+
+`tools/game/scripts.py` reads the scripts as far as the jobs need them: the lengths of all 195 commands (table CC:E8BD) and 112 parts of expressions (CC:F041). From the
+127 maps it reaches 55,601 commands and meets none that does not exist. `python tools/game/scripts.py entries` prints each place where a
+script sends the player to another map: 123 of the 127 maps have one (not 15, 31, 53, 61).

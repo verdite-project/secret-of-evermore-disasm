@@ -23,6 +23,8 @@ They can stand together and are done in the order of KINDS; the warp comes last.
 **Job field** `"mix": SEED`: with the action each story flag ($2258-$2357 without the places in KEEP) is set by a chance of
 three in eight. No state that a player can reach; for `forced` jobs.
 
+**Input profile** `visit` (reactive: it reads and writes work RAM): see profile_visit.
+
 **Requirements** beside the generic ones:
 
     {"map": "25"}                    the map is there with the picture on
@@ -30,9 +32,14 @@ three in eight. No state that a player can reach; for `forced` jobs.
     {"moved": 16}                    the one the player controls came that many pixels away from where it was
     {"flag": "048"}                  the story flag is set
 """
+import os
 import random
+import sys
 
 from snesdis.emu.game import EmuGame, Requirement
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scripts                        # noqa: E402  (tools/game/scripts.py: areas of a map and what their scripts do)
 
 W = 0x7E0000
 PROGRAM, PROGRAM_MAX = 0x1700, 0x400
@@ -105,6 +112,84 @@ def program(action):
     return b
 
 
+# ---- what there is on a map
+ACTORS = 0x3DDF                       # the first of the list of actors; +$5E the next
+FACING = ((0, 0, 16), (8, 0, -16), (4, -16, 0), (12, 16, 0))      # +$22: up, down, right, left; and where to stand for it
+
+
+def actors(w):
+    """(record, x, y, layer) of every actor but boy and dog whose script starts at a press of B (+$68: $40)."""
+    a, out, seen = word(w, ACTORS), [], set()
+    while 0x3DE5 <= a < 0x4FE5 and a not in seen:
+        seen.add(a)
+        if a not in (BOY, DOG) and w[a + 0x68] & 0x40 and word(w, a + 0x66) != 0xFFFF:
+            out.append((a, word(w, a + 0x1A), word(w, a + 0x1C), word(w, a + 0x18)))
+        a = word(w, a + 0x5E)
+    return out
+
+
+_scripts = None
+_areas = {}
+
+
+def areas(m):
+    """[(kind, x1, y1, x2, y2)] in pixels: the areas of a map with a script that sends the player to no other map."""
+    global _scripts
+    if m not in _areas:
+        _scripts = _scripts or scripts.Scripts()
+        s, x0, y0 = _scripts, *_scripts.rom[_scripts.data(m):_scripts.data(m) + 2]
+        out = []
+        for kind, y1, x1, y2, x2, n in s.areas(m):
+            goes = any(c[0] == 0x22 for c in s.walk([s.long(0x128000 + s.by_offset + n)]).values())
+            out.append(("X" if goes else kind, 16 * (x1 - x0), 16 * (y1 - y0), 16 * (x2 - x0), 16 * (y2 - y0)))
+        _areas[m] = out
+    return _areas[m]
+
+
+def profile_visit(rng, ctx, opt):
+    """Goes to one actor and area after the other -- the position of the one the player controls is written -- looks at it and
+    presses B; goes through texts; walks and presses buttons when all have been seen. For `forced` jobs only.
+    opt["exits"]: true: at the end also into the areas that lead to another map."""
+    from snesdis.emu.explore import profile_buttons
+    from snesdis.emu.inputs import BIT, _hold, _press
+    seen, walk = set(), profile_buttons(rng, ctx, opt)
+    while True:
+        w = ctx.m.wram()
+        if not GAME.ready(w):
+            yield from _press(BIT["B" if rng.random() < 0.85 else rng.choice(("Down", "Up", "A", "Y"))], 3, 5)
+            continue
+        m, p = word(w, MAP), word(w, CONTROLLED)
+        todo = [(("a", m, a), x, y, z) for a, x, y, z in actors(w)]
+        zones = areas(m)
+        todo += [(("z", m, i), (x1 + x2) // 2, (y1 + y2) // 2, None) for i, (k, x1, y1, x2, y2) in enumerate(zones) if k == "B"]
+        todo += [(("z", m, i), (x1 + x2) // 2, (y1 + y2) // 2, "S") for i, (k, x1, y1, x2, y2) in enumerate(zones) if k == "S"]
+        if opt.get("exits"):
+            todo += [(("z", m, i), (x1 + x2) // 2, (y1 + y2) // 2, "S") for i, (k, x1, y1, x2, y2) in enumerate(zones) if k == "X"]
+        todo = [t for t in todo if t[0] not in seen]
+        if not todo:
+            for _ in range(rng.randint(60, 120)):
+                yield next(walk)
+            continue
+        key, x, y, z = todo[0]
+        seen.add(key)
+        look, dx, dy = FACING[rng.choice((0, 0, 0, 1, 2, 3))] if z != "S" else (0, 0, 8)
+
+        def put(a, v):
+            for i, b in enumerate(le(v)):
+                ctx.m.write(W + a + i, b)
+        put(p + 0x1A, x + dx & 0xFFFF)
+        put(p + 0x1C, y + dy & 0xFFFF)
+        put(p + 0x22, look)
+        if z not in (None, "S"):
+            put(p + 0x18, z)
+        yield from _hold(0, 2)
+        if z == "S":
+            yield from _hold(BIT["Up"], 8)
+        else:
+            for _ in range(rng.randint(1, 3)):
+                yield from _press(BIT["B"], 4, 12)
+
+
 class InMap(Requirement):
     def prepare(self, v, rom, image):
         return {"map": int(v, 16)}
@@ -144,6 +229,9 @@ class Evermore(EmuGame):
     requirements = {"map": InMap(), "player": PlayerFree(), "moved": Moved(), "flag": FlagSet()}
     boot = (("inputs/start.inp", ("control",)),)
     confirm = ("B",)
+    profiles = {"visit": profile_visit}
+    reactive = ("visit",)
+    sources = ("tools/game/scripts.py",)
     job_fields = ("mix",)
 
     def lit(self, w):
