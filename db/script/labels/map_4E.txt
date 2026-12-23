@@ -1,0 +1,66 @@
+# Names of the scripts in map_4E.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:92DE  Bazaar_GoToTownLower
+DA:92E6  Bazaar_GoToSideShow
+DA:92F0  Bazaar_TalkToBoy1
+DA:9308  Bazaar_TalkToBoy2
+DA:932F  Bazaar_TalkToBoy3
+DA:9347  Bazaar_TalkToGirl1
+DA:9377  Bazaar_TalkToGirl2
+DA:939E  Bazaar_TalkToViking1
+DA:93B6  Bazaar_TalkToViking2
+DA:93CE  Bazaar_TalkToViking3
+DA:93E6  Bazaar_TalkToMan1
+DA:93FE  Bazaar_TalkToMan2
+DA:9416  Bazaar_TalkToMan3
+DA:942E  Bazaar_TalkToMan4
+DA:9450  Bazaar_TalkToGrandma1
+DA:9468  Bazaar_TalkToGrandma2
+DA:9480  Bazaar_PrintMaybeLater
+
+; Chocobo Egg for 9 Perfume and 9 Beads.
+DA:9484  Bazaar_TalkToEggTrader
+
+; Spice for 8 Gold a jar, one to three at a time. Whether there is room is asked of the Beads instead of the Spice.
+DA:94F4  Bazaar_TalkToSpiceTrader
+
+; The charms that the players once had and gave away on the market of Nobilia: this trader sells them back.
+DA:95C1  Bazaar_CountLostCharms
+
+; For 3 Perfume and 3 Beads.
+DA:961A  Bazaar_OfferInsectIncense
+
+; 30 Rice are asked for and must be there, but only 3 are taken.
+DA:9667  Bazaar_OfferStaffOfLife
+DA:9699  Bazaar_OfferSunStone
+DA:96D0  Bazaar_OfferJadeDisk
+DA:9707  Bazaar_OfferSilverSheath
+DA:973E  Bazaar_OfferMoxaStick
+
+; First the lost charms, 300 Gold each. Without any it is the Staff of Life, and after that the Insect Incense.
+DA:9775  Bazaar_TalkToCharmTrader
+
+; Three pieces, each once, for an Amulet of Annihilation and Gold.
+DA:98F3  Bazaar_TalkToArmorTrader
+DA:9967  Bazaar_OfferDragonHelm
+
+; Fault: the number of vests becomes the number of Dragon Helms plus one.
+DA:99D3  Bazaar_OfferGoldPlatedVest
+DA:9A3F  Bazaar_OfferMagiciansRing
+DA:9AAB  Bazaar_PlaceTraders
+DA:9AEB  Bazaar_PlaceRaceCrowd
+
+; The same eight people line the whole course: who is out of the picture is put further down.
+DA:9B61  Bazaar_MoveCrowd1
+DA:9BA6  Bazaar_MoveCrowd2
+DA:9BEB  Bazaar_MoveCrowd3
+DA:9C1F  Bazaar_MoveCrowd4
+
+; By so many pixels each.
+DA:9C75  Bazaar_MovePigs
+DA:9CB5  Bazaar_AnnounceNewEntry
+DA:9CCE  Bazaar_AnnounceFastPig
+
+; The dog comes from behind and wins. Then the way leads back to the town, on to the invitation.
+DA:9CDB  Bazaar_RunPigRace
+DA:A2BC  Bazaar_Enter

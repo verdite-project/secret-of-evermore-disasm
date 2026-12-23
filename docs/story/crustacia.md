@@ -30,7 +30,7 @@ the beginning without a shot (`thunderballsSpent`), Carltron stands on the beach
 | tavern | two boxers, two drinkers, the barkeeper, and the brother of Tiny |
 | cave | an explorer with four texts in turn (`CrustaciaRooms_TalkToExplorer`): hints about the west side of the river |
 
-Many people have another text after Aegis (`aegisBeaten`), and some already when both Diamond Eyes are found (`$22D8.6`, `$22D8.7`).
+Many people have another text after Aegis (`aegisBeaten`), and some already when both Diamond Eyes are found (`rimsalaBeaten`, `megataurBeaten`).
 
 **The dealer in the cave.** A boy without an Amulet of Annihilation hears a whisper (`CrustaciaRooms_HearWhisper`). At the right place the Mad Monk steps out
 (`CrustaciaRooms_MeetAmuletDealer`, `metAmuletDealer`) and asks 10,000 jewels for one. `CrustaciaRooms_OfferAmulet` adds the first thing that the boy does not have:

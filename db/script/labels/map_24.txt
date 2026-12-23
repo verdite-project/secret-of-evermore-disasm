@@ -1,0 +1,35 @@
+# Names of the scripts in map_24.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:95D7  HallsDark_OpenPixieDustChest
+D7:95F1  HallsDark_OpenCallBeadChest
+D7:960B  HallsDark_OpenBrimstoneChest
+D7:9629  HallsDark_OpenAshChest
+D7:9647  HallsDark_GoToHallsMain
+D7:964F  HallsDark_DropPlayer
+D7:96BF  HallsDark_DropPartner
+
+; Opens the way from HALLS_MAIN to HALLS_PILLARS.
+D7:9727  HallsDark_PressDoorSwitch
+
+; The south edge of the pit: down to the small room under the pit of the main hall.
+D7:9739  HallsDark_FallToHallsMain
+
+; Every other place in the pit: a passage leads out at its north side, so this fall is the way on.
+D7:9759  HallsDark_FallIntoPassage
+D7:97FA  HallsDark_WithdrawLongBridge
+D7:9859  HallsDark_ExtendLongBridge
+
+; Waits longer each time: two seconds the first, two more each time after it, thirteen at the most.
+D7:98B1  HallsDark_WithdrawTimedBridge
+
+; The first time the camera shows the bridge.
+D7:9934  HallsDark_ExtendTimedBridge
+D7:99DE  HallsDark_BreakWall
+D7:9A06  HallsDark_RevealPath
+
+; Does nothing.
+D7:9A27  HallsDark_StepOnPath
+D7:9A28  HallsDark_CentreCamera
+D7:9A4E  HallsDark_FreeCamera
+D7:9A6E  HallsDark_CallPartnerOverBridge
+D7:9A8B  HallsDark_Enter

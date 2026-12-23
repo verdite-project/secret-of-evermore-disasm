@@ -1,0 +1,16 @@
+# Names of the scripts in map_40.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:923A  LittleSwamp_GoToGomisTower
+D9:9242  LittleSwamp_GoToEbonSewerExit
+
+; Evermore breaks up: the beings vanish in smoke, then the last fight.
+D9:924A  LittleSwamp_WalkToArena
+D9:9374  LittleSwamp_Enter
+D9:9423  GomisTower_PlayVictoryMusic
+
+; He does not die.
+D9:9432  GomisTower_HitSterling
+
+; Sterling gives in, Gomi comes and has him carry the two to Ivor Tower.
+D9:9443  GomisTower_MeetGomi
+D9:97A7  GomisTower_RunSterlingFight

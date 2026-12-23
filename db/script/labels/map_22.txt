@@ -1,0 +1,62 @@
+# Names of the scripts in map_22.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:A861  Forest_FindMushroom1
+D9:A87F  Forest_FindMushroom2
+D9:A89D  Forest_FindMushroom3
+D9:A8BB  Forest_FindIron1
+D9:A8D9  Forest_FindIron2
+D9:A8F7  Forest_FindFeather1
+D9:A915  Forest_FindFeather2
+D9:A933  Forest_FindFeather3
+D9:A951  Forest_FindRoot1
+D9:A96F  Forest_FindRoot2
+D9:A98D  Forest_FindRoot3
+D9:A9AB  Forest_FindAcorn
+D9:A9C9  Forest_FindAsh
+D9:A9E7  Forest_FindBrimstone1
+D9:AA05  Forest_FindBrimstone2
+D9:AA23  Forest_FadeIn
+D9:AA3D  Forest_FadeOut
+
+; The forest is a grid of ten places in a row. Up is ten less, right is one more. The places are not kept as maps: Forest_ShowPlace makes each out of five pieces of path.
+D9:AA57  Forest_GoUp
+D9:AA70  Forest_GoLeft
+D9:AA89  Forest_GoDown
+D9:AAA2  Forest_GoRight
+
+; Which part of the map lies over the picture.
+D9:AABB  Forest_ChooseBranches
+
+; To the piece of path that shows this place.
+D9:AF97  Forest_LimitView
+
+; By the side they come from. Texts for the test mode tell of sides that a piece does not have.
+D9:B0BB  Forest_PlacePlayers
+D9:B36E  Forest_WalkIn
+
+; Closes the arms of the path that this place lacks and shows signs and finds.
+D9:B3BF  Forest_SetObjects
+D9:B69B  Forest_RemoveEnemies
+
+; Hedgadillo, Wood Mite or Gargon. From place 140 on, behind the bridge, Gargons are the most frequent.
+D9:B6BF  Forest_SpawnEnemy
+
+; Teaches One Up.
+D9:B73B  Forest_TalkToAlchemist
+
+; The thanks of the Oglin that was let go: Thug's Cloak, else Wizard's Coin, else 1000 Gold.
+D9:B78B  Forest_TalkToOglin
+
+; The alchemist at place 95, the Oglin at place 155. Elsewhere no enemy in one of four cases, two in one of four, otherwise one.
+D9:B7DF  Forest_PlaceBeings
+
+; Fifteen finds, by the number of the place.
+D9:BB9D  Forest_Find
+
+; Four numbers are the ways out: -6 to the entry, 119 and 169 to the bridge, 146 to the clearing. All others get one of 14 shapes of path.
+D9:BC6D  Forest_ShowPlace
+D9:C1A9  Forest_GreebleLooksRound
+
+; Ten signs, by the number of the place.
+D9:C1E4  Forest_ReadSign
+D9:C2CA  Forest_Enter

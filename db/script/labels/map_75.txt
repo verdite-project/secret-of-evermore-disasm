@@ -1,0 +1,5 @@
+# Names of the scripts in map_75.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:B15B  DungeonStairs_GoToRooms
+D8:B16A  DungeonStairs_GoToDungeon
+D8:B172  DungeonStairs_Enter

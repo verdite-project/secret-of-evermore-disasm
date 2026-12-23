@@ -1,0 +1,25 @@
+# Names of the scripts in map_77.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:8448  Theater_GoToThroneRoom1
+DA:8452  Theater_GoToThroneRoom2
+DA:845C  Theater_LookAtQueen
+DA:8482  Theater_ShakeOnce
+
+; Above each puppet in turn, one of six map objects by its place on the stage.
+DA:848D  Theater_MoveStrings
+DA:8591  Theater_OpenQueensWindow
+
+; During the show the spectator complains. In the first part of the fight a puppet jumps at the player; the damage is 0 to 7, because & binds weaker than +.
+DA:8598  Theater_StepOnStageStairs
+
+; The hands above flinch. In the last part of the fight two new puppets come when both are gone, each pair with more health than the one before.
+DA:8674  Theater_HitPuppet
+
+; Her death ends the fight and begins the return to the earlier worlds. The puppets hang still for 0 to 3, because & binds weaker than +.
+DA:8791  Theater_HitMungola
+DA:8818  Theater_TalkToSpectator
+
+; One line of the play each time, 28 in all, then from the start.
+DA:8870  Theater_PlayShow
+DA:8AEA  Theater_WatchShow
+DA:8BFF  Theater_Enter

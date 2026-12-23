@@ -185,3 +185,4 @@ $2411 s16 cameraMarginRight
 $2417 s16 scrollOriginX      # place of the camera where the free layer has no shift against the map
 $2419 s16 scrollOriginY
 $241F s16 scrollMode         # how the layers move, for one map only
+$23DD s16 newTerritory       # for the next object: how far it goes from its place

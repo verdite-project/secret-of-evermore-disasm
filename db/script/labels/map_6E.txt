@@ -1,0 +1,30 @@
+# Names of the scripts in map_6E.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; On each floor two flights cross, as in KEEP_HALL: the partner is called to the same flight and the map object shows it in front of the other.
+D8:9D36  IvorHall_GoDownLowerStairs
+D8:9D7D  IvorHall_GoUpLowerStairs
+D8:9DC4  IvorHall_GoDownUpperStairs
+D8:9E0B  IvorHall_GoUpUpperStairs
+D8:9E52  IvorHall_GoToTownUpper
+D8:9E61  IvorHall_GoToDiningRoom
+D8:9E69  IvorHall_GoToThroneRoom
+D8:9E7D  IvorHall_OpenWindowLeft
+
+; The number is the height in lines.
+D8:9E85  IvorHall_OpenWindowRight7
+D8:9E8D  IvorHall_OpenWindowRight4
+
+; First way out of the sewer: the guard brings the two to the Queen.
+D8:9E9D  IvorHall_CaughtByGuard
+D8:A070  IvorHall_TryLockedDoor
+
+; The King after the flight. The first talk sends him out of the tower.
+D8:A086  IvorHall_TalkToKing
+D8:A0D0  IvorHall_ShowDamage
+
+; Behind the fight in the theater: down the stairs while the tower shakes. Sets the damage that all rooms show from now on.
+D8:A10D  IvorHall_FleeWithKing
+D8:A1F3  IvorHall_TalkToRubbleGuard
+D8:A236  IvorHall_WalkToBanquet
+D8:A337  IvorHall_Enter

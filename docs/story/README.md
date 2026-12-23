@@ -23,6 +23,13 @@ python tools/game/mapscripts.py calls Shop_Talk       # who uses a script
 | [desert.md](desert.md) | `DESERT_OF_DOOM` | the desert that repeats itself, its oases and the boat |
 | [nobilia.md](nobilia.md) | `NOBILIA_...`, `COLOSSEUM`, `COLOSSEUM_GATE`, `COLOSSEUM_CELLS` | the dog before the ruler, the meeting, Vigor, the ceremony and Aegis |
 | [market.md](market.md) | `NOBILIA_MARKET` | who trades what for what |
+| [antiqua_forest.md](antiqua_forest.md) | `ANTIQUA_FOREST`, `HORACES_CAMP`, `HALLS_OUTSIDE` | Horace and Madronius, the false Horace |
+| [halls_of_collosia.md](halls_of_collosia.md) | `HALLS_...` | the doors and their switches, Megataur |
+| [pyramid.md](pyramid.md) | `PYRAMID_...`, `SMALL_OGLIN_CAVE`, `OGLIN_HIDEOUT` | boy and dog apart, Rimsala, the hideout of Tiny |
+| [oglin_cave.md](oglin_cave.md) | `WATERFALL_CAVE_ENTRANCE`, `OGLIN_CAVE`, `WELL_BOTTOM`, `GOTHICA_WELL` | the way to Gothica, Aquagoth |
+| [gothica_towns.md](gothica_towns.md) | `IVOR_TOWER_PATH`, `GOTHICA_TOWN_...`, `GOTHICA_HOUSES` | two towns on one map, stalls, Cecil, chests |
+| [ivor_tower.md](ivor_tower.md) | `IVOR_TOWER_...`, `SIDE_SHOW`, `SIDE_SHOW_INTERIOR` | the pig race, the banquet, the dungeon and the order of the Queen; the second visit and Mungola |
+| [dark_forest.md](dark_forest.md) | `CHESSBOARD`, `CHESSBOARD_INSIDE`, `DARK_FOREST_...`, `LITTLE_SWAMP`, `GOMIS_TOWER` | the way to Ebon Keep and back: FootKnight, the maze, the Shape Lifters, Timberdrake, Sterling |
 | [ebon_keep.md](ebon_keep.md) | `EBON_KEEP_...`, `TINKERS_WORKSHOP`, `IVOR_TOWER_LANDING` | Verminator, Camellia, the fight with the windows, the Tinker and his ship, the sewer |
 | [omnitopia.md](omnitopia.md) | `OMNITOPIA_...`, `PROFESSORS_LAB` | the station, its codes and finds, the last fights |
 | [ending.md](ending.md) | `OMNITOPIA_ARENA`, the landing places, `PROFESSORS_LAB`, `PODUNK_1995`, `MANSION_1995` | Evermore breaks up, the way home, the names |
@@ -32,9 +39,9 @@ python tools/game/mapscripts.py calls Shop_Talk       # who uses a script
 1. **1965.** A film is running in Podunk while an experiment goes wrong in the mansion of the Professor.
 2. **1995.** The boy comes out of the same cinema, follows his dog into the ruin, and both land in the lab of Omnitopia.
 3. **Prehistoria.** They fall into the jungle, free Strong Heart from Thraxx, and make the volcano hot again. It throws them into the river.
-4. **Antiqua.** The river ends in Crustacia. The boy is alone; his dog has come down in Nobilia and is taken for the Sacred Dog. He crosses the desert, the dog picks him to fight Vigor, and the two fetch the Diamond Eyes from west of the river. The ruler, a double of Horace, puts them into the statue. Aegis is beaten, and the core of the statue opens a tunnel.
-5. **Gothica.** First Ebon Keep, then Ivor Tower. When the imposter is beaten, the first flying machine leads back to the earlier worlds, for the three parts that the ship of the Tinker needs.
-6. **Omnitopia.** The ship crashes there. The Professor gives the second machine, it goes back to Gothica for the Energy Core under the chessboard, then to the arena and the last fights.
+4. **Antiqua.** The river ends in Crustacia. The boy is alone; his dog has come down in Nobilia and is taken for the Sacred Dog. He crosses the desert, and the dog picks him to fight Vigor. West of the river the two win one Diamond Eye from Megataur in the Halls and one from Rimsala in the pyramid, in either order (`megataurBeaten`, `rimsalaBeaten`). On the way back a false Horace takes both from them in the forest (`metFalseHorace`). The ruler puts them into the statue, and Aegis is beaten. After that the water at the camp of Horace is gone, and the cave behind it leads past Aquagoth up a well into Gothica.
+5. **Gothica.** Ivor Tower first: the pig race, the banquet, the dungeon, and the Queen, who sends the two to Ebon Keep. The way there leads over the chessboard and through the Dark Forest. In Ebon Keep they learn that she is an imposter, and the Tinker sends them back. The dragon of Gomi's Tower carries them to the sewer of Ivor Tower, where they beat Mungola (`mungolaBeaten`). Only then the first flying machine leads back to the earlier worlds, for the three parts that the ship of the Tinker needs.
+6. **Omnitopia.** The ship crashes there. The Professor gives the second machine and opens the hatch on the east side of the chessboard. The two go back to Gothica for the Energy Core below it, then to the arena and the last fights.
 7. **The end.** Evermore breaks up (`evermoreBreaksUp`). The two fetch Fire Eyes, Horace and Camellia in this order, go home themselves, and the names run (`creditsRun`).
 
 ## The worlds and their maps
@@ -64,7 +71,7 @@ the dog and `storyEra`.
 | `landingPlace` | `$237D` | where the flying machine came down |
 | `flyingMachine` | `$2355` | which machine: 0 none, 1 the first, 2 the second |
 | `machineInAir` | `$22E5.3` | the players arrive by air |
-| `$22DC.3` | | the return to the earlier worlds has begun; people then speak of what was done |
+| `mungolaBeaten` | `$22DC.3` | the return to the earlier worlds has begun; people then speak of what was done |
 | `evermoreBreaksUp` | `$22F1.6` | the last fight is won; maps show only the way home |
 | `creditsRun` | `$22F2.0` | the names run; maps show what became of the people |
 | `testMode` | `$22EB.3` | no script sets it. Many enter scripts then put flags of the story right by themselves |

@@ -1,0 +1,37 @@
+# Names of the scripts in map_2F.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D6:D6B1  Camp_GoToAntiquaForest
+D6:D6BB  Camp_GoToWaterfallCave
+D6:D6C5  Camp_GoToPyramidOutside
+D6:D6CF  Camp_WakeAfterFall
+D6:D7B6  Camp_MeetHorace
+
+; Six Call Beads once, later one if none is left.
+D6:DA8C  Camp_TalkToHorace
+
+; Gives the Revealer; after the first Diamond Eye the Escape. Sells ingredients.
+D6:DB1C  Camp_TalkToMadronius
+
+; A night for 20 Jewels, asked only once for each visit.
+D6:DC17  Camp_TalkToInnkeeper
+D6:DD29  Camp_FindOil
+D6:DD47  Camp_FindClay1
+D6:DD61  Camp_FindClay2
+D6:DD7F  Camp_FindCrystal
+D6:DD9D  Camp_FindEthanol
+D6:DDBB  Camp_FindRoot1
+D6:DDD9  Camp_FindRoot2
+D6:DDF3  Camp_FindRoot3
+D6:DE11  Camp_FindLimestone1
+D6:DE2B  Camp_FindLimestone2
+D6:DE49  Camp_FindWax
+D6:DE67  Camp_FindWater1
+D6:DE81  Camp_FindWater2
+D6:DE9F  Camp_FindVinegar
+D6:DEBD  Camp_FindAsh
+D6:DEDB  Camp_FindBone1
+D6:DEF5  Camp_FindBone2
+D6:DF0F  Camp_FindBone3
+D6:DF2D  Camp_FindBrimstone1
+D6:DF4B  Camp_FindBrimstone2
+D6:DF65  Camp_Enter

@@ -1,0 +1,19 @@
+# Names of the scripts in map_20.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:CDC7  ForestClearing_GoToForest
+D9:CDDC  ForestClearing_Enter
+
+; The Lance.
+D9:CE38  ForestClearing_DefeatTimberdrake
+
+; Escape on one of the two or on both every 512 to 767 frames; every 30 frames a try to grab the boy.
+D9:CEC1  ForestClearing_RunFight
+D9:CF95  ForestClearing_Stamp
+
+; Within 40 pixels.
+D9:CFA6  ForestClearing_TryToGrabBoy
+
+; Carries him to the corner and lets him fall: 65 points, less by what his armour keeps off.
+D9:D038  ForestClearing_GrabBoy
+D9:D39C  ForestClearing_StartFight
+D9:D3C9  ForestClearing_GoToEbonSewerExit
