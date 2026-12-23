@@ -1,0 +1,6 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0E9A 2 attackType            note=offset in AttackTypes of the attack that is carried out
+7E:0E9C 2 attackPower           note=power of a missile or formula that hits
+7E:0E9E 2 attackMissile         note=missile that hits, 0 or its record
+7E:0EA0 2 damageDone            note=what the last call of Damage_Add really added, 0 = nothing
+7E:0EB8 2 hitEvents             note=Object::flags2 of the object whose damage is taken, before the bits are cleared

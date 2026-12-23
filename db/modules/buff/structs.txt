@@ -1,0 +1,16 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A kind of lasting effect, bank $D1.
+struct StatusKind size=$8
+  $00 2 step           # routine, once a frame
+  $02 2 end            # routine, when it ends
+  $04 2 colorState     # bit in Player::colorStates, 0 = the colours stay
+  $06 2 class          # 1 = good, 2 = bad
+end
+
+# One of the four places in Object::statuses.
+struct StatusPlace size=$6
+  $00 2 status         # STATUS_*, bit 15 = the newest one; $FFFF = free
+  $02 2 time           # frames
+  $04 2 value          # power or a second counter
+end

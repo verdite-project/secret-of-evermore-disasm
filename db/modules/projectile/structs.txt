@@ -1,0 +1,43 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# Something thrown or shot that flies by itself. Eight records from 7E:6387 (missiles). The first $0E bytes are those of an Object, for
+# Anim_Run and the drawing.
+struct Missile size=$2C
+  $00 2 animPtr
+  $02 1 animBank
+  $03 2 animStart
+  $05 1 animDelay
+  $06 3 frame
+  $09 3 shadowFrame    # not drawn
+  $0C 2 attr
+  $0E 2 animCount
+  $10 2 owner          # object that threw it, 0 = record is free
+  $12 2 level          # for the drawing only; never set
+  $14 2 xPos           # 1/16 pixel
+  $16 2 yPos
+  $18 2 zPos           # height, 1/16 pixel
+  $1A 2 direction      # of the thrower; in a circle: angle, 0-511
+  $1E 2 time           # frames it still flies
+  $20 2 xSpeed         # 1/16 pixel per frame; in a circle: x of the middle
+  $22 2 ySpeed
+  $24 2 zSpeed         # falls by 1 per frame; for one with a goal: frames until it is there
+  $26 2 step           # routine for each frame, offset in MissileRoutines
+  $28 2 power
+  $2A 2 attackType     # offset in AttackTypes
+end
+
+# What is thrown, bank $90: 21 records at MissileKinds. Animation scripts name one by its address, scripts by its place in MissileKindList.
+struct MissileKind size=$18
+  $00 2 anim           # animation descriptor in bank $C4, 0 = invisible
+  $02 2 palette        # bank $90, 0 = that of the thrower
+  $04 2 unused
+  $06 2 unused2
+  $08 2 startThrow     # routine when an animation throws it, offset in MissileRoutines
+  $0A 2 startAtGoal    # routine when a script shoots it at a place
+  $0C 2 step
+  $0E 2 speed          # 1/16 pixel per frame
+  $10 2 time
+  $12 2 zSpeed
+  $14 2 attackType
+  $16 2 power          # 0 = that of the thrower
+end

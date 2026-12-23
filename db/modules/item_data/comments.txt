@@ -1,4 +1,9 @@
-# Headers of the module item_data. Format: docs/database.md of the toolkit.
+# Header and line comments. Format: docs/database.md of the toolkit.
+C4:3874 head Addresses, by boyWeapon: nothing, the 13 weapons and behind them two more shells of the bazooka.
+C4:388E head The three shells, by shotKind.
+C4:3894 head The 40 pieces of armour, by 2 * number (1-12 body, 13-24 head, 25-36 arm, 37-40 collars).
+C4:38E6 head 15 records Weapon.
+C4:3B02 head 40 records Armor.
 C4:599A head Addresses of the four slots in bank $30.
 C4:59A2 head Index bit 0 of soundSetting: the byte that SND_MONO sends to the sound program.
 C4:59A4 head Index 2 * weapon (1-13): the word with its flag, a cell of weaponsOwned.
@@ -7,3 +12,19 @@ C4:59DC head Index 2 * weapon: 0 sword, 2 axe, 4 spear, 6 bazooka.
 C4:59F8 head Index 2 * weapon (1-12): text in bank C4. The first word is no text.
 C4:5A12 head Sprite frames of the 20 charms and rare items, 24-bit addresses.
 C4:5A4E head Sprite frames of the 13 trade goods, then five more that CE:B4B4 uses.
+C4:5A84 head The seven items to use, by 2 * number: TARGET_*, effect, power.
+C4:5AAE head Entry in RingEntryList for each item, piece of armour, ingredient and formula.
+C4:5B3C head What a trader pays who does not sell the thing himself.
+C4:5B9C head Progress in per cent for each cast, by level 0-8.
+C4:5BA5 head By level 0-9.
+C4:5BAF head By the byte in setFormulas = 2 * number.
+C4:5BF5 head 35 words by 2 * number of the formula, TARGET_*.
+C4:5C3B head Script variable and bit that say that he knows the formula.
+C4:5DDF head Effect (offset in the list of effect scripts) of each formula.
+C4:5E25 head 0 or 2: which of two signs stands beside the name in the list.
+C4:5E6B head Factor of the power; 0 = the effect has no power.
+C4:5EB1 head For Bead_GetPower: 0 = damage, 2 = healing, negative = none.
+C4:5EF7 head The 16 powers of the helpers, by 2 * number: TARGET_*, power, group, effect, entry in the ring.
+C4:5F77 head Read by nothing: the lists of the helpers stand in the code.
+C4:5F97 head Effects of the 23 formulas that monsters cast through a script, and their names.
+C4:601F head 35 records of 4 bytes: two ingredients, then how many of each.

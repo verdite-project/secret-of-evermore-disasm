@@ -14,5 +14,5 @@ CF:D665 .loword(data_C44DCE)  # ptrarg X of the call at CF:D668
 CF:D67E .loword(data_C44DCA)  # ptrarg X of the call at CF:D681
 CF:D68C .loword(data_C44DE6)  # ptrarg X of the call at CF:D697
 CF:D694 .loword(data_C44DDA)  # ptrarg X of the call at CF:D697
-CF:DEE2 .loword(data_CFDEF0)  # ptr24 low word to CF:DEE2, used by [$0022]
-CF:DEE7 ^data_CFDEF0  # ptr24 bank byte of the pointer at CF:DEE2
+CF:DEE2 .loword(GeneratorText)  # ptr24 low word to CF:DEE2, used by [$0022]
+CF:DEE7 ^GeneratorText  # ptr24 bank byte of the pointer at CF:DEE2

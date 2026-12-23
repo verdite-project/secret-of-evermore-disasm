@@ -1,0 +1,9 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+CF:D05E routine Boy_Think
+CF:D0A8 routine Dog_Think
+CF:D133 routine Dog_StandSniffing
+CF:D13A entry Dog_IdleNew
+CF:D13E entry Dog_Idle
+CF:D1BF routine Partner_Follow
+CF:D1F6 routine Partner_FollowByDistances
+CF:D28C routine Dog_Down

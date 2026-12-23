@@ -1,0 +1,33 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
+CF:9879-CF:98A4 Y=Object
+CF:98A8-CF:98B5 Y=Object
+CF:98B7-CF:98DF Y=Object
+CF:98E3-CF:98E6 Y=Object
+CF:98F7-CF:9901 Y=Object
+CF:9912-CF:9915 Y=Object
+CF:9916-CF:9926 Y=Object
+CF:993B-CF:9967 Y=Object
+CF:9C15-CF:9C24 Y=Object
+CF:9C28-CF:9C79 Y=Object
+CF:9C79-CF:9C86 X=Object Y=Object
+CF:9C86-CF:9C93 Y=Object
+CF:9CC4-CF:9D1D Y=Object
+CF:9D73-CF:9D89 Y=Object
+CF:9DA6-CF:9DA8 Y=Object
+CF:9DB0-CF:9E49 Y=Object
+CF:A4C9-CF:A4F2 Y=Object
+CF:A4F3-CF:A4F6 Y=Object
+CF:A51B-CF:A51E Y=Object
+CF:A78C-CF:A7A1 Y=Object
+CF:A7D3-CF:A7D5 Y=Object
+CF:A7D7-CF:A82E X=Object
+CF:A83F-CF:A883 X=Object
+CF:A8AA-CF:A8B3 Y=Object
+CF:A8C0-CF:A8E2 X=Object
+CF:A8E4-CF:A8F1 Y=Object
+CF:A8F8-CF:A90C Y=Object
+CF:AA05-CF:AA51 Y=Object
+CF:AAAC-CF:AAD1 Y=Object
+CF:AAF3-CF:AB09 Y=Object
+CF:AB6E-CF:ABED Y=Object

@@ -41,6 +41,7 @@ make check                                     # everything that has to stay tru
 | [docs/engine.md](docs/engine.md), [docs/scene.md](docs/scene.md) | main loop, objects, maps and how they are loaded |
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
 | [docs/formats/](docs/formats/README.md) | the data formats: packings, pictures, maps, frames, sound, scripts, animations |
+| [docs/battle.md](docs/battle.md), [docs/actors.md](docs/actors.md), [docs/alchemy.md](docs/alchemy.md) | fights, players and enemies, formulas |
 | [docs/menus.md](docs/menus.md) | windows, texts on the screen, menus, saving, shops |
 | [docs/survey.md](docs/survey.md) | what lies in each bank |
 
@@ -52,9 +53,9 @@ callers, or every use of a RAM address.
 | | | Printed by |
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
-| Data | 475 ranges (2,886,069 of 3,145,728 bytes of the ROM) rebuilt from decoded files: texts, fonts, pictures, palettes, 127 maps, animation frames, event and animation scripts, sound. The rest is source; nothing is copied from the ROM | the same |
+| Data | 490 ranges (2,899,947 of 3,145,728 bytes of the ROM) rebuilt from decoded files: texts, the numbers of the fights, fonts, pictures, palettes, 127 maps, animation frames, event and animation scripts, sound. The rest is source; nothing is copied from the ROM | the same |
 | Code found | 130,357 bytes, sorted into modules | `python tools/dis/trace.py` |
-| Names | 4,193 labels, in the engine, the script interpreter, the menus and the sound; the other modules have automatic names | `python tools/lint.py` |
+| Names | 4,896 labels, in the engine, the script interpreter, the fights, the menus and the sound; the other modules have automatic names | `python tools/lint.py` |
 | Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus | `tools/build.py --shift rotate=256`, `tools/emu/compare.py` |
 
-Fights and the other subsystems are not done yet.
+Weather, effects, the names of the event scripts and pages about the story are not done yet.

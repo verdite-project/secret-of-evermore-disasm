@@ -14,38 +14,53 @@ struct Object size=$8E
   $0E 2 animCount      # calls of the animation since it started
   $10 2 flags          # $0001 rests, $0004 side, $0020 led by a script, $0040 single animation runs, ...: docs/engine.md
   $12 2 flags2         # events and states of the last frames, see docs/engine.md
+  $14 2 flags3         # OBJ3_*: what formulas do to it, strong attack, just hit, ...
+  $16 2 flags4         # OBJ4_*: state of the animation (command `state`), cleared when one begins
   $18 2 level          # $30: height level of the map cell under it, $40: on a stair between two levels
   $1A 2 xPos           # pixels on the map, middle of the feet
   $1C 2 yPos           # pixels on the map
   $1E 2 zPos           # height above the ground, 1/16 pixel
   $20 2 zSpeed         # added to zPos each frame; falls by 1
   $22 2 direction      # 0 up, 2 up-right, 4 right .. $E up-left
+  $24 2 foe            # object it fights, chosen by the player or by the partner's program; 0 = none
   $26 2 homeX          # place where it was made
   $28 2 homeY
   $2A 2 hitPoints
+  $2C 2 unread2C       # unread11 of the kind; read by nothing
   $2E 2 charge         # attack power gauge, $0400 = 100 %
   $36 2 attacker       # object that hit it last, 0 = none
   $38 2 attackerTimer  # frames until attacker is forgotten
   $3A 2 cell           # address in 7F of the map cell under it (mapCells); the word there is the address of a MapBlock
   $3C 2 cellAttr       # attribute word of that cell
   $3E 2 scriptRefs     # script tasks that refer to this object
+  $40 2 territory      # how far from home it goes, pixels; 0 = no limit
+  $42 2 bodyX          # added to xPos when something looks for the body: a hit, a missile
+  $44 2 bodyHeight     # height of the body above the feet, pixels; negative = none
   $46 $18 statuses     # four records of 6 bytes for effects that last; first word $FFFF = free
   $5E 2 next           # next object of the same list, 0 = last
   $60 2 kind           # address in bank $8E of the kind record (ObjectKind)
+  $62 1 blockX         # cell of the map, x and y
+  $63 1 blockY
   $64 2 stepLimit      # pixels it wants to go in this frame at most; low byte 0 = stands
   $66 2 scriptId       # script started when the player talks to it, touches or kills it; negative = none
   $68 2 scriptFlags    # when scriptId runs: $0040 talk, $0200 death, ...
+  $6A 2 path           # offset of its PathSearch, negative = none
+  $6C 2 scriptPath     # offset of the PathSearch of a walk that a script asked for, negative = none
+  $6E 3 face           # small portrait on the status bar (sprite frame, 24-bit address)
   $71 3 portrait       # large portrait for a talk (sprite frame, 24-bit address)
   $74 1 palette        # palette bits it should have now
   $75 1 ownPalette     # and the ones to go back to
   $76 2 damage         # taken since the last frame, subtracted from hitPoints by the object pass
   $78 2 behaviour      # number of what the kind's program does now
+  $7A 2 behaviourEnd   # frameClock at which `behaviour` ends
+  $7E 2 strayTime      # frames until a confused object turns again
   $80 2 target         # object it is after, 0 = none
   $82 2 drawKind       # 0 normal, 2 not drawn itself, 4 made of parts (partList)
   $84 2 onScreen       # y on the screen + $80 if near the screen, else 0
   $86 2 partList       # with drawKind 4: address of the list of parts
   $88 2 waitingTask    # script task that waits for the end of the animation, 0 = none
   $8A 2 waitingMask    # bits of that task to clear then
+  $8C 2 generator      # Generator it came from, 0 = none
 end
 
 # What all objects of one kind have in common. 142 records behind the table at CE:B55A (a word for each kind); the ones of the
@@ -59,8 +74,10 @@ struct ObjectKind size=$4A
   $0B 2 paletteB       # second palette of a large monster, 0 = none
   $0D 2 radius         # half the size for hits and touching, pixels; 0 = cannot be hit
   $0F 2 maxHitPoints
+  $11 2 unread11       # 0-100, goes to the object where nothing reads it
   $13 2 attackRange    # attacks when a player is nearer in x and y, pixels
   $15 2 attackChance   # and with this chance / 256 each time
+  $17 2 territory      # first value of Object::territory
   $19 2 attack
   $1B 2 defense        # a quarter is subtracted from the attack
   $1D 2 magicDefense
@@ -69,8 +86,8 @@ struct ObjectKind size=$4A
   $23 4 experience     # for the player who wins
   $27 2 money
   $29 1 otherDeathChance # chance / 128 of death2Anim
-  $2A 2 level          # of the two players
-  $2C 2 chargeLimit    # Object::charge stops there: $0400 for each level of the weapon
+  $2A 2 level          # used for the players only; the other kinds have numbers that nothing reads
+  $2C 2 maxCharge      # used for the players only: level of the weapon or bite * $0400
   $2E 2 chargeSpeed    # added to Object::charge each frame
   $30 2 attackType     # offset in the table CF:B6AE
   $32 2 standAnim      # animation descriptors in bank $C4
@@ -83,15 +100,20 @@ struct ObjectKind size=$4A
   $40 2 hitAnim
   $42 2 deathAnim
   $44 2 death2Anim
+  $46 2 dodge2Anim
   $48 2 dodgeAnim      # 0 = none
 end
 
 # The boy (7E:4E89) and the dog (7E:4F37): an Object with $20 more bytes.
 struct Player size=$AE include=Object
   $8E 2 statusBox      # address of its StatusBox, 0 = none
-  $94 3 nextLevel      # experience for the next level
-  $9A 2 colorStates    # reasons why its colours flash (D0:C9AB)
-  $A0 2 attackBonus    # added to the values of the level, by formulas that last
+  $90 2 ringPlace      # where its ring was left
+  $94 4 nextLevel      # experience it needs for the next level
+  $98 2 followPath     # offset of the PathSearch that leads to the partner
+  $9A 2 colorStates    # effects that make its colours flash (D0:C9AB), bits as in StatusKinds
+  $9C 2 colorShown     # the bit whose turn it is
+  $9E 2 colorFade      # place in the row of its 16 colours; bit 15 = on the way back
+  $A0 2 attackBonus    # from formulas that last
   $A2 2 defenseBonus
   $A4 2 evadeBonus
   $A6 2 hitRateBonus

@@ -1,0 +1,9 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:1062 2 stepTriggersSize      note=bytes of the list of step-on areas of this map
+7E:1064 3 stepTriggers          note=address of the list, bank $92-$9E
+7E:1067 2 lookTriggersSize      note=the same for things that are looked at
+7E:1069 3 lookTriggers
+7E:2421 2 talkX                 note=place in front of the player at which something is looked for
+7E:2423 2 talkY
+7E:2425 2 talkLevel
+7E:2427 2 talkStair             note=not 0 = he stands on a stair
