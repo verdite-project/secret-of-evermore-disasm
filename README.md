@@ -58,6 +58,6 @@ callers, or every use of a RAM address.
 | Data | 491 ranges (2,904,859 of 3,145,728 bytes of the ROM) rebuilt from decoded files: texts, the numbers of the fights, fonts, pictures, palettes, 127 maps, animation frames, event, animation and effect scripts, sound. The rest is source; nothing is copied from the ROM | the same |
 | Code found | 130,362 bytes, sorted into modules | `python tools/dis/trace.py` |
 | Names | 5,337 labels, in the engine, maps, effects, the fights, the script interpreter, the menus and the sound | `python tools/lint.py` |
-| Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus | `tools/build.py --shift rotate=256`, `tools/emu/compare.py` |
+| Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus; the same with 1,076,480 bytes in another order. What other distances change is timing: [survey.md](docs/survey.md) | `tools/build.py --shift rotate=256` or `shuffle=1,keep=256`, `tools/emu/compare.py` |
 
 The maps, common scripts, variables and items of the event scripts have names (`db/script/`); the scripts of Prehistoria too, with pages about its story. Antiqua, Gothica and Omnitopia are not done yet.
