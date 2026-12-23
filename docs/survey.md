@@ -231,6 +231,14 @@ The routine keeps D in Y (`TDC / TAY` ... `TYA / TCD`), which `reloc.py` does no
 The developers' names of the maps (EC:8000), a leftover (EF:66DD), some pictures of actors between the ones that programs name, one entry of D8:0000 without a tile, a list of four pictures at CD:E077 whose values the code also has as constants.
 No list, constant or program leads to them. The survey counts the pictures by their form; they start where the one in front ends.
 
-## What does not move yet
+## Moving
 
-`python tools/build.py --shift rotate` moves the pieces of `db/modules.txt`, except those marked `fixed`: the first font, the header, and everything whose addresses are not in the database yet, the scripts (D2 to DB, upper halves), the packed texts in C3 and the directory D1:D000 that names them. The word `fixed` goes as soon as those addresses are typed.
+`python tools/build.py --build-dir build/sh1 --shift shuffle=1` puts the blocks of each bank in another order; `shuffle=1,labels` cuts at every name in untyped data as well. What stays in its place is marked `fixed` in `db/modules.txt`: the first font, the header, and what the database has no addresses for (packed texts, sound data, some scripts). The directory D1:D000 names the texts.
+
+**What must stay in one piece** has a `unit` line with its reason in `db/seeds.txt`:
+
+- tables whose columns have names of their own: the values by level (CC:8BCD to CC:988D), the tile numbers of the horizon (C0:EA93), the offsets of the sky (E0:E293), the wave of the splash screen (C0:B531);
+- transfers that run over the next name: C5:0000 ($2000 bytes), C5:6BBB ($800), the colours of the splash screen (C6:0000, 512 bytes of which 256 are colours), the frames of the windows (C4:19B4, $A0 bytes sent of $70);
+- a palette of which the colours behind the first are sent on their own (D0:AD0B, D0:C24B).
+
+**What differs without being a fault.** A moved ROM plays the same frames, but some of them are drawn a little earlier or later. Three pointers are stepped byte by byte, `inc lo / bne / inc hi`, so the time depends on where the low byte wraps: `$06` in the unpackers (8C:C3CE, 8C:CA26), `$5D` in the animation programs (90:80F7) and `$82` in the scripts (8C:EA55). An interrupt then falls into another instruction, and the wait for the sound processor (8C:8214) takes another number of rounds. On `inputs/power_on.inp` and `inputs/explore.inp` with `shuffle=1` this comes from the data in C7, C9, D7, DB, DF, E0 and the upper halves of D2 and EF. Moved by a multiple of 256 (C7: to another bank at the same low address), each of them gives the original's picture, sound and transfers in all of 9,000 frames. With `areas=` naming all other banks, `shuffle=1` does so too.

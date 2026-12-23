@@ -465,3 +465,41 @@ ptrimm CD:DD41 bank=8D
 ptrimm D1:C133 bank=91
 # palettes by the word +$2E7 of the saved game, 0: none; the pictures of the same number are at CD:E00B
 ptrfield CD:DFAD ptr16 bank=90 stride=2 count=7
+
+# Tables that are read by columns or from the address of another table: they stay in one piece in a moved build.
+# values by level, of the boy and of the dog;
+# with a status bit set, the routines read the same table some levels further on (8F:8398, 8F:857D: `lda f:table+10,x`)
+unit CC:8BCD-CC:8CF9
+unit CC:8CF9-CC:8E25
+unit CC:8E25-CC:8F03
+unit CC:8F03-CC:8FE1
+unit CC:8FE1-CC:90BF
+unit CC:90BF-CC:919D
+unit CC:919D-CC:927B
+unit CC:927B-CC:9359
+unit CC:9359-CC:9437
+unit CC:9437-CC:9515
+unit CC:9515-CC:95F3
+unit CC:95F3-CC:96D1
+unit CC:96D1-CC:97AF
+unit CC:97AF-CC:988D
+# the wave of both layers of the splash screen: BG2 is the table of BG1 eight entries further on (80:B676)
+unit C0:B531-C0:B5B1
+# sprites of the horizon: 16 tile numbers for a step of tilt, each column with a name of its own (Flight_SetHorizonTiles)
+unit C0:EA93-C0:EC93
+unit C0:EC93-C0:EE93
+unit C0:EE93-C0:F093
+unit C0:F093-C0:F293
+# offsets of the sky: 32 words for a step of tilt, each column read by its own instruction (Flight_BuildSkyOffsets)
+unit E0:E293-E0:F130
+# palettes of which the colours behind the first are also sent on their own
+unit D0:AD0B-D0:AD2B
+unit D0:C24B-D0:C26B
+# transfers that run over the next name: 80:BE4B sends $2000 bytes from C5:0000, 80:BE9A $800 from C5:6BBB; the splash screen
+# loads 512 bytes of colours from C6:0000, where only 256 are colours (the rest is the packed picture behind them)
+unit C5:0000-C5:2000
+unit C5:6BBB-C5:77BB
+unit C6:0000-C6:0200
+# the eleven frames of a window, $70 bytes each: $A0 bytes are sent from the start of one, so also a part of the next
+# (8C:AC37, list at CC:AC5E)
+unit C4:19B4-C4:1EB4
