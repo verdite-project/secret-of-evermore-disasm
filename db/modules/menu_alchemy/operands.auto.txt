@@ -1,4 +1,4 @@
-# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 CD:B7D6 .loword(MenuTextColors)  # ptr24 low word to CD:B7D6, used by [$0026]
 CD:B7DB ^MenuTextColors  # ptr24 bank byte of the pointer at CD:B7D6

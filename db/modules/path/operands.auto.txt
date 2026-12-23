@@ -1,4 +1,4 @@
-# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 CF:985B .loword(Path_NextPiece-1)  # retaddr pushed for RTS/RTL, $9820+1 is a labelled instruction
 CF:A640 .loword(WallLeftTurns)  # xptr X holds the address, used as the index of CF:A664

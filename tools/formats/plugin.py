@@ -1,4 +1,4 @@
-"""The codecs of this game for the generic tools (tools/snesdis/codec/registry.py, game.toml [plugins] codecs).
+"""The codecs of this game for the generic tools (toolkit/snesdis/codec/registry.py, game.toml [plugins] codecs).
 
 A codec is a directory here with a cli.py that knows `extract` and `build`; it has the same name in assets/ and in
 db/assets/<codec>.txt. It can have a hooks.py with any of
@@ -40,7 +40,7 @@ def hook(codec, name, default=None):
 
 class GameCodecs(registry.Codecs):
     names = CODEC_NAMES
-    sources = ("tools/formats", "db/assets", "tools/snesdis/codec", "tools/snesdis/spc700", "db/script")
+    sources = ("tools/formats", "db/assets", "toolkit/snesdis/codec", "toolkit/snesdis/spc700", "db/script")
     labels_command = "python tools/formats/<codec>/cli.py labels"
     whole = tuple(c for c in CODEC_NAMES if hook(c, "whole", False))
 

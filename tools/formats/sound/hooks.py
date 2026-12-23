@@ -1,4 +1,4 @@
-"""What the generic tools ask the codec of the sound data (tools/snesdis/codec/registry.py)."""
+"""What the generic tools ask the codec of the sound data (toolkit/snesdis/codec/registry.py)."""
 import os
 import sys
 

@@ -43,7 +43,9 @@ def read(path):
 
 
 def tracked():
-    return subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    """The files of this repository and those of its submodule."""
+    return [f for options in (["-co", "--exclude-standard"], ["--recurse-submodules", "toolkit"]) for f in
+            subprocess.run(["git", "ls-files", *options], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")]
 
 
 def made_files():
@@ -71,7 +73,7 @@ def other_names(files):
     """Every word of the database and of the tools: names of routines, cells, fields, functions."""
     words = {"MAP_" + m for m in re.findall(r"^\$\w\w (\w+)", read(ROOT / "db/script/maps.txt"), re.M)}
     for f in files:
-        if f.startswith(("db/", "tools/", "game.toml", "Makefile")) and f.endswith((".txt", ".py", ".toml", ".map", "Makefile", ".json", ".inc", ".lua")):
+        if f.startswith(("db/", "tools/", "toolkit/snesdis/", "game.toml", "Makefile")) and f.endswith((".txt", ".py", ".toml", ".map", "Makefile", ".json", ".inc", ".lua")):
             words.update(IDENT.findall(read(ROOT / f)))
     return words
 

@@ -1,4 +1,4 @@
-"""What the generic tools ask the codec of the frames (tools/snesdis/codec/registry.py). A frame holds numbers of pictures and no address."""
+"""What the generic tools ask the codec of the frames (toolkit/snesdis/codec/registry.py). A frame holds numbers of pictures and no address."""
 import os
 import sys
 

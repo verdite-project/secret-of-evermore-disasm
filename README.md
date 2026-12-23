@@ -19,12 +19,18 @@ linked from your own copy of the ROM it gives a file that is byte-identical to t
 
 ## Build
 
+The tools are a git submodule, so clone with `--recursive`. GitHub's "Download ZIP" leaves `toolkit/` empty and does not build.
+
 ```
+git clone --recursive https://github.com/verdite-project/secret-of-evermore-disasm
+cd secret-of-evermore-disasm
 cp /path/to/your/rom.sfc baserom.sfc
 python tools/setup.py                          # once: the pinned assembler and linker
 python tools/build.py --build-dir build/x --strict-assets      # must print MATCH
 make check                                     # everything that has to stay true
 ```
+
+When `toolkit/` is empty (a clone without `--recursive`, a new worktree), and after a pull that changed it: `git submodule update --init`.
 
 ## How it is made
 
@@ -34,7 +40,8 @@ make check                                     # everything that has to stay tru
 | `build/` | generated source (`build/x/src`) and ROMs; never committed |
 | `assets/` | the decoded data; never committed |
 | `docs/` | how the game works |
-| `tools/snesdis/` | a copy of the toolkit [snesdis](https://github.com/verdite-project/snesdis); not edited here (`python tools/kit.py verify`) |
+| `tools/` | the commands, and the codecs and scripts made for this game |
+| `toolkit/` | the toolkit [snesdis](https://github.com/verdite-project/snesdis), a git submodule at a fixed commit; not edited here (`python tools/kit.py verify`) |
 
 New to the project: **[docs/tour.md](docs/tour.md)** goes through the real code step by step, with a small change to try at each stop. All pages, by what you want to
 do: [docs/README.md](docs/README.md). Words: [docs/glossary.md](docs/glossary.md).

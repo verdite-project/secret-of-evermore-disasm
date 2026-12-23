@@ -1,5 +1,5 @@
 # Map of the SPC700 sound driver of Secret of Evermore (USA): $0700-$1EDF, sent by the main CPU from C1:80DC.
-# Input of driver.py (syntax: tools/snesdis/spc700/gensrc.py). Names say what the code shows.
+# Input of driver.py (syntax: toolkit/snesdis/spc700/gensrc.py). Names say what the code shows.
 
 org 0700
 top driver.s
