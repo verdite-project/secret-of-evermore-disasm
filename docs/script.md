@@ -8,6 +8,7 @@ side, as **tasks**.
 - [What starts a script](#what-starts-a-script)
 - [Tasks: turns and waiting](#tasks-turns-and-waiting)
 - [Variables and flags](#variables-and-flags)
+- [Names](#names)
 - [Expressions](#expressions)
 - [Jumps, calls, arguments](#jumps-calls-arguments)
 - [Objects](#objects)
@@ -29,18 +30,18 @@ The commands one by one: [script-commands.md](script-commands.md). The files, ho
 
 ```
 ; a chest: nothing the second time
-map_7E_look_00:
-    if (flag[$2300.0]) goto L1
-    giftItem = $0201
-    giftObject = 4
-    call script_03A()
+Zoo_OpenChest:
+    if (flag[$2270.0]) goto L1
+    giftItem = ITEM_WATER
+    giftObject := 4
+    call Gift_OpenChest()
     unless (giftTaken) goto L1
-    flag[$2300.0] = 1
-    start map_7E_guard(boy, 30)
+    flag[$2270.0] = 1
+    start Zoo_StareAt(boy, 30)
 L1:
     end
 
-map_7E_guard:
+Zoo_StareAt:
     s16[local+$04] = 0
 L2:
     sleep s16[local+$02]
@@ -62,7 +63,7 @@ jumps, calls and storing have their own form. Numbers are decimal or `$` and hex
 | the player steps on an area | list of the map, `..._step_NN` | `Task_Start` |
 | the player presses B in front of an area | list of the map, `..._look_NN` | `Task_Start` |
 | something happens to an object | `on_talk`, `on_event` | `Task_StartObjectScript` |
-| something the engine does | `on_event` with a number from 1 to 5 | `Task_Start` |
+| something the engine does | `on_event` with `ON_LOOT` to `ON_ESCAPE` in place of an object | `Task_Start` |
 | another script | `start`, `call` | `Task_Create` |
 
 2,471 places start a script, each a different one; 817 more are only called by their address.
@@ -83,13 +84,13 @@ its place in the table, and only another area starts something again. Of the 1,9
 
 In the script `events` is the bit that started it, `self` the object.
 
-**Events of the engine.** `on_event n, 1, script`; with 0 instead of 1 the script is taken away. The first one takes the events of an object.
+**Events of the engine.** `on_event ON_ESCAPE, 1, script`; with 0 instead of 1 the script is taken away. `ON_LOOT` takes the events of an object.
 
-| n | Runs |
-|---|---|
-| 1 | script and events for the objects that the engine makes itself: what a dead enemy leaves behind |
-| 2, 3, 5 | when certain effects end (D1:A7B2, D1:9FCF, D1:9D4C); `self` is the object they were aimed at |
-| 4 | Select is pressed, once, instead of the change between boy and dog |
+| | n | Runs |
+|---|---|---|
+| `ON_LOOT` | 1 | script and events for the objects that the engine makes itself: what a dead enemy leaves behind, with a chance that depends on its kind (D0:855A) |
+| `ON_REVEAL`, `ON_LEVITATE`, `ON_ESCAPE` | 2, 3, 5 | when the effects of these formulas end (D1:A7B2, D1:9FCF, D1:9D4C); `self` is the object they were aimed at |
+| `ON_SELECT` | 4 | Select is pressed, once, instead of the change between boy and dog |
 
 Each new map takes away 2 to 5.
 
@@ -125,9 +126,43 @@ With 20 tasks there is no free record left, and a 21st destroys memory (`Task_Cr
 | `s16[local+$00]` to `$3F` | in the task | until the script ends |
 
 A variable is a word (`s16`, `u16`) or a byte (`s8`, `u8`); s and u say how it is compared and divided. `flag[$22EA.0]` is bit 0 of a
-byte. The names in the files are those of `db/script/names.txt`: change them there, and all files have the new name after the next extract.
-Variables that the engine reads or writes are listed there first; those marked "for the next ..." are set back by the command they
+byte. Variables that the engine reads or writes stand in `db/script/names.txt` first; those marked "for the next ..." are set back by the command they
 change.
+
+## Names
+
+The names in the script files stand in `db/script/`. Change them there: after the next build all files have the new name, edited ones after
+`python tools/assettree.py migrate`.
+
+| File in `db/script/` | |
+|---|---|
+| `names.txt` | variables, flags and fields that all worlds use |
+| `names/things.txt` | what the players own and know: a cell for each ingredient, weapon, charm, formula |
+| `names/<region>.txt` | variables and flags of one part of the story. Behind a line `[map_3B map_3C]` they are valid only in the files of these maps, for the cells from $2834 on that each map uses in its own way |
+| `labels/<file>.txt` | scripts: `D4:8123 Village_TalkToFireEyes`; lines with `;` in front of it stand above the script |
+| `maps.txt` | the maps, with the region and what is there; in scripts `MAP_FIRE_EYES_VILLAGE` |
+| `constants.txt` | numbers in the commands that take them: `KIND_`, `ITEM_`, `GOOD_`, `FORMULA_`, `PURSE_`, `ERA_`, `WEAPON_`, `ARRIVE_`, `ON_`, `EVENT_`, `OBJ_`, `SET_`, `FACE_`, `PLAY_` |
+
+Songs have the names of `tools/formats/sound/songs.txt` (`SONG_DEFEAT`). A script may have the number or the name of a constant; the bytes are the
+same. A name used twice, a cell, number or script named twice, a line that cannot be read and a name for a place that is no script are errors
+with file and line.
+
+**Style.** Names are English and say what a thing does in the story, not how.
+
+- **Scripts** are `Place_VerbNoun`. The place is short and the same for all scripts of a map (`Village_`, `Graveyard_`), or it is a person or thing
+  in scripts that several maps use (`Gift_OpenChest`). The same verb for the same act: `_Enter` runs when the map is entered, `_GoToSwamp` leaves for
+  another map, `_TalkTo...` belongs to a person, `_Find...` is a thing on the ground or in a jar, `_Open...` a chest or door, `_Defeat...` runs when
+  an enemy dies. Several of one sort get a number at the end, in the order of the automatic names: `Village_FindWater2`.
+- **Flags** are a statement that is true when they are set: `thraxxBeaten`, `villageWater2Found`, `metStrongHeart`.
+- **Variables** are a noun: `shopkeeper`, `lightRadius`.
+- **Constants** are `GROUP_NAME`.
+- A comment tells what the name does not: a condition, an order, an oddity. It quotes no text of the game.
+- What is not clear keeps its number.
+
+Tools for this work:
+
+    python tools/game/mapscripts.py               its commands: maps, way, scripts, who, exits, text, flags, calls, unnamed
+    python tools/formats/script/cli.py name LIST  puts lines `<name now> <new name> ; comment` into the right files of labels/
 
 ## Expressions
 
@@ -165,7 +200,7 @@ place. `call name(1, boy)` runs a script and waits for it, `start name(1, boy)` 
 arrive as `local+$00`, `$02`, ... A script has no result; the scripts of the game use variables for that. Both kinds of new
 task belong to the same object as this one.
 
-A script has a number when it stands in the script table: 1,917 scripts of areas and 427 numbered ones (`script_000` to `script_1AA`).
+A script has a number when it stands in the script table: 1,917 scripts of areas and 427 numbered ones (`script_000` to `script_1AA` as long as they have no better name).
 `on_talk` and `on_event` can only name those. For `call` the builder picks the shortest of eight encodings, as the makers of the game did.
 
 ## Objects
@@ -226,7 +261,7 @@ state; a number that is too large means the last one, so 99 or 127 is "open". Th
 
 ## Things that are found
 
-Chests, gifts and shops of the game go through `script_037` to `script_041` in `common.txt`. Before the call: `giftItem`, and `giftExtra` for
+Chests, gifts and the loot of monsters go through the scripts `Gift_...` and `Loot_...` in `common.txt`. Before the call: `giftItem`, and `giftExtra` for
 more than one piece or `giftAmount` for money. After it `giftTaken` tells whether there was room.
 
 | `giftItem` | Counter |
@@ -237,7 +272,7 @@ more than one piece or `giftAmount` for money. After it `giftTaken` tells whethe
 | $0401-$0428 | 7E:231D-7E:2344 |
 | $0800-$0807 | 7E:2315-7E:231C |
 
-`script_03C` picks one of three things by `lootChance1` to `lootChance3`.
+`Loot_Choose` picks one of three things by `lootChance1` to `lootChance3`.
 
 ## Record of a task
 

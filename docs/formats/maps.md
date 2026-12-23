@@ -36,7 +36,7 @@ python tools/formats/maps/cli.py stats        # the table below
 | `map_3B/marks.png` | the same with walls, height borders, triggers, parts and the things that the script places. Not read |
 | `attributes.png` | the signs in the layers for walls, heights and so on. Not read |
 | `places.txt` | which map lies in which range |
-| `names.txt` | 127 names at EC:8000, by the alphabet, with their offsets at E1:FE96; nothing reads them, and nothing tells which map has which |
+| `names.txt` | 127 names at EC:8000, with their offsets at E1:FE96, by the alphabet and so by the number of the map: name n is that of map n. Nothing reads them. `db/script/maps.txt` has better ones |
 | `spare.txt` | old bytes at EF:7000 |
 
 The numbers of the maps are those of the [event scripts](script.md): `map_3B` here is `script/map_3B.txt` there.

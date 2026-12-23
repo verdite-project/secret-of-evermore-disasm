@@ -2,7 +2,7 @@
 
 The language is explained in [../script.md](../script.md). This page is about the files and the builder in `tools/formats/script/`.
 
-    python tools/formats/script/cli.py extract | build | verify | stats | manifest [--check]
+    python tools/formats/script/cli.py extract | build | verify | stats | name | manifest [--check]
 
 `verify` prints: 133 files, 284,337 bytes: all as in the ROM.
 
@@ -23,6 +23,15 @@ one line for each entry of the script table, areas first. The place in the list 
 **Names of labels** are made by the extractor from what points to a place: `map_51_step_08` (area to step on 8 of map $51), `map_51_look_02`,
 `map_51_enter`, `script_03A` (number in the second part of the table), `map_51_sub_04` (only called), `L12` (only jumped to; local to the
 file). They may be changed in the files like in any source, in all files that use them.
+
+**Given names** come from `db/script/` ([../script.md](../script.md#names)) and take the place of the automatic ones; the automatic name of a
+script then stands in a comment above it, and in `tables.txt` behind its line. A name belongs to the address of the script in the ROM. The automatic
+name would not do as a key: `_sub_` and `L` are counted, so a better cut of the files or a script found later gives other numbers. The address
+is that of the original and stays, whatever an edit does to the files. `tools/formats/script/scriptnames.py` reads all these files, `test_names.py` tests it.
+
+    python tools/formats/script/cli.py name LIST      lines `<name now, or address> <new name> [; comment | second line]`
+
+The records of the asset tree cover `db/script/`: a changed name makes the next build extract again, and `tools/assettree.py migrate` carries edits over.
 
 ## What the text keeps
 
@@ -71,6 +80,7 @@ It makes one script longer, builds, runs both ROMs without a window and compares
 | `handlers.py` | reads the code of each handler in the ROM and compares what it takes from the script with the table |
 | `runlog.py --inputs inputs/explore.inp [--b other.sfc]` | the commands that run in the emulator; with `--b` whether another build runs the same ones |
 | `editproof.py` | see above |
+| `scriptnames.py`, `test_names.py` | the names of `db/script/` |
 | `scriptlang.py`, `scriptrom.py`, `scriptplan.py`, `scriptfiles.py` | bytes and text of a command; tables and reachability; the cut into files; reading and writing the files |
 
 Addresses are given to the linker in a form of their own, `ptr24 lin=92`: 24 bits, bank less $92 times $8000 plus address less $8000

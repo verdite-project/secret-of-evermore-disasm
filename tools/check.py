@@ -30,6 +30,7 @@ def parts(build):
     yield "packing", [py, "tools/formats/packing.py", "verify"]
     yield "script-handlers", [py, "tools/formats/script/handlers.py"]
     yield "script-docs", [py, "tools/formats/script/docs.py", "--check"]
+    yield "script-names", [py, "tools/formats/script/test_names.py"]
     yield "script-files", [py, "tools/formats/script/cli.py", "manifest", "--check"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

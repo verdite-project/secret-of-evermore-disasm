@@ -49,17 +49,20 @@ def extract(directory, views=True):
 
 def script_texts(directory=None):
     """{map: [text]} of the event scripts: of an asset tree, or of the original."""
+    F.Scripts(None)                                 # makes the script codec known
     if directory and os.path.isdir(directory):
         files = {}
         for name in os.listdir(directory):
             with open(os.path.join(directory, name), encoding="utf-8") as f:
                 files[name] = f.read()
     else:
-        F.Scripts(None)                             # makes the script codec known
         import scriptfiles
         files = scriptfiles.extract(R.rom())[0]
+    import scriptnames
+    kinds = scriptnames.load().constants.values                 # KIND_BLIMP -> 23: the views want numbers
     out = {n: [] for n in range(M.COUNT)}
     for name, text in files.items():
+        text = re.sub(r"KIND_\w+", lambda k: str(kinds.get(k[0], k[0])), text)
         if name.startswith("map_"):
             for number in re.findall(r"_([0-9A-F]{2})(?=[_.])", name):
                 out[int(number, 16)].append(text)

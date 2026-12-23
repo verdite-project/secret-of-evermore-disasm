@@ -60,7 +60,7 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | 3B | `sleep frames` | frames:expr | later | the same as $39 |
 | 3C | `spawn_tile kind, flags, x, y` | kind:kind flags:word x:tile y:tile |  | makes an object of this kind; the new object is `lastSpawned` |
 | 3D | `on_talk who, script` | who:object script:script |  | the script that runs when the player talks to the object (event $40, no other) |
-| 3F | `on_event who, events, script` | who:object events:word script:script |  | the script of an object and its events: $40 talk, $100 hit, $200 death, $400 at once. Numbers 1 to 5: see docs/script.md |
+| 3F | `on_event who, events, script` | who:object events:word script:script |  | the script of an object and its events: $40 talk, $100 hit, $200 death, $400 at once. `ON_...` instead of an object: see docs/script.md |
 | 42 | `teleport_tile who, x, y` | who:object x:tile y:tile |  | puts an object at a place |
 | 43 | `teleport who, x, y` | who:object x:expr y:expr |  | the same, in pixels |
 | 44 | `open_window window, column, line, width, height` | window:byte column:byte line:byte width:byte height:byte |  | opens a text window, sizes in characters |

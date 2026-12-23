@@ -4,6 +4,7 @@
     python tools/formats/script/cli.py build    [--build-dir build/script] [--assets assets/script]
     python tools/formats/script/cli.py verify   [--build-dir build/script] [--rom baserom.sfc]
     python tools/formats/script/cli.py stats    [--rom baserom.sfc]
+    python tools/formats/script/cli.py name     <list> [--rom baserom.sfc]
     python tools/formats/script/cli.py manifest [--check] [--rom baserom.sfc]
 
 extract   writes the asset tree (not tracked): tables.txt and one text file for each map.
@@ -11,6 +12,8 @@ build     makes the binaries named in db/assets/script.txt, under <build-dir>/as
           tree is extracted first; an existing one is never changed.
 verify    extracts into <build-dir>/verify/, builds from that copy and compares each range with the ROM.
 stats     counts scripts, commands and bytes, what starts the scripts, and what nothing reaches.
+name      names scripts: puts the lines `<name now, or address> <new name> [; comment | second line]` of a list into
+          db/script/labels/<file>.txt. A script that has a name gets the new one; without a comment it keeps its comment.
 manifest  writes db/assets/script.txt from the ROM (--check: only compares).
 
 docs/script.md explains the language, docs/formats/script.md the files.
@@ -18,6 +21,7 @@ docs/script.md explains the language, docs/formats/script.md the files.
 import argparse
 import collections
 import os
+import re
 import shutil
 import sys
 
@@ -26,6 +30,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 
 import scriptlang as L        # noqa: E402
+import scriptnames as N       # noqa: E402
 import scriptplan as plan    # noqa: E402
 import scriptrom as S         # noqa: E402
 import scriptfiles as T       # noqa: E402
@@ -57,6 +62,36 @@ def build(assets, out):
     return data
 
 
+def name_scripts(rom, path):
+    """Puts a list of names into the files of db/script/labels/."""
+    extractor, labels, changed = T.Extractor(rom, L.Names()), N.read_labels(), set()
+    now = {n: v for v, names in extractor.labels.items() for n in names if not n.startswith("L")}
+    now.update({n: v for v, n in extractor.automatic.items()})
+    now.update({n: v for v, n in extractor.old.items() if not re.fullmatch(r"L\d+", n)})
+    with open(path, encoding="utf-8") as f:
+        rows = [(n, *line.partition(";")[::2]) for n, line in enumerate(f, 1) if line.partition("#")[0].strip()]
+    for n, line, comment in rows:
+        where, t = "%s:%d" % (os.path.basename(path), n), line.split()
+        if len(t) != 2 or not N.SCRIPT.fullmatch(t[1]):
+            raise T.FileError("%s: wanted: <name now, or address> <Place_VerbNoun> [; comment]" % where)
+        m = re.fullmatch(r"(D[2-9A-B]):([89A-F][0-9A-F]{3})", t[0])
+        v = S.linear(int(m[1] + m[2], 16)) if m else now.get(t[0])
+        r = None if v is None else S.find(extractor.ranges, v)
+        if r is None or v not in extractor.labels:
+            raise T.FileError("%s: there is no script %s" % (where, t[0]))
+        file = re.sub(r"_part\d+$", "", r.name)
+        old = labels.setdefault(file, {}).get(S.address(v))
+        notes = [x.strip() for x in comment.split("|") if x.strip()] or (old.comment if old else [])
+        labels[file][S.address(v)] = N.Label(t[1], notes, where)
+        changed.add(file)
+    seen = {}
+    for x in N.flat(labels).values():
+        if seen.setdefault(x.name, x.where) != x.where:
+            raise T.FileError("%s: %s is the name of another script: %s" % (x.where, x.name, seen[x.name]))
+    N.write_labels(labels, changed)
+    print("%d names in %s" % (len(rows), ", ".join("db/script/labels/%s.txt" % f for f in sorted(changed))))
+
+
 def manifest_text(rom):
     r = S.Rom(rom)
     runs, _dead, _tails = plan.plan(r, S.walk(r))
@@ -81,7 +116,7 @@ def stats(rom):
     runs, dead, tails = plan.plan(r, w)
     total = sum(b - a for a, b, _m in runs)
     live = sum(c.next - c.at for c in w.commands.values())
-    names = S.table_names(r)
+    names = S.table_names(r, True)
     kinds = collections.Counter(n.split("_")[2] if n.startswith("map") else n.split("_")[0] for n in names)
     starts = {v for v, _n in S.entries(r)}
     called = {v for v, refs in w.refs.items() if any(k == "call" for k, _p in refs)} - starts
@@ -109,7 +144,8 @@ def stats(rom):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("extract", "build", "verify", "stats", "manifest"))
+    ap.add_argument("command", choices=("extract", "build", "verify", "stats", "name", "manifest"))
+    ap.add_argument("list", nargs="?", help="for name")
     ap.add_argument("--rom", default=os.path.join(ROOT, "baserom.sfc"))
     ap.add_argument("--assets", default=os.path.join(os.environ.get("EVERMORE_ASSETS") or os.path.join(ROOT, "assets"), "script"))
     ap.add_argument("--build-dir", default=os.path.join(ROOT, "build", "script"))
@@ -133,6 +169,10 @@ def main():
             return int(bool(bad))
         elif a.command == "stats":
             stats(read(a.rom))
+        elif a.command == "name":
+            if not a.list:
+                ap.error("name wants a list")
+            name_scripts(read(a.rom), a.list)
         else:
             new = manifest_text(read(a.rom))
             if a.check:
