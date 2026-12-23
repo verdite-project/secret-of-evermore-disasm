@@ -1,5 +1,9 @@
 # The addresses in the three lists of pictures come from the codec (tools/formats/gfx/hooks.py).
-# The loader of the sky copies $2000 bytes from C5:0000, so what follows the 192 tiles is part of what it loads (80:BFC4).
+# The loader of the sky copies $2000 bytes from C5:0000, so what follows the 192 tiles is part of what it loads (80:BE47).
 unit C5:0000-C5:2000
-# Two copies of $800 bytes each, from C5:6BBB and C5:6FBB (80:BF5A, 80:BF8A).
+# Two copies of $800 bytes each, from C5:6BBB and C5:6FBB (80:BE93, 80:BEC5).
 unit C5:6BBB-C5:77BB
+# The colours of the splash screen are loaded with $200 bytes from C6:0000 (80:B4E3), the first $100 of the packed tiles among them.
+unit C6:0000-C6:174D
+# A window frame is loaded with $A0 bytes from its start (8C:AC3E), the $30 behind its 7 tiles among them.
+unit C4:19B4-C4:1EB4
