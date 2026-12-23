@@ -76,7 +76,7 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | 4E | `set_object who` | who:object |  | makes this object the object of the script (`self`) |
 | 50 | `print window, text` | window:byte text:text |  | prints a text in a window of open_window and waits until it is done |
 | 51 | `print text` | text:text |  | the same in the message window |
-| 52 | `notify text` | text:text |  | puts a text in the queue of the short messages at the top of the screen; does not wait |
+| 52 | `notify text` | text:text |  | puts a text in the queue of the short messages at the bottom of the screen; does not wait |
 | 54 | `close_window window` | window:byte |  | closes a window of open_window |
 | 55 | `close_message` |  |  | closes the message window; queued short messages go on |
 | 58 | `music_fade_in` |  |  | raises the volume of the music by $10 a frame |

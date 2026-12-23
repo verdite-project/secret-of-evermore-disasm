@@ -97,7 +97,7 @@
 4F          -                                                                                 ; none        |
 50          print                 window:byte text:text                                                     | prints a text in a window of open_window and waits until it is done
 51          print                 text:text                                                                 | the same in the message window
-52          notify                text:text                                                                 | puts a text in the queue of the short messages at the top of the screen; does not wait
+52          notify                text:text                                                                 | puts a text in the queue of the short messages at the bottom of the screen; does not wait
 53          -                                                                                 ; none        |
 54          close_window          window:byte                                                               | closes a window of open_window
 55          close_message                                                                                   | closes the message window; queued short messages go on

@@ -29,7 +29,7 @@
 3F     sound_charged on:u16                 | 0: nothing; else a sound whose pitch follows the charge of the boy's weapon
 40     sound_pitch pitch:u16                | the same sound with this pitch, 0: nothing
 41     walk                                 | on a cell whose attribute has bit $2000: a step of 0 pixels, so that the cell carries it along
-42     walk_by speed:s8                     | moves in the direction it faces, or back when below 0
+42     walk_by speed:s8                     | moves in the direction it faces, or back when below 0; speed in quarters of a pixel a frame
 43     wait_ground                          | the script waits while the thing is above the ground or moves up
 44     wait_low                             | the script waits while the thing is higher than 7E:0E96
 45     jump_up speed:u16                    | speed upward; 0 instead when the thing is $640 or more above the ground
