@@ -36,6 +36,9 @@ make check                                     # everything that has to stay tru
 | `docs/` | how the game works |
 | `tools/snesdis/` | a copy of the toolkit [snesdis](https://github.com/verdite-project/snesdis); not edited here (`python tools/kit.py verify`) |
 
+New to the project: **[docs/tour.md](docs/tour.md)** goes through the real code step by step, with a small change to try at each stop. All pages, by what you want to
+do: [docs/README.md](docs/README.md). Words: [docs/glossary.md](docs/glossary.md).
+
 | Read | For |
 |---|---|
 | [docs/engine.md](docs/engine.md), [docs/scene.md](docs/scene.md) | main loop, objects, maps and how they are loaded |
@@ -49,6 +52,8 @@ make check                                     # everything that has to stay tru
 
 The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
 callers, or every use of a RAM address.
+
+To change the game, copy `assets/`, edit the copy and build it with `--mod --assets <copy>`; for the code there is `tools/game/assemble.py`. Both are in the tour.
 
 ## Where it stands
 

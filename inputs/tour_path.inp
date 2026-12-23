@@ -1,0 +1,15 @@
+# For docs/tour.md: loads a saved game on the way to the swamp (map $66), strikes at a frog that comes near, then casts the first formula of the ring
+# at the flower beside the dog. Needs a saved game (--sram): docs/tour.md, "Before you start".
+wait 600
+press Start 4 60
+wait 300
+press B 4 200
+press B 4 500
+hold Right 40
+press B 4 86
+press B 4 86
+press B 4 86
+press Y 4 60
+press Down 4 40
+press B 4 40
+press B 4 300
