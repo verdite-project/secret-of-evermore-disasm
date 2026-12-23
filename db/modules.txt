@@ -338,89 +338,106 @@ DC:F0C2-DD:0000  maps  maps/maps_dc_2.s  run=9C
 DD:0000-DD:2E00  gfx  gfx/sprites16_dd.s
 DD:2E00-DD:6656  gfx  gfx/sprites16_dd_2.s
 DD:6656-DD:8000  gfx  gfx/bgtiles_dd_lo.s
-DD:8000-DD:FFF1  maps  maps/maps_dd.s  run=9D
+DD:8000-DD:BCF3  maps  maps/maps_dd.s  run=9D
+DD:BCF3-DD:FFF1  maps  maps/maps_dd_2.s  run=9D
 DD:FFF1-DE:0000  gfx  gfx/bgtiles_dd_hi.s  run=9D
 DE:0000-DE:5600  gfx  gfx/sprites16_de.s
 DE:5600-DE:66E2  gfx  gfx/sprites16_de_2.s
 DE:66E2-DE:8000  gfx  gfx/bgtiles_de_lo.s
-DE:8000-DE:FFB7  maps  maps/maps_de.s  run=9E
+DE:8000-DE:ABDF  maps  maps/maps_de.s  run=9E
+DE:ABDF-DE:FFB7  maps  maps/maps_de_2.s  run=9E
 DE:FFB7-DF:0000  gfx  gfx/bgtiles_de_hi.s  run=9E
 DF:0000-DF:5D8C  gfx  gfx/sprites16_df.s
 DF:5D8C-DF:6300  gfx  gfx/bgtiles_df_lo.s
 DF:6300-DF:8000  gfx  gfx/bgtiles_df_lo_2.s
-DF:8000-DF:FDE7  maps  maps/maps_df.s  run=9F
+DF:8000-DF:AAEB  maps  maps/maps_df.s  run=9F
+DF:AAEB-DF:FDE7  maps  maps/maps_df_2.s  run=9F
 DF:FDE7-DF:FFE3  maps  maps/maps.s  run=9F
 DF:FFE3-E0:0000  gfx  gfx/bgtiles_df_hi.s  run=9F
 E0:0000-E0:4900  gfx  gfx/sprites16_e0.s
 E0:4900-E0:6530  gfx  gfx/sprites16_e0_2.s
 E0:6530-E0:8000  gfx  gfx/bgtiles_e0_lo.s
-E0:8000-E0:FFD0  maps  maps/maps_e0.s  run=A0
+E0:8000-E0:CD23  maps  maps/maps_e0.s  run=A0
+E0:CD23-E0:FFD0  maps  maps/maps_e0_2.s  run=A0
 E0:FFD0-E1:0000  gfx  gfx/bgtiles_e0_hi.s  run=A0
 E1:0000-E1:5A00  gfx  gfx/sprites16_e1.s
 E1:5A00-E1:670E  gfx  gfx/sprites16_e1_2.s
 E1:670E-E1:8000  gfx  gfx/bgtiles_e1_lo.s
-E1:8000-E1:FF94  maps  maps/maps_e1.s  run=A1
+E1:8000-E1:C650  maps  maps/maps_e1.s  run=A1
+E1:C650-E1:FF94  maps  maps/maps_e1_2.s  run=A1
 E1:FF94-E2:0000  gfx  gfx/bgtiles_e1_hi.s  run=A1
 E2:0000-E2:4500  gfx  gfx/sprites16_e2.s
 E2:4500-E2:73A4  gfx  gfx/sprites16_e2_2.s
 E2:73A4-E2:8000  gfx  gfx/bgtiles_e2_lo.s
-E2:8000-E2:FE9C  maps  maps/maps_e2.s  run=A2
+E2:8000-E2:C0A8  maps  maps/maps_e2.s  run=A2
+E2:C0A8-E2:FE9C  maps  maps/maps_e2_2.s  run=A2
 E2:FE9C-E3:0000  gfx  gfx/bgtiles_e2_hi.s  run=A2
 E3:0000-E3:6A00  gfx  gfx/sprites16_e3.s
 E3:6A00-E3:7346  gfx  gfx/sprites16_e3_2.s
 E3:7346-E3:8000  gfx  gfx/bgtiles_e3_lo.s
-E3:8000-E3:FFDC  maps  maps/maps_e3.s  run=A3
+E3:8000-E3:BC84  maps  maps/maps_e3.s  run=A3
+E3:BC84-E3:FFDC  maps  maps/maps_e3_2.s  run=A3
 E3:FFDC-E4:0000  gfx  gfx/bgtiles_e3_hi.s  run=A3
 E4:0000-E4:0C00  gfx  gfx/sprites16_e4.s
 E4:0C00-E4:6E5A  gfx  gfx/sprites16_e4_2.s
 E4:6E5A-E4:8000  gfx  gfx/bgtiles_e4_lo.s
-E4:8000-E4:FF7C  maps  maps/maps_e4.s  run=A4
+E4:8000-E4:B92D  maps  maps/maps_e4.s  run=A4
+E4:B92D-E4:FF7C  maps  maps/maps_e4_2.s  run=A4
 E4:FF7C-E5:0000  gfx  gfx/bgtiles_e4_hi.s  run=A4
 E5:0000-E5:6E1E  gfx  gfx/sprites16_e5.s
 E5:6E1E-E5:7200  gfx  gfx/bgtiles_e5_lo.s
 E5:7200-E5:8000  gfx  gfx/bgtiles_e5_lo_2.s
-E5:8000-E5:FED3  maps  maps/maps_e5.s  run=A5
+E5:8000-E5:B42E  maps  maps/maps_e5.s  run=A5
+E5:B42E-E5:FED3  maps  maps/maps_e5_2.s  run=A5
 E5:FED3-E6:0000  gfx  gfx/bgtiles_e5_hi.s  run=A5
 E6:0000-E6:4E00  gfx  gfx/sprites16_e6.s
 E6:4E00-E6:6950  gfx  gfx/sprites16_e6_2.s
 E6:6950-E6:8000  gfx  gfx/bgtiles_e6_lo.s
-E6:8000-E6:FF2A  maps  maps/maps_e6.s  run=A6
+E6:8000-E6:C154  maps  maps/maps_e6.s  run=A6
+E6:C154-E6:FF2A  maps  maps/maps_e6_2.s  run=A6
 E6:FF2A-E7:0000  gfx  gfx/bgtiles_e6_hi.s  run=A6
 E7:0000-E7:0200  gfx  gfx/sprites16_e7.s
 E7:0200-E7:71A4  gfx  gfx/sprites16_e7_2.s
 E7:71A4-E7:8000  gfx  gfx/bgtiles_e7_lo.s
-E7:8000-E7:FFE8  maps  maps/maps_e7.s  run=A7
+E7:8000-E7:BB53  maps  maps/maps_e7.s  run=A7
+E7:BB53-E7:FFE8  maps  maps/maps_e7_2.s  run=A7
 E7:FFE8-E8:0000  gfx  gfx/bgtiles_e7_hi.s  run=A7
 E8:0000-E8:2600  gfx  gfx/sprites16_e8.s
 E8:2600-E8:6C82  gfx  gfx/sprites16_e8_2.s
 E8:6C82-E8:8000  gfx  gfx/bgtiles_e8_lo.s
-E8:8000-E8:FFF1  maps  maps/maps_e8.s  run=A8
+E8:8000-E8:C44E  maps  maps/maps_e8.s  run=A8
+E8:C44E-E8:FFF1  maps  maps/maps_e8_2.s  run=A8
 E8:FFF1-E9:0000  gfx  gfx/bgtiles_e8_hi.s  run=A8
 E9:0000-E9:0200  gfx  gfx/sprites16_e9.s
 E9:0200-E9:588C  gfx  gfx/sprites16_e9_2.s
 E9:588C-E9:8000  gfx  gfx/bgtiles_e9_lo.s
-E9:8000-E9:FE75  maps  maps/maps_e9.s  run=A9
+E9:8000-E9:BDE6  maps  maps/maps_e9.s  run=A9
+E9:BDE6-E9:FE75  maps  maps/maps_e9_2.s  run=A9
 E9:FE75-EA:0000  gfx  gfx/bgtiles_e9_hi.s  run=A9
 EA:0000-EA:5938  gfx  gfx/sprites16_ea.s
 EA:5938-EA:7000  gfx  gfx/bgtiles_ea_lo.s
 EA:7000-EA:8000  gfx  gfx/bgtiles_ea_lo_2.s
-EA:8000-EA:FF88  maps  maps/maps_ea.s  run=AA
+EA:8000-EA:BD2C  maps  maps/maps_ea.s  run=AA
+EA:BD2C-EA:FF88  maps  maps/maps_ea_2.s  run=AA
 EA:FF88-EB:0000  gfx  gfx/bgtiles_ea_hi.s  run=AA
 EB:0000-EB:3F00  gfx  gfx/sprites16_eb.s
 EB:3F00-EB:57CC  gfx  gfx/sprites16_eb_2.s
 EB:57CC-EB:8000  gfx  gfx/bgtiles_eb_lo.s
-EB:8000-EB:FDD2  maps  maps/maps_eb.s  run=AB
+EB:8000-EB:BD82  maps  maps/maps_eb.s  run=AB
+EB:BD82-EB:FDD2  maps  maps/maps_eb_2.s  run=AB
 EB:FDD2-EC:0000  gfx  gfx/bgtiles_eb_hi.s  run=AB
 EC:0000-EC:38E2  gfx  gfx/sprites16.s
 EC:38E2-EC:4200  gfx  gfx/bgtiles_ec_lo.s
 EC:4200-EC:8000  gfx  gfx/bgtiles_ec_lo_2.s
 EC:8000-EC:88E1  maps  maps/map_names.s  run=AC
-EC:88E1-EC:FFC0  maps  maps/maps_ec.s  run=AC
+EC:88E1-EC:C12D  maps  maps/maps_ec.s  run=AC
+EC:C12D-EC:FFC0  maps  maps/maps_ec_2.s  run=AC
 EC:FFC0-ED:0000  gfx  gfx/bgtiles_ec_hi.s  run=AC
 ED:0000-ED:403D  gfx  gfx/bgtiles_ed_lo.s
 ED:403D-ED:7200  gfx  gfx/bgtiles_ed_lo_2.s
 ED:7200-ED:8000  gfx  gfx/bgtiles_ed_lo_3.s
-ED:8000-ED:D1BE  maps  maps/maps_ed.s  run=AD
+ED:8000-ED:AB68  maps  maps/maps_ed.s  run=AD
+ED:AB68-ED:D1BE  maps  maps/maps_ed_2.s  run=AD
 ED:D1BE-EE:0000  gfx  gfx/bgtiles_ed_hi.s  run=AD
 EE:0000-EE:4E60  gfx  gfx/bgtiles.s
 EE:4E60-EE:8000  gfx  gfx/bgtiles_ee_lo.s
@@ -429,7 +446,8 @@ EE:A100-EE:C03C  gfx  gfx/bgtiles_ee_hi_2.s  run=AE
 EE:C03C-EF:0000  gfx  gfx/bgtiles_ee_hi_3.s  run=AE
 EF:0000-EF:2000  gfx  gfx/bgtiles_ef_lo.s
 EF:2000-EF:66DD  gfx  gfx/bgtiles_ef_lo_2.s
-EF:66DD-EF:8000  gfx  gfx/spare_ef.s
+EF:66DD-EF:7000  gfx  gfx/spare_ef.s
+EF:7000-EF:8000  maps  maps/spare_ef.s
 EF:8000-EF:C023  gfx  gfx/bgtiles_ef_hi.s  run=AF
 EF:C023-EF:E600  gfx  gfx/bgtiles_ef_hi_2.s  run=AF
 EF:E600-F0:0000  gfx  gfx/bgtiles_ef_hi_3.s  run=AF

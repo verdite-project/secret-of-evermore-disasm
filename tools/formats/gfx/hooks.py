@@ -1,4 +1,5 @@
 """What the generic tools ask the graphics codec (tools/snesdis/codec/registry.py)."""
+import glob
 import os
 import sys
 
@@ -28,6 +29,8 @@ def pointer_fields(rom):
 
 def tree_of(directory):
     stamp = tuple((os.path.join(d, f), os.stat(os.path.join(d, f)).st_mtime_ns) for d, _s, files in sorted(os.walk(directory)) for f in sorted(files))
+    maps = glob.glob(os.path.join(os.path.dirname(directory), "maps", "*", "map.txt"))      # they tell which tiles are animated
+    stamp += tuple((f, os.stat(f).st_mtime_ns) for f in sorted(maps))
     if _trees.get(directory, (None,))[0] != stamp:
         _trees[directory] = stamp, F.Tree(directory)
     return _trees[directory][1]

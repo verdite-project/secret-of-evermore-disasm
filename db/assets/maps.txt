@@ -1,0 +1,44 @@
+# db/assets/maps.txt -- ROM ranges rebuilt by tools/formats/maps/cli.py from assets/maps/.
+# Contents of each range: docs/formats/maps.md.
+!build {python} tools/formats/maps/cli.py build --build-dir {build}
+
+DC:8000  +$4322  {build}/assets/maps/maps_dc.bin  note=maps
+DC:F0C2  +$F3C  {build}/assets/maps/maps_dc_2.bin  note=maps
+DD:8000  +$3CF3  {build}/assets/maps/maps_dd.bin  note=maps
+DD:BCF3  +$42FE  {build}/assets/maps/maps_dd_2.bin  note=maps
+DE:8000  +$2BDF  {build}/assets/maps/maps_de.bin  note=maps
+DE:ABDF  +$53D8  {build}/assets/maps/maps_de_2.bin  note=maps
+DF:8000  +$2AEB  {build}/assets/maps/maps_df.bin  note=maps
+DF:AAEB  +$52FA  {build}/assets/maps/maps_df_2.bin  note=maps
+DF:FDE7  +$1FC  {build}/assets/maps/list.bin  label=Maps  note=the address of each map
+E0:8000  +$4D23  {build}/assets/maps/maps_e0.bin  note=maps
+E0:CD23  +$32AD  {build}/assets/maps/maps_e0_2.bin  note=maps
+E1:8000  +$4650  {build}/assets/maps/maps_e1.bin  note=maps
+E1:C650  +$3846  {build}/assets/maps/maps_e1_2.bin  note=maps
+E1:FE96  +$FE  {build}/assets/maps/name_offsets.bin  note=where each name starts, no reader
+E2:8000  +$40A8  {build}/assets/maps/maps_e2.bin  note=maps
+E2:C0A8  +$3DF4  {build}/assets/maps/maps_e2_2.bin  note=maps
+E3:8000  +$3C84  {build}/assets/maps/maps_e3.bin  note=maps
+E3:BC84  +$4358  {build}/assets/maps/maps_e3_2.bin  note=maps
+E4:8000  +$392D  {build}/assets/maps/maps_e4.bin  note=maps
+E4:B92D  +$464F  {build}/assets/maps/maps_e4_2.bin  note=maps
+E5:8000  +$342E  {build}/assets/maps/maps_e5.bin  note=maps
+E5:B42E  +$4AA5  {build}/assets/maps/maps_e5_2.bin  note=maps
+E6:8000  +$4154  {build}/assets/maps/maps_e6.bin  note=maps
+E6:C154  +$3DD6  {build}/assets/maps/maps_e6_2.bin  note=maps
+E7:8000  +$3B53  {build}/assets/maps/maps_e7.bin  note=maps
+E7:BB53  +$4495  {build}/assets/maps/maps_e7_2.bin  note=maps
+E8:8000  +$444E  {build}/assets/maps/maps_e8.bin  note=maps
+E8:C44E  +$3BA3  {build}/assets/maps/maps_e8_2.bin  note=maps
+E9:8000  +$3DE6  {build}/assets/maps/maps_e9.bin  note=maps
+E9:BDE6  +$408F  {build}/assets/maps/maps_e9_2.bin  note=maps
+EA:8000  +$3D2C  {build}/assets/maps/maps_ea.bin  note=maps
+EA:BD2C  +$425C  {build}/assets/maps/maps_ea_2.bin  note=maps
+EB:8000  +$3D82  {build}/assets/maps/maps_eb.bin  note=maps
+EB:BD82  +$4050  {build}/assets/maps/maps_eb_2.bin  note=maps
+EC:8000  +$8E1  {build}/assets/maps/names.bin  note=names of the maps, no reader
+EC:88E1  +$384C  {build}/assets/maps/maps_ec.bin  note=maps
+EC:C12D  +$3E93  {build}/assets/maps/maps_ec_2.bin  note=maps
+ED:8000  +$2B68  {build}/assets/maps/maps_ed.bin  note=maps
+ED:AB68  +$2656  {build}/assets/maps/maps_ed_2.bin  note=maps
+EF:7000  +$1000  {build}/assets/maps/spare.bin  label=SpareMapRoom  note=old bytes that nothing reads; room for maps that grew

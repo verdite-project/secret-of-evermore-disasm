@@ -204,7 +204,7 @@ EE:A100  +$1F3C  {build}/assets/gfx/bgtiles_ee_a100.bin  note=background tiles
 EE:C03C  +$3FC4  {build}/assets/gfx/bgtiles_ee_c03c.bin  note=background tiles
 EF:0000  +$2000  {build}/assets/gfx/bgtiles_ef_0000.bin  note=background tiles
 EF:2000  +$46DD  {build}/assets/gfx/bgtiles_ef_2000.bin  note=background tiles
-EF:66DD  +$1923  {build}/assets/gfx/spare.bin  label=SpareRoom  note=old bytes that nothing reads; room for pictures that grew
+EF:66DD  +$923  {build}/assets/gfx/spare.bin  label=SpareRoom  note=old bytes that nothing reads; room for pictures that grew
 EF:8000  +$4023  {build}/assets/gfx/bgtiles_ef_8000.bin  note=background tiles
 EF:C023  +$25DD  {build}/assets/gfx/bgtiles_ef_c023.bin  note=background tiles
 EF:E600  +$1A00  {build}/assets/gfx/bgtiles_ef_e600.bin  note=background tiles

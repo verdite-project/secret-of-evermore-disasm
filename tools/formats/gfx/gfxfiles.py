@@ -413,6 +413,20 @@ def extract(directory):
         object_out(rom, directory, o)
 
 
+def animated_tiles(directory):
+    """Numbers of the background tiles that a map animates: they are stored plain. From the files of the maps beside the pictures when they are there."""
+    maps = os.path.join(os.path.dirname(os.path.abspath(directory)), "maps")
+    out = set()
+    for name in sorted(os.listdir(maps)) if os.path.isdir(maps) else ():
+        path = os.path.join(maps, name, "map.txt")
+        if os.path.isfile(path):
+            for line in read_text(path).splitlines():
+                t = line.split("#")[0].split()
+                if t and t[0] == "animated":
+                    out.update(int(p.split(":")[1]) for p in t[2:])
+    return out or packing.animated_blocks(R.rom())
+
+
 class Tree:
     def __init__(self, directory):
         self.directory = directory
@@ -424,7 +438,7 @@ class Tree:
         rom = R.rom()
         ranges = {r.name: r for r in L.ranges()}
         data = {which: read_sheets(self.directory, which) for which in L.LISTS}
-        animated = packing.animated_blocks(rom)
+        animated = animated_tiles(self.directory)
         stored = {}
         for which, all_ in data.items():
             for number, bytes_ in all_.items():
