@@ -1,7 +1,1 @@
 # lists of tiles (module gfx)
-C0:9742 SpriteTiles16+1
-C0:9751 SpriteTiles16
-C0:A2E6 SpriteTiles16
-C0:A4FC SpriteTiles8+1
-C0:A50B SpriteTiles8
-C0:A800 SpriteTiles8

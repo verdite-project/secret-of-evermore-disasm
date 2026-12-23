@@ -325,8 +325,6 @@ seed 8C:82E3 m16 x16 t1
 entry 8C:82E3 D=$0000
 seed 8C:8328 m16 x16 t1
 entry 8C:8328 D=$0000
-seed 8C:8590 m16 x16 t1  # volume and side of a sound from its place on the screen
-entry 8C:8590 D=$0000
 seed 8C:8A25 m16 x16 t1  # shows the values of a target
 entry 8C:8A25 D=$0000
 seed 8C:A29A m16 x16 t1

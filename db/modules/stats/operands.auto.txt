@@ -2,20 +2,20 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 CF:803D .loword(data_CEB678)  # mvn source of CF:8046
 CF:8046 data_CEB678,$8E0000  # mvn bank of CF:8046
-CF:810E .loword(data_CC37AC)  # ptrimm, seeds.txt:485
-CF:8234 .loword(data_C4414E)  # ptrimm, seeds.txt:479
+CF:810E .loword(data_CC37AC)  # ptrimm, seeds.txt:483
+CF:8234 .loword(data_C4414E)  # ptrimm, seeds.txt:477
 CF:8360 .loword(data_CF8388)  # ptr24 low word to CF:8360, used by [$0026]
 CF:8365 ^data_CF8388  # ptr24 bank byte of the pointer at CF:8360
 CF:8545 .loword(data_CF856D)  # ptr24 low word to CF:8545, used by [$0026]
 CF:854A ^data_CF856D  # ptr24 bank byte of the pointer at CF:8545
 CF:86B8 .loword(data_CF86FA)  # ptr24 low word to CF:86B8, used by [$0026]
 CF:86BD ^data_CF86FA  # ptr24 bank byte of the pointer at CF:86B8
-CF:92FD .loword(data_C43EFE)  # ptrimm, seeds.txt:473
-CF:9303 .loword(data_C43F0E)  # ptrimm, seeds.txt:474
-CF:9309 .loword(data_C43F1E)  # ptrimm, seeds.txt:475
-CF:930F .loword(data_C43F2E)  # ptrimm, seeds.txt:476
-CF:9315 .loword(data_C4414E)  # ptrimm, seeds.txt:477
-CF:931B .loword(data_C43EAE)  # ptrimm, seeds.txt:478
+CF:92FD .loword(data_C43EFE)  # ptrimm, seeds.txt:471
+CF:9303 .loword(data_C43F0E)  # ptrimm, seeds.txt:472
+CF:9309 .loword(data_C43F1E)  # ptrimm, seeds.txt:473
+CF:930F .loword(data_C43F2E)  # ptrimm, seeds.txt:474
+CF:9315 .loword(data_C4414E)  # ptrimm, seeds.txt:475
+CF:931B .loword(data_C43EAE)  # ptrimm, seeds.txt:476
 CF:934D .loword(data_D0AD0B)  # ptrarg A of the call at CF:9359
 CF:9588 .loword(Zeros)  # ptr24 low word to CF:9588, used by [$002A]
 CF:958D ^(Zeros) | $80  # ptr24 bank byte of the pointer at CF:9588
