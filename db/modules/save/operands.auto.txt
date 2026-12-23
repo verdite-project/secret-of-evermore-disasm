@@ -52,6 +52,8 @@ CD:D9AF .loword(data_C41EE4)  # ptr24 low word to CD:D9AF, used by [$0026]
 CD:D9B4 ^data_C41EE4  # ptr24 bank byte of the pointer at CD:D9AF
 CD:DD24 .loword(data_CDDF00)  # ptr24 low word to CD:DD24, used by [$0022]
 CD:DD29 ^data_CDDF00  # ptr24 bank byte of the pointer at CD:DD24
+CD:DD35 .loword(data_CDDEF3)  # ptrimm, seeds.txt:519
+CD:DD41 .loword(data_CDDEF3)  # ptrimm, seeds.txt:520
 CD:DF16 .loword(data_D0AA6B)  # ptrarg A of the call at CD:DF1C
 CD:DF20 .loword(data_D0AACB)  # ptrarg A of the call at CD:DF26
 CD:DF2A .loword(data_D0AD0B)  # ptrarg A of the call at CD:DF30

@@ -504,3 +504,19 @@ ptrimm CD:AB57 bank=8D
 ptrfield D0:D61D ptr16 bank=CC stride=2 count=31
 # behind `jsr ($0000,x)` at 90:D7FD: every routine of the table returns with rts
 seed 90:D800 m16 x16 t1 entry
+
+# the record of the ring that is shown (count, then the numbers of its lists): a 24-bit pointer at $97, bank 8E
+# (8E:A0BB on); CPX where the ring closes
+ptrimm CE:8D62 bank=8E
+ptrimm CE:91DE bank=8E
+ptrimm CE:92A4 bank=8E
+ptrimm CE:9916 bank=8E
+ptrimm CE:A34F bank=8E
+ptrimm CE:A359 bank=8E
+ptrimm CE:A3D0 bank=8E
+ptrimm CE:A3D5 bank=8E
+# headings of the save screen; the bank is still that of the text before them (8D:DD27)
+ptrimm CD:DD35 bank=8D
+ptrimm CD:DD41 bank=8D
+# the four tiles of the weather particles: the step of the animation comes from D1:C14B
+ptrimm D1:C133 bank=91
