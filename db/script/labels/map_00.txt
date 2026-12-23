@@ -29,4 +29,4 @@ DB:9202  AlarmRoom_DefeatGuard8
 DB:9211  AlarmRoom_OpenAfterFight
 DB:9241  AlarmRoom_GoToTunnelsC4
 DB:9277  AlarmRoom_GoToTunnelsB4
-DB:92AD  AlarmRoom_FindTitaniumVest
+DB:92AD  AlarmRoom_OpenTitaniumVestChest

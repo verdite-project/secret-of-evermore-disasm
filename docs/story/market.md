@@ -91,7 +91,7 @@ He pays more for rice than the first stall asks.
 19 people walk about; many have another text for the dog, for the time before the meeting, and after Aegis. In the north lie 500 jewels (`Market_FindJewels`).
 
 **The philosopher** (`Market_TalkToPhilosopher`) at the west wall warns of the end of the world. His lines follow each other, with chance in between (`philosopherLine`). Walk away and he
-begins again (`Market_LeavePhilosopher`). In line 8 he says that all this is a video game, and asks to be struck down if he lies. The player may do so:
+begins again (`Market_LeavePhilosopher`). In line 8 he calls the world a mere game and wants to be struck down if it is not so. The player may do so:
 
 | Choice | `philosopherForm` | |
 |---|---|---|
@@ -103,10 +103,10 @@ A believer and a doubter stand beside him and take back what they said.
 **The chickens.** Who touches chickens more than 200 times (`chickenTouches`) hears a voice from above, and lightning leaves one hit point (`Market_StrikeTaunter`). `marketTaunts` counts it, and two of the
 traders remember. Goats may be teased.
 
-## Oddities of the original
+## Oddities
 
-- The offer of 15 bags of rice for the amulet takes 8.
-- `Market_BuyHelmet` tests the 10 jars of spice for the Centurion Helm and takes only the jackal.
+- The offer of 15 bags of rice for the amulet takes 8 (seen in a run).
+- `Market_BuyHelmet` tests the 10 jars of spice for the Centurion Helm and takes only the jackal (seen in a run).
 - The second time the chickens are teased too long nothing happens. The text for the fourth time is never shown: the test for it has the number of the third.
 - `metBeadTrader1` is tested for a shorter text, but nothing sets it.
 - `Market_AppraiseJeweledScarabs` looks at the number of beads to choose between one and more. `Market_BuyJeweledScarabs` speaks of perfume when there is no room for scarabs.

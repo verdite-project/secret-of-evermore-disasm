@@ -1,5 +1,7 @@
 # Ivor Tower
 
+Before: [gothica_towns.md](gothica_towns.md). After: [dark_forest.md](dark_forest.md).
+
 The castle of the false queen, in two visits. The first one ends with her order to go to Ebon Keep, the second one with her end. What lies between them is in [dark_forest.md](dark_forest.md) and [ebon_keep.md](ebon_keep.md).
 
 | Map | Name | What |
@@ -80,7 +82,7 @@ Before that the theater shows a play for puppets in 28 lines (`Theater_WatchShow
 | 2 | the two on the stage; the stage breaks open | both are beaten |
 | 3 | Mungola above the stage, the puppets in front of her | Mungola is beaten |
 
-- In part 3 new puppets come when both are gone. The second pair has the normal health, later ones 250 more each time up to 2,000, then 500 more up to 5,000, then 1,000 more up to 32,000 (`puppetHealth`). It does not pay to beat them.
+- In part 3 new puppets come when both are gone. The second pair has the normal hit points, later ones 250 more each time up to 2,000, then 500 more up to 5,000, then 1,000 more up to 32,000 (`puppetHitPoints`). It does not pay to beat them.
 - When neither has happened for 720 frames, sooner or later Mephista heals Mungola by 20 to 83, or Mungola casts Escape on both, in one of four cases Double Drain.
 - In part 1 the stairs to the stage are guarded: a puppet jumps down and strikes (`Theater_StepOnStageStairs`).
 
@@ -121,8 +123,8 @@ Places to save: 29 in the ruined banquet, 14 with Gomi at the opening of the sew
 ## Oddities
 
 - A game saved at the banquet goes on in the dungeon: `DiningRoom_Enter` passes on at once.
-- The Gold Plated Vest: the number of vests becomes the number of Dragon Helms plus one. With one helm the players have two vests.
-- The Staff of Life: 30 Rice are asked for and must be there, 3 are taken.
+- The Gold Plated Vest: the number of vests becomes the number of Dragon Helms plus one. With one helm the players have two vests (seen in a run).
+- The Staff of Life: 30 Rice are asked for and must be there, 3 are taken (seen in a run).
 - The spice trader asks the number of Beads, not of Spice, whether there is room for more than 99.
 - `DiningRoom_MoveHeads` keeps a state for each of four guests and shows all of them with the state of the first.
 - `18 + randomWord & 7` in `Theater_StepOnStageStairs` gives 0 to 7 points, not 18 to 25, because `&` binds weaker than `+`.

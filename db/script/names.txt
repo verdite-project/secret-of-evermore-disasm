@@ -58,7 +58,7 @@ $22FB s8  scrollFactorY
 $23C5 s16 frontHeight     # objects higher than this, 1/16 pixel, are drawn in front of everything
 $23C1 s16 flyersInFront   # not 0: objects with OBJ_MAP_EDGE_ONLY are drawn in front of everything, whatever the block says
 $23C9 s16 weatherState    # 1 starts the effect of falling pieces, -1 ends it
-$2433 s16 generatorCount  # for the next object that is a generator: how many monsters it makes. 1 when nothing is set
+$2433 s16 generatorCount  # for the next object that is a generator: how many enemies it makes. 1 when nothing is set
 $2437 s16 mapPaletteSet   # with which of the background palettes of the map header it begins
 $2533 u16 newFoe          # for the next object: whom it follows, as the pets of the children do
 $23DF s16 newHomeX        # for the next object: where it belongs, when that is not where it appears
@@ -98,6 +98,7 @@ $23E7 s16 dogKindAddress
 $234A u8  callBeadLimit
 $23CD s16 boyPalette      # colours of a cave or cloud instead of their own, 0 = none
 $23CF s16 dogPalette
+$23D1 s16 shotPower       # for the next shoot, 0 = the power of its kind
 $2261.0   dogAway         # the boy is alone
 $2261.1   boyAway         # the dog is alone
 $2350 u8  partnerWaits    # not 0: the other one stays behind when the map is entered
@@ -142,11 +143,13 @@ $2477 s16 leadX           # the one who goes ahead, for the other to follow
 $2479 s16 leadY
 # --- texts, questions, shops
 $2551 u16 restAnswer      # 0 = the players want to sleep
+$2553 u16 lineChosen      # of a question with two answers: 0 = the first
 $254F u16 clockStart      # frames when a night began, or when the fire ash was taken
 $2537 u16 number1         # numbers that a text can show, {number1} to {number3} in assets/text/
 $2539 u16 number2
 $253B u16 number3
 $2545 u16 answer          # what was chosen
+$2547 u16 moneyChosen     # Exchange_Talk: its line, from 1; $FFFF = none
 $2455 s16 shopkeeper      # the ring menu opens around them
 $2457 s16 goodsList       # Shop_ListGoods: which list
 $2459 s16 ingredientList  # Shop_ListIngredients: which list
@@ -164,6 +167,7 @@ $22EB.3   testMode        # nothing sets it: scripts then report errors and set 
 $22EE.0   continued       # the map was entered from a saved game
 $22EA.1   smokeOff        # ends Smoke_Rise
 $22EF.4   explosionsOff   # ends Boss_Explode
+$22EF.0   flightToOmnitopia  # nothing reads it
 $2555 u16 cloudCount      # how many clouds of the two are there, at most 4
 $246D s16 cloudPlace      # 0-7: where the next one appears
 $23AD s16 lightX          # circle of light: middle, radius, how fast it grows, and what it does
@@ -174,7 +178,7 @@ $23B5 s16 lightState
 # --- told by several parts of the story
 $22FE s8  friendsFetched     # at the end: how many of Fire Eyes, Horace and Camellia are on board
 $22EC.4   sceneFromOtherMap  # set before a change of the map: the next map goes on with a scene
-$2345 u8  thunderballCount   # ammunition of the Bazooka
+$2345 u8  thunderballCount   # shots of the Bazooka
 $2346 u8  particleBombCount
 $2347 u8  cryoBlastCount
 $2349 u8  shotKind           # what the Bazooka fires: 0 thunderballs, 2 particle bombs, 4 cryo blasts
@@ -184,6 +188,8 @@ $23C3 s16 partnerNear        # not 0: the other one keeps close
 $240F s16 cameraMarginLeft   # least distance of the player from the edges of the screen
 $2411 s16 cameraMarginRight
 $2417 s16 scrollOriginX      # place of the camera where the free layer has no shift against the map
+$241B s16 scrollShiftX       # added to the place of the free layer
+$241D s16 scrollShiftY
 $2419 s16 scrollOriginY
 $241F s16 scrollMode         # how the layers move, for one map only
 $23DD s16 newTerritory       # for the next object: how far it goes from its place

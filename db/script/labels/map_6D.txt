@@ -13,7 +13,7 @@ D7:E150  WellBottom_LetPropDrift
 D7:E22E  WellBottom_Kill
 D7:E24A  WellBottom_DefeatOglin
 
-; With less than 1000 health it sometimes calls an Oglin through the door. Its death: 5000 Jewels, Honey, and the bucket of the well comes down.
+; With less than 1000 hit points it sometimes calls an Oglin through the door. Its death: 5000 Jewels, Honey, and the bucket of the well comes down.
 D7:E25E  WellBottom_HitAquagoth
 D7:E62F  WellBottom_SoundWinch
 D7:E699  WellBottom_ClickWinch

@@ -16,11 +16,20 @@ D2:9E42  Window_OpenLeft8
 D2:9E49  Window_OpenLeft6
 D2:9E50  Window_OpenLeft4
 D2:9E57  Window_OpenLeft3
+D2:9E5E  Window_OpenPlainBottom2
 
 ; The plain windows have no frame.
 D2:9E65  Window_OpenPlainBottom
 D2:9E6C  Window_OpenPlainRight8
+D2:9E73  Window_OpenPlainRight8Too
+D2:9E7A  Window_OpenPlainRight6
+D2:9E81  Window_OpenPlainRight4
+D2:9E88  Window_OpenPlainRight3
 D2:9E8F  Window_OpenPlainLeft8
+D2:9E96  Window_OpenPlainLeft8Too
+D2:9E9D  Window_OpenPlainLeft6
+D2:9EA4  Window_OpenPlainLeft4
+D2:9EAB  Window_OpenPlainLeft3
 D2:9EB2  Window_OpenPlainCorner
 D2:9EB9  Window_OpenPlainCorner7
 
@@ -44,11 +53,22 @@ D2:9FB0  Leave_UpThenRight
 D2:9FC0  Leave_UpThenLeft
 D2:9FD0  Leave_UpThenDown
 
+; nothing calls these two
+D2:9FE0  Leave_UpStepThenDown
+D2:9FF0  Leave_UpStepThenDown2
+
 ; one cell only
 D2:A000  Leave_DownStep
 
 ; without a step, for lifts, ropes and machines
 D2:A010  Leave_Standing
+
+; the picture does not get dark; nothing calls these two
+D2:A01D  Leave_UpStepBright
+D2:A028  Leave_StepBack
+
+; with sound 8; nothing calls it
+D2:A031  Leave_StandingWithSound
 
 ; A talk to a person: everybody stops, the two face each other.
 D2:A03C  Talk_Begin
@@ -73,6 +93,9 @@ D2:A404  Boy_BackToPlace
 D2:A411  Dog_KeepPlace
 D2:A422  Dog_BackToPlace
 
+; also for two places of the market that give nothing
+D2:A42F  Market_DoNothing
+
 ; giftItem goes to the players, with the message that they found it.
 ; Not used: 03A and 039 do the same with a chest.
 D2:A430  Gift_Find
@@ -89,7 +112,7 @@ D2:A482  Gift_OpenChest
 ; as Gift_OpenChest, with giftStateTaken and giftStateLeft for the look of the thing
 D2:A4B3  Gift_OpenThing
 
-; What a beaten monster leaves: one of lootItem1 to 3, by lootChance1 to 3.
+; What a beaten enemy leaves: one of lootItem1 to 3, by lootChance1 to 3.
 D2:A4E1  Loot_Choose
 
 ; The remains are used up afterwards.
@@ -199,6 +222,7 @@ D2:D4AB  Escape_ToPyramidOutside
 D2:D4B3  Escape_ToForestEntry
 D2:D4BB  Escape_ToForestBridge
 D2:D4C3  Escape_ToLittleSwamp
+D2:D4CB  Escape_ToTunnels
 D2:D4D7  Escape_ToTunnelsAtGreenhouse
 D2:D4E3  Escape_ToTunnelsAtClimateControl
 
@@ -206,7 +230,7 @@ D2:D4E3  Escape_ToTunnelsAtClimateControl
 D2:D4EF  Enemy_Kill
 D2:D501  Enemy_KillAndWait
 
-; Of who is given, else of self: 1 health, so that it stays, no more hits, and the last picture of the dying animation is held.
+; Of who is given, else of self: 1 hit point, so that it stays, no more hits, and the last picture of the dying animation is held.
 D2:D519  Boss_PlayDying
 
 ; Never ends. Slime is ground that carries who stands on it (bits 13 and 3 of the attribute). Hurts from the second look in a row on.
@@ -246,9 +270,19 @@ D2:D93E  Screen_Tint
 ; one white flash with thunder, then the tint of Screen_Tint
 D2:D95A  Screen_FlashLightning
 
+; the tint goes to nothing in 16 frames: arguments as in Screen_FadeTintIn
+D2:D9A4  Screen_FadeTintOut
+
+; the tint comes in 16 frames
+D2:DA2D  Screen_FadeTintIn
+
 ; the picture is seen only in a circle that gets smaller
 D2:DAC3  Light_CloseCircle
 D2:DADE  Light_OpenCircle
+
+; closes the circle of light to a quarter and holds it; the next one opens it again
+D2:DAF8  Light_NarrowCircle
+D2:DB19  Light_WidenCircle
 D2:DB2A  Light_SetPlace
 D2:DB35  Light_SetRadius
 D2:DB56  Light_SetGrowth
@@ -277,7 +311,7 @@ D2:DE49  Game_Start
 ; boy, dog and a third one together
 D2:DE5A  Group_WalkBy
 
-; for maps with monsters
+; for maps with enemies
 D2:DE75  Map_ArriveWithLoot
 
 ; into a room of Omnitopia: the two sink from above

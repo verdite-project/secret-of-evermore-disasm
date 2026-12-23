@@ -1,0 +1,1580 @@
+# The part of play.inp behind start.inp, from the state `control` that start.inp saves.
+# The hall of the space station (map 46): the bazooka in the case, the fight with two guards, the ship to the ground: 3181 frames
+hold Up+Right 8
+hold Right 12
+hold Up 20
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 21
+hold Down+Right 13
+hold Right 2
+hold B+Right 3
+wait 12
+hold Down+Right 2
+hold Right 16
+hold Down+Right 1
+hold Down 2
+hold Right 2
+hold Down 6
+hold Down+Left 22
+hold Down 7
+hold Down+Left 42
+hold Down 2
+hold B+Down 3
+wait 12
+hold Up+Left 63
+hold Left 6
+hold Down+Left 17
+hold Down 3
+hold Left 1
+wait 2
+hold Down 5
+hold Down+Right 9
+hold Down 2
+wait 25
+hold Down 2
+hold B+Down 3
+wait 33
+hold Right 4
+wait 1
+hold Right 7
+wait 1
+hold Right 7
+wait 1
+hold Right 7
+wait 1
+hold Right 7
+wait 1
+hold Right 7
+wait 1
+hold Right 7
+wait 1
+hold Right 7
+wait 1
+hold Right 7
+wait 1
+hold Down 2
+hold B+Down 3
+wait 12
+hold Right 2
+hold B+Right 3
+wait 12
+hold Right 2
+hold B+Right 3
+wait 12
+hold Right 2
+wait 16
+hold Left 23
+hold Down+Left 9
+hold Left 51
+hold B+Left 3
+wait 12
+hold Left 2
+hold B+Left 3
+wait 12
+hold Left 6
+hold Down+Left 29
+hold Left 85
+hold B+Left 3
+wait 12
+hold Left 2
+hold B+Left 3
+wait 12
+hold Left 2
+hold B+Left 3
+wait 12
+hold Left 5
+hold Up+Left 5
+hold Left 1
+hold Up+Left 7
+hold Left 1
+hold Up+Left 7
+hold Up 22
+hold Left 1
+hold Up+Left 4
+hold Up 11
+wait 37
+hold Down 2
+hold B+Down 3
+wait 162
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+shot after_a1
+
+# the landing in the jungle (map 38), the dog comes: 1802 frames
+wait 1
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 38
+shot after_a2
+
+# through the jungle to the clearing (map 5C); the raptors win, the dog drags the boy away: 8052 frames
+wait 1
+hold Up 20
+hold Up+Left 18
+hold Up 30
+hold Up+Right 3
+hold Right 5
+hold Up+Right 10
+hold Right 6
+hold Up+Right 18
+hold Right 54
+hold Up+Right 12
+hold Up 28
+hold Up+Left 27
+hold Up 1
+hold Up+Left 10
+hold Left 6
+hold Up+Left 17
+hold Right 12
+hold Up+Left 3
+hold Left 3
+hold Up+Left 11
+hold Up 5
+hold Up+Left 9
+hold Up 3
+hold Up+Left 37
+hold Up 37
+hold Left 12
+hold Up+Right 6
+hold Right 3
+hold Up+Right 9
+hold Right 23
+hold Up+Right 9
+hold Right 3
+hold Up+Right 46
+hold Up 6
+hold Up+Right 9
+hold Up 3
+hold Up+Right 18
+hold Right 62
+hold Up+Right 9
+hold Right 11
+hold Up+Right 19
+hold Up 73
+hold Up+Left 26
+hold Up 2
+hold Up+Left 28
+hold Up 8
+hold Up+Left 9
+hold Up 11
+hold Up+Left 8
+hold Up+Right 3
+hold Up 24
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 17
+hold B 3
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 84
+hold Up 60
+hold Up+Right 4
+hold Up 4
+wait 8
+hold Up 2
+hold B+Up 3
+wait 12
+hold B 3
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+hold Up+Left 24
+hold Left 4
+hold B+Left 3
+wait 13
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 11
+hold Left 2
+hold B+Left 3
+wait 12
+hold Down+Right 33
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 325
+hold Up+Right 2
+hold Up 8
+hold B+Up 3
+wait 12
+hold Down+Left 6
+hold Down 4
+hold Down+Right 3
+hold Right 4
+hold Up+Right 51
+hold Down+Left 206
+hold Up+Left 3
+hold Left 4
+hold Up+Left 10
+hold Up 2
+hold B+Up 3
+wait 12
+hold Down+Left 9
+hold Up+Right 6
+hold Down+Right 2
+hold Up+Right 1
+hold Down+Right 1
+hold Up+Right 2
+hold Down+Right 1
+hold Up+Right 1
+hold Down+Right 2
+hold Up+Right 1
+hold Down+Right 1
+hold Up+Right 2
+hold Down+Right 1
+hold Up+Right 1
+hold Down+Right 2
+hold Up+Right 1
+hold Down+Right 1
+hold Up+Right 2
+hold Down+Right 1
+hold Up+Right 1
+hold Down+Right 2
+hold Up+Right 1
+hold Down+Right 1
+hold Up+Right 2
+hold Down+Right 1
+hold Up+Right 1
+hold Down+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 1
+hold Down+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Right 3
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Right 2
+hold Up+Left 1
+hold Down+Right 3
+hold Up+Left 1
+hold Down+Right 3
+hold Up+Left 1
+hold Down+Right 39
+hold Down 780
+hold Right 2
+hold B+Right 3
+wait 12
+hold Down 9
+hold Up 25
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 1
+hold Up+Right 2
+hold Down 1
+hold Up+Right 10
+hold Down+Right 1
+hold Up+Right 1
+hold Down+Right 1
+hold Down+Left 5
+hold Left 5
+hold Up+Left 1
+hold Left 2
+hold Up+Left 2
+hold Left 2
+hold Up+Left 9
+hold Up 8
+hold B+Up 3
+wait 12
+hold Up 2
+hold B+Up 3
+wait 12
+hold Down 28
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 30
+hold B+Up 3
+wait 12
+hold Up 2
+hold B+Up 3
+wait 12
+hold Down 30
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 372
+hold Up 2
+hold B+Up 3
+wait 12
+hold Down 9
+hold Up 25
+hold Down 1
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 255
+hold Up 2
+hold B+Up 3
+wait 12
+hold Down 9
+hold Up 23
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down 2
+hold Up 2
+hold Down+Right 3
+hold Up+Right 1
+hold Down+Right 3
+hold Up+Right 1
+hold Down+Right 7
+hold Up+Right 1
+hold Down+Right 3
+hold Up+Right 1
+hold Down+Right 3
+hold Up+Right 1
+hold Down+Right 7
+hold Up+Left 9
+hold Up 4
+hold Left 2
+wait 4
+hold Right 7
+hold Up 2
+hold B+Up 3
+wait 12
+hold Up+Right 9
+hold Down+Left 22
+hold Up 1
+hold Left 55
+hold Right 2
+wait 19
+hold Left 7
+hold B+Left 3
+wait 12
+hold Down+Left 9
+hold Up+Right 13
+hold Up+Left 1
+hold Up+Right 1
+hold Up+Left 2
+hold Up+Right 1
+hold Up+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 373
+hold Up 10
+hold B+Up 3
+wait 12
+hold Down+Right 43
+hold Up+Right 22
+hold Down+Left 423
+hold Up+Right 4
+hold Up 2
+hold B+Up 3
+wait 12
+hold Up+Right 10
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 2
+hold Down 1
+hold Up+Right 1
+hold Down 1
+hold Up+Right 1
+hold Down 1
+hold Up+Right 2
+hold Down+Right 1
+hold Up+Right 1
+hold Down+Right 1
+hold Up+Right 1
+hold Down+Right 2
+hold Up+Right 1
+hold Down+Right 1
+hold Up+Right 2
+hold Down+Right 1
+hold Up+Right 1
+hold Down+Right 2
+hold Up+Left 1
+hold Up+Right 1
+hold Up+Left 1
+hold Up+Right 1
+hold Up+Left 1
+hold Up+Right 1
+hold Up+Left 2
+hold Up+Right 1
+hold Up+Left 1
+hold Up+Right 2
+hold Up+Left 1
+hold Up+Right 1
+hold Up+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 32
+hold Right 2
+hold B+Right 3
+wait 12
+hold Right 2
+hold B+Right 3
+wait 12
+hold Down+Left 33
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 32
+hold Right 2
+hold B+Right 3
+wait 12
+hold Right 2
+hold B+Right 3
+wait 12
+hold Down+Left 5
+hold Down+Right 1
+hold Down+Left 1
+hold Down+Right 1
+hold Down+Left 2
+hold Down+Right 1
+hold Down+Left 1
+hold Down+Right 2
+hold Down+Left 1
+hold Down+Right 1
+hold Down+Left 2
+hold Down+Right 1
+hold Down+Left 1
+hold Down+Right 2
+hold Down+Left 1
+hold Down+Right 1
+hold Down+Left 2
+hold Down+Right 1
+hold Down+Left 1
+hold Down+Right 2
+hold Down+Left 1
+hold Down+Right 1
+hold Up+Left 2
+hold Down+Right 1
+hold Up+Left 1
+hold Down+Right 2
+hold Up+Left 1
+hold Down+Right 1
+hold Up+Left 2
+hold Down+Right 1
+hold Up+Left 1
+hold Down+Right 2
+hold Up+Left 1
+hold Down+Right 1
+hold Up+Left 2
+hold Down+Right 1
+hold Up+Left 1
+hold Down+Right 2
+hold Up+Left 1
+hold Down+Right 1
+hold Up+Left 2
+hold Down+Right 1
+hold Up+Left 1
+hold Down+Right 2
+hold Up+Left 1
+hold Down 1
+hold Up+Left 2
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 2
+hold Down+Right 20
+hold Down 123
+hold Up 11
+hold B+Up 3
+wait 12
+hold Down 9
+hold Up+Left 8
+hold Right 2
+hold Up+Left 1
+hold Right 1
+hold Up+Left 2
+hold Up+Right 1
+hold Up+Left 7
+hold Up+Right 1
+hold Up+Left 1
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Left 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Left 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Left 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Left 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Left 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Left 2
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 426
+hold Up+Right 5
+hold Right 2
+hold B+Right 3
+wait 12
+hold Left 2
+hold B+Left 3
+wait 12
+hold Right 14
+hold Up+Right 2
+hold Up+Left 1
+hold Up+Right 1
+hold Up+Left 1
+hold Up+Right 2
+hold Up+Left 1
+hold Up+Right 1
+hold Up+Left 2
+hold Up+Right 1
+hold Up+Left 1
+hold Up+Right 2
+hold Up+Left 1
+hold Up+Right 1
+hold Up+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 2
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 2
+wait 68
+hold Down+Right 20
+hold Right 258
+hold Up 3
+hold B+Up 3
+wait 12
+hold Down+Right 9
+hold Up+Left 16
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 1
+hold Up+Left 2
+hold Down+Left 1
+hold Up+Left 1
+hold Down+Left 2
+hold Up+Left 1
+hold Down+Left 1
+hold Up+Left 2
+hold Down+Left 9
+hold Up+Right 1
+hold Down+Left 3
+hold Up+Right 1
+hold Down+Left 4
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 4
+hold Up+Right 1
+hold Down+Left 3
+hold Up+Right 1
+hold Down+Left 4
+hold Up+Right 1
+hold Down+Left 1
+hold Up+Right 1
+hold Down+Left 10
+hold Up 2
+wait 11
+hold Left 22
+hold Down+Left 171
+hold Up+Left 5
+hold Left 273
+hold Up 2
+hold B+Up 3
+wait 12
+hold Up 2
+hold B+Up 3
+wait 23
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 12
+hold B 4
+wait 95
+shot after_a3b
+
+# the healer's hut (map 51): text, and the game is saved in place 1: 996 frames
+wait 1
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 16
+hold B 4
+wait 12
+save saved
+shot after_a4
+
+# three gourds; the ring of the boy: menus, things, weapons: 977 frames
+wait 1
+hold Up 22
+wait 12
+hold B 4
+wait 120
+hold Down+Left 6
+hold Left 9
+hold Up+Left 15
+hold Left 29
+hold Up+Right 2
+hold Right 17
+hold Left 18
+hold Up 12
+wait 12
+hold B 4
+wait 120
+hold Down+Left 8
+hold Left 7
+hold Up 12
+wait 12
+hold B 4
+wait 120
+hold Y 4
+wait 52
+hold Up 4
+wait 52
+hold Up 4
+wait 52
+hold Up 4
+wait 52
+hold Up 4
+wait 52
+hold Right 4
+wait 52
+hold Y 4
+wait 72
+shot after_a5
+
+# the nectar is used: 926 frames
+wait 1
+hold B 4
+wait 162
+hold Y 4
+wait 52
+hold B 4
+wait 102
+hold Right 4
+wait 32
+hold B 4
+wait 52
+hold Y 4
+wait 102
+hold Y 4
+wait 52
+hold Left 4
+wait 52
+hold B 4
+wait 102
+hold Y 4
+wait 102
+hold Y 4
+wait 72
+shot after_a6
+
+# the screens behind the ring: status, weapon skill, window, controller: 3018 frames
+wait 61
+hold Y 4
+wait 72
+hold B 4
+wait 142
+hold Y 4
+wait 152
+hold Y 4
+wait 72
+hold Right 4
+wait 42
+hold B 4
+wait 142
+hold Y 4
+wait 152
+hold Y 4
+wait 72
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold B 4
+wait 142
+hold Y 4
+wait 152
+hold Y 4
+wait 72
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold B 4
+wait 142
+hold Y 4
+wait 152
+hold Y 4
+wait 72
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold B 4
+wait 142
+hold Y 4
+wait 152
+hold Y 4
+wait 72
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold B 4
+wait 142
+hold Y 4
+wait 152
+shot after_a7
+
+# action, targeting; the ring of the dog and its status; the pad changes to the dog and back: 1866 frames
+wait 31
+hold Y 4
+wait 72
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold B 4
+wait 142
+hold Y 4
+wait 152
+hold Y 4
+wait 72
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold Right 4
+wait 42
+hold B 4
+wait 142
+hold Y 4
+wait 152
+hold X 4
+wait 92
+hold B 4
+wait 142
+hold X 4
+wait 72
+hold Y 4
+wait 152
+hold Up 4
+wait 52
+hold Down 4
+wait 52
+hold Select 4
+wait 92
+hold Right 40
+wait 52
+hold Select 4
+wait 72
+shot after_a8
+save played

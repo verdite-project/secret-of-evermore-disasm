@@ -1,6 +1,6 @@
 # Prehistoria: the volcano
 
-Before: [prehistoria.md](prehistoria.md).
+Before: [prehistoria.md](prehistoria.md). After: [crustacia.md](crustacia.md).
 
 | Map | Name | What |
 |---|---|---|
@@ -106,13 +106,13 @@ With a flying machine the two come back for parts of the volcano machine (`mungo
 
 ## The end
 
-With `evermoreBreaksUp` the maps have only scenes. In desert and slope the monsters vanish. The machine lands, the two walk to the village,
+With `evermoreBreaksUp` the maps have only scenes. In desert and slope the enemies vanish. The machine lands, the two walk to the village,
 `Village_SayFarewell` lets Fire Eyes take leave of Strong Heart and the villagers, and `JungleLanding_TakeOffWithFireEyes` flies on to Nobilia.
 
 While the names run, `Village_ShowInCredits` shows the village once more: the people come together, and Strong Heart steps out of the hut. `QuicksandPath_ShowInCredits` a villager who walks there with a boy.
 
-## Oddities of the original
+## Oddities
 
-- `slopeRoot7Found` is only tested. The script of this root sets `slopeRoot1Found`: the root is there again at each visit.
+- `slopeRoot7Found` is only tested. The script of this root sets `slopeRoot1Found`: the root is there again at each visit (seen in a run: two roots in two visits).
 - `jungleAshFound` and `quicksandClay5Found`: the scripts that would pick up these things follow an `end` and are never reached.
 - `$2260.2` and `$225F.1` are tested in the caves of the lava and in the huts, but nothing sets them.

@@ -1,5 +1,7 @@
 # The end of the game
 
+Before: [omnitopia.md](omnitopia.md).
+
 From the moment when Carltron is switched off to the last page of names. The fights before it: [omnitopia.md](omnitopia.md).
 
 `evermoreBreaksUp` is set from here on (`Arena_CarltronIsSwitchedOff`). Every map that sees it on entering plays its part of the end instead of the game. `Arena_CarltronIsSwitchedOff` and the maps after it hand over one to the other; the players cannot act any more.
@@ -15,7 +17,7 @@ python tools/game/mapscripts.py flags creditsPage       # the pages of names
 | | Map | Script | What |
 |---|---|---|---|
 | 1 | `OMNITOPIA_ARENA` | `Arena_CarltronIsSwitchedOff` | the professor pulls the plug |
-| 2 | `QUICKSAND_FIELD`, `VOLCANO_SLOPE`, `DESERT_OF_DOOM`, `ANTIQUA_FOREST`, `LITTLE_SWAMP` | `Quicksand_WatchMonstersVanish`, `Slope_WatchMonstersVanish` and their like | a look at Evermore: it shakes, and its creatures turn to smoke |
+| 2 | `QUICKSAND_FIELD`, `VOLCANO_SLOPE`, `DESERT_OF_DOOM`, `ANTIQUA_FOREST`, `LITTLE_SWAMP` | `Quicksand_WatchEnemiesVanish`, `Slope_WatchEnemiesVanish` and their like | a look at Evermore: it shakes, and its creatures turn to smoke |
 | 3 | `OMNITOPIA_ARENA` | `Arena_EvermoreFallsApart` | the professor reads the instruments and sends the boy to fetch the others |
 | 4 | `JUNGLE_LANDING`, `FIRE_EYES_VILLAGE` | `JungleLanding_LandForFarewell` | Fire Eyes |
 | 5 | `NOBILIA_LANDING`, `NOBILIA_SQUARE` | | Horace |
@@ -24,7 +26,7 @@ python tools/game/mapscripts.py flags creditsPage       # the pages of names
 | 8 | `PODUNK_1995` | `Podunk1995_ComeHome` | boy and dog drop out of an arc of light |
 | 9 | `MANSION_1995` | `Mansion1995_FriendsAreHome` | the friends are at home; `EndCredits_Begin` |
 
-`$22FE` counts the friends that have been fetched: 0 at Fire Eyes, 1 at Horace, 2 at Camellia. The boy flies with the pod (`flyingMachine` 2) the whole time, and the landing places play their storm scenes instead of the usual landing.
+`friendsFetched` counts the friends that have been fetched: 0 at Fire Eyes, 1 at Horace, 2 at Camellia. The boy flies with the pod (`flyingMachine` 2) the whole time, and the landing places play their storm scenes instead of the usual landing.
 
 ## In the arena
 

@@ -4,7 +4,7 @@ D5:CB9A  Cells_GoToColosseum
 D5:CC57  Cells_MeetAdviser
 D5:CE05  Cells_LookAtNothing
 
-; Nothing sets its flag: it can be opened again and again.
+; Nothing sets its flag: it is closed again each time the map is loaded, but the story leads here only once.
 D5:CE06  Cells_OpenArmorChest
 D5:CE66  Cells_OpenPetalChest
 D5:CE80  Cells_OpenWaxChest1

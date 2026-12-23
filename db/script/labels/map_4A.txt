@@ -29,7 +29,7 @@ DB:A45E  Arena_WallWears
 DB:A48B  Arena_ColumnExplodes
 DB:A547  Arena_HitMagmar
 
-; Below 5,000 health. Arcs run into it and numbers of 100 come up, a hundred times, but they are only shown: its health stays. The first hit ends it.
+; Below 5,000 hit points. Arcs run into it and numbers of 100 come up, a hundred times, but they are only shown: its hit points stay. The first hit ends it.
 DB:A56B  Arena_MagmarDrawsPower
 DB:A63F  Arena_FightMagmar
 DB:A74D  Arena_DefeatCarltronsRobot

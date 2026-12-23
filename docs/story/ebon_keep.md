@@ -1,5 +1,7 @@
 # Ebon Keep and the Tinker
 
+Before: [dark_forest.md](dark_forest.md). After: the second visit to [Ivor Tower](ivor_tower.md#the-second-visit), then [omnitopia.md](omnitopia.md).
+
 The keep of the true queen: what it holds, how the players come to the Tinker, and how they leave Evermore. The town in front of it and the dungeon under it are shared with Ivor Tower; the end of the game is in [ending.md](ending.md).
 
 | Map | Name | What |
@@ -45,7 +47,7 @@ Ebon Keep and Ivor Tower use the same maps for their houses and for the dungeon.
 
 **Verminator** casts one of four formulas every 256 to 511 frames (`KeepEntrance_VerminatorCasts`). The reward is the Bazooka with 10 Thunderballs. With a Bazooka already in the bag it is the Shining Armor, and with that too 5,000 Gold.
 
-**The hall.** On both floors of the stairs two flights cross. A script at each right landing (`KeepHall_GoDownLowerStairs` and the three beside it) calls the partner to the same flight and draws that one in front.
+**The hall.** On both levels of the stairs two flights cross. A script at each right landing (`KeepHall_GoDownLowerStairs` and the three beside it) calls the partner to the same flight and draws that one in front.
 
 **The windows.** Mad Monk, Viper and two Dancin' Fools, then Viper and Mad Monk again: six foes out of five windows, because the middle one holds two. The next comes after 1100 frames or as soon as one is dead. Both doors stay shut until the end.
 

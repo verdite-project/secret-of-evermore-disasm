@@ -1,6 +1,8 @@
 # Chessboard, Dark Forest, Gomi's Tower
 
-The way from Ivor Tower to Ebon Keep and back again. Before and after: [ivor_tower.md](ivor_tower.md); between the clearing and the tower: [ebon_keep.md](ebon_keep.md).
+Before: [ivor_tower.md](ivor_tower.md). After: [ebon_keep.md](ebon_keep.md).
+
+The way from Ivor Tower to Ebon Keep and back again.
 
 | Map | Name | What |
 |---|---|---|
@@ -70,7 +72,7 @@ Enemies are chosen anew at every step: none in one of four cases, two in one of 
 
 **FootKnight** appears when the players step onto the board (`Chessboard_StartFight`). After that it has no script of its own but the one for its death.
 
-**The Shape Lifters.** Six Greebles climb onto six rocks. Two at a time jump on each other and become a Bad Boy, a double of the boy, three times in a row (`ForestBridge_FormFirst`, `_FormSecond`, `_FormThird`, `badBoysFormed`). Beside its blows it casts a formula about every 1,370 frames (`ForestBridge_CastSpells`), another one and a stronger one each time.
+**The Shape Lifters.** Six Greebles climb onto six rocks. Two at a time jump on each other and become a Bad Boy, a double of the boy, three times in a row (`ForestBridge_FormFirst`, `_FormSecond`, `_FormThird`, `badBoysFormed`). Beside its attacks it casts a formula about every 1,370 frames (`ForestBridge_CastSpells`), another one and a stronger one each time.
 After the third the rocks burst.
 
 **Timberdrake** and **Sterling** fight the same way, with a script of the same form for each:
@@ -81,7 +83,7 @@ After the third the rocks burst.
 | Escape on the boy, the dog or both | every 512 to 767 frames | the same |
 | tries every 30 frames to grab the boy | within 40 pixels | within 32 pixels |
 | lets him fall for | 65 points | 90 points |
-| ends | at its death | below 10 health; it cannot die (`GomisTower_HitSterling`) |
+| ends | at its death | below 10 hit points; it cannot die (`GomisTower_HitSterling`) |
 
 The armour of the boy lessens the fall. The dog is never grabbed.
 

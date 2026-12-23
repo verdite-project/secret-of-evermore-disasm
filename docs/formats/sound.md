@@ -97,7 +97,7 @@ memory) and sends `SND_PLAY_SONG` with the number of the song; the driver finds 
 
 | Table | Entries | Read by |
 |---|---|---|
-| `Sound_ScriptEffects` CC:8362 | 112, 10 of them $FFFF (none) | script command $30 (CC:D6A7), animations and actors (CF:B9EB, D0:893F, D0:8975, D1:9A01, D1:A1B0, D1:A3B6, D1:A56D, D1:C6D2; fixed entries CF:8ABB, CF:8CBD, CF:8E4B) |
+| `Sound_ScriptEffects` CC:8362 | 112, 10 of them $FFFF (none) | script command $30 (CC:D6A7), animations and objects (CF:B9EB, D0:893F, D0:8975, D1:9A01, D1:A1B0, D1:A3B6, D1:A56D, D1:C6D2; fixed entries CF:8ABB, CF:8CBD, CF:8E4B) |
 | `Sound_ScriptSongs` CC:8442 | 73, 3 of them $FFFF | script command $33 (CC:D6D6) |
 | `Sound_VolumeByDistance` CC:84D4 | 181 bytes | `Sound_PlaceOwner`; other code has its own way to do it (C0:C44B) |
 
@@ -227,7 +227,7 @@ A length above 256 is written as one number; the bytes are the note and as many 
 
 - songs with a few tracks that hold or repeat one sound and start again: 22, 45 and 53 (3 or 4 tracks, notes of 144 to 2,688 ticks, that is 3 to 54 seconds), 38 (4 tracks of
   three short notes), 63 and 69 (one sound again and again). They are not mixed with music: while they play there is no other song;
-- effects from scripts and actors on top of the song. Song 39 has one track without a note: silence, whose pack only brings effects. Maps play it when only effects are to be heard.
+- effects from scripts and objects on top of the song. Song 39 has one track without a note: silence, whose pack only brings effects. Maps play it when only effects are to be heard.
 
 ## Effects, instruments, envelopes, echo
 
@@ -288,7 +288,7 @@ encoded with the nearest values, and the build says how many blocks are not exac
 
 ## Where the songs play
 
-`python tools/formats/sound/where.py` lists for each song the maps whose scripts play it (it needs `tools/game/scripts.py`). Songs 12, 21, 23 and 38 are in no script of a map, but in the
+`python tools/formats/sound/where.py` lists for each song the maps whose scripts play it. Songs 12, 21, 23 and 38 are in no script of a map, but in the
 code. A name (`tools/formats/sound/songs.txt`) has only a song that was seen or read at one place:
 
 | Song | Name | Seen |
@@ -324,6 +324,8 @@ All tables, packs and pointers are made new. Limits, all of them errors that say
 Pointers inside the data go with it when other code or data moves; the codec's hooks (`tools/formats/sound/hooks.py`) name them for the build.
 
 ## Check of a longer song
+
+`python tools/formats/sound/editproof.py` does all of this and compares the notes. Step by step:
 
     python tools/formats/sound/selftest.py longer build/sound/modtree
     python tools/build.py --build-dir build/sound-mod --mod --assets build/sound/modtree

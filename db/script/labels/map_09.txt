@@ -12,7 +12,7 @@ D7:BB84  Ceremony_ShowFace
 D7:BBB6  Ceremony_CloseStatue
 D7:BC58  Ceremony_OpenStatue
 
-; More faces the more health Aegis has.
+; More faces the more hit points Aegis has.
 D7:BCFF  Ceremony_ChooseFace
 D7:BD35  Ceremony_ShootSparks
 D7:BD67  Ceremony_SpawnHelpers

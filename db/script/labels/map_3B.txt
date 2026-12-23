@@ -15,8 +15,8 @@ D4:94BF  Lava_PushBoulder2
 D4:9564  Lava_PushBoulder3
 
 ; Only from the lower level.
-D4:9627  Lava_OpenMudPepperChest2
-D4:964A  Lava_OpenMudPepperChest
+D4:9627  Lava_OpenMudPepperChest1
+D4:964A  Lava_OpenMudPepperChest2
 D4:9664  Lava_OpenPetalChest
 D4:967E  Lava_OpenClayChest
 D4:9698  Lava_OpenRootChest1

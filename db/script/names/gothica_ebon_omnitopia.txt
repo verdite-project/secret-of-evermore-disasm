@@ -16,7 +16,7 @@ $2356 u8  tinkerStage           # 0 unknown, 1 sends the players to the queen, 2
 $22DC.4   gaugeGiven            # the three parts of the ship
 $22DC.5   wheelGiven
 $22DC.6   diamondEyesGiven
-$22EF.3   lookingThroughTelescope# map 70 shows the sky only
+$22EF.3   lookingThroughTelescope # map 70 shows the sky only
 $22F8.1   shipArriving          # the ship is on its way to Omnitopia: TUNNELS and JUNKYARD show the crash
 # --- chests and finds of the keep
 $2286.5   sewerAcornTaken
@@ -92,18 +92,18 @@ $2284.6   storageProtectorRingTaken
 $2284.7   storageParticleBombsTaken
 $2285.0   storageMeteoriteTaken
 $2287.5   laserLanceTaken
-$22C2.0   zooGunpowder1Taken
-$22C2.1   zooGunpowder2Taken
-$22C2.2   zooGrease1Taken
-$22C2.3   zooGrease2Taken
-$22C2.4   zooMeteoriteTaken
-$22C2.5   zooDryIceTaken
-$22C2.6   zooIron1Taken
-$22C2.7   zooIron2Taken
-$22C3.0   zooCrystalTaken
-$22C3.1   zooWaxTaken
-$22C3.2   zooBrimstone1Taken
-$22C3.3   zooBrimstone2Taken
+$22C2.0   zooGunpowder1Found
+$22C2.1   zooGunpowder2Found
+$22C2.2   zooGrease1Found
+$22C2.3   zooGrease2Found
+$22C2.4   zooMeteoriteFound
+$22C2.5   zooDryIceFound
+$22C2.6   zooIron1Found
+$22C2.7   zooIron2Found
+$22C3.0   zooCrystalFound
+$22C3.1   zooWaxFound
+$22C3.2   zooBrimstone1Found
+$22C3.3   zooBrimstone2Found
 
 # --- the professor and the end
 $22E9.4   thunderballsSpent     # the boy left the laboratory at the beginning without a single one of the 100; changes the scene in map 68
@@ -209,6 +209,8 @@ $2835 s16 leftFace
 $2837 s16 rightFace
 
 [map_48]
+$23FD s16 tubeX
+$23FF s16 tubeY
 $2834.0   dogOutside
 $2834.1   sceneRuns             # the doors stay shut
 $2834.2   openA1South           # doors between station and tunnel
@@ -248,6 +250,8 @@ $2856 s16 sphereBot14
 $2858 s16 sphereBot15
 
 [map_49]
+$23F9 s16 tubeX
+$23FB s16 tubeY
 $2834.0   tentacles1Raised
 $2834.1   tentacles2Raised
 $2834.2   tentacles3Raised

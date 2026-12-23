@@ -2,17 +2,17 @@
 # Contents: docs/formats/anims.md.
 !build {python} tools/formats/frames/cli.py build --build-dir {build}
 
-CA:0000  +$4100  {build}/assets/frames/bank_CA.bin  label=FramesCA
+CA:0001  +$40FF  {build}/assets/frames/bank_CA.bin  label=FramesCA
 CA:4100  +$3EE8  {build}/assets/frames/bank_CA_2.bin  label=FramesCA_2
-CB:0000  +$3F00  {build}/assets/frames/bank_CB.bin  label=FramesCB
+CB:0001  +$3EFF  {build}/assets/frames/bank_CB.bin  label=FramesCB
 CB:3F00  +$40FD  {build}/assets/frames/bank_CB_2.bin  label=FramesCB_2
-CC:0000  +$4000  {build}/assets/frames/bank_CC.bin  label=FramesCC
+CC:0001  +$3FFF  {build}/assets/frames/bank_CC.bin  label=FramesCC
 CC:4000  +$3FEE  {build}/assets/frames/bank_CC_2.bin  label=FramesCC_2
-CD:0000  +$400E  {build}/assets/frames/bank_CD.bin  label=FramesCD
+CD:0001  +$400D  {build}/assets/frames/bank_CD.bin  label=FramesCD
 CD:400E  +$3FF2  {build}/assets/frames/bank_CD_2.bin  label=FramesCD_2
-CE:0000  +$3FED  {build}/assets/frames/bank_CE.bin  label=FramesCE
+CE:0001  +$3FEC  {build}/assets/frames/bank_CE.bin  label=FramesCE
 CE:3FED  +$3FEA  {build}/assets/frames/bank_CE_2.bin  label=FramesCE_2
-CF:0000  +$4A00  {build}/assets/frames/bank_CF.bin  label=FramesCF
+CF:0001  +$49FF  {build}/assets/frames/bank_CF.bin  label=FramesCF
 CF:4A00  +$35DB  {build}/assets/frames/bank_CF_2.bin  label=FramesCF_2
-D0:0000  +$3600  {build}/assets/frames/bank_D0.bin  label=FramesD0
+D0:0001  +$35FF  {build}/assets/frames/bank_D0.bin  label=FramesD0
 D0:3600  +$E0A  {build}/assets/frames/bank_D0_2.bin  label=FramesD0_2

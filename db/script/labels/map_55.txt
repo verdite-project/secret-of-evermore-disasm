@@ -103,7 +103,7 @@ D5:900A  Pyramid1_ShowWallsAndStones
 D5:9032  Pyramid1_HideBoy
 D5:904A  Pyramid1_HideDog
 D5:9062  Pyramid1_ChangePlayer
-D5:910D  Pyramid1_PlaceMonsters
+D5:910D  Pyramid1_PlaceEnemies
 
 ; Seven of the stone cobras beside the ways wake when the plates in front of them are stepped on.
 D5:91CC  Pyramid1_WakeCobra1

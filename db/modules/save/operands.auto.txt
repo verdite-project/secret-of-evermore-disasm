@@ -40,10 +40,10 @@ CD:D28B ^(SaveTexts+10)  # ptr24 bank byte of the pointer at CD:D286
 CD:D30F .loword(Palettes+416)  # ptrarg A of the call at CD:D315
 CD:D3D0 .loword(SaveDetailsText)  # ptr24 low word to CD:D3D0, used by [$0022]
 CD:D3D5 ^SaveDetailsText  # ptr24 bank byte of the pointer at CD:D3D0
-CD:D4B5 .loword(FramesCC+14843)  # ptr24 low word to CD:D4B5, used by [$0026]
-CD:D4BA ^(FramesCC+14843)  # ptr24 bank byte of the pointer at CD:D4B5
-CD:D4D2 .loword(FramesCC+14700)  # ptr24 low word to CD:D4D2, used by [$0026]
-CD:D4D7 ^(FramesCC+14700)  # ptr24 bank byte of the pointer at CD:D4D2
+CD:D4B5 .loword(FrameBoyFace+591)  # ptr24 low word to CD:D4B5, used by [$0026]
+CD:D4BA ^(FrameBoyFace+591)  # ptr24 bank byte of the pointer at CD:D4B5
+CD:D4D2 .loword(FrameBoyFace+448)  # ptr24 low word to CD:D4D2, used by [$0026]
+CD:D4D7 ^(FrameBoyFace+448)  # ptr24 bank byte of the pointer at CD:D4D2
 CD:D51F .loword(MenuTextColors)  # ptr24 low word to CD:D51F, used by [$0026]
 CD:D524 ^MenuTextColors  # ptr24 bank byte of the pointer at CD:D51F
 CD:D5F5 .loword(WindowFills)  # ptrimm, trace.txt:73
@@ -62,8 +62,8 @@ CD:D80E ^(SavedTexts+5)  # ptr24 bank byte of the pointer at CD:D809
 CD:D85B .loword(SavedTexts+10)  # ptr24 low word to CD:D85B, used by [$0022]
 CD:D860 ^(SavedTexts+10)  # ptr24 bank byte of the pointer at CD:D85B
 CD:D8E5 .loword(Palettes+416)  # ptrarg A of the call at CD:D8EB
-CD:D932 .loword(FramesCC+14741)  # ptr24 low word to CD:D932, used by [$0026]
-CD:D937 ^(FramesCC+14741)  # ptr24 bank byte of the pointer at CD:D932
+CD:D932 .loword(FrameBoyFace+489)  # ptr24 low word to CD:D932, used by [$0026]
+CD:D937 ^(FrameBoyFace+489)  # ptr24 bank byte of the pointer at CD:D932
 CD:D9AF .loword(MenuTextColors)  # ptr24 low word to CD:D9AF, used by [$0026]
 CD:D9B4 ^MenuTextColors  # ptr24 bank byte of the pointer at CD:D9AF
 CD:DAFD .loword(WindowFills)  # ptrimm, trace.txt:78
@@ -82,5 +82,5 @@ CD:DD41 .loword(SlotDetailsTexts)  # ptrimm, seeds.txt:463
 CD:DF16 .loword(Palettes+640)  # ptrarg A of the call at CD:DF1C
 CD:DF20 .loword(Palettes+736)  # ptrarg A of the call at CD:DF26
 CD:DF2A .loword(Palettes+1312)  # ptrarg A of the call at CD:DF30
-CD:E083 .loword(FramesCC+14009)  # ptr24 low word to CD:E083, used by [$0026]
-CD:E088 ^(FramesCC+14009)  # ptr24 bank byte of the pointer at CD:E083
+CD:E083 .loword(FramesCC+14008)  # ptr24 low word to CD:E083, used by [$0026]
+CD:E088 ^(FramesCC+14008)  # ptr24 bank byte of the pointer at CD:E083

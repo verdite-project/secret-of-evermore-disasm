@@ -44,7 +44,7 @@ $24 HALLS_DARK_MAZE            antiqua      # Halls of Collosia: dark maze
 $25 FIRE_EYES_VILLAGE          prehistoria  # village of Fire Eyes
 $26 VILLAGE_HIDDEN_CLEARING    prehistoria  # clearing in the thicket west of the village
 $27 MAMMOTH_GRAVEYARD          prehistoria  # graveyard with pits; the first Vipers
-$28 HALLS_LOWER                antiqua      # Halls of Collosia: lower floor
+$28 HALLS_LOWER                antiqua      # Halls of Collosia: lower level
 $29 HALLS_MAIN                 antiqua      # Halls of Collosia: main hall
 $2A HALLS_MEGATAUR             antiqua      # Halls of Collosia: Megataur
 $2B HALLS_OUTSIDE              antiqua      # stairs in front of the Halls
@@ -117,7 +117,7 @@ $6D WELL_BOTTOM                antiqua      # Aquagoth
 $6E IVOR_TOWER_HALL            gothica      # stairs and hall
 $6F IVOR_TOWER_DINING_ROOM     gothica      # dinner with the Queen
 $70 IVOR_TOWER_BALCONY         gothica      # balcony where the Queen and Eronio talk
-$71 IVOR_TOWER_ROOMS           gothica      # three floors of corridors and rooms, for the dog alone
+$71 IVOR_TOWER_ROOMS           gothica      # three levels of corridors and rooms, for the dog alone
 $72 IVOR_TOWER_WINGS           gothica      # two more corridors
 $73 IVOR_TOWER_VENTS           gothica      # shafts between the rooms
 $74 IVOR_TOWER_DUNGEON         gothica      # dungeon

@@ -5,7 +5,7 @@ frames that sprite pictures are put together to in [anims.md](anims.md), the map
 
 ```
 python tools/formats/gfx/cli.py extract | build
-python tools/formats/gfx/cli.py verify      # 200 ranges, 1379414 bytes: all as in the ROM
+python tools/formats/gfx/cli.py verify      # 200 ranges, 1379382 bytes: all as in the ROM
 python tools/formats/gfx/cli.py stats       # the table below
 ```
 
@@ -43,7 +43,7 @@ some cycles more or less, and a map can come one frame earlier or later. In a co
 | `sprites16/NNNN.png`, `sprites8/NNNN.png` | sprite pictures, 128 and 256 in a sheet, 16 in a row |
 | `*/palettes.txt` | the palettes of each sheet, and the pictures without a known one |
 | `palettes/maps.txt` | the 365 palettes at DC:C322, a line each |
-| `palettes/sprites.txt` | the 270 palettes from D0:A7EB on |
+| `palettes/sprites.txt` | the 269 palettes from D0:A7EB on; behind them, at D0:C98B, lies a table of 16 addresses in this list, one for each kind of status |
 | `windows/` | frames, fillings and colours of the windows, status bar |
 | `name_entry/` | the screen for the names: tiles with 256 colours, map, colours; `box.png` is the frame that menus draw |
 | `flight/` | the flight over the world: `world/` (tiles, colours, map; `view.png` only for looking at), `perspective.csv`, sky, sprites |
@@ -95,8 +95,11 @@ screen. What follows goes to memory too and is not used. These ranges stay toget
 - A picture is packed again by the build and may get longer. When the pictures of a range no longer fit, those at its end go to the range `spare` (EF:66DD, 2,339
   bytes; the build says so) and the list gets their new addresses. More room: `--mod --expand 0x400000 --move gfx/bgtiles_ef_lo_2.s=F0`, which sends a file with
   tiles out of the bank.
+- The packed single files (`flight/perspective.csv`, `flight/world/`, `splash/tiles.png`, `splash/map.csv`, `splash/text_tiles.png`) have no room to grow:
+  an edit whose packed bytes are longer than before is refused by the build, which says by how much.
 - A new picture has no number: the lists end where they end. Pictures that nothing uses can be painted over; `palettes.txt` names those without a palette,
   which contain them.
 - Count and order of the palettes stay.
 
-`python tools/formats/maps/editproof.py` makes a background tile and six sprite pictures longer, enlarges a map, and plays the result.
+`python tools/formats/gfx/editproof.py` edits every kind of file here (6 numbered pictures and the 25 single files), reads all of them back from the built game and
+plays it beside the original: 3,121 of the 4,084 frames of the opening look different. `python tools/formats/maps/editproof.py` makes a background tile and six sprite pictures longer, enlarges a map, and plays the result.

@@ -1,6 +1,6 @@
 # Animation scripts
 
-Everything that has a picture on the map runs an animation script: people, monsters, thrown things, doors, letters. It is a byte code of its own,
+Everything that has a picture on the map runs an animation script: people, enemies, thrown things, doors, letters. It is a byte code of its own,
 apart from the [event scripts](../script.md), and lies in banks $C7 to $C9. The codec in `tools/formats/animation/` turns it into text and back.
 
     python tools/formats/animation/cli.py extract | build | verify | stats | docs [--check]
@@ -26,10 +26,10 @@ afterwards. So
 
     frame CA:1234
     wait 8
-    walk !
+    walk_by 4 !
     again
 
-shows a picture, walks for 8 frames and starts over. Commands before `wait` are done once.
+shows a picture, moves for 8 frames, a pixel in each, and starts over. Commands before `wait` are done once.
 
 The state of a script is the start of the record of the thing:
 
@@ -115,7 +115,7 @@ Types: `u8`, `s8` (with sign), `u16`; `field`, an offset in the record, 1 byte; 
 | 3F | `sound_charged on` | on:u16 | 0: nothing; else a sound whose pitch follows the charge of the boy's weapon |
 | 40 | `sound_pitch pitch` | pitch:u16 | the same sound with this pitch, 0: nothing |
 | 41 | `walk` |  | on a cell whose attribute has bit $2000: a step of 0 pixels, so that the cell carries it along |
-| 42 | `walk_by speed` | speed:s8 | moves in the direction it faces, or back when below 0 |
+| 42 | `walk_by speed` | speed:s8 | moves in the direction it faces, or back when below 0; speed in quarters of a pixel a frame |
 | 43 | `wait_ground` |  | the script waits while the thing is above the ground or moves up |
 | 44 | `wait_low` |  | the script waits while the thing is higher than 7E:0E96 |
 | 45 | `jump_up speed` | speed:u16 | speed upward; 0 instead when the thing is $640 or more above the ground |

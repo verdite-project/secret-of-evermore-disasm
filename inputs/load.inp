@@ -1,0 +1,10 @@
+# Loads the game saved in place 1 (give --sram: the save RAM left by play.inp); about 640 frames in the hut behind it.
+wait 1000
+press Start 5 60
+wait 200
+press Start 5 60
+wait 200
+press B 5 60
+wait 200
+press B 5 60
+wait 600

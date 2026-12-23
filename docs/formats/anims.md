@@ -1,6 +1,6 @@
 # Frames of the animations
 
-A **frame** is a picture put together from sprite pictures: a person in one position, a monster, an icon of a menu, a portrait. Which frames follow one another, and for how long, is in the
+A **frame** is a picture put together from sprite pictures: a person in one position, an enemy, an icon of a menu, a portrait. Which frames follow one another, and for how long, is in the
 [animation scripts](animation.md); the single pictures are in [graphics.md](graphics.md).
 
 ```
@@ -11,7 +11,7 @@ python tools/formats/frames/cli.py stats       # the numbers below
 ```
 
 5,136 frames, 8 of them empty, with 37,413 pieces, 14,690 of them 16 x 16; at most 50 in a frame. They use every sprite picture there is: 4,854 and all 6,265 numbers of the small ones.
-36 frames have no user. For 3,585 frames the palette is known.
+34 frames have no user. For 3,585 frames the palette is known.
 
 ## In the ROM
 
@@ -42,7 +42,7 @@ The first piece is in front. When the box is inside the screen the pieces are no
 | C4:5A12 | 38 addresses: menus and ring |
 | CD:A0E3 | 2: the settings of the buttons |
 | CF:9370, every $28 bytes | 6: shapes of the dog |
-| D0:D61D | 29 words, bank $CC: numbers that fly off when something is hit |
+| D0:D61D | 31 words, bank $CC: digits in three sizes that fly off when something is hit, and the word for a miss |
 | 37 commands `lda #` in banks $CC to $CF | menus, portrait at the start |
 
 ## Files in `assets/frames/`

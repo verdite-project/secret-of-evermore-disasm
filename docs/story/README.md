@@ -3,6 +3,10 @@
 One page for each part of the story: which maps, who stands there, what happens in which order, which scripts do it and which flags they leave.
 The scripts are in `assets/script/`, their language in [../script.md](../script.md). Names of scripts, flags and maps come from `db/script/`.
 
+The pages are read from the scripts. Where something was also tried in the running game they say "seen in a run"; every other oddity is what the script says,
+and not more. A script alone can mislead: a button works only in front of a block that has the flag for it ([../formats/maps.md](../formats/maps.md)), so an
+open chest does not answer, whatever its script would do.
+
 ```
 python tools/game/mapscripts.py maps                  # the maps: name, region, size, exits
 python tools/game/mapscripts.py scripts 25            # the scripts of a map and what starts them

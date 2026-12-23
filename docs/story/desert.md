@@ -24,7 +24,7 @@ any more, so that they come to the gate of the city.
 | 5,4 · 6,11 | the alchemist, at the oasis |
 | 4,0 · 4,17 | the boat |
 
-All other places are empty sand. The monsters (`Desert_PlaceMonsters`: tumble weeds, buzzards, sand spiders) are the same everywhere.
+All other places are empty sand. The enemies (`Desert_PlaceEnemies`: tumble weeds, buzzards, sand spiders) are the same everywhere.
 
 ## Heat
 
@@ -49,13 +49,13 @@ fair price; so the first way through the desert is on foot, unless the boy pays 
 
 At the city end, in the north-west, is a piece of sand that swallows the players. `Desert_SinkIntoSand` takes 1 point every 100 frames from everyone who stands
 there. The boy gets dizzier; when he has lost more than 120 points in one go he faints and sinks. He is then below the sand, out of sight, and can still be moved. East of the place he finds
-99 bags of rice and 99 jars of spice (`Desert_FindHiddenGoods`), and the first time full health (`healedByHiddenGoods`). `Desert_ThrowBoyOutOfSand` throws him out. With the goods most of the market is his.
+99 bags of rice and 99 jars of spice (`Desert_FindHiddenGoods`), and the first time all hit points (`healedByHiddenGoods`). `Desert_ThrowBoyOutOfSand` throws him out. With the goods most of the market is his.
 
 ## The end
 
-With `evermoreBreaksUp` there is only `Desert_WatchMonstersVanish`: the monsters dissolve.
+With `evermoreBreaksUp` there is only `Desert_WatchEnemiesVanish`: the enemies dissolve.
 
-## Oddities of the original
+## Oddities
 
 - `boatmanInsulted` would raise the fare to three amulets. The texts for it are complete, but nothing sets the flag.
 - Behind `Desert_GoToMarket` stand two loops for the brightness that nothing reaches.

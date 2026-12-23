@@ -65,7 +65,7 @@ def build(assets, out):
 def name_scripts(rom, path):
     """Puts a list of names into the files of db/script/labels/."""
     extractor, labels, changed = T.Extractor(rom, L.Names()), N.read_labels(), set()
-    now = {n: v for v, names in extractor.labels.items() for n in names if not n.startswith("L")}
+    now = {n: v for v, names in extractor.labels.items() for n in names if not re.fullmatch(r"L\d+", n)}
     now.update({n: v for v, n in extractor.automatic.items()})
     now.update({n: v for v, n in extractor.old.items() if not re.fullmatch(r"L\d+", n)})
     with open(path, encoding="utf-8") as f:

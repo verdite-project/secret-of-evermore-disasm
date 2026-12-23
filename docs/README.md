@@ -34,8 +34,8 @@ How to build: [the README of the project](../README.md#build).
 | [world.md](world.md) | How does a map move and change: camera, doors, colours, weather, light, waves? |
 | [script.md](script.md) | How does the language of the event scripts work: starts, waiting, variables, objects? |
 | [script-commands.md](script-commands.md) | What does this one command do, and what are its parameters? |
-| [actors.md](actors.md) | How do persons and monsters live, decide and walk? What does the dog do by itself? |
-| [battle.md](battle.md) | Does a blow hit, how much does it take, what comes after it: poison, death, experience, levels? |
+| [actors.md](actors.md) | How do persons and enemies live, decide and walk? What does the dog do by itself? |
+| [battle.md](battle.md) | Does a hit hit, how much does it take, what comes after it: poison, death, experience, levels? |
 | [alchemy.md](alchemy.md) | How does a formula work, from the ingredients to the effect? How does the ring menu work? |
 | [menus.md](menus.md) | How are texts printed? What do the menus and shops do? What is in a saved game? |
 | [flight.md](flight.md) | How does the flight over the world map work? |
@@ -48,7 +48,7 @@ How to build: [the README of the project](../README.md#build).
 | [formats/text.md](formats/text.md) | How are texts and fonts written in the files? Which codes are in a text? |
 | [formats/script.md](formats/script.md) | How are the script files built, and how much may they grow? |
 | [formats/maps.md](formats/maps.md) | What is in the files of a map, and how do I edit them with Tiled? |
-| [formats/stats.md](formats/stats.md) | Where are the numbers of monsters, weapons, armour, levels and formulas? |
+| [formats/stats.md](formats/stats.md) | Where are the numbers of enemies, weapons, armour, levels and formulas? |
 | [formats/tables.md](formats/tables.md) | Where are the other tables of numbers, with prices and shops? |
 | [formats/graphics.md](formats/graphics.md) | Where are the pictures and palettes, and what must I keep when I paint? |
 | [formats/anims.md](formats/anims.md) | How is one picture of a person put together from small ones? |
@@ -75,5 +75,6 @@ How to build: [the README of the project](../README.md#build).
 | [tour.md](tour.md) | How do I read this source, and how do I change something? |
 | [glossary.md](glossary.md) | What does this word mean here? |
 | [names.md](names.md) | Which word stands for which thing in names and comments? What does the comment above a routine say? |
+| [emulator-runs.md](emulator-runs.md) | How is the game run without hands? Which cells do the runs rely on? What was proved with a moved ROM? |
 | [survey.md](survey.md) | What lies in each bank of the ROM? What does nothing read? Can code and data move? |
 | [sources.md](sources.md) | Which facts come from outside, and what confirms them? |

@@ -76,7 +76,7 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | 4E | `set_object who` | who:object |  | makes this object the object of the script (`self`) |
 | 50 | `print window, text` | window:byte text:text |  | prints a text in a window of open_window and waits until it is done |
 | 51 | `print text` | text:text |  | the same in the message window |
-| 52 | `notify text` | text:text |  | puts a text in the queue of the short messages at the top of the screen; does not wait |
+| 52 | `notify text` | text:text |  | puts a text in the queue of the short messages at the bottom of the screen; does not wait |
 | 54 | `close_window window` | window:byte |  | closes a window of open_window |
 | 55 | `close_message` |  |  | closes the message window; queued short messages go on |
 | 58 | `music_fade_in` |  |  | raises the volume of the music by $10 a frame |
@@ -134,9 +134,9 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | 90 | `fade_to level` | level:expr |  | as $26, to a brightness of 0 to 15 |
 | 91 | `set_brightness level` | level:expr |  | sets the brightness at once |
 | 92 | `damage who, amount` | who:object amount:expr |  | hurts the object, with number and hit animation; nothing when it is dead or cannot be hurt |
-| 93 | `damage_quietly who, amount` | who:object amount:expr |  | takes the health away without number and hit animation, also from who cannot be hurt |
+| 93 | `damage_quietly who, amount` | who:object amount:expr |  | takes hit points away without number and hit animation, also from who cannot be hurt |
 | 94 | `heal_shown who, amount` | who:object amount:expr |  | as $95, with the amount as a green number over the object |
-| 95 | `heal who, amount` | who:object amount:expr |  | gives health, up to the greatest the kind can have, without a number; damage that waits is taken back |
+| 95 | `heal who, amount` | who:object amount:expr |  | gives hit points, up to the greatest the kind can have, without a number; damage that waits is taken back |
 | 96 | `shift_world columns, lines` | columns:expr lines:expr |  | moves the camera and all objects by whole screens' halves (512 pixels a step): for corridors without an end |
 | 97 | `tint_colors red, green, blue, mix, color, first, count` | red:expr green:expr blue:expr mix:expr color:expr first:expr count:expr |  | a range of colours: mixes each with one colour (mix 0 to $100), then adds to red, green and blue |
 | 98 | `control_player who` | who:object |  | changes the player when it is not this one already |
@@ -159,7 +159,7 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | A9 | `set_mode who, mode` | who:object mode:expr |  | changes one of the flags of an object. Numbers: docs/script.md |
 | AA | `heal_status` |  |  | takes the effect of the variable 7E:23C7 from both players; all effects when that is 0 |
 | AB | `reset` |  | ends | starts the game anew, as after switching on |
-| AC | `cast_by_dog from, formula, power, targets` | from:object formula:expr power:expr targets:exprs0 |  | as $9E; 7E:3BC1 keeps the dog out of the targets when it has no health |
+| AC | `cast_by_dog from, formula, power, targets` | from:object formula:expr power:expr targets:exprs0 |  | as $9E; 7E:3BC1 keeps the dog out of the targets when it has no hit points |
 | AD | `set_place x, y, px, py` | x:varT.s16 y:varT.s16 px:tile py:tile |  |  |
 | AE | `set_place x, y, px, py` | x:varL.s16 y:varL.s16 px:tile py:tile |  |  |
 | AF | `call script(values)` | args:args script:far | later | the same with arguments |
@@ -250,7 +250,7 @@ operator that follows.
 | 59 | `framesHigh` |  | the same, high word |
 | 5A | `shopBuy(value)` |  | the ring menu of the goods around the object: 0, 1, 2 |
 | 5B | `shopSell(value)` |  | the ring menu of what can be sold: 0, 1, 2, 3 |
-| 5C | `alive(value)` |  | 1 when the object has more health than the damage waiting for it, else 0 |
+| 5C | `alive(value)` |  | 1 when the object has more hit points than the damage waiting for it, else 0 |
 | 60-6F | the numbers 16 to 31 | | |
 
 Not used: 00, 19, 2F, 5D, 5E, 5F. All but 00 stop the game in a loop.

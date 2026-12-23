@@ -1,5 +1,7 @@
 # Gothica: the well, the path and the two towns
 
+Before: [oglin_cave.md](oglin_cave.md). After: [ivor_tower.md](ivor_tower.md).
+
 The players come out of the [Oglin cave](oglin_cave.md) in front of Ivor Tower. The town under the tower and the town of Ebon Keep are built alike, and the game has one set of maps for both. What lies behind the gates: Ivor Tower, and [Ebon Keep](ebon_keep.md).
 
 | Map | Name | What |
@@ -22,8 +24,8 @@ python tools/game/mapscripts.py who 7D                                          
 
 | | before the return | after it |
 |---|---|---|
-| town of Ivor Tower | people, no fighting | empty, monsters |
-| town of Ebon Keep | empty, monsters | people, no fighting |
+| town of Ivor Tower | people, no fighting | empty, enemies |
+| town of Ebon Keep | empty, enemies | people, no fighting |
 
 So the scripts ask whether both flags are equal. The inn and the shop stay open in the empty towns, and Cecil and the alchemist never leave Ebon Keep. The same people live in both towns, most of them with another text in each. `entrance` holds the number of the house, and one room serves several: that of the houses 1 to 4, that of 6 and 7, and the
 room upstairs of 6, 7 and 8. The map of the upper town leads to `EBON_KEEP_GATE` or to `IVOR_TOWER_HALL` (`UpperTown_GoToKeepOrTower`).
@@ -44,7 +46,7 @@ The people of a town belong to the map before it: the scripts of the lower town 
 | beads | 15 gold each |
 | spice | 12 gold a jar |
 | perfume | two jars of spice a bottle, three at most at a time |
-| Thug's Cloak | 8 bottles of perfume and 6 beads |
+| Thug's Cloak | 8 perfume, 6 beads |
 | Oracle Bone | a Golden Jackal and a Jeweled Scarab, both from the [market of Nobilia](market.md) |
 | ticket for the exhibition | an Amulet of Annihilation; after the return this stall sells Thunderballs for 10 gold instead |
 | exchange | other money for gold |
@@ -93,7 +95,7 @@ Each chest stands in both towns with another content and another flag (`ivorHous
 
 ## Oddities
 
-- House 4: the chest with the Bone in Ebon Keep uses the flag of the Mushroom in Ivor Tower (`house4MushroomTaken`). Only one of the two gives anything. The flag that was meant (`ebonHouse4BoneTaken`) is read but never set.
-- The stall with the spice tests the room for beads. With 99 beads nobody can buy spice, and spice can go over 99.
+- House 4: the chest with the Bone in Ebon Keep uses the flag of the Mushroom in Ivor Tower (`house4MushroomTaken`). Only one of the two gives anything. The flag that was meant (`ebonHouse4BoneTaken`) is read but never set, so the chest in Ebon Keep looks shut and gives nothing (seen in a run).
+- The stall with the spice tests the room for beads. With 99 beads nobody can buy spice, and spice can go over 99 (both seen in a run: 101 jars).
 - The stalls do not ask whether anybody stands behind them: they trade in the empty town, too.
 - The finds on the path have the fault with `giftExtra`; see the [forest](antiqua_forest.md#oddities).

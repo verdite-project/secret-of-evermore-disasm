@@ -121,6 +121,7 @@ def main():
             sys.stdout.write("%-9s " % name)
             sys.stdout.flush()
             bad |= subprocess.run([sys.executable, os.path.abspath(__file__), "--look", rom, what], cwd=ROOT).returncode
+    print("NOT PROVED" if bad else "PROVED")
     return bad
 
 

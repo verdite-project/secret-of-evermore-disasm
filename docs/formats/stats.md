@@ -1,6 +1,6 @@
 # Numbers of the fights
 
-What people and monsters can take and deal, what weapons, armour and levels give, what alchemy costs and does. The codec in
+What people and enemies can take and deal, what weapons, armour and levels give, what alchemy costs and does. The codec in
 `tools/formats/stats/` turns these tables into text and back; [../battle.md](../battle.md), [../actors.md](../actors.md) and
 [../alchemy.md](../alchemy.md) say what the game does with them.
 
@@ -12,13 +12,13 @@ What people and monsters can take and deal, what weapons, armour and levels give
 | File in `assets/stats/` | Content | Range |
 |---|---|---|
 | `kinds.txt` | the 143 kinds of things on the map: hit points, attack, defences, reach, program, animations | CE:B55A |
-| `weapons.txt` | 13 weapons, the two better shells of the bazooka, the class of each | C4:38E6, C4:59DC |
+| `weapons.txt` | 13 weapons, the two better shots of the bazooka, the class of each | C4:38E6, C4:59DC |
 | `armor.txt` | 40 pieces: armour, helmets, arm guards, collars | C4:3B02 |
-| `boy_levels.txt`, `dog_levels.txt` | experience and six figures for each level | CC:8BD0-988C |
+| `boy_levels.txt`, `dog_levels.txt` | experience and six stats for each level | CC:8BD0-988C |
 | `dog_shapes.txt` | the six shapes of the dog | CF:936D |
 | `formulas.txt` | 35 formulas: target, effect, power, ingredients; power and progress by level | C4:5B9C, 5BF5, 5DDF, 601F |
 | `beads.txt` | the 16 powers of the helpers | C4:5EF7 |
-| `spells.txt` | effects of the 23 formulas that monsters cast | C4:5F97 |
+| `spells.txt` | effects of the 23 spells that enemies cast | C4:5F97 |
 | `items.txt` | the 7 things to use | C4:5A84 |
 | `missiles.txt` | the 21 things that fly | D0:D986 |
 | `hit_chances.txt` | chance of a hit by hit rate and evade | CF:BAE3 |
@@ -64,13 +64,13 @@ block that is there twice; the message names file and line.
 | `charge_speed` | what its charge gains each frame; it attacks at 1024 |
 | `radius` | half its size for hits and touching |
 | `attack_0` ... `attack_3` | animation of the attack by the charge: below 1024, 2048, 3072, above |
-| `death`, `death_2`, `other_death` | the second one with a chance of 128 |
+| `death`, `death_2`, `other_death` | animation when it dies; `other_death` is the chance in 128 that it is the second one |
 | `level`, `charge_limit` | count for the players only |
 | `unread_...` | nothing reads them |
 
 ## Levels
 
-One line for each level: experience at which the next one comes, then hit points, attack, defence, magic defence, evade, hit rate. The tables of the figures have 111
+One line for each level: experience at which the next one comes, then hit points, attack, defence, magic defence, evade, hit rate. The tables of the stats have 111
 rows, because a charm gives the value of a level that is 5 higher (the magic defence of the boy: 7). The highest level is 99. The experience for the dog
 ends with level 98: its row 99 reads the two bytes behind the table; it stands as 0 in the file and cannot be changed.
 
@@ -78,7 +78,7 @@ ends with level 98: its row 99 reads the two bytes behind the table; it stands a
 
 | | Where |
 |---|---|
-| Which monster stands where | event scripts: `spawn_tile` and `spawn` make one at once, `spawn_later` makes a generator, which lets monsters appear when its place comes near the screen. `s16[$2433] = n` before it: how many it makes, else one. [../script.md](../script.md) |
+| Which enemy stands where | event scripts: `spawn_tile` and `spawn` make one at once, `spawn_later` makes a generator, which lets enemies appear when its place comes near the screen. `s16[$2433] = n` before it: how many it makes, else one. [../script.md](../script.md) |
 | How long an effect lasts and what it adds | constants in the code, `db/modules/status/`; table in [../alchemy.md](../alchemy.md) |
 | Points for a weapon or a bite that kills | code, [../battle.md](../battle.md) |
 | Prices | the codec `tables` and the event scripts |
@@ -88,11 +88,12 @@ ends with level 98: its row 99 reads the two bytes behind the table; it stands a
 
 `editproof.py` gives Death Spider 7777 instead of 6000 hit points and no defences, weapon 1 the attack 200 instead of 10 and Fireball the power 200
 instead of 62, builds with `--mod` and plays the same fight on both games. It needs a start state
-(`python tools/emu/mkstate.py --rom baserom.sfc --states build/emu/states`). It printed:
+(`python tools/emu/mkstate.py --rom baserom.sfc --states build/emu/states`) and an emulator plug-in that can place an enemy and cast. It printed the
+values below; the power of the cast depends on the level of the formula in the start state, the rules in the table hold with every state:
 
 | | Original | Edited |
 |---|---|---|
 | hit points of the foe when it appears | 6000 | 7777 |
 | attack of the boy, level 1 | 17 = 5 + 10 + 10/4 | 255 = 5 + 200 + 200/4 |
-| damage of his blows | 1, 1, 1 | 57, 74, 63, 70, 57: all between 3/4 and 3/2 of 63 |
+| damage of his hits | 1, 1, 1 | 57, 74, 63, 70, 57: all between 3/4 and 3/2 of 63 |
 | power of the cast, damage | 36, then 3 = 36 * (64 - 57) / 64 | 117, then 117 |

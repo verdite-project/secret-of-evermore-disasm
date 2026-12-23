@@ -51,8 +51,8 @@ The whirls. There are 19 places where the sand can turn. Who comes near one open
 (`Quicksand_StirWhirl...`, `Quicksand_OpenWhirl...`). Who stands on it for more than 25 frames is swallowed: `Quicksand_SinkInWhirl...` calls `Quicksand_PullDown`,
 `Quicksand_ChooseWhirl` picks another place, and `Quicksand_ThrowOut` throws the two into the air there.
 
-- The first fall always ends at whirl 0, near the entrance.
-- From whirl 4 on the new one has at least half the number of the old one, but no higher number: one rarely gets on, mostly back.
+- The first fall always ends at place 0, near the entrance. From there it goes to 1, and from 1 back to 0.
+- From 2 and 3 a fall leads to a lower number; from 4 on to half the number or more, but always at least two lower. So the whirls only lead back.
 - Eleven sets of variables let several whirls turn at once (`whirl1Object`, `whirl1Place`, `whirl1Start`, ...). Number 7 has code that nothing starts.
 - The boy says something at the first three falls (`Quicksand_Comment`, `whirlFalls`).
 
@@ -76,7 +76,7 @@ the shell, until one steps away from them (`Bugmuck_CloseLeftSide`, `Bugmuck_Clo
 
 | Part | What it does | Script |
 |---|---|---|
-| chest | hides the heart. Every third blow opens it for two seconds; after four times it moves by itself (`thraxxChestMoves`) | `Thraxx_HitChest`, `_OpenChest`, `_CloseChest` |
+| chest | hides the heart. Every third hit opens it for two seconds; after four times it moves by itself (`thraxxChestMoves`) | `Thraxx_HitChest`, `_OpenChest`, `_CloseChest` |
 | heart | each hit costs an additional number of hit points that grows with the number of hits (`heartHits`), then Thraxx roars and throws the players back | `Thraxx_HitHeart`, `_PushPlayerAway` |
 | claws | the roar and the attacks use only those that are still alive | `Thraxx_DefeatLeftClaw`, `_DefeatRightClaw` |
 | maggots | up to four | `Thraxx_SpawnMaggot` |
@@ -98,3 +98,7 @@ the shell, until one steps away from them (`Bugmuck_CloseLeftSide`, `Bugmuck_Clo
 - Two chests, in the hut of Fire Eyes and in the hidden clearing, hold a Call Bead from now on, before that a Biscuit.
 
 The gate to the north then leads to the [volcano](volcano.md).
+
+## Oddities
+
+- `Quicksand_SinkInWhirl4` waits for the picture of whirl 3 and hides that one (`whirl3Object`) where its own is meant.

@@ -27,13 +27,13 @@ Words that the pages, the comments and the names use. A name in `code letters` c
 | Word | Meaning |
 |---|---|
 | frame | 1. a sixtieth of a second, one turn of `Main_RunFrame`. 2. in animations: one picture, put together from sprites ([formats/anims.md](formats/anims.md)) |
-| object | a person, monster or thing on the map: a record `Object` in RAM |
+| object | a person, enemy or thing on the map: a record `Object` in RAM |
 | kind | what objects of the same sort have in common: a record `ObjectKind` in the ROM |
 | program | the routine that decides for an object what it does next (`ObjectPrograms`) |
 | player | the boy or the dog; both have a longer record, `Player`. The **controlled** one listens to the pad, the **partner** goes by itself |
-| foe | whom an object fights: for a monster, one of the players |
+| foe | whom an object fights: for an enemy, one of the players |
 | charge | rises after each attack; $0400 is 100 %. Shown in the status bar |
-| territory | how far a monster goes from the place where it began |
+| territory | how far an enemy goes from the place where it began |
 | level | 1. of a person, weapon or formula: how far it is trained. 2. `Object::level`: the height on which it stands, which goes with bridges and stairs |
 | tile | a piece of a picture. Hardware tiles have 8 x 8 pixels; the tiles of the maps have 16 x 16 |
 | block | 16 x 16 pixels of a map: front tile, back tile, and attributes (wall, height, flags) |
@@ -47,7 +47,7 @@ Words that the pages, the comments and the names use. A name in `code letters` c
 | flag | a variable of one bit |
 | arrival, leaving | the short scenes in which the players walk into a map or out of it |
 | ring | the menu around the boy or the dog |
-| formula | a spell of alchemy. It needs two **ingredients** |
+| formula | what alchemy does. It needs two **ingredients** |
 | call bead, helper | a thing that calls one of the helpers of the story, and what this one does |
 | effect | what formulas, helpers, items and spells show and do; each has a place in RAM, an **effect slot** |
 | missile | a thing in flight: a thrown spear, a shot |

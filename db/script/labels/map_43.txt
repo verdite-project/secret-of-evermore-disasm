@@ -13,7 +13,7 @@ DB:81DB  ControlRoom_LookAtGreenhouse
 ; First a look at the alarm room, then the three digits. The code of the alarm turns it off, the code of the secret door opens that one.
 DB:8210  ControlRoom_EnterCode
 
-; Runs after the right code, and also when somebody presses the button at the door itself: no code is needed.
+; Runs after the right code. A button area at the door starts it, too, but the blocks before the closed door do not answer to the button.
 DB:840B  ControlRoom_OpenSecretDoor
 DB:841C  ControlRoom_ComeFromFaceHall
 

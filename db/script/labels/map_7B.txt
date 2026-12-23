@@ -14,7 +14,7 @@ D8:BFF3  LowerTown_BuyTicketOrShells
 ; For a Golden Jackal and a Jeweled Scarab.
 D8:C11F  LowerTown_TradeOracleBone
 
-; For 8 bottles of perfume and 6 beads.
+; Price: 8 perfume, 6 beads.
 D8:C197  LowerTown_TradeThugsCloak
 D8:C215  LowerTown_ExchangeMoney
 

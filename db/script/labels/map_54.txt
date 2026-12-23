@@ -1,11 +1,11 @@
 # Names of the scripts in map_54.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
 # docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
 
-; 100 Credits for full health; saving is free and needs no healing.
+; 100 Credits for all hit points; saving is free and needs no healing.
 DB:994C  Promenade_UseHealingBeam
 DB:9A42  Promenade_RefuseDog
 
-; Also ten shells of a kind for the bazooka: 300, 600 and 1,000 Credits. Not for who has 90 or more.
+; Also ten shots of a kind for the bazooka: 300, 600 and 1,000 Credits. Not for who has 90 or more.
 DB:9A5D  Promenade_VisitWeaponShop
 DB:9BC6  Promenade_VisitIngredientShop
 DB:9C14  Promenade_VisitItemShop

@@ -71,7 +71,7 @@ In the west begins the forest of Antiqua.
 `AntiquaLanding_BoardMachine` starts the flying machine that stands there; `AntiquaLanding_WalkToMachine` and `AntiquaLanding_FreePlayers` belong to start and landing.
 The way out leads to the plateau.
 
-## Oddities of the original
+## Oddities
 
 - `crustaciaEntered` is set at every visit; nothing reads it.
 - `CrustaciaRooms_TalkToNobody` is a complete talk about the ruler of Nobilia. No one in the rooms gets it.

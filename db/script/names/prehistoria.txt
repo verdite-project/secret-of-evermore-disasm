@@ -550,6 +550,7 @@ $248F s16 whirl11Object
 $2491 s16 whirlObjectNow
 
 [map_25]
+$2851 s16 petAtHut
 $283D s16 oldWoman
 $283F s16 woman
 $2841 s16 boyAtHut
@@ -580,11 +581,17 @@ $2843 s16 desertGuard
 $285B s16 strongHeart
 $285D s16 fireEyesLeaving
 [map_51]
+$2839 s16 brightness
 $2834.0   wokeAfterRaptors      # the innkeeper asks for no money
 $2834.1   firstRestAtBlimps
 $2835 s16 fireEyes
 $2837 s16 innkeeper
 [map_5C]
+$2855 s16 bush1Rustle           # the animation over a bush that shakes
+$2857 s16 bush2Leaves
+$2859 s16 bush3Leaves
+$285B s16 bush4Leaves
+$2861 s16 brightness
 $2834.0   fightBegun
 $2834.1   bush1Shakes
 $2834.2   bush2Shakes
@@ -621,6 +628,10 @@ $283F s16 stone1
 $2841 s16 stone2
 $2843 s16 stone3
 [map_27]
+$2841 s16 commanderX
+$2845 s16 commanderY
+$2847 s16 commanderGoalX
+$2849 s16 commanderGoalY
 $24A5 s16 commander
 $2835 s16 guardian
 $2837 s16 commanderGroundY
@@ -637,6 +648,7 @@ $2834.6   commanderStaysDown
 $2839 s16 deadVipers
 $284B u16 nextJumpTime
 [map_69]
+$283B s16 brightness
 $2834.0   caveFromAbove
 $2834.1   ventToCrater
 $2834.2   bothArrived           # the next cave or vent may take them
@@ -644,6 +656,14 @@ $2835 s16 holeX                 # where they slide out: from holeTop down to hol
 $2837 s16 holeTop
 $2839 s16 holeBottom
 [map_3F]
+$24C5 s16 coreObject0           # the pieces of the picture that vanish one after the other
+$24C7 s16 coreObject1
+$24C9 s16 coreObject2
+$24CB s16 coreObject3
+$24CD s16 coreObject4
+$284A s16 magmarClock           # seconds: at 4 he jumps out, at 20 back
+$284C s16 magmarClock2          # runs to 80; nothing reads it
+$2854 s16 stepCount             # of a shake or a jump
 $2836 s16 wayX
 $2838 s16 wayY
 $283A s16 magmarSpeedX
@@ -658,8 +678,9 @@ $2842 s16 fireEyes
 $2846 s16 magmar
 $2848 s16 magmarShadow
 $284E s16 magmarHits
-$2852 s16 magmarHealth
+$2852 s16 magmarHitPoints
 [map_35]
+$2849 s16 rockExplosion
 $2834.0   boughtSomething
 $2835 s16 desertSeller
 $2839 s16 innkeeper
@@ -671,8 +692,12 @@ $2843 s16 biscuitsBefore
 $2845 s16 rock
 $2847 s16 deadRaptors
 [map_18]
+$2834.2   laserIsNext           # for Thraxx himself: Acid Rain is next
+$2834.3   atlasIsNext
+$2834.4   shotsAreNext
+$283D s16 pushStep              # pixels a frame, up to 6
 $283F s16 heartDamage
-$2841 s16 heartHealth
+$2841 s16 heartHitPoints
 $2865 s16 attackClock
 $2867 s16 chestClock
 $2873 s16 explosion1
@@ -723,6 +748,28 @@ $2843 s16 wisp1
 $2845 s16 wisp2
 $2847 s16 wisp3
 [map_59]
+$2834.4   whirl0Stirs
+$2834.5   whirl1Stirs
+$2834.6   whirl3Stirs
+$2834.7   whirl7Stirs
+$2835.0   whirl9Stirs
+$2835.1   whirl6Stirs
+$2835.2   whirl11Stirs
+$2835.3   whirl12Stirs
+$2835.4   whirl13Stirs
+$2835.5   whirl14Stirs
+$2835.6   whirl15Stirs
+$2835.7   whirl16Stirs
+$2836.0   whirl17Stirs
+$2836.1   whirl18Stirs
+$2836.2   whirl4Stirs
+$2836.3   whirl5Stirs
+$2836.4   whirl9EastStirs
+$2836.5   whirl10Stirs
+$2836.6   whirl2Stirs
+$2841 s16 thrownOutX            # nothing reads these three
+$2843 s16 thrownOutY
+$2875 s16 thrownOut
 $2845 s16 whirl1Area
 $2895 u16 whirl1SinkStart
 $2847 s16 whirl2Area
@@ -802,6 +849,34 @@ $24BB s16 padObject
 [map_66]
 $2835 s16 padSounds
 [map_53]
+$2834 s8  floatStep
+$2835 s8  fallStep
 $2838 s16 splash
 [map_6A]
 $2834 s16 fallFrames
+[map_3D]
+$2834.0   fadeBegun             # near the end of the fall
+[map_31]
+$2834 s16 brightness
+[map_31 map_61]
+$2836 s16 streetWalker          # goes down the street of Podunk
+$2838 s16 streetThing1
+$283A s16 streetThing2
+[map_61]
+$2834 s16 titleLightSteady      # ends Title_FlickerLight
+[map_52]
+$2834 s16 throwX                # the eruption throws the player up, 1/16 pixel
+$2836 s16 throwY
+$2838 s16 partnerThrowX
+$283A s16 partnerThrowY
+$283C s16 partnerThrowSpeed
+$2842 s16 partnerThrowSide
+$2835 s16 playerX               # the jump into the crater, and the landing on its edge
+$2837 s16 playerY
+$2839 s16 partnerX
+$283B s16 partnerY
+$283D s16 partnerSpeed
+$283F s16 craterFloorY
+$2841 s16 craterEdgeY
+$2843 s16 craterEdgeX
+$2845 s16 brightness

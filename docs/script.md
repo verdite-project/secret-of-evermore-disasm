@@ -139,7 +139,7 @@ The names in the script files stand in `db/script/`. Change them there: after th
 | `names.txt` | variables, flags and fields that all worlds use |
 | `names/things.txt` | what the players own and know: a cell for each ingredient, weapon, charm, formula |
 | `names/<region>.txt` | variables and flags of one part of the story. Behind a line `[map_3B map_3C]` they are valid only in the files of these maps, for the cells from $2834 on that each map uses in its own way. `map_0A` means its second part as well |
-| `labels/<file>.txt` | scripts: `D4:8123 Village_TalkToFireEyes`; lines with `;` in front of it stand above the script |
+| `labels/<file>.txt` | scripts: `D4:C213  Village_MeetFireEyes`; lines with `;` in front of it stand above the script |
 | `maps.txt` | the maps, with the region and what is there; in scripts `MAP_FIRE_EYES_VILLAGE` |
 | `constants.txt` | numbers in the commands that take them: `KIND_`, `ITEM_`, `GOOD_`, `FORMULA_`, `PURSE_`, `SOUND_`, `ERA_`, `WEAPON_`, `ARRIVE_`, `ON_`, `EVENT_`, `OBJ_`, `SET_`, `FACE_`, `PLAY_` |
 
@@ -153,7 +153,7 @@ with file and line.
   in scripts that several maps use (`Gift_OpenChest`). The same verb for the same act: `_Enter` runs when the map is entered, `_GoToSwamp` leaves for
   another map, `_TalkTo...` belongs to a person, `_Find...` is a thing on the ground, `_Open...Chest` a chest, `_Defeat...` runs when
   an enemy dies. Several of one sort get a number at the end, in the order of the file: `Village_FindWater2`.
-- **Flags** are a statement that is true when they are set: `thraxxBeaten`, `villageWater2Found`, `villageWaxTaken` (from a chest), `metStrongHeart`.
+- **Flags** are a statement that is true when they are set: `thraxxBeaten`, `villageWater2Found`, `villageWaxTaken` (from a chest).
 - **Variables** are a noun: `shopkeeper`, `lightRadius`.
 - **Constants** are `GROUP_NAME`.
 - A comment tells what the name does not: a condition, an order, an oddity. It quotes no text of the game.

@@ -36,5 +36,5 @@ D6:C304  AntiquaForest_OpenLimestoneChest
 D6:C322  AntiquaForest_OpenWaxChest
 
 ; A picture of the end sequence.
-D6:C340  AntiquaForest_LetMonstersVanish
+D6:C340  AntiquaForest_LetEnemiesVanish
 D6:C3FB  AntiquaForest_Enter

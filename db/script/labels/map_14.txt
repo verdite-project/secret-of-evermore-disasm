@@ -1,7 +1,7 @@
 # Names of the scripts in map_14.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
 # docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
 
-; He shows the workshop, floor by floor, and ends at the telescope. The view is a scene in map IVOR_TOWER_BALCONY.
+; He shows the workshop, level by level, and ends at the telescope. The view is a scene in map IVOR_TOWER_BALCONY.
 D9:835B  Workshop_MeetTinker
 
 ; Sends the two back to Ivor Tower, sells ingredients, offers to save.

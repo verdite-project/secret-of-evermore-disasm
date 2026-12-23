@@ -74,8 +74,8 @@ D3:EB11  Slope_FindRoot4
 D3:EB2B  Slope_FindRoot5
 
 ; Sets the flag of another root by mistake: slopeRoot1Found. So this one is back on every visit.
-D3:EB45  Slope_FindRoot6
-D3:EB5F  Slope_FindRoot7
+D3:EB45  Slope_FindRoot7
+D3:EB5F  Slope_FindRoot6
 D3:EB79  Slope_FindOil1
 D3:EB93  Slope_FindOil2
 D3:EBAD  Slope_FindAsh1
@@ -88,5 +88,5 @@ D3:EBE8  Slope_SlideThroughCave8
 D3:EC32  Slope_FindAsh2
 
 ; Evermore breaks up.
-D3:EC4C  Slope_WatchMonstersVanish
+D3:EC4C  Slope_WatchEnemiesVanish
 D3:ED19  Slope_Enter

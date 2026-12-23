@@ -17,7 +17,7 @@ DB:BB53  ClimateControl_ShowHeatingOn
 DB:BBB1  ClimateControl_GoToTunnelsC2
 DB:BBE7  ClimateControl_GoToTunnelsC1
 DB:BC1C  ClimateControl_GoToTunnelsD1
-DB:BC51  ClimateControl_FindOldReliable
+DB:BC51  ClimateControl_OpenOldReliableChest
 
 ; Parts of Lab_Intro: the boy looks around while the arcs lift him.
 DB:BC7E  Lab_BoyTurns
