@@ -1,0 +1,45 @@
+# Names of the scripts in map_38.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Through the raptor clearing, until the players have left it once.
+D3:8000  Jungle_GoToVillage
+D3:8016  Jungle_GoToStrongHeartsClearing
+
+; The boy dies before he has seen the village: the game begins again at once.
+D3:8020  Jungle_RestartOnDeath
+D3:802B  Jungle_OpenPetalChest1
+D3:8045  Jungle_OpenOilChest
+D3:805F  Jungle_OpenPetalChest2
+D3:8079  Jungle_OpenShellHatChest
+D3:8093  Jungle_OpenNectarChest
+D3:80AD  Jungle_OpenMoneyChest
+D3:80C9  Jungle_FindClay1
+D3:80E7  Jungle_FindClay2
+D3:8101  Jungle_FindRoot1
+D3:811F  Jungle_FindRoot2
+D3:8139  Jungle_FindRoot3
+D3:8153  Jungle_FindRoot4
+D3:816D  Jungle_FindRoot5
+D3:8187  Jungle_FindRoot6
+D3:81A1  Jungle_FindRoot7
+D3:81BB  Jungle_FindRoot8
+D3:81EF  Jungle_FindAsh1
+D3:8209  Jungle_FindAsh2
+D3:8223  Jungle_FindAsh3
+D3:823D  Jungle_FindAsh4
+D3:8257  Jungle_FindWater1
+D3:8271  Jungle_FindWater2
+D3:828B  Jungle_FindWater3
+D3:82A5  Jungle_FindWater4
+D3:82BF  Jungle_FindWater5
+D3:82D9  Jungle_FindWater6
+D3:82F3  Jungle_FindWater7
+D3:830D  Jungle_FindWater8
+D3:8327  Jungle_FindWater9
+D3:8341  Jungle_FindWater10
+D3:835B  Jungle_SkipLanding
+
+; The dog has changed and brings back a bone instead of the stick, the first weapon.
+D3:8369  Jungle_WatchLanding
+D3:84A7  Jungle_GoToVillageForFarewell
+D3:84D9  Jungle_Enter

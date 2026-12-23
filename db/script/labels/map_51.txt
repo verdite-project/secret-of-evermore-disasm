@@ -1,0 +1,79 @@
+# Names of the scripts in map_51.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:D05B  Huts_LeaveArmorHut
+D4:D066  Huts_LeaveOldWomansHut
+D4:D071  Huts_LeaveInn
+D4:D07C  Huts_LeaveAlchemistsHut
+D4:D087  Huts_LeaveShop
+D4:D092  Huts_LeaveVestHut
+D4:D09D  Huts_LeaveFireEyesHut
+D4:D0A7  Huts_LeaveGourdHut
+D4:D0B2  Huts_LeaveBlimpsHut
+
+; Also gives the Jaguar Ring when Thraxx is beaten and the boy does not have it yet.
+D4:D0BC  Huts_TalkToArmorSeller
+
+; Gives Petals now and then before the eruption, Honey once after it.
+D4:D12A  Huts_TalkToOldWoman
+
+; A night costs 10 talons, except right after the raptors.
+D4:D252  Huts_TalkToInnkeeper
+
+; The dog has dragged the boy here from the raptor clearing.
+D4:D363  Huts_WakeAfterRaptors
+
+; Sells ingredients once the boy knows Flash.
+D4:D449  Huts_TalkToStrongHeartsBrother
+
+; Gives the Jaguar Ring like Huts_TalkToArmorSeller.
+D4:D4D7  Huts_TalkToShopkeeper
+D4:D52E  Huts_TalkToVestGiver
+D4:D5B4  Huts_AskAboutFormulas
+D4:D5C7  Huts_TalkToFireEyes
+
+; After the return from the other worlds, when the boy looks for the parts of the volcano machine.
+D4:D606  Huts_ReportToFireEyesAgain
+
+; The first talk: the dog gets its name, the boy Flash and his task.
+D4:D849  Huts_HearAboutStrongHeart
+
+; After Thraxx: the volcano cools down. The boy gets six Call Beads.
+D4:DA6D  Huts_HearAboutVolcano
+D4:DC76  Huts_TalkToGourdWoman
+
+; After Salabog: the Mud Pepper for Levitate.
+D4:DCEB  Huts_ThankYouFromBlimp
+
+; Gives another Mud Pepper when none is left.
+D4:DE48  Huts_TalkToBlimp
+
+; Free of charge.
+D4:DE7D  Huts_RestAtBlimps
+D4:DF2D  Huts_OpenRootChest1
+D4:DF4B  Huts_OpenWaterChest1
+D4:DF65  Huts_OpenWaterChest2
+D4:DF7F  Huts_OpenMoneyChest1
+D4:DF9B  Huts_OpenWaterChest3
+D4:DFB9  Huts_OpenNectarChest
+D4:DFD3  Huts_OpenWaterChest4
+D4:DFED  Huts_OpenRootChest2
+D4:E00B  Huts_OpenMoneyChest2
+D4:E027  Huts_OpenClayChest1
+D4:E045  Huts_OpenClayChest2
+D4:E05F  Huts_OpenWaterChest5
+D4:E079  Huts_OpenWaterChest6
+D4:E097  Huts_OpenRootChest3
+D4:E0B5  Huts_OpenWaterChest7
+D4:E0D3  Huts_OpenRootChest4
+
+; A Call Bead once Thraxx is beaten, before that a Biscuit.
+D4:E0ED  Huts_OpenFireEyesChest
+D4:E116  Huts_OpenWaterChest8
+D4:E130  Huts_OpenPetalChest
+D4:E14A  Huts_OpenClayChest3
+D4:E168  Huts_OpenWaterChest9
+D4:E186  Huts_OpenWaterChest10
+D4:E1A0  Huts_OpenWaterChest11
+D4:E1BA  Huts_OpenWaterChest12
+D4:E1D4  Huts_OpenWaterChest13
+D4:E1EE  Huts_Enter
