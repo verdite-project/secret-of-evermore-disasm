@@ -153,6 +153,9 @@ D2:CAAA  Alchemist_SellIngredients
 ; Asks which money to change; with only one kind it does not ask.
 D2:CAC4  Exchange_Talk
 
+; Whom the players have spoken to in the village of Fire Eyes: forgotten when they leave it, so that everybody says the first thing again.
+D2:CC2B  Village_ForgetTalks
+
 ; What a trader says when the dog leads. Six of them, spread over the traders.
 D2:CD89  Market_RefuseDogByPolicy
 D2:CD90  Market_RefuseDogNoTreats
@@ -223,6 +226,10 @@ D2:D8C2  Screen_FadeFromNight
 D2:D8E9  Boy_SetPalette
 D2:D8FF  Dog_SetPalette
 D2:D915  Players_SetCavePalette
+
+; The effect of Evermore breaking up: particles over the picture and colours that go round.
+D2:D92A  Screen_StartParticles
+D2:D939  Screen_StopParticles
 
 ; red, green, blue, colour to mix in, how much of it
 D2:D93E  Screen_Tint

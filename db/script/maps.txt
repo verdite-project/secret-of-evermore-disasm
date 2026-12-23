@@ -57,7 +57,7 @@ $31 PODUNK_1965                home         # the street in black and white, fir
 $32 PODUNK_1995                home         # the street with the cinema
 $33 STRONG_HEARTS_CLEARING     prehistoria  # in front of the hut of Strong Heart
 $34 STRONG_HEARTS_HUT          prehistoria  # his hut
-$35 PREHISTORIA_CAVES          prehistoria  # five caves of alchemists and others, entered from four maps
+$35 PREHISTORIA_CAVES          prehistoria  # six caves of alchemists, sellers and raptors, entered from four maps
 $36 JUNGLE_LANDING             prehistoria  # clearing near the village where the flying machine lands
 $37 GOMIS_TOWER                gothica      # tower of junk; Sterling
 $38 SOUTH_JUNGLE               prehistoria  # where the capsule comes down
@@ -84,7 +84,7 @@ $4C NOBILIA_PALACE_GATE        antiqua      # gate with two guards
 $4D NOBILIA_PALACE             antiqua      # hall of the ruler
 $4E IVOR_TOWER_BAZAAR          gothica      # long alley with the market and the pig race
 $4F ANTIQUA_PLATEAU            antiqua      # cliffs over the sea between Crustacia, desert and the cave of Blimp
-$50 CRATER_FLIGHT              prehistoria  # sky, while Blimp's machine throws the two into the crater
+$50 CRATER_FLIGHT              prehistoria  # sky: the two fly from the vent of the slope into the crater
 $51 FIRE_EYES_HUTS             prehistoria  # the nine huts of the village from inside
 $52 VOLCANO_CRATER             prehistoria  # edge of the crater
 $53 WATERFALL_RIVER            prehistoria  # river that carries the two away after the volcano
@@ -94,7 +94,7 @@ $56 PYRAMID_2                  antiqua      # Great Pyramid, second part
 $57 OGLIN_HIDEOUT              antiqua      # Tiny and his Oglins, under the pyramid
 $58 PYRAMID_RIMSALA            antiqua      # hall of statues; Rimsala
 $59 QUICKSAND_FIELD            prehistoria  # desert with whirls of sand
-$5A QUICKSAND_LEDGE            prehistoria  # ledge at the river; the alchemist who gives Levitate
+$5A QUICKSAND_LEDGE            prehistoria  # ledge at the river; the alchemist who gives Acid Rain
 $5B QUICKSAND_PATH             prehistoria  # from the jungle to the desert
 $5C RAPTOR_CLEARING            prehistoria  # the first fight, with raptors
 $5D EBON_KEEP_GATE             gothica      # court in front of Ebon Keep
@@ -105,7 +105,7 @@ $61 TITLE                      none         # picture behind the title, shown wh
 $62 SIDE_SHOW                  gothica      # wagons of Perceval Plank's exhibition
 $63 SIDE_SHOW_INTERIOR         gothica      # the exhibition from inside
 $64 SMALL_OGLIN_CAVE           antiqua      # cave at the moat of the pyramid
-$65 SWAMP                      prehistoria  # swamp with catapults of palms
+$65 SWAMP                      prehistoria  # swamp that is crossed on lily pads
 $66 SWAMP_PATH                 prehistoria  # edge of the swamp; Frippos
 $67 BUGMUCK                    prehistoria  # tar in which the giant bug lies
 $68 CRUSTACIA                  antiqua      # the ship of the pirates between the cliffs

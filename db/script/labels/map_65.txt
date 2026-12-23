@@ -1,0 +1,75 @@
+# Names of the scripts in map_65.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:89A6  Swamp_GoToSwampPath
+D4:89B2  Swamp_GoToBlimpsHut
+D4:89BC  Swamp_OpenNectarChest
+D4:89D6  Swamp_OpenWaxChest
+D4:89F4  Swamp_OpenBiscuitChest
+D4:8A0E  Swamp_OpenOilChest
+D4:8A28  Swamp_OpenCallBeadChest
+D4:8A42  Swamp_OpenRootChest
+D4:8A60  Swamp_OpenClayChest
+D4:8A7E  Swamp_FindWater1
+D4:8A98  Swamp_FindWater2
+D4:8AB2  Swamp_FindWater3
+D4:8ACC  Swamp_FindWater4
+D4:8AE6  Swamp_FindWater5
+D4:8B00  Swamp_FindWater6
+D4:8B1A  Swamp_FindWater7
+D4:8B34  Swamp_FindWater8
+D4:8B4E  Swamp_FindWater9
+D4:8B68  Swamp_FindWater10
+D4:8B82  Swamp_FindWater11
+D4:8B9C  Swamp_FindWater12
+D4:8BB6  Swamp_FindRoot9
+D4:8BD8  Swamp_FindRoot1
+D4:8BF2  Swamp_FindRoot2
+D4:8C0C  Swamp_FindRoot3
+D4:8C26  Swamp_FindRoot4
+D4:8C40  Swamp_FindRoot5
+D4:8C5A  Swamp_FindRoot6
+D4:8C74  Swamp_FindRoot7
+D4:8C8E  Swamp_FindRoot8
+D4:8CA8  Swamp_FindOil1
+D4:8CC2  Swamp_FindOil2
+D4:8CDC  Swamp_FindOil3
+D4:8CF6  Swamp_FindOil4
+
+; Way A along the southern edge.
+D4:8D10  Swamp_OpenPadA1
+D4:8D17  Swamp_OpenPadA2
+D4:8D1E  Swamp_OpenPadA3
+D4:8D25  Swamp_OpenPadA4
+D4:8D2C  Swamp_OpenPadA5
+D4:8D33  Swamp_OpenPadA6
+D4:8D3A  Swamp_OpenPadA7
+D4:8D41  Swamp_OpenPadA8
+D4:8D48  Swamp_OpenPadA9
+D4:8D4F  Swamp_OpenPadA10
+D4:8D57  Swamp_OpenPadA11
+D4:8D5F  Swamp_OpenPadA12
+D4:8D67  Swamp_OpenPadA13
+
+; Nothing more to open.
+D4:8D73  Swamp_StepOnLastPadA
+D4:8D74  Swamp_OpenPadB1
+D4:8D7C  Swamp_OpenPadB2
+D4:8D84  Swamp_OpenPadB3
+D4:8D90  Swamp_OpenPadC1
+D4:8D98  Swamp_OpenPadC2
+D4:8DA0  Swamp_OpenPadC3
+D4:8DAC  Swamp_OpenPadD1
+D4:8DB8  Swamp_StepOnLastPadD
+D4:8DBB  Swamp_OpenPadE1
+D4:8DC7  Swamp_StepOnLastPadE
+D4:8DC8  Swamp_OpenPadF1
+D4:8DD0  Swamp_OpenPadF2
+D4:8DDC  Swamp_StepOnLastPadF
+
+; A dead Frippo opens the first lily pad of a way; the others open one after the other under the feet of the players.
+D4:8DDD  Swamp_OpenWayB
+D4:8E44  Swamp_OpenWayC
+D4:8EAB  Swamp_OpenWayD
+D4:8F17  Swamp_OpenWayE
+D4:8F83  Swamp_OpenWayF
+D4:8FEA  Swamp_Enter

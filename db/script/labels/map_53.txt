@@ -1,0 +1,8 @@
+# Names of the scripts in map_53.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:E8DF  River_FloatIn
+D4:E9AC  River_MoveSplash
+D4:E9D8  River_FloatToFall
+D4:EB06  River_TurnBoy
+D4:EB0C  River_SitDog
+D4:EB15  River_Enter

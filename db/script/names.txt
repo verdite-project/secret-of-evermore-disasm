@@ -44,6 +44,30 @@ $242D s16 cameraGoalY
 $242F s16 cameraSpeed     # 1/16 pixel a frame
 $243B s16 soundPitch      # added to the pitch of the next play_sound
 $246B s16 secondMachine   # not 0: the later flying machine
+$2401 s16 cameraLeft      # what the camera shows, set by the engine
+$2403 s16 cameraRight
+$2405 s16 cameraTop
+$2407 s16 cameraBottom
+$2413 s16 cameraBoxTop    # the camera follows when the player is nearer than this to the upper or lower edge
+$2415 s16 cameraBoxBottom
+$2421 s16 stepX           # where the player was who started a script by a step
+$2423 s16 stepY
+$2425 s16 stepLevel       # height level, 0 = the highest, 3
+$22FA s8  parallaxX       # speed of the far layer
+$22FB s8  parallaxY
+$23C5 s16 frontHeight     # objects higher than this, 1/16 pixel, are drawn in front of everything
+$23C9 s16 particles       # 1 starts the effect of falling pieces, -1 ends it
+$2433 s16 generatorCount  # for the next object that is a generator: how many monsters it makes. 1 when nothing is set
+$2437 s16 paletteSet      # with which of the background palettes of the map header it begins
+$2533 u16 spawnOwner      # for the next object: whom it follows, as the pets of the children do
+$23DF s16 spawnHomeX      # for the next object: where it belongs, when that is not where it appears
+$23E1 s16 spawnHomeY
+$22EB.0   palettesHeld    # the engine leaves the colours alone, as long as a script makes everything white. 0 on every new map
+$22EA.2   noSavedGame     # then the intro cannot be left with a button
+$22EA.3   skipAllowed     # a button sets skipPressed
+$22EA.4   skipEndsAll     # and skipPressed ends the title or the intro altogether
+$22EA.6   deathRestarts   # the end of the game leads to a new beginning, not to a reset
+$22EB.1   introOver       # the player has chosen a new game: PODUNK_1965 goes on to the jungle at once
 # --- used by the scripts for things that are found (script_037 to script_041)
 $2391 s16 giftItem      :item        # what: 0 nothing, 1 money, else a number of the list in docs/script.md
 $2393 s16 giftAmount      # how much money
@@ -65,6 +89,12 @@ $23AB s16 lootAmount3
 $2441 s16 weaponWanted  :weapon # the engine puts it in the hand of the boy; -1 = takes all weapons away
 $2443 s16 storyEraWanted :era   # the engine changes storyEra to it, and with it the dog
 $23BF s16 noAttack        # not 0: the players cannot strike, as in villages. 0 on every new map
+$243D s16 charmWanted     # 2 * number of a charm: the engine gives it to the players. -1 = nothing to do
+$2360 u8  weaponKind      # what the boy holds: 0 sword, 2 axe, 4 spear, 6 bazooka
+$235F u8  weaponHeld      :weapon
+$23E5 s16 boyStats        # address of the values of each; +$0F highest number of hit points
+$23E7 s16 dogStats
+$234A u8  callBeadLimit
 $23CD s16 boyPalette      # colours of a cave or cloud instead of their own, 0 = none
 $23CF s16 dogPalette
 $2261.0   dogAway         # the boy is alone
@@ -83,11 +113,38 @@ $22EB.2   titleCredits    # the names run after the title: maps are only backgro
 $238D s16 musicStopped    # not 0: the music was faded out, the new map starts its own
 $2379 s16 firstMachineAt  # landing place of the first flying machine, -1 = none
 $237B s16 secondMachineAt # the same of the second
+$2355 u8  flyingMachine   # which one stands ready at the landing places: 0 none, 1 the first, 2 the second
+$22E5.3   machineInAir    # the players come from the air
+$22EB.6   fromHouse       # the players come out of a house or another small place inside the map
+$22EC.5   sceneGoesOn     # the next map continues a scene of the one before
+$22ED.3   fallingIn       # the next map begins with the two falling down
+$22F1.6   evermoreBreaksUp # from the last fight on: the maps show the way home, not the game
+$22F2.0   creditsRun      # the names after the end: the maps show what became of the people
+# --- places for scenes, used again and again
+$23B9 s16 spotX           # in the shops: how the ring menu was left
+$23BB s16 spotY
+$249D s16 fromX
+$249F s16 fromY
+$24A1 s16 toX
+$24A3 s16 toY
+$24AB s16 moveX           # where something is that a script moves; often times 16
+$24AF s16 moveY
+$24AD s16 moveX2          # and the second thing
+$24B1 s16 moveY2
+$24CF s16 goalX
+$24D1 s16 goalY
+$2493 s16 viewX
+$2495 s16 viewY
+$2497 s16 slideX
+$2499 s16 slideY
+$2477 s16 leadX           # the one who goes ahead, for the other to follow
+$2479 s16 leadY
 # --- texts, questions, shops
+$2551 u16 restAnswer      # 0 = the players want to sleep
+$254F u16 clockStart      # frames when a night began, or when the fire ash was taken
 $2537 u16 number2         # numbers that a text can show
 $2539 u16 number3
 $2545 u16 answer          # what was chosen
-$23B9 s16 shopResult      # how the ring menu of a shop was left. Many scripts use the cell for a place, too
 $2455 s16 shopkeeper      # the ring menu opens around them
 $2457 s16 goodsList       # Shop_ListGoods: which list
 $2459 s16 ingredientList  # Shop_ListIngredients: which list

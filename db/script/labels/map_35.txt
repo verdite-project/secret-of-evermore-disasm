@@ -1,0 +1,36 @@
+# Names of the scripts in map_35.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:A1F1  Caves_GoToDesert
+
+; One room for two caves, the healer's and that of the raptors.
+D4:A1FF  Caves_GoToSlope1
+D4:A238  Caves_GoToBugmuck
+D4:A242  Caves_GoToSlope2
+D4:A24C  Caves_GoToRiverCrossing
+D4:A256  Caves_OpenWaterChest1
+D4:A270  Caves_OpenClayChest1
+D4:A28A  Caves_OpenWaterChest2
+D4:A2A4  Caves_OpenWaterChest3
+D4:A2BE  Caves_OpenWaterChest4
+D4:A2D8  Caves_OpenClayChest2
+D4:A2F2  Caves_OpenWaterChest5
+D4:A30C  Caves_OpenWaterChest6
+D4:A326  Caves_OpenEthanolChest
+D4:A340  Caves_OpenRootChest
+D4:A35A  Caves_LearnHardBall
+D4:A412  Caves_TalkToBugmuckAlchemist
+
+; Gives the Jaguar Ring to whoever buys something.
+D4:A457  Caves_TalkToDesertSeller
+D4:A508  Caves_CheckPurchase
+D4:A554  Caves_TalkToHealerSeller
+
+; A night costs 30 talons.
+D4:A573  Caves_TalkToInnkeeper
+
+; Belongs to Antiqua: teaches Drain, later Double Drain.
+D4:A66F  Caves_TalkToRiverAlchemist
+
+; The third dead one opens the way out and leaves a Dino Skin, or 100 talons.
+D4:A727  Caves_DefeatRaptor
+D4:A7A2  Caves_Enter
