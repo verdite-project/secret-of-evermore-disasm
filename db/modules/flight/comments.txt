@@ -124,3 +124,6 @@ C0:F293 head Their y by tilt, 16 words for each step.
 C0:F693 head Shift of the sky by descent / 2.
 C0:F753 head Size of the ground in the view from above by descent, words.
 C0:F933 head Shift of the ground in the view with the horizon by descent / 4.
+C0:C5C6 head The rest of FlightTop_Control: Y leaves the view, X held turns faster, Start switches the small map on or off,
+C0:C5C6 head which moves the picture by $1C lines (viewShift). In: A = buttons, 16-bit A and index, DB = $80. Clobbers A, X.
+C0:C6D1 head Nothing calls it.

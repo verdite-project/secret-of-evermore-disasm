@@ -24,3 +24,5 @@ D1:9F69  code   Effect_SetWait
 D0:81D6  code   Anim_DrawFrameWithMask
 D0:8271  code   Object_AnimateByRunFlag
 D0:829B  code   Object_AnimateDodge2
+C0:C6D1  code   FlightTop_UnusedReturn
+C0:E07F  code   Flight_StepTileAnimation
