@@ -1,0 +1,5 @@
+# lists of tiles (module gfx)
+D0:A16A BackgroundTiles+1
+D0:A170 BackgroundTiles
+D0:A237 BackgroundTiles+1
+D0:A23D BackgroundTiles

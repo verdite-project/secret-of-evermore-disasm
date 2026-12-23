@@ -1,0 +1,4 @@
+# palettes: the offset (32 * number) counts from 1
+CF:824C .loword(Palettes-$20)
+CF:9348 .loword(Palettes-$20)
+CF:951A .loword(Palettes-$20)

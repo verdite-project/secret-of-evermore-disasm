@@ -1,0 +1,3 @@
+# a font starts here; what 8F:9775 reads is a field of a weapon record, through X
+C4:0000-C4:0010 bytes
+C4:0010-C4:0036 bytes

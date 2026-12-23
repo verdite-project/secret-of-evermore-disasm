@@ -3,4 +3,4 @@
 # D=frame-$0D: direct page is the routine's stack frame (D = S at routine entry - $0D).
 CC:CE2A-CC:CE2F D=$0000
 CC:CE2F-CC:CE4C D=$0000 DB=$7E
-CC:CE4C-CC:CE5C D=$0000
+CC:CE4C-CC:CE99 D=$0000
