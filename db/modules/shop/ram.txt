@@ -7,3 +7,4 @@
 7E:231D $28 equipmentCounts    note=number of each of the 40 pieces of armour, helmet, arm guard, collar
 7E:2349 1 shotKind             note=shot of the bazooka: 0, 2, 4
 7E:2441 2 weaponWanted         note=script variable: CF:9210 puts it in the boy's hand; 0 = nothing to do, negative = takes all weapons away
+7E:0BF9 2 goodsPicked         note=place in the ring of the thing that blinks: the next B buys or sells it; $FFFF = none

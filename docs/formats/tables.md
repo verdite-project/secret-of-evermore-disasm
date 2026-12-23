@@ -34,6 +34,9 @@ A line in a module's `data.txt` that covers the range has to be split around it.
 The table has a word for each of the first 48. Item 7 has the price 0. A shop that sells the same thing pays half of its
 own price instead (CE:ABB1, CE:AC93). Ingredients cannot be sold.
 
+`python tools/formats/tables/editproof.py` changes a price, sells the thing in the emulator and reads the money from the game that is saved then. It prints
+PROVED.
+
 ## Buying prices, shops and traders
 
 They are no tables: the event scripts hold them, and that is where they are changed (`assets/script/`, language: [../script.md](../script.md)).

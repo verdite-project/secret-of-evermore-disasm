@@ -126,6 +126,7 @@ A script fills a list and opens it:
 | 7E:0BF5 | sellPrice | what the shop pays for the chosen thing |
 | 7E:0AC6 | money | four purses of 3 bytes; `moneyPurse` 7E:2348 is the offset of the one in use |
 
+- The first B makes the thing blink (its place in the ring goes to 7E:0BF9), the second B on the same thing buys or sells it, Y takes the choice back.
 - B buys one piece of an item or of equipment, at most 6 of each, or five pieces of an ingredient at once, at most 99 (CE:8E39, CE:8F06, CE:8D6C).
 - `shopBuy` gives 0 when the player leaves, 1 when no more can be carried, 2 without enough money; `shopSell` 1 when
   the last thing is sold, 2 when there is nothing to sell from the start, 3 for the last piece of something that is worn. The script says it and opens the ring again.
@@ -188,7 +189,7 @@ A slot (record `SaveSlot` in `db/modules/save/structs.txt`, which has every fiel
 Script variables outside these four ranges are lost, although they live until the end of the game.
 
 **A mistake of the game**: the 14 bytes at $0A1 and $0E2 are read and written with `lda $4F29` and the like while the data bank is $30. Work RAM is
-visible there only up to $1FFF, so nothing arrives. Bonuses of formulas and the coming back to life are not saved.
+visible there only up to $1FFF, so nothing arrives; the slot gets $4F4F, what the bus still holds. Bonuses of formulas and the coming back to life are not saved.
 
 **Checksum** (`SaveSlot_Checksum`, CD:B478): the sum starts at $043F. The first byte is added to its low half. For each of the other $32E bytes the
 sum goes one bit to the left; then the byte and the bit that fell out at the top are added to the low half, without a carry into the high half.
@@ -202,3 +203,12 @@ sum goes one bit to the left; then the byte and the bit that fell out at the top
 `prove` makes a file whose slot 2 has a number in every byte that depends on its place, lets the game load it and compares the work RAM of that frame. It prints: loaded at
 frame 1186; 65 fields with 691 bytes stand in RAM as in the slot; not loaded: 14 fields; PROVED. The game takes the checksum and shows place, names, levels, hit points,
 experience and the four purses as they are in the file.
+
+`python tools/formats/tables/editproof.py` proves the way back: a changed game buys, sells and saves, and the file that it writes has the right
+checksum, counts and money.
+
+Every screen in one run, also for the comparison of a moved ROM:
+
+    python tools/game/saveslot.py example build/example.srm
+    python tools/emu/run.py --rom baserom.sfc --inputs inputs/menus.inp --sram build/example.srm --shot-every 60 --out build/menus-run
+    python tools/emu/compare.py --a baserom.sfc --b build/x/evermore.sfc --inputs inputs/menus.inp --sram build/example.srm --name menus --channels video,apu,spc,ppu
