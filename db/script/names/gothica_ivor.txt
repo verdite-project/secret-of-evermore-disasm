@@ -232,6 +232,8 @@ $2835 s16 king
 $2837 s16 rubbleGuardTalks      # 0 to 2
 [map_6F]
 $2834.0   guestsHoldStill       # all heads go to state 2
+$2835 s16 dogX
+$2837 s16 dogY
 $2839 s16 headsMovedAt          # frames
 $283B s16 head1State            # 1 to 3
 $283D s16 head2State
@@ -297,7 +299,7 @@ $283D s16 mazeFlash5At
 $283F s16 passageShownAt
 $2841 s16 woman
 $2843 s16 womanTalks
-$24B3 s16 climbsRight           # which picture of the dog; at the start the place where it lands
+$24B3 s16 shaftFacesRight       # which picture of the dog in the shaft; at the start the place where it lands
 $24B5 s16 fallFromY
 [map_74]
 $2834.0   allEnemiesBeaten
