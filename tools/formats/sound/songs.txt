@@ -1,0 +1,11 @@
+# Names of songs, only where a run or the code shows where the song plays (docs/formats/sound.md, "Where the songs play").
+# <song> <name>
+0   Intro
+21  Start_Menu
+23  Defeat
+24  Raptors_Fight
+25  Fight_Won
+38  Flight
+39  Silence
+44  Guards_Fight
+60  Thing_Found

@@ -21,6 +21,7 @@ C0:8E9E .loword(data_C08DB2)  # ptr24 low word to C0:8E9E, used by [$4312]
 C0:8EA4 ^data_C08DB2  # ptr24 bank byte of the pointer at C0:8E9E
 C0:8EE4 .loword(data_C08DB3)  # ptr24 low word to C0:8EE4, used by [$4312]
 C0:8EEA ^data_C08DB3  # ptr24 bank byte of the pointer at C0:8EE4
+C0:AC41 .loword(data_C0AB25)  # xptr X holds the address, used as the index of C0:AC4B
 C0:B406 .loword(data_C60100)  # ptr24 low word to C0:B406, used by [$0036]
 C0:B40B ^data_C60100  # ptr24 bank byte of the pointer at C0:B406
 C0:B439 .loword(data_C6174D)  # ptr24 low word to C0:B439, used by [$0036]

@@ -1,0 +1,36 @@
+# Map of the loader that boot.s copies to $0000. Syntax: tools/snesdis/spc700/gensrc.py.
+org 0000
+top loader.s
+inc spc700.inc
+ext F0 TEST
+ext F1 CONTROL
+ext F2 DSPADDR
+ext F3 DSPDATA
+ext F4 CPUIO0
+ext F5 CPUIO1
+ext F6 CPUIO2
+ext F7 CPUIO3
+var 0700 driverStart 1 where every upload starts
+var EF byte 1 port 0 as last read twice with the same value
+file 0000 receive.s Takes blocks like the IPL ROM.
+entry 0000
+label 0000 Loader_Start
+cmt 0000 Same protocol as the IPL ROM ($AA and $BB, $CC, a counter in port 0), but each port 0 is read until it is
+cmt 0000 the same twice. Differs in the end: it always starts $0700, whatever address the last message names.
+local 0008 begin
+opnd 0010 1 @begin
+label 0013 Loader_Block
+eol 0015 the address is written into the instruction at Loader_Store
+opnd 0015 0 Loader_Store+1
+opnd 0018 0 Loader_Store+2
+eol 001C port 1 = 0: the last message
+eol 0022 clears the ports, IPL ROM on
+label 002A Loader_Bytes
+label 002D Loader_Wait
+label 003C Loader_Store
+opnd 003C 0 a:$0769
+eol 003C the address in the ROM is a leftover: each block sets its own
+opnd 0043 0 Loader_Store+2
+local 0045 next
+eol 004F the counter has not changed
+eol 0053 the counter has another value than expected: a new block
