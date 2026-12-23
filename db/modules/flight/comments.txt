@@ -70,8 +70,9 @@ C0:D1FF head tilt goes two steps to 15. Nothing calls it.
 C0:D22D head Fills 64 places of the OAM copy with the strip of clouds along the horizon, turned by tilt. In: 16-bit A and
 C0:D22D head index. Clobbers A, X, Y, 7E:0002, 7E:0006.
 C0:D763 head Moves the sprites of the small map off the screen. In: 16-bit A and index. Clobbers A, Y.
-C0:D786 head Shows the small map if smallMapOn, after the picture has moved aside (viewShift to 28), or hides it. In: 16-bit
-C0:D786 head A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0005, 7E:0012, 7E:0016, 7E:001A, sourcePtr, vramArg, 7E:0030.
+C0:D786 head Shows the small map if smallMapOn and flightMode is below 10, after the picture has moved aside (viewShift to
+C0:D786 head 28), or hides it. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0005, 7E:0012, 7E:0016, 7E:001A,
+C0:D786 head sourcePtr, vramArg, 7E:0030.
 C0:D7B0 head Places its sprites and the dot for the machine with a second one for the direction, and lets the colour of the
 C0:D7B0 head dot glow. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002, 7E:0004, 7E:0016, 7E:001A, 7E:0030, 7E:0012,
 C0:D7B0 head sourcePtr, vramArg.

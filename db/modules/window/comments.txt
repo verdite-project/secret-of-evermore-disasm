@@ -59,9 +59,9 @@ CC:C609 head Afterwards: waits until the status bar has stopped (portraitFlags $
 CC:C609 head and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:C627 head Lets the large portraits come up from below: bit 0 of X the left one (portraitLeft), bit 1 the right one
 CC:C627 head (portraitRight). Waits, running game frames, while one of them is still leaving. In: 16-bit A and index.
-CC:C627 head Clobbers A, X, Y.
+CC:C627 head Clobbers A, X, Y and, as it runs game frames, the scratch cells 7E:0002-005F.
 CC:C67C head Lets them go down again; waits until they have come up. In: X as in Portrait_Show, 16-bit A and index. Clobbers
-CC:C67C head A, X, Y.
+CC:C67C head A, X, Y and, as it runs game frames, the scratch cells 7E:0002-005F.
 CC:C6CB head Draws the large portraits once a frame and moves them by two lines, and the status bar by one, as portraitFlags
 CC:C6CB head say. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr, 7E:0012-0019.
 CC:CCF5 head Address of a text of the scripts. In: A = 3 * number of the text (offset in TextTable, D1:D000), 16-bit A and
