@@ -212,7 +212,7 @@ $226C.6   desertWaterTaken
 $2298.3   desertClay1Found
 $2298.4   desertClay2Found
 $2298.5   desertClay3Found
-$2298.6   desertClay4Found      # the script for it cannot be reached
+$2298.6   desertClay5Found      # the script for it cannot be reached
 $2298.7   desertClay4Found
 $2297.6   desertRoot1Found
 $2297.7   desertRoot2Found
