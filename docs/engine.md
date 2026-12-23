@@ -23,7 +23,7 @@ both. Only the reset and the vectors run in bank 00, which shows the same bytes 
 
 There is no memory allocation. Objects, tasks and drawing requests come from fixed arrays with lists; bank $7F is divided by hand:
 map cells and blocks from 7F:0000, the LZ ring at 7F:A000, tile pictures of the windows, scratch space from 7F:C300.
-The numbers of 7E:2258-2558 are what a saved game keeps, 7E:2834-28FB are script variables of the map.
+A saved game keeps parts of 7E:2258-2532 ([menus.md](menus.md#a-saved-game)); 7E:2834-28FB are script variables of the map.
 
 ## From reset to the game
 

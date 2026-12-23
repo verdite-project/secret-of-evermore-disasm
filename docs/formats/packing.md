@@ -137,14 +137,4 @@ follows. The packer packed a picture when it became shorter.
 
 ## Texts
 
-The texts of the scripts (table D1:D000, bit 23 of an entry = packed) use dictionaries: `Text_Unpack` (CC:CD84).
-
-| Byte | Meaning |
-|---|---|
-| $00-$3F | a letter from D1:F3AE |
-| $40-$7F | that many bytes - $40 follow as they are |
-| $80-$BF | a pair of letters from D1:F32E |
-| $C0 n | word n of the long list: offset table D1:F46C, words from D1:F7D5 |
-| $C1-$FF | a word of the short list: offset table D1:F3EC, words from D1:F66C |
-
-A letter, pair or run with the byte 0 ends the text.
+The texts of the scripts are packed with dictionaries of letters, pairs and words: [text.md](text.md#packing).

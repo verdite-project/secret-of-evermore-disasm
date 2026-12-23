@@ -1,0 +1,14 @@
+# bits of padHeld and padPressed
+PAD_B          $8000  PadButtons
+PAD_Y          $4000  PadButtons
+PAD_SELECT     $2000  PadButtons
+PAD_START      $1000  PadButtons
+PAD_UP         $0800  PadButtons
+PAD_DOWN       $0400  PadButtons
+PAD_LEFT       $0200  PadButtons
+PAD_RIGHT      $0100  PadButtons
+PAD_DIRECTIONS $0F00  PadButtons
+PAD_A          $0080  PadButtons
+PAD_X          $0040  PadButtons
+PAD_L          $0020  PadButtons
+PAD_R          $0010  PadButtons

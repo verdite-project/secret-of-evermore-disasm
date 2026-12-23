@@ -37,6 +37,9 @@ Only 48 commands do not follow that. They have their number behind the name: `ca
 
 Pieces that nothing reaches stand behind `; not reached:`. They are built as well.
 
+Behind a command that shows a text stands the beginning of the text as a comment, ` | ` for a new line. It is the text of the ROM; to change it, change the entry
+with that number in `assets/text/` ([text.md](text.md)).
+
 ## Changing a script
 
 1. `python tools/build.py --build-dir build/x` once, so that `assets/` is there and new.

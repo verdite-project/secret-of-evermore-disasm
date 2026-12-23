@@ -1,5 +1,4 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
-C0:B74C data PackedTilesInBankC0
 CC:C88C routine Tiles_Unpack
 CC:CA44 routine Tiles_PutZero
 CC:CA54 routine Tiles_PutLowOnes

@@ -1,5 +1,4 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C0:B74C head Packed background tiles, the first blocks of the table at EE:0000. Format: docs/formats/packing.md.
 CC:C88C head Unpacks four tiles of 4 bits a pixel (64 words) straight into VRAM. In: A = number of the block in the table at
 CC:C88C head EE:0000, vramArg = VRAM word address of the upper two tiles, the lower two go $100 further on; 16-bit A and
 CC:C88C head index; screen off, VMAIN = $80, DB = $80. Clobbers A, X, Y, 7E:0002-0014, vramArg. Bit 7 of the first byte tells

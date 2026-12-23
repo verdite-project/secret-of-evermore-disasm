@@ -1,0 +1,2 @@
+# index 2 * number of the word, and the numbers of the short words begin at 1
+CC:CDE9 TextShortWordOffsets-2

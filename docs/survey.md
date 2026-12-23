@@ -141,7 +141,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | C1, C2 | packed texts | sound: programs and songs (C1:9900), samples |
 | C3 | packed texts up to 2DB4, background tiles | sound |
 | C4 | two fonts, letters and borders of windows, records of weapons and items, animation directory, menu texts, tiles | sound |
-| C5 | pictures of the flight (from 1800; what stands in front of them is no picture, but goes to VRAM with them: 80:BE4B sends $2000 bytes from C5:0000) | sound |
+| C5 | pictures of the flight: tiles of the sky (from 0000), then world and perspective ([formats/graphics.md](formats/graphics.md)) | sound |
 | C6 | title pictures, tiles | sound |
 | C7-C9 | animation programs, tiles | sound |
 | CA, CB | pictures of actors | sound up to CB:8EF2, then tiles |
@@ -169,7 +169,7 @@ All data is found through these lists, or through a constant in the code. Each a
 | EE:0000 | 6688 | 24 bits | 90:934B | background tiles 16x16, packed |
 | EC:0000 | 4854 | 16 bits, then the bank from D9; bit 7: packed | by number in a picture | sprite tiles 16x16 |
 | D8:0000 | 6265 | the same, bank from D1 | by number in a picture | sprite tiles 8x8 |
-| D1:D000 | 3002 | 15 bits, the bank from C0, bit 23: packed | 8C:CCF5 (`Text_Find`) | texts of the scripts |
+| D1:D000 | 3002 | 15 bits, 8 bits bank from C0, bit 23: packed ([text.md](formats/text.md)) | 8C:CCF5 (`Text_Find`) | texts of the scripts |
 | D1:F32E, D1:F3AE | | what the packed texts consist of | 8C:CCF5 and behind | letters, pairs, words |
 | C4:3E3A | 1752 | program (24 bits), flags | 90:817B, address of the entry in X | animation programs |
 | C4:3C92 | 212 | entry of C4:3E3A | 8C:E13C | animations that scripts name by number |
@@ -233,4 +233,4 @@ No list, constant or program leads to them. The survey counts the pictures by th
 
 ## What does not move yet
 
-`python tools/build.py --shift rotate` moves the pieces of `db/modules.txt`, except those marked `fixed`: the first font, the header, and everything whose addresses are not in the database yet, the scripts (D2 to DB, upper halves), the packed texts in C3 and the directory D1:D000 that names them. The word `fixed` goes as soon as those addresses are typed.
+`python tools/build.py --shift rotate` moves the pieces of `db/modules.txt`, except those marked `fixed`: the first font, the header, and everything whose addresses are not in the database yet, the scripts (D2 to DB, upper halves). The word `fixed` goes as soon as those addresses are typed. The packed texts are `fixed` too: their directory counts from C0:0000, and the [codec](formats/text.md) writes both.

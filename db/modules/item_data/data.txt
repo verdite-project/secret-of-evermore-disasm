@@ -1,9 +1,11 @@
 # reloc.py takes a list of addresses to go on to the next label; these lines say where each ends. A first entry of 0 stays an
 # address: without a weapon the game reads a record at C4:0000, whatever lies there.
 C4:5A12-C4:5A84 ptr24
-C4:5A84-C4:5BDE bytes
+C4:5A84-C4:5B3C bytes
+C4:5B9C-C4:5BDE bytes
 C4:5D97 +2 words
 C4:5D99-C4:5DDF ptr16 bank=C4
 C4:5DDF-C4:5EAF bytes
+C4:5FC5-C4:5FF3 ptr16 bank=C4
 C4:5FF3-C4:601F ptr16 bank=C4
-C4:601F-C4:6165 bytes
+C4:601F-C4:60AE bytes

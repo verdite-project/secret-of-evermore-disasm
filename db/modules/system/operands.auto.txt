@@ -14,7 +14,7 @@ C0:8BC7 .loword(data_C4601F+140)  # ptr24 low word to C0:8BC7, used by [$0026]
 C0:8BCC ^(data_C4601F+140)  # ptr24 bank byte of the pointer at C0:8BC7
 C0:8BDF .loword(DefaultDogName)  # ptr24 low word to C0:8BDF, used by [$0026]
 C0:8BE4 ^DefaultDogName  # ptr24 bank byte of the pointer at C0:8BDF
-C0:8D2D .loword(data_C419A4)  # ptrimm, trace.txt:12
+C0:8D2D .loword(WindowFillDefault)  # ptrimm, trace.txt:12
 C0:8D4F .loword(Zeros)  # ptr24 low word to C0:8D4F, used by [$4312]
 C0:8D55 ^(Zeros) | $80  # ptr24 bank byte of the pointer at C0:8D4F
 C0:8D84 .loword(Zeros)  # ptr24 low word to C0:8D84, used by [$4312]
