@@ -1,0 +1,12 @@
+# Names of the scripts in map_0F.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:BB32  KeepRooms_OpenOilChest
+DA:BB50  KeepRooms_OpenMoneyChest
+DA:BB6E  KeepRooms_GoToDiningRoom
+DA:BB78  KeepRooms_GoToChessboard
+
+; A guess with two answers; the right one teaches Super Heal. After a try Naris does not play again for 10,000 frames.
+DA:BB82  KeepRooms_TalkToNaris
+
+; Naris is a boy and a grown man by turns, once for each visit.
+DA:BC62  KeepRooms_Enter

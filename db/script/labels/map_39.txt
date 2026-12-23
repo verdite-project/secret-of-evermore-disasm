@@ -1,0 +1,30 @@
+# Names of the scripts in map_39.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:C437  TowerLanding_GoToWorkshop
+
+; The second machine asks first whether it shall fly to Omnitopia.
+DA:C43F  TowerLanding_BoardMachine
+DA:C4EE  TowerLanding_WalkToMachine
+DA:C554  TowerLanding_LeaveMachine
+
+; Farewell and countdown; Tinker shoots the two up to Omnitopia.
+DA:C56D  TowerLanding_LaunchShip
+DA:C822  TowerLanding_ShipSmokes
+
+; From one place to the next with the given speed. An older version, which counts the way out in steps, stands behind it and is not reached.
+DA:C853  TowerLanding_RaiseShip
+
+; After the imposter: Tinker comes down with the Windwalker, asks for the three parts and lends the machine.
+DA:C93F  TowerLanding_TinkerLands
+DA:CC6E  TowerLanding_ComeCloser
+
+; End of the game, before and after the scene in the throne room.
+DA:CCBE  TowerLanding_FetchCamellia
+DA:CDF8  TowerLanding_LandInStorm
+DA:CE57  TowerLanding_RunToThroneRoom
+DA:CE75  TowerLanding_TakeOffInStorm
+DA:CF63  TowerLanding_BoardWithCamellia
+DA:CF9E  TowerLanding_Enter
+
+; One cloud of smoke at the next of eight places around the ship.
+DA:D14B  TowerLanding_ShowCloud

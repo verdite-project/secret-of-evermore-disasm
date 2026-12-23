@@ -1,0 +1,23 @@
+# Names of the scripts in map_11.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:E8D8  KeepThrone_GoToGlassHall
+D8:E8E2  KeepThrone_GoToHall
+
+; During FetchCamellia Tinker and the king walk up and down until the variables stop them.
+D8:E8F2  KeepThrone_TinkerPaces
+D8:E923  KeepThrone_KingPaces
+D8:E95C  KeepThrone_OpenPlainWindow
+
+; End of the game: Evermore shakes, the boy comes for Camellia and runs with her to the landing place.
+D8:E963  KeepThrone_FetchCamellia
+
+; Picture between two pages of names at the end: the king holds court alone.
+D8:EB25  KeepThrone_EndCredits
+
+; The first visit, together with Tinker. Fills the Call Beads up to 6.
+D8:EBE0  KeepThrone_MeetCamellia
+
+; Her talk after the imposter is gone.
+D8:EF3B  KeepThrone_CamelliaThanks
+D8:EF5E  KeepThrone_TalkToCamellia
+D8:EF88  KeepThrone_Enter

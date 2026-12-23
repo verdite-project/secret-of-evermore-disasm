@@ -1,0 +1,9 @@
+# Names of the scripts in map_13.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Knight Basher again, but this one stays broken. It opens the way to the swamp.
+D9:91AE  SewerExit_BreakWall
+D9:91F2  SewerExit_GoToSwamp
+D9:91FA  SewerExit_GoToSewer
+D9:9208  SewerExit_GoToForest
+D9:9210  SewerExit_Enter
