@@ -1,0 +1,23 @@
+# Names of the scripts in map_44.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; One of three flowers is alive, by chance; the fourth stands at the lift and bites.
+DB:85C1  Greenhouse_Enter
+
+; Seen from the control room. The light is one for greenhouse and storage.
+DB:871E  Greenhouse_SetLight
+
+; A hit frees the flower and heals it completely: they cannot be killed.
+DB:877D  Greenhouse_HitFlower1
+DB:878F  Greenhouse_HitFlower2
+
+; Flowers 1 and 2 get this script after their first hit, too, so the second one wakes flower 3 although it is not its turn.
+DB:87A1  Greenhouse_HitFlower3
+DB:87B3  Greenhouse_HitTrapFlower
+
+; 999 damage
+DB:87B9  Greenhouse_BiteBoy
+DB:87DC  Greenhouse_WatchTrap
+DB:882A  Greenhouse_GoToTunnelsB3
+DB:8860  Greenhouse_GoToTunnelsA3
+DB:889A  Greenhouse_FindCryoBlasts

@@ -1,0 +1,7 @@
+# Names of the scripts in map_60.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:8375  KeepStore_GoToEntrance
+DA:837F  KeepStore_OpenFeatherChest
+DA:839D  KeepStore_OpenBrimstoneChest
+DA:83BB  KeepStore_OpenAcornChest
+DA:83D9  KeepStore_Enter

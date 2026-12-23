@@ -1,0 +1,20 @@
+# Names of the scripts in map_45.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DB:88DB  FaceHall_Enter
+
+; The barrier shuts behind the two and the fight starts.
+DB:8953  FaceHall_MeetFaces
+
+; Lets the face sleep for 512 to 1022 frames and calls LeftFaceWakes.
+DB:8995  FaceHall_RunLeftFace
+DB:89C9  FaceHall_RunRightFace
+
+; The lid opens: now the face can be hit and casts formulas, at the players or to help the other face.
+DB:89FD  FaceHall_LeftFaceWakes
+DB:8ACA  FaceHall_RightFaceWakes
+DB:8B97  FaceHall_DefeatLeftFace
+DB:8BF2  FaceHall_DefeatRightFace
+
+; The message speaks of 30 Particle Bombs, the script adds 50.
+DB:8C4D  FaceHall_EndFight
+DB:8CB0  FaceHall_GoToControlRoom

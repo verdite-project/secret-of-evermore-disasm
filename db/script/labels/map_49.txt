@@ -1,0 +1,19 @@
+# Names of the scripts in map_49.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DB:DE41  Junkyard_CrashLanding
+
+; Three groups of tentacles, each once per visit.
+DB:DF7B  Junkyard_RaiseTentacles1
+DB:DFA2  Junkyard_RaiseTentacles2
+DB:DFC9  Junkyard_RaiseTentacles3
+
+; When the zoo has given the guard back it teaches Reflect. The four texts behind that never come: nothing sets their flag.
+DB:DFF6  Junkyard_TalkToGuard
+
+; The core opens the tube to the station in the middle and is used up. Offers to save.
+DB:E0D2  Junkyard_UseEnergyCore
+DB:E122  Junkyard_GoToZoo
+
+; Two unreached pieces stand behind it, copies of Tunnels_Shake and Tunnels_FlyShip.
+DB:E159  Junkyard_SinkIntoTube
+DB:E2A1  Junkyard_Enter

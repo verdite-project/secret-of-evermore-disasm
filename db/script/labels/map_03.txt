@@ -1,0 +1,8 @@
+# Names of the scripts in map_03.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; End of the game, then the names.
+D2:EDD8  Mansion1995_FriendsAreHome
+
+; Beginning of the game: the dog runs after the cat into the old mansion and finds the hidden laboratory.
+D2:EF08  Mansion1995_Enter

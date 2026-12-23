@@ -1,0 +1,26 @@
+# Names of the scripts in map_43.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DB:8000  ControlRoom_Enter
+
+; Three digits from 1 to 3 for the alarm and three for the secret door, new in every game.
+DB:814E  ControlRoom_ChooseCodes
+DB:8189  ControlRoom_BackFromScreen
+
+; The screens show another room: the players are taken there for a moment, without being seen. The two places are kept for the way back.
+DB:81A6  ControlRoom_LookAtStorage
+DB:81DB  ControlRoom_LookAtGreenhouse
+
+; First a look at the alarm room, then the three digits. The code of the alarm turns it off, the code of the secret door opens that one.
+DB:8210  ControlRoom_EnterCode
+
+; Runs after the right code, and also when somebody presses the button at the door itself: no code is needed.
+DB:840B  ControlRoom_OpenSecretDoor
+DB:841C  ControlRoom_ComeFromFaceHall
+
+; Four fans in pairs: the second of a pair takes off when the first is beaten.
+DB:84CB  ControlRoom_DefeatFan1
+DB:84E4  ControlRoom_DefeatFan2
+DB:84E9  ControlRoom_DefeatFan3
+DB:8502  ControlRoom_DefeatFan4
+DB:8507  ControlRoom_GoToTunnels
+DB:8541  ControlRoom_GoToFaceHall

@@ -1,0 +1,32 @@
+# Names of the scripts in map_00.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DB:8FB5  AlarmRoom_Enter
+
+; The screen of the control room shows the barriers for a moment.
+DB:9005  AlarmRoom_ShowFromControlRoom
+
+; Whoever comes in with the alarm on, from above or from below, stands between two barriers.
+DB:904A  AlarmRoom_ShutTrapUpper
+DB:907A  AlarmRoom_ShutTrapLower
+
+; Four pairs of guards come out of the walls. Each pair waits until the one before is beaten and the players step into the next stripe of the floor.
+DB:90AA  AlarmRoom_CallGuards1
+DB:90F1  AlarmRoom_CallGuards2
+DB:913D  AlarmRoom_CallGuards3
+DB:9189  AlarmRoom_CallGuards4
+
+; Guards 1 and 2 are the first pair, left and right.
+DB:91D5  AlarmRoom_DefeatGuard1
+DB:91DA  AlarmRoom_DefeatGuard2
+DB:91DF  AlarmRoom_DefeatGuard3
+DB:91E4  AlarmRoom_DefeatGuard4
+DB:91E9  AlarmRoom_DefeatGuard5
+DB:91EE  AlarmRoom_DefeatGuard6
+DB:91F3  AlarmRoom_DefeatGuard7
+DB:9202  AlarmRoom_DefeatGuard8
+
+; The last guard is beaten: the barriers go and the alarm stays off.
+DB:9211  AlarmRoom_OpenAfterFight
+DB:9241  AlarmRoom_GoToTunnelsC4
+DB:9277  AlarmRoom_GoToTunnelsB4
+DB:92AD  AlarmRoom_FindTitaniumVest
