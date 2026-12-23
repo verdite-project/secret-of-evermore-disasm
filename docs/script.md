@@ -141,7 +141,7 @@ The names in the script files stand in `db/script/`. Change them there: after th
 | `names/<region>.txt` | variables and flags of one part of the story. Behind a line `[map_3B map_3C]` they are valid only in the files of these maps, for the cells from $2834 on that each map uses in its own way |
 | `labels/<file>.txt` | scripts: `D4:8123 Village_TalkToFireEyes`; lines with `;` in front of it stand above the script |
 | `maps.txt` | the maps, with the region and what is there; in scripts `MAP_FIRE_EYES_VILLAGE` |
-| `constants.txt` | numbers in the commands that take them: `KIND_`, `ITEM_`, `GOOD_`, `FORMULA_`, `PURSE_`, `ERA_`, `WEAPON_`, `ARRIVE_`, `ON_`, `EVENT_`, `OBJ_`, `SET_`, `FACE_`, `PLAY_` |
+| `constants.txt` | numbers in the commands that take them: `KIND_`, `ITEM_`, `GOOD_`, `FORMULA_`, `PURSE_`, `SOUND_`, `ERA_`, `WEAPON_`, `ARRIVE_`, `ON_`, `EVENT_`, `OBJ_`, `SET_`, `FACE_`, `PLAY_` |
 
 Songs have the names of `tools/formats/sound/songs.txt` (`SONG_DEFEAT`). A script may have the number or the name of a constant; the bytes are the
 same. A name used twice, a cell, number or script named twice, a line that cannot be read and a name for a place that is no script are errors
@@ -151,9 +151,9 @@ with file and line.
 
 - **Scripts** are `Place_VerbNoun`. The place is short and the same for all scripts of a map (`Village_`, `Graveyard_`), or it is a person or thing
   in scripts that several maps use (`Gift_OpenChest`). The same verb for the same act: `_Enter` runs when the map is entered, `_GoToSwamp` leaves for
-  another map, `_TalkTo...` belongs to a person, `_Find...` is a thing on the ground or in a jar, `_Open...` a chest or door, `_Defeat...` runs when
-  an enemy dies. Several of one sort get a number at the end, in the order of the automatic names: `Village_FindWater2`.
-- **Flags** are a statement that is true when they are set: `thraxxBeaten`, `villageWater2Found`, `metStrongHeart`.
+  another map, `_TalkTo...` belongs to a person, `_Find...` is a thing on the ground, `_Open...Chest` a chest, `_Defeat...` runs when
+  an enemy dies. Several of one sort get a number at the end, in the order of the file: `Village_FindWater2`.
+- **Flags** are a statement that is true when they are set: `thraxxBeaten`, `villageWater2Found`, `villageWaxTaken` (from a chest), `metStrongHeart`.
 - **Variables** are a noun: `shopkeeper`, `lightRadius`.
 - **Constants** are `GROUP_NAME`.
 - A comment tells what the name does not: a condition, an order, an oddity. It quotes no text of the game.
@@ -161,6 +161,7 @@ with file and line.
 
 Tools for this work:
 
+    python tools/game/proposenames.py 38 Jungle   names for the scripts of map $38 that only enter, leave, find or open, and for their flags
     python tools/game/mapscripts.py               its commands: maps, way, scripts, who, exits, text, flags, calls, unnamed
     python tools/formats/script/cli.py name LIST  puts lines `<name now> <new name> ; comment` into the right files of labels/
 

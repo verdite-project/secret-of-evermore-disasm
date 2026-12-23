@@ -448,3 +448,16 @@ $8000 OBJ_GENERATOR      # makes objects of this kind again and again
 6     PLAY_THEN_REST   # OBJ_REST_NEXT: neither program nor animation
 8     PLAY_RESTART     # begins even if it runs already
 10    PLAY_REST        # OBJ_RESTS: neither program nor animation
+
+# play_sound: 2 * place in Sound_ScriptEffects (CC:8362). Only those whose use leaves no doubt; the others keep their number
+[sound]
+36    SOUND_BARK             # with the animation in which the dog barks
+52    SOUND_SPARK            # with the electric arcs in the laboratory
+64    SOUND_DEAL             # goods or money change hands
+66    SOUND_DOOR_CLOSES
+68    SOUND_THING_FOUND
+70    SOUND_DOOR_OPENS
+88    SOUND_BREAK            # an axe or another weapon opens a way
+100   SOUND_EXPLOSION        # also thunder
+188   SOUND_MACHINE_RISES
+190   SOUND_MACHINE_LANDS
