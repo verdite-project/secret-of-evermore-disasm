@@ -30,7 +30,8 @@ CC:D0C3 head Command $AC: as Script_Cast; the dog is left out of the targets if 
 CC:D0D0 head Command $9E: casts an alchemy formula. Parameters: object that casts, formula, power, targets up to a value 0. A
 CC:D0D0 head target equal to scriptSkippedTarget is left out. Formulas 2 and $16 get a record at 7E:3564 for each target, the
 CC:D0D0 head others one record at 7E:3364 with a list; the name of the formula goes into the message queue. Without a free record
-CC:D0D0 head only the parameters are read. Handler: see ScriptCommands. Clobbers $02, $0E, $10, $22-$24, currentObject.
+CC:D0D0 head only the parameters are read. Handler: see ScriptCommands. Clobbers $22-$24, currentObject, what Script_Evaluate
+CC:D0D0 head does and what the start of the effect (D1:AD17, D1:973E) does.
 CC:D0D3 head Reads the parameters of a cast and carries it out. In: scriptSkippedTarget, else as Script_Cast.
 CC:D20D head Command $3A ($38): ends the turn; the task goes on in the next frame.
 CC:D20F head Command $A8: sleeps as many frames as the word says. As Script_Sleep.
@@ -44,7 +45,8 @@ CC:D244 head map object n shows its state. If there is nothing to wait for the t
 CC:D2E1 head Command $00: ends the script. Takes the task out of taskList, or puts the task that called it back in its place; the
 CC:D2E1 head next in the list has its turn in this frame. Sets scriptPtr+1 = 0. Carry clear.
 CC:D315 head Reads the arguments of a call into scriptArguments: a byte with their number (0 counts as 65536), then as many
-CC:D315 head expressions. In: scriptPtr, 16-bit A and index, DB = $7E. Out: scriptPtr behind them. Clobbers A, X, Y, $02, $04.
+CC:D315 head expressions. In: scriptPtr, 16-bit A and index, DB = $7E. Out: scriptPtr behind them. Clobbers A and as
+CC:D315 head Script_Evaluate.
 CC:D331 head Command $B3: calls a script with arguments. Behind them a word: its distance from this command, less $10000. As
 CC:D331 head Script_CallFar.
 CC:D340 head Command $A6: as $B3, without arguments.
@@ -83,7 +85,7 @@ CC:D557 head Command $7C: puts an amount (3 bytes in the command) into a purse. 
 CC:D588 head Command $84: the same; the amount is an expression.
 CC:D5AA head Command $7E: changes money. Parameters: divisor, purse to take from, factor, purse to give to. The new purse gets
 CC:D5AA head money * factor / divisor (24 bits, factor and divisor 8 bits), the old one keeps the remainder of the division, in
-CC:D5AA head units of the new purse. Clobbers $02-$04, $0A, $0E-$10.
+CC:D5AA head units of the new purse. Clobbers as Script_Evaluate.
 CC:D6A7 head Command $30 ($31, $32): plays a sound effect. Parameter: byte, offset in Sound_ScriptEffects; a negative entry =
 CC:D6A7 head no sound. Its pitch is scriptEffectPitch, which is set back to 0.
 CC:D6D6 head Command $33: loads a song and starts it. Parameter: byte, offset in Sound_ScriptSongs; a negative entry: only

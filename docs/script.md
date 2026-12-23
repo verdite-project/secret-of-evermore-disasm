@@ -197,7 +197,7 @@ Directions: 0 up, 4 right, 8 down, 12 left.
 | 8 | starts it again even if it runs |
 | 10 | bit $0001 of `flags` |
 
-When an animation ends (D0:83AC) the object keeps the last picture with $200, begins anew with $100, and goes back to its own behaviour with
+Animations have a script language of their own: [formats/animation.md](formats/animation.md). When one ends (D0:83AC) the object keeps the last picture with $200, begins anew with $100, and goes back to its own behaviour with
 neither.
 
 **Modes of `set_mode`** (`ScriptModes`): 0-14 are the eight directions; then pairs that set and clear one bit:
