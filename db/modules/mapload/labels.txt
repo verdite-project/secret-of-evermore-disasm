@@ -9,10 +9,10 @@ CC:98E8 routine Lzss_Return
 CC:98EA routine Lzss_Run
 CC:98FD entry Lzss_Next
 CC:9922 routine Lzss_PutByte
-CC:9940 local copyBit
+CC:9940 entry Lzss_CopyBit
 CC:9954 routine Lzss_TakeHigh
 CC:996E routine Lzss_TakeLow
-CC:9981 local copyBitLast
+CC:9981 entry Lzss_CopyBitLast
 CC:99C9 entry Lzss_Copy
 CC:9A46 data LzssBitMasks
 CC:9A66 table LzssHighReaders

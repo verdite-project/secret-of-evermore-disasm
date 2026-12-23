@@ -15,3 +15,9 @@ CE:E0E5  code   Screen_StartStatusBarIrq
 CE:E5DD  code   Screen_FadeIn
 D0:9DE3  code   ScrollStripes_Stop
 D0:A268  code   TileAnim_CountOnly
+D1:C410  code   WaveFade_Step
+D1:C44A  code   WaveFade_RunIn
+D1:C4C4  code   WaveFade_RunOut
+D1:988F  code   Effect_AimAtNext
+D1:98CF  code   Effect_NextTarget
+D1:9F69  code   Effect_SetWait
