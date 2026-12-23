@@ -1,8 +1,10 @@
 # Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
+CC:E37D +$4 ptr16 bank=8E  # ptrfield, trace.txt:4
+CC:E383 +$2 ptr16 bank=8E  # ptrfield, trace.txt:5
 CC:E6E6 +$4 ptr16 bank=C4  # loaded at CC:E6D4, used as the index of CC:9DB7
+CC:F039 +$4 ptr16 bank=8E  # ptrfield, trace.txt:6
 CC:F216 +$2 ptr16 bank=8C  # ptrfield, seeds.txt:28
-CC:F21E +$2 ptr16 bank=8C  # ptrfield, seeds.txt:29
 D2:800C +$3 ptr24 lin=92  # script at the start of the game
 D2:801B +$3 ptr24 lin=92  # script on entering a map
 D2:8020 +$3 ptr24 lin=92  # script on entering a map

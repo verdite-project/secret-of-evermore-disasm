@@ -101,6 +101,7 @@ jumptable CC:CC40-CC:CC60 site=CC:CA33 bank=8C m16 x16
 jumptable CC:CC40-CC:CC60 site=CC:CA41 bank=8C m16 x16
 code CC:CC62-CC:CDAD m16 x16 t1
 code CC:CDAD-CC:CE2A m8 x16 t1
+code CC:CE2A-CC:CE99 m16 x16 t1
 code CD:8000-CD:824E m16 x16 t1
 code CD:82CB-CD:85EB m16 x16 t1
 code CD:862A-CD:86B9 m16 x16 t1

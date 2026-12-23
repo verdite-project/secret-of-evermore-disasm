@@ -1,0 +1,6 @@
+# Data of this module. Format: docs/database.md of the toolkit.
+CC:D880-CC:D890 bytes cols=16
+CC:D9C4-CC:D9FD bytes cols=16
+CC:DE67-CC:DE77 bytes cols=16
+CC:E1FD-CC:E203 ptr24
+CC:E311-CC:E357 bytes cols=16

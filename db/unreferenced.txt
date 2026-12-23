@@ -1,0 +1,6 @@
+# Labels in movable files that nothing in the database references (tools/unrefcheck.py). A label belongs here only
+# when it is dead or its readers use an address no database form can hold.
+# <address> <kind: code / typed / table / codec / raw> <label name (for the reader; the address counts)>
+CC:D9C4  typed  ScriptErrorNoObject
+CC:DE67  typed  ScriptUnusedSetMapObject
+CC:F21E  table  data_CCF21E

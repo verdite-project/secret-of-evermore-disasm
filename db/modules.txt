@@ -15,8 +15,8 @@ C9:0000-CA:0000  unsorted  unsorted/bank_c9.s
 CA:0000-CB:0000  unsorted  unsorted/bank_ca.s
 CB:0000-CC:0000  unsorted  unsorted/bank_cb.s
 CC:0000-CC:8000  unsorted  unsorted/bank_cc_lo.s
-CC:8000-CC:CE2A  unsorted  unsorted/bank_cc_hi.s  run=8C
-CC:CE2A-CC:D0C3  script  script/scheduler.s  run=8C
+CC:8000-CC:CE99  unsorted  unsorted/bank_cc_hi.s  run=8C
+CC:CE99-CC:D0C3  script  script/scheduler.s  run=8C
 CC:D0C3-CC:EA43  script  script/commands.s  run=8C
 CC:EA43-CC:F121  script  script/expressions.s  run=8C
 CC:F121-CC:F220  script  script/buttons.s  run=8C

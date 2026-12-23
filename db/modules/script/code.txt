@@ -6,7 +6,7 @@
 #   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
-code CC:CE2A-CC:D029 m16 x16 t1
+code CC:CE99-CC:D029 m16 x16 t1
 jumptable CC:D029-CC:D037 site=CC:D018 bank=8C m16 x16 call
 code CC:D037-CC:D082 m16 x16 t1
 code CC:D082-CC:D0C3 m8 x16 t1
@@ -18,8 +18,7 @@ jumptable CC:E100-CC:E10C site=CC:E0FD bank=8C m16 x16
 code CC:E10C-CC:E1FD m16 x16 t1
 code CC:E203-CC:E311 m16 x16 t1
 code CC:E357-CC:E37B m16 x16 t1
-code CC:E385-CC:E6B4 m16 x16 t1
-code CC:E6CF-CC:E6E6 m16 x16 t1
+code CC:E385-CC:E6E6 m16 x16 t1
 code CC:E6EA-CC:E6F8 m16 x16 t1
 jumptable CC:E6F8-CC:E730 site=CC:E6F5 bank=8C m16 x16
 code CC:E730-CC:E8BD m16 x16 t1
@@ -33,3 +32,4 @@ code CC:F03F-CC:F041 m16 x16 t1
 jumptable CC:F041-CC:F121 site=CC:EA5D bank=8C m16 x16
 code CC:F121-CC:F170 m16 x16 t1
 code CC:F170-CC:F216 m16 x8 t1
+jumptable CC:F21E-CC:F220 site=CC:F17B bank=8C m16 x16 minus1 call

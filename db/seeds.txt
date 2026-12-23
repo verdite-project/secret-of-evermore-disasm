@@ -26,7 +26,6 @@ seed 8C:CB9D m16 x16 t1
 tablelen 8C:A1C8 42
 # the button codes: a list of addresses of (codes, 0, routine-1); the routine is entered by pha : rts at 8C:F17B
 ptrfield CC:F216 ptr16 bank=8C
-ptrfield CC:F21E ptr16 bank=8C
 seed 8C:F17C m16 x16 t1 entry
 ptrimm CC:F173 bank=8C
 # kinds of objects: 143 addresses of records of $4A bytes, up to the first record

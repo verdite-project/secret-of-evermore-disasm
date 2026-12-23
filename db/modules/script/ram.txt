@@ -1,0 +1,63 @@
+# RAM of the script interpreter, and the script variables that the engine knows. Format: docs/database.md of the toolkit.
+# --- the task that has its turn
+7E:007E 2 currentTask          in=CC:CE99-CC:F220 note=the ScriptTask that has its turn
+7E:0080 2 taskListPosition     in=CC:CE99-CC:F220 note=offset of its entry in taskList
+7E:0082 3 scriptPtr            in=CC:CE99-CC:F220 note=next byte of the script; scriptPtr+1 = 0: the task has ended
+7E:008A 1 scriptLastOperation  in=CC:EA43-CC:EA62 note=not 0 after the last operation of an expression
+7E:1436 2 tasksRunning         note=not 0 while Task_RunAll works
+7E:0E80 $14 scriptArguments    note=ten words for the next task that is made
+7E:0EA2 $A engineEvents        note=ScriptTask::events that start entry n of engineEventScripts, set by Script_OnEvent
+7E:0EAC $A engineEventScripts  note=scripts for events that no object has, negative = none; the fourth: Select was pressed
+7E:0B19 4 frameClock           note=frames of play, for the sleep of scripts
+7E:0341 2 lastSpawned          note=object that Script_Spawn made last
+7E:3BC1 2 scriptSkippedTarget  note=object that Script_Cast leaves out of the targets, 0 = none
+# --- script variables: saved ones from 2258, temporary ones from 2834 to 28FB
+7E:2258 2 savedVariables       note=start of the saved script variables, up to 7E:2833
+7E:2834 $C8 tempVariables      note=script variables that each change of the map clears
+7E:22EE 2 scriptState22EE      note=flags; bit 0 is cleared when all tasks are removed
+7E:2348 1 moneyPurse           note=offset from money of the purse in use: 0, 3, 6, 9
+7E:235B 1 scriptTm             note=for Script_SetScreen
+7E:235C 1 scriptTs
+7E:235D 1 scriptCgadsub
+7E:235E 1 scriptCgwsel
+7E:23C7 2 healedStatus         note=effect that Script_HealStatus ends, 0 = all
+7E:23CB 2 cyclePalette         note=offset in the palettes at D0:A7CB for the colour cycle commands, 0 = none
+7E:23D3 2 keepMessages         note=not 0: Script_Notify leaves older messages in the queue
+7E:23D5 2 damageNoFlash        note=not 0: the next Script_Damage works as $BB
+7E:23D7 2 damageDefended       note=not 0: the next Script_Damage minds the defence
+7E:23D9 2 animateDead          note=not 0: the next Script_Animate also takes objects without hit points
+7E:23DB 2 teleportLevel        note=height level for the next Script_Teleport, negative = as the map says
+7E:23E3 2 scriptMoved          note=1 when Script_StepBy could move the object
+7E:2429 2 stepArea             note=number of the step-on area the players are in, negative = none
+# --- shops and money
+7E:0AC6 $C money               note=four purses of 3 bytes
+7E:0B95 $30 shopGoods          note=goods of a shop, a byte each, $FF ends the list
+7E:0BC5 $60 shopPrices         note=a word each
+7E:0E6C 2 shopKinds            note=bits 1, 2, 3: goods of the first, second, third kind
+7E:05A7 2 ringOwner            note=object that the ring menu goes around
+7E:05A9 2 ringResult           note=bits $10-$40: how the ring menu was left
+7E:0097 3 ringMenuPtr          in=CC:E357-CC:E37B,CC:EFA2-CC:F037 note=menu ring in bank $8E
+7E:0CB3 2 moneyShown           note=not 0: the coin beside the window of the money is drawn
+7E:0DEB $C coinAnim             note=animation of the coin, laid out as the first bytes of an Object
+7E:0DF7 2 coinAttr
+# --- screen
+7E:0F80 1 mapTm                note=screen registers as the map wants them
+7E:0F81 1 mapTs
+7E:0F82 1 mapCgadsub
+7E:0F83 1 mapCgwsel
+7E:107E $50 mapObjectGoal      note=state each map object should have, a byte each
+7E:10CE $50 mapObjectState     note=state it shows
+7E:0FAE 2 mapObjectCount
+7E:0B49 2 aimingColors         note=not 0: colours were changed for aiming
+# --- buttons
+7E:3ABE $100 buttonHistory     note=ring of the words of padHeld; the newest one stands first
+7E:3BBE 2 buttonHistoryHead
+# --- scratch
+7E:0086 2 taskListEnd          in=CC:CE99-CC:F220 note=offset in taskList behind the last task
+7E:0002 2 exprValue            in=CC:EA43-CC:F041 note=value of the expression so far
+7E:0004 2 exprSign             in=CC:EA43-CC:F041 note=$FFFF = a negative exprValue counts as negative, 0 = as large
+7E:2393 2 giftAmount           note=for the scripts of things that are found; 1 on every new map
+7E:2461 2 giftExtra            note=pieces more than one; 0 on every new map
+7E:23A7 2 lootAmount1          note=amounts of the three things a chest may hold; 1 on every new map
+7E:23A9 2 lootAmount2
+7E:23AB 2 lootAmount3

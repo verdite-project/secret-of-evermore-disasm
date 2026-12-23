@@ -140,7 +140,7 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | 96 | `shift_world columns, lines` | columns:expr lines:expr |  | moves the camera and all objects by whole screens' halves (512 pixels a step): for corridors without an end |
 | 97 | `tint_colors red, green, blue, mix, color, first, count` | red:expr green:expr blue:expr mix:expr color:expr first:expr count:expr |  | a range of colours: mixes each with one colour (mix 0 to $100), then adds to red, green and blue |
 | 98 | `control_player who` | who:object |  | changes the player when it is not this one already |
-| 99 | `fly where, a, b, c, d, angle` | where:expr a:expr b:expr c:expr d:expr angle:expr |  | the flight over the world map; the script does not come back |
+| 99 | `fly where, a, b, c, d, angle` | where:expr a:expr b:expr c:expr d:expr angle:expr |  | the flight over the world map; when it is over the script goes on with the screen off. The place is in landingPlace (7E:237D) |
 | 9A | `set_font font` | font:expr |  | picks the font of the windows: 0 or 2 |
 | 9B | `remove who` | who:object |  | takes an object away; ends what waits for it |
 | 9C | `release who` | who:object |  | takes back one use of the object, so that the engine may take it away |

@@ -22,7 +22,7 @@ CC:B7EE .loword(data_C41F74)  # ptr24 low word to CC:B7EE, used by [$0026]
 CC:B7F3 ^data_C41F74  # ptr24 bank byte of the pointer at CC:B7EE
 CC:B804 .loword(data_C42FF4)  # ptr24 low word to CC:B804, used by [$0026]
 CC:B809 ^data_C42FF4  # ptr24 bank byte of the pointer at CC:B804
-CC:B845 .loword(data_D0A8CB)  # ptrimm, seeds.txt:41
+CC:B845 .loword(data_D0A8CB)  # ptrimm, seeds.txt:40
 CC:BC4E .loword(data_C41EA4)  # ptr24 low word to CC:BC4E, used by [$0026]
 CC:BC53 ^data_C41EA4  # ptr24 bank byte of the pointer at CC:BC4E
 CC:BD83 .loword(data_CCBE1C)  # ptr24 low word to CC:BD83, used by [$0022]
@@ -39,9 +39,9 @@ CC:C2C7 .loword(data_CC36B9)  # ptr24 low word to CC:C2C7, used by [$0026]
 CC:C2CC ^data_CC36B9  # ptr24 bank byte of the pointer at CC:C2C7
 CC:C8F8 .loword(data_CCCC60)  # ptr24 low word to CC:C8F8, used by [$4312]
 CC:C8FE ^data_CCCC60  # ptr24 bank byte of the pointer at CC:C8F8
-CC:CCFC .loword(data_D1D000)  # ptrimm, seeds.txt:42
-CC:CDEE .loword(data_D1F66C)  # ptrimm, seeds.txt:43
-CC:CE20 .loword(data_D1F7D5)  # ptrimm, seeds.txt:44
+CC:CCFC .loword(data_D1D000)  # ptrimm, seeds.txt:41
+CC:CDEE .loword(data_D1F66C)  # ptrimm, seeds.txt:42
+CC:CE20 .loword(data_D1F7D5)  # ptrimm, seeds.txt:43
 CD:8168 .loword(data_CD824F)  # ptr24 low word to CD:8168, used by [$0022]
 CD:816D ^data_CD824F  # ptr24 bank byte of the pointer at CD:8168
 CD:8240 .loword(data_CD8264)  # ptr24 low word to CD:8240, used by [$0022]
