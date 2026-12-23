@@ -59,7 +59,7 @@ D6:CC1E  PyramidOutside_ComeDownFromRimsala
 ; SELECT, as long as the two are apart: goes over to the other one, on another map if need be.
 D6:CCBC  PyramidOutside_ChangePlayer
 
-; Twice as many once Aegis is beaten and the moat is dry.
+; Twelve more once Aegis is beaten and the moat is dry.
 D6:CD69  PyramidOutside_PlaceMonsters
 
 ; The boy tells the dog that the steps are too steep for it.

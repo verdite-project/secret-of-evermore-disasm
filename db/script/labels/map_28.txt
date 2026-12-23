@@ -56,5 +56,5 @@ D7:AE9A  HallsLower_StepOnFloor
 D7:AEAA  HallsLower_LeaveFloor
 D7:AEBA  HallsLower_Enter
 
-; Nothing calls it.
-D7:AF72  HallsLower_FadeIn
+; Only NOBILIA_SQUARE_FIGHT uses it.
+D7:AF72  Ceremony_FadeIn

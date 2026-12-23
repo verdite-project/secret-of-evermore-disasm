@@ -108,7 +108,6 @@ $2834 s16 gateGuard
 
 [map_7D]
 $22EC.1   leftByShopDoor
-$22EC.4   upstairs
 $2834.0   slept
 $2834.1   deniedAllStories        # Cecil asks for three
 $2834.2   knewFirstStory

@@ -195,11 +195,9 @@ $22C0.3   oglinCaveBrimstone2Found
 
 # --- the course of the story in the forest, the camp, the Halls and the pyramid
 $22D9.0   metHorace
-$225C.7   gotHoracesBeads         # six Call Beads, in his camp or on the square of Nobilia
 $22D8.7   megataurBeaten          # one of the two Diamond Eyes
 $22D8.6   rimsalaBeaten           # the other one
 $22D9.5   metFalseHorace          # he took both
-$22ED.7   fellIntoPit             # through the covered earth of the forest, the pyramid or the plateau into the camp or a cave
 $22E3.5   tinyBeaten              # he gave the Diamond Eyes back
 $22DB.6   hasHoracesAura          # for the Call Beads
 $22DB.7   hasHoracesRegenerate
