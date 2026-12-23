@@ -1,0 +1,86 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A formula, helper or item that works: record of the machine that runs the effect scripts (Effect_RunCommand). It begins like an
+# Object, so that it has an animation. The cells from $16 to $24 are used by several commands, each for something else.
+struct EffectSlot size=$40
+  $00 2 animPtr
+  $02 1 animBank
+  $03 2 animStart
+  $05 1 animDelay
+  $06 3 frame
+  $09 3 shadowFrame
+  $0C 2 palette        # palette it uses: 2 * slot of the sprite palettes
+  $0E 2 animCount
+  $12 2 scriptStart    # address of the effect script, bank $91
+  $14 2 script         # next command, 0 = the record is free
+  $16 2 wait           # frames, for wait, rain and wavesY
+  $18 2 time2          # frames, for wavesX
+  $16 2 copies         view=spiral  # pictures in a screw
+  $18 2 spacing        view=spiral  # angle from one to the next
+  $1A 2 rise           view=spiral  # height a frame, and from one to the next
+  $1C 2 turn           view=spiral  # angle a frame
+  $1E 2 widen          view=spiral  # radius a frame, and from one to the next
+  $20 2 angle          view=spiral
+  $22 2 height         view=spiral
+  $24 2 radius         view=spiral
+  $16 2 ringTurn       view=ring    # added to the angle each time
+  $18 2 ringSize       view=ring    # radius at the start
+  $1A 2 ringRadius     view=ring
+  $1C 2 ringAngle      view=ring
+  $22 2 ringDelay      view=ring    # frames before it begins
+  $16 2 boltX          view=bolt    # where the flash begins, on the screen
+  $18 2 boltY          view=bolt
+  $1E 2 boltCount      view=bolt
+  $22 2 boltFrame      view=bolt    # steps of the animation before it
+  $16 2 hangPhase      view=float   # time in the air, also the angle of its swing
+  $18 2 swayPhase      view=float   # the same for the picture
+  $1A 2 floatHeight    view=float   # 1/16 pixel
+  $1E 2 floatStage     view=float   # 0 up, 1 hangs, 2 down
+  $22 2 floatMap       view=float   # map on which it began
+  $16 2 fallX          view=fall    # against the target
+  $18 2 fallY          view=fall
+  $1A 2 fallFrames     view=fall
+  $16 2 fromX          view=arc     # start of the way
+  $18 2 fromY          view=arc
+  $1A 2 arcHeight      view=arc     # 1/4 pixel
+  $1C 2 arcClimb       view=arc     # added to it, falls by 1 a frame
+  $1E 2 arcLeft        view=arc     # frames left of 81
+  $22 2 arcStage       view=arc
+  $18 2 amount         view=heal    # for healDog
+  $24 2 frames         view=draw    # frames left for draw
+  $26 2 state          # EFFECT_*
+  $28 2 caster         # object
+  $2A 2 power          # damage or healing for each target
+  $2C 2 targetCursor   # address of the target whose turn it is
+  $2E $12 targets      # objects, 0 ends the list
+end
+
+# The same with the cells for something that flies.
+struct LongEffectSlot size=$76 include=EffectSlot
+  $40 2 speed          # pixels a frame
+  $42 2 drift          # angle between heading and targetAngle, signed
+  $44 2 heading        # 0-$FF, 0 right, $40 down
+  $46 2 targetAngle
+  $48 2 xPos             # on the map
+  $4A 2 yPos
+  $4C 2 homing         # its Homing record
+  $54 2 timeLimit      # frames, negative = none
+  $56 2 lateScript     # where the script goes on when they are over
+end
+
+# Controller that lets `value` find `goal`, factors in 1/256.
+struct Homing size=$1A
+  $00 2 errorFactor
+  $02 2 sumFactor
+  $04 2 changeFactor
+  $06 2 value
+  $08 2 startOutput
+  $0A 2 output
+  $0C 2 goal
+  $0E 2 lastOutput     # output of the step before
+  $10 2 error
+  $12 2 lastError      # never written after the start
+  $14 2 sum
+  $16 2 change
+  $18 2 used           # bit 0
+end
