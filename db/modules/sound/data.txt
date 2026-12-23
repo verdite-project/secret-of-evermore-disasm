@@ -1,0 +1,3 @@
+CC:8362-CC:8442 words cols=8
+CC:8442-CC:84D4 words cols=8
+CC:84D4-CC:8589 bytes cols=16

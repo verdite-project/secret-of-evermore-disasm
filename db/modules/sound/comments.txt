@@ -1,0 +1,66 @@
+CC:8000 head Sends the loader (Sound_BootBlocks) to the IPL ROM of the sound CPU. The loader waits three seconds before
+CC:8000 head it answers; Sound_StartDriver needs it.
+CC:8000 head In: any m and x; D = 0; DB = a bank that shows the ports. Out: m and x as before; no pack is loaded.
+CC:8000 head Changes A, X, Y. Leaves NMI, HDMA and interrupts off (the caller's I flag comes back).
+CC:801F head Sends the driver to the loader, then the pack 0 with everything all songs share, and starts the sound.
+CC:801F head In: any m and x; D = 0; DB = a bank that shows the ports. Out: m and x as before. Changes A, X, Y.
+CC:801F head Leaves NMI and HDMA off.
+CC:8036 eol back to the IPL ROM, which takes the pack
+CC:805B head Sends a pack to the IPL ROM: a number of blocks, then for each 7 bytes: length, source address (3 bytes),
+CC:805B head address in sound memory. A block of length 0 is left out. The list and the blocks go on at xx+1:8000 behind
+CC:805B head xx:FFFF. At the end the driver starts at SOUND_ENTRY.
+CC:805B head In: A = bank of the list (low byte), X = its address, x 16 or 8 bits wide in the caller; D = 0. Out: soundTag = 1,
+CC:805B head which the driver shows when it runs. m and x as before. Changes A, X, Y.
+CC:8084 eol the IPL ROM is ready
+CC:808F pre In A (8 bits): the counter for the head of the next block
+CC:80AB eol the low half of a bank holds none of it
+CC:80DF eol port 1 not 0: a block follows
+CC:80F3 pre All sent: port 1 = 0 starts the program at the address in ports 2 and 3
+CC:810E head Sends blocks that lie one behind the other: length, address in sound memory, bytes; length 0 starts the program
+CC:810E head at that address. The blocks must lie in one bank.
+CC:810E head In: A = bank (low byte), X = address; D = 0; x is taken as 16 bits. Out: soundTag = 1. m and x as before.
+CC:810E head Changes A, X, Y.
+CC:8153 eol a counter of 0 would be a start of the transfer
+CC:816D eol carry: length not 0
+CC:8171 eol V = carry: tested behind the wait
+CC:818D head Moves Y two bytes on in the list of a pack. In: Y, bank in soundListPtr; x16. Changes only Y.
+CC:8195 head The same for one byte.
+CC:819E head Sends the bytes of one block. In: X = length (not 0), Y = address, bank in soundSource; m8 x16.
+CC:819E head Out: A = counter for the head of the next block, Y = address behind the bytes. Changes X.
+CC:81D4 head Waits until the driver has answered the last command. In: any m and x; D = 0. Out: m16 x16. Changes A, X.
+CC:81D4 head After 65536 looks it takes the number it sees as the last one.
+CC:81FD head Sends a command to the sound driver.
+CC:81FD head In: A = command (SND_..., low byte), Y = its parameter, one or two bytes: low, high. x16 for a parameter of two
+CC:81FD head bytes; D = 0; DB = a bank that shows the ports. Out: m and x as before. Keeps X and Y, changes A.
+CC:81FD head Waits for the answer to the command before; after $2800 looks it takes the number in the port for it.
+CC:821F eol never 0: the driver takes 0 as "nothing sent"
+CC:8229 eol number in port 2, command in port 3
+CC:8236 head Loads the pack of a song, unless it is already in sound memory. The driver stops for it and starts again, with
+CC:8236 head all its values (volumes, tick length, pitch) as after a reset.
+CC:8236 head In: A = pack 1-70 (low byte), 0 does nothing; D = 0. Out: m16 x16. Changes A, X, Y.
+CC:8236 head The script command that plays a song keeps the NMI off meanwhile.
+CC:828F head Stops all sound, loads the pack of a song and starts the song.
+CC:828F head In: A = song 0-69, 16 bits; D = 0; DB = a bank that shows the ports. Out: m16 x16. Changes A, X, Y.
+CC:82B4 eol behind the table of packs: the pack of each song
+CC:82DC head Plays an effect. In: A = effect 0-89, 16 bits; D = 0; DB = a bank that shows the ports. Out: m16 x16.
+CC:82DC head Changes A, Y. Effects from 62 on sound only while a song is loaded whose pack has them: nothing here checks it.
+CC:82DC head The pitch and the owner of the effect can be set by a command before.
+CC:82E3 head Not used: like Sound_PlayEffect, but loads the last pack that has the effect, if it is not in pack 0. That would
+CC:82E3 head end the song. In: A = effect, 16 bits; D = 0. Out: m16 x16. Changes A, X, Y.
+CC:8328 head Not used. In: X = 0: song in songNumber, else effect in effectNumber; D = 0. Out: A = its pack, m16 x16.
+CC:8328 head Changes Y.
+CC:8362 head Effect for each number that a script or an animation gives, $FFFF = none. The number is the offset of the word.
+CC:8442 head Song for each number that a script gives, $FFFF = none. The number is the offset of the word.
+CC:84D4 head Volume for a distance from the middle of the screen in units of 16 pixels.
+CC:8589 head Not used. Sets volume and pan of the effects of one owner by their place on the map.
+CC:8589 head In: A = owner, X, Y = place in pixels; m16 x16; D = 0. Out: m16. Changes A, X, Y.
+CC:858F eol middle of the screen
+CC:85B9 eol squares
+CC:85C3 eol 127 * 127
+CC:85CB eol square root
+CC:85EE eol 8 pixels are one step of the pan
+CC:8619 head One step of a fade of the music. Runs once in a frame.
+CC:8619 head In: musicFadeStep; x16; D = 0; DB = a bank that shows the ports. Out: m16. Changes A, Y.
+CC:8619 head At the end of a fade-out all sound stops. The volume is then set to the number of the last command, not to 0: it
+CC:8619 head stays there until a pack is loaded or the volume is set again.
+CC:8646 eol first all but the voices of the owner $FF, then these too
