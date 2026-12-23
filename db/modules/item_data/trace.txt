@@ -2156,7 +2156,7 @@ ptrfield CE:DF76 ptr16 bank=C4
 ptrfield CE:DF78 ptr16 bank=C4
 ptrfield CE:DF7A ptr16 bank=C4
 ptrfield CE:DF7C ptr16 bank=C4
-# projectiles: picture (the palettes at +2 are in db/seeds.txt): D0:D9A6, 21 of 24 bytes; read at 90:DBF0, through the list at D0:D986
+# projectiles: picture (the palettes at +2 are in db/seeds.txt): D0:D9A6, 21 of 24 bytes; read at 90:DC5A, by address: from the list at D0:D986 or from animation command 76
 ptrfield D0:D9A6 ptr16 bank=C4
 ptrfield D0:D9BE ptr16 bank=C4
 ptrfield D0:D9D6 ptr16 bank=C4
