@@ -28,7 +28,7 @@ import mapviews as V          # noqa: E402
 import packing                # noqa: E402
 import romdata as R           # noqa: E402
 
-ROOM = "--mod --expand 0x400000 --move gfx/bgtiles_ef_lo.s=F0"
+ROOM = "--mod --expand 0x400000 --move gfx/bgtiles_ef_lo_2.s=F0"
 
 
 def originals():

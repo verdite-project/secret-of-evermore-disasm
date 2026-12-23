@@ -17,7 +17,8 @@ import romdata as R
 import spritecolors
 
 SOLID_LEFT, SOLID_RIGHT = 0xD097D5, 0xD097F5        # addresses of the outlines of the 16 shapes, a word each; 0 has none
-KINDS = 0xCEB55A
+KINDS, PLAYERS = 0xCEB55A, 0xCEB678
+SHADOW = 0x2C                                       # command of the animation scripts
 SIDE = 16
 
 
@@ -245,20 +246,25 @@ def placed(texts):
 
 
 def standing(kind):
-    """(address of a frame, palettes) with which a kind of thing stands, or None."""
+    """(addresses of frames, the shadow first; palettes) with which a kind of thing stands, or None."""
     rom, commands = R.rom(), spritecolors.walk().commands
     record = R.offset(0xCE0000 | R.word(rom, R.offset(KINDS) + 2 * kind))
+    if kind < 2:                                        # the table leads to the copies of the two players in work RAM
+        record = R.offset(PLAYERS) + 0x4A * kind
     entry = 0xC40000 | R.word(rom, record + 0x32)
     if entry & 0xFFFF == 0:
         return None
-    at = R.long(rom, R.offset(entry))
+    at, frames = R.long(rom, R.offset(entry)), []
     for _i in range(40):
         c = commands.get(at)
         if c is None:
             return None
         for type_, value, _p in c.args:
-            if type_ == "frame":
-                return value, (R.word(rom, record + 9) or spritecolors.COMMON, R.word(rom, record + 0xB))
+            if type_.startswith("frame"):
+                frames.append(value)
+                if c.number == SHADOW:
+                    break
+                return frames, (R.word(rom, record + 9) or spritecolors.COMMON, R.word(rom, record + 0xB))
         at = c.next
     return None
 
@@ -337,7 +343,8 @@ def add_marks(m, painted, things):
     for kind, x, y in things:
         shown = standing(kind) if kind < 142 else None
         if shown:
-            k.frame(x, y, *shown)
+            for address in shown[0]:
+                k.frame(x, y, address, shown[1])
         k.text(x - 4, y + 1, str(kind), (255, 255, 255))
 
 
