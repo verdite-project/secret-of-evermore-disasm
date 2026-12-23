@@ -3,19 +3,33 @@
 C0:0000-C0:8000  unsorted  unsorted/bank_c0_lo.s
 C0:8000-C0:FFB0  system  system/bank_c0_hi.s  run=80
 C0:FFB0-C1:0000  system  system/header.s  run=00  fixed
-C1:0000-C2:0000  unsorted  unsorted/bank_c1.s
-C2:0000-C3:0000  unsorted  unsorted/bank_c2.s
-C3:0000-C4:0000  unsorted  unsorted/bank_c3.s
-C4:0000-C5:0000  unsorted  unsorted/bank_c4.s
-C5:0000-C6:0000  unsorted  unsorted/bank_c5.s
-C6:0000-C7:0000  unsorted  unsorted/bank_c6.s
-C7:0000-C8:0000  unsorted  unsorted/bank_c7.s
-C8:0000-C9:0000  unsorted  unsorted/bank_c8.s
-C9:0000-CA:0000  unsorted  unsorted/bank_c9.s
-CA:0000-CB:0000  unsorted  unsorted/bank_ca.s
-CB:0000-CC:0000  unsorted  unsorted/bank_cb.s
+C1:0000-C1:8000  unsorted  unsorted/bank_c1_lo.s
+C1:8000-C1:9900  sound  sound/programs.s  run=81
+C1:9900-C2:0000  sound  sound/data_c1.s  run=81  fixed
+C2:0000-C2:8000  unsorted  unsorted/bank_c2_lo.s
+C2:8000-C3:0000  sound  sound/data_c2.s  run=82  fixed
+C3:0000-C3:8000  unsorted  unsorted/bank_c3_lo.s
+C3:8000-C4:0000  sound  sound/data_c3.s  run=83  fixed
+C4:0000-C4:8000  unsorted  unsorted/bank_c4_lo.s
+C4:8000-C5:0000  sound  sound/data_c4.s  run=84  fixed
+C5:0000-C5:8000  unsorted  unsorted/bank_c5_lo.s
+C5:8000-C6:0000  sound  sound/data_c5.s  run=85  fixed
+C6:0000-C6:8000  unsorted  unsorted/bank_c6_lo.s
+C6:8000-C7:0000  sound  sound/data_c6.s  run=86  fixed
+C7:0000-C7:8000  unsorted  unsorted/bank_c7_lo.s
+C7:8000-C8:0000  sound  sound/data_c7.s  run=87  fixed
+C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
+C8:8000-C9:0000  sound  sound/data_c8.s  run=88  fixed
+C9:0000-C9:8000  unsorted  unsorted/bank_c9_lo.s
+C9:8000-CA:0000  sound  sound/data_c9.s  run=89  fixed
+CA:0000-CA:8000  unsorted  unsorted/bank_ca_lo.s
+CA:8000-CB:0000  sound  sound/data_ca.s  run=8A  fixed
+CB:0000-CB:8000  unsorted  unsorted/bank_cb_lo.s
+CB:8000-CB:8EF2  sound  sound/data_cb.s  run=8B  fixed
+CB:8EF2-CC:0000  unsorted  unsorted/bank_cb_hi.s  run=8B
 CC:0000-CC:8000  unsorted  unsorted/bank_cc_lo.s
-CC:8000-CD:0000  unsorted  unsorted/bank_cc_hi.s  run=8C
+CC:8000-CC:8658  sound  sound/calls.s  run=8C
+CC:8658-CD:0000  unsorted  unsorted/bank_cc_hi.s  run=8C
 CD:0000-CD:8000  unsorted  unsorted/bank_cd_lo.s
 CD:8000-CE:0000  unsorted  unsorted/bank_cd_hi.s  run=8D
 CE:0000-CE:8000  unsorted  unsorted/bank_ce_lo.s

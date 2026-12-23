@@ -1,0 +1,13 @@
+# Seeds of module sound. Nothing in the ROM calls these three: no jsl, jml, jsr or word goes to them.
+seed 8C:82E3 m16 x16 t2      # behind a bra in Sound_PlayEffect; decodes cleanly and runs into its end
+seed 8C:8328 m16 x16 t2      # behind the rtl of Sound_PlayEffect; decodes cleanly to an rtl at CC:8361
+seed 8C:8589 m16 x16 t2      # behind Sound_VolumeByDistance, which it reads; decodes cleanly to an rtl at CC:8618
+notcode CC:8362-CC:8589      # tables
+
+# addresses of the upload blocks: low word in X, bank in A
+ptrimm CC:8014 bank=@CC:8017
+ptrimm CC:802D bank=@CC:8030
+# first byte behind the table of packs: address and bank
+ptrimm CC:82B7 bank=@CC:82C2
+ptrimm CC:82F7 bank=@CC:830E
+ptrimm CC:8339 bank=@CC:8357

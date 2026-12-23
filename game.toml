@@ -25,3 +25,6 @@ numbers = 2048     # build/ holds the generated source, not git: data without a 
 
 [emulator]
 boot = ["inputs/power_on.inp"]
+
+[plugins]
+codecs = "tools/formats/plugin.py"

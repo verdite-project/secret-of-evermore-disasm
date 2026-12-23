@@ -1,0 +1,29 @@
+# Map of the program that the main CPU sends first (C1:8000). Syntax: tools/snesdis/spc700/gensrc.py.
+org 0700
+top boot.s
+inc spc700.inc
+ext F0 TEST
+ext F1 CONTROL
+ext F2 DSPADDR
+ext F3 DSPDATA
+ext F4 CPUIO0
+ext F5 CPUIO1
+ext F6 CPUIO2
+ext F7 CPUIO3
+ext FA T0DIV
+ext FD T0OUT
+const LOADER_SIZE $5B          ; bytes copied to $0000
+rcmt
+var 1EE1 echoPage 1 high byte of the first word of Object_Directory: page of the echo buffer, $FF = none
+file 0700 start.s Waits, then puts the loader into the direct page.
+entry 0700
+label 0700 Boot_Start
+cmt 0700 Waits 150 * 20 ms, so that an echo of the program before can end, then starts the loader. While it waits,
+cmt 0700 ports 0 and 1 hold $FF.
+eol 070A 160 / 8000 s = 20 ms
+local 0712 wait
+eol 0712 not used: the first step of the timer ends the inner loop
+local 0714 step
+local 0722 copy
+imm 0726 LOADER_SIZE
+bytes 072D 167 Boot_Loader
