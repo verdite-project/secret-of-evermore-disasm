@@ -1,0 +1,33 @@
+# Names of the scripts in map_41.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:9224  NorthJungle_GoToFireEyesVillage
+D3:922E  NorthJungle_GoToArmorCave
+D3:9240  NorthJungle_GoToVolcanoPath
+D3:924E  NorthJungle_GoToMammothGraveyard
+D3:9258  NorthJungle_OpenNectarChest
+D3:9272  NorthJungle_OpenClayChest
+D3:928C  NorthJungle_FindWater1
+D3:92A6  NorthJungle_FindWater2
+D3:92C0  NorthJungle_FindWater3
+D3:92DA  NorthJungle_FindWater4
+D3:92F4  NorthJungle_FindWater5
+D3:930E  NorthJungle_FindWater6
+D3:9328  NorthJungle_FindOil1
+D3:9342  NorthJungle_FindOil2
+D3:935C  NorthJungle_FindRoot1
+D3:9376  NorthJungle_FindRoot2
+D3:9390  NorthJungle_FindRoot3
+D3:93AA  NorthJungle_FindRoot4
+D3:93C4  NorthJungle_FindRoot5
+D3:93DE  NorthJungle_FindClay1
+D3:93F8  NorthJungle_FindClay2
+D3:9412  NorthJungle_FindClay3
+D3:942C  NorthJungle_FindAsh1
+D3:9446  NorthJungle_FindAsh2
+D3:9460  NorthJungle_FindAsh3
+D3:947A  NorthJungle_FindWax1
+D3:9494  NorthJungle_FindWax2
+
+; The stone in front of the caves that lead into the volcano.
+D3:94AE  NorthJungle_LevitateStone
+D3:953F  NorthJungle_Enter

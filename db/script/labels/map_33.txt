@@ -1,0 +1,5 @@
+# Names of the scripts in map_33.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:E5E7  HutClearing_GoToStrongHeartsHut
+D4:E5F1  HutClearing_GoToSouthJungle
+D4:E5FB  HutClearing_Enter

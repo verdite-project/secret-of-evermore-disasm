@@ -1,0 +1,8 @@
+# Names of the scripts in map_61.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D2:E0CA  Title_Enter
+
+; The scripts of the street stand in the file of the title map.
+D2:E3AD  OldPodunk_WalkAcross
+D2:E401  OldPodunk_AnimateStreet
+D2:E414  OldPodunk_ShowThing

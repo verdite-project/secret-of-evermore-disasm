@@ -1,0 +1,71 @@
+# Names of the scripts in map_16.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:B9BF  Shell_GoToBugmuck
+D3:B9C7  Shell_GoToInnerShell
+
+; Along the edge the players lose their footing and slide down to the ground.
+D3:B9CF  Shell_SlideDownLeft1
+D3:B9FC  Shell_SlideDownLeft2
+D3:BA29  Shell_SlideDownLeft3
+D3:BA56  Shell_SlideDownLeft4
+D3:BA83  Shell_SlideDownLeft5
+D3:BAB0  Shell_SlideDownRight1
+D3:BADD  Shell_SlideDownRight2
+D3:BB0A  Shell_SlideDownRight3
+D3:BB37  Shell_SlideDownRight4
+D3:BB64  Shell_SlideDownRight5
+
+; Three parts of the wall, outwards, straight and inwards; each goes on to the next.
+D3:BB91  Shell_SlideFromTop
+D3:BC03  Shell_SlideInMiddle
+D3:BC6A  Shell_SlideToGround
+D3:BCF3  Shell_SlipOffLeft
+D3:BD0B  Shell_SlipOffRight
+D3:BD23  Shell_SlipOff
+
+; A thin piece of the floor breaks away behind the players. Some hold once or twice.
+D3:BD73  Shell_BreakFloor1
+D3:BD97  Shell_BreakFloor2
+D3:BDBB  Shell_BreakFloor3
+D3:BDEA  Shell_BreakFloor4
+D3:BE19  Shell_BreakFloor5
+D3:BE3D  Shell_BreakFloor6
+D3:BE74  Shell_BreakFloor7
+D3:BE98  Shell_BreakFloor8
+D3:BEC7  Shell_BreakFloor9
+D3:BEEB  Shell_BreakFloor10
+D3:BF0F  Shell_BreakFloor11
+D3:BF33  Shell_BreakFloor12
+D3:BF57  Shell_BreakFloor13
+D3:BF7B  Shell_BreakFloor14
+D3:BFA5  Shell_BreakFloor15
+D3:BFC9  Shell_BreakFloor15FromBelow
+D3:BFED  Shell_BreakFloor16
+D3:C011  Shell_FindWater1
+D3:C02B  Shell_FindWater2
+D3:C045  Shell_FindClay1
+D3:C05F  Shell_FindClay2
+D3:C079  Shell_FindClay3
+D3:C093  Shell_FindClay4
+D3:C0AD  Shell_FindClay5
+D3:C0C7  Shell_FindClay6
+D3:C0E1  Shell_FindRoot1
+D3:C0FB  Shell_FindRoot2
+D3:C115  Shell_FindRoot3
+D3:C12F  Shell_FindRoot4
+D3:C149  Shell_FindOil1
+D3:C163  Shell_FindOil2
+D3:C17D  Shell_FindOil3
+D3:C197  Shell_FindOil4
+D3:C1B1  Shell_FindOil5
+D3:C1CB  Shell_FindOil6
+D3:C1E5  Shell_FindOil7
+D3:C1FF  Shell_FindOil8
+D3:C219  Shell_FindAsh1
+D3:C233  Shell_FindAsh2
+D3:C24D  Shell_FindAsh3
+D3:C267  Shell_FindAsh4
+
+; Once after the eruption.
+D3:C281  Shell_MendFloors
+D3:C2C2  Shell_Enter
