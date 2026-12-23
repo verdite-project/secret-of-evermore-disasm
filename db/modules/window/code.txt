@@ -6,12 +6,11 @@
 #   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
-code CC:AB10-CC:AC11 m16 x16 t1
+code CC:AB10-CC:AC12 m16 x16 t1
 code CC:AC16-CC:AC5E m16 x16 t1
 code CC:AC8A-CC:AF21 m16 x16 t1
 code CC:AF23-CC:B04F m16 x16 t1
-code CC:B05F-CC:B29E m16 x16 t1
-code CC:B29E-CC:B3B6 m16 x16 t2
+code CC:B05F-CC:B3B6 m16 x16 t1
 immptr CC:B3A9 CC:B3B7
 code CC:B3B7-CC:B3EB m8 x16 t1
 immptr CC:B3D1 CC:B3EB
@@ -27,9 +26,8 @@ code CC:B4C0-CC:B4F8 m8 x16 t1
 immptr CC:B4DA CC:B4F8
 code CC:B4F8-CC:B52C m8 x16 t1
 immptr CC:B512 CC:B52C
-code CC:B52C-CC:B5ED m8 x16 t1
+code CC:B52C-CC:B5F2 m8 x16 t1
 immptr CC:B544 CC:B3B7
-code CC:B5ED-CC:B5F2 m16 x16 t2
 code CC:C436-CC:C5E2 m16 x16 t1
 code CC:C5E2-CC:C88C m16 x16 t1
 code CC:CCF5-CC:CDAD m16 x16 t1

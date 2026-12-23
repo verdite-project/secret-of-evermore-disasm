@@ -1,0 +1,32 @@
+# Background tiles of 16x16 dots: 6,688 addresses of 3 bytes, by number (8C:C898, 90:A23D), up to the first tile at EE:4E60.
+ptrfield EE:0000 ptr24 stride=3 count=6688
+# Sprite tiles: of 16x16 dots (4,854) and of 8x8 dots (6,265): 16 bits of address and a byte with the bank, counted from D9 (EC:0000;
+# 80:9746, 80:A2E0) or from D1 (D8:0000; 80:A500, 80:A7FA); bit 7: packed. The bank is a number here: a tile can move
+# inside its bank.
+ptrfield EC:0000 ptr16 bank=D9 stride=3 count=256
+ptrfield EC:0300 ptr16 bank=DA stride=3 count=256
+ptrfield EC:0600 ptr16 bank=DB stride=3 count=256
+ptrfield EC:0900 ptr16 bank=DC stride=3 count=256
+ptrfield EC:0C00 ptr16 bank=DD stride=3 count=256
+ptrfield EC:0F00 ptr16 bank=DE stride=3 count=256
+ptrfield EC:1200 ptr16 bank=DF stride=3 count=256
+ptrfield EC:1500 ptr16 bank=E0 stride=3 count=256
+ptrfield EC:1800 ptr16 bank=E1 stride=3 count=256
+ptrfield EC:1B00 ptr16 bank=E2 stride=3 count=256
+ptrfield EC:1E00 ptr16 bank=E3 stride=3 count=256
+ptrfield EC:2100 ptr16 bank=E4 stride=3 count=256
+ptrfield EC:2400 ptr16 bank=E5 stride=3 count=256
+ptrfield EC:2700 ptr16 bank=E6 stride=3 count=256
+ptrfield EC:2A00 ptr16 bank=E7 stride=3 count=256
+ptrfield EC:2D00 ptr16 bank=E8 stride=3 count=256
+ptrfield EC:3000 ptr16 bank=E9 stride=3 count=256
+ptrfield EC:3300 ptr16 bank=EA stride=3 count=256
+ptrfield EC:3600 ptr16 bank=EB stride=3 count=246
+ptrfield D8:0000 ptr16 bank=D1 stride=3 count=1024
+ptrfield D8:0C00 ptr16 bank=D2 stride=3 count=1024
+ptrfield D8:1800 ptr16 bank=D3 stride=3 count=1024
+ptrfield D8:2400 ptr16 bank=D4 stride=3 count=1024
+ptrfield D8:3000 ptr16 bank=D5 stride=3 count=1024
+ptrfield D8:3C00 ptr16 bank=D6 stride=3 count=965
+ptrfield D8:4752 ptr16 bank=D6 stride=3 count=58
+ptrfield D8:4800 ptr16 bank=D7 stride=3 count=121

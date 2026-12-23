@@ -1,0 +1,2 @@
+# Seeds of this module. Format: docs/database.md of the toolkit.
+ptrfield C4:3E3A ptr24 stride=4 count=1752    # starts of the animation scripts: address, and a byte with bits 7 and 6 for one script per direction

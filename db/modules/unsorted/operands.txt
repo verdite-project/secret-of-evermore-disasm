@@ -1,0 +1,2 @@
+# palettes: the offset (32 * number) counts from 1
+CC:E8A6 .loword(Palettes-$20)

@@ -1,0 +1,79 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+jumptable D1:AE31-D1:AE33 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE31-D1:AE33 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE33-D1:AE35 site=D1:B80A bank=91 m16 x16
+jumptable D1:AE33-D1:AE35 site=D1:B80A bank=91 m16 x16 call
+jumptable D1:AE33-D1:AE35 site=D1:BB89 bank=91 m16 x16 call
+jumptable D1:AE39-D1:AE3B site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE3B-D1:AE3D site=D1:B80A bank=91 m16 x16
+jumptable D1:AE41-D1:AE43 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE43-D1:AE45 site=D1:B80A bank=91 m16 x16
+jumptable D1:AE49-D1:AE4B site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE4B-D1:AE4D site=D1:B80A bank=91 m16 x16
+jumptable D1:AE51-D1:AE53 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE53-D1:AE55 site=D1:B80A bank=91 m16 x16
+jumptable D1:AE59-D1:AE5B site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE5B-D1:AE5D site=D1:B80A bank=91 m16 x16
+jumptable D1:AE61-D1:AE63 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE63-D1:AE65 site=D1:B80A bank=91 m16 x16
+jumptable D1:AE69-D1:AE6B site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE6B-D1:AE6D site=D1:B80A bank=91 m16 x16
+jumptable D1:AE71-D1:AE73 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE73-D1:AE75 site=D1:B80A bank=91 m16 x16
+jumptable D1:AE79-D1:AE7B site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE7B-D1:AE7D site=D1:B80A bank=91 m16 x16
+jumptable D1:AE81-D1:AE83 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE83-D1:AE85 site=D1:B80A bank=91 m16 x16
+jumptable D1:AE89-D1:AE8B site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE8B-D1:AE8D site=D1:B80A bank=91 m16 x16
+jumptable D1:AE91-D1:AE93 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE93-D1:AE95 site=D1:B80A bank=91 m16 x16
+jumptable D1:AE99-D1:AE9B site=D1:BC2F bank=91 m16 x16
+jumptable D1:AE9B-D1:AE9D site=D1:B80A bank=91 m16 x16
+jumptable D1:AEA1-D1:AEA3 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AEA3-D1:AEA5 site=D1:B80A bank=91 m16 x16
+jumptable D1:AEA9-D1:AEAB site=D1:BC2F bank=91 m16 x16
+jumptable D1:AEAB-D1:AEAD site=D1:B80A bank=91 m16 x16
+jumptable D1:AEB1-D1:AEB3 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AEB3-D1:AEB5 site=D1:B80A bank=91 m16 x16
+jumptable D1:AEB9-D1:AEBB site=D1:BC2F bank=91 m16 x16
+jumptable D1:AEBB-D1:AEBD site=D1:B80A bank=91 m16 x16
+jumptable D1:AEC1-D1:AEC3 site=D1:BC2F bank=91 m16 x16
+jumptable D1:AEC3-D1:AEC5 site=D1:B80A bank=91 m16 x16
+jumptable D1:AEC9-D1:AECB site=D1:BC2F bank=91 m16 x16
+jumptable D1:AECB-D1:AECD site=D1:B80A bank=91 m16 x16
+code D1:AED1-D1:AF16 m16 x16 t1
+code D1:AF2C-D1:AFBD m16 x16 t1
+code D1:AFD0-D1:B015 m16 x16 t1
+code D1:B02A-D1:B088 m16 x16 t1
+code D1:B0A4-D1:B0E9 m16 x16 t1
+code D1:B0FE-D1:B153 m16 x16 t1
+code D1:B167-D1:B1E4 m16 x16 t1
+code D1:B212-D1:B278 m16 x16 t1
+code D1:B28B-D1:B2D3 m16 x16 t1
+code D1:B2E5-D1:B37D m16 x16 t1
+code D1:B391-D1:B4A6 m16 x16 t1
+code D1:B4BA-D1:BC4F m16 x16 t1
+immptr D1:BC44 D1:BC4F
+code D1:BC4F-D1:BC86 m8 x16 t1
+immptr D1:BC6B D1:BC98
+code D1:BC86-D1:BC98 m8 x16 t1
+code D1:BC98-D1:BCCC m8 x16 t1
+immptr D1:BCAA D1:BC98
+code D1:BCCC-D1:BD19 m8 x16 t1
+immptr D1:BCE8 D1:BC4F
+immptr D1:BD0E D1:BD19
+code D1:BD19-D1:BD4F m8 x16 t1
+immptr D1:BD34 D1:BD61
+code D1:BD4F-D1:BD61 m8 x16 t1
+code D1:BD61-D1:BD97 m8 x16 t1
+immptr D1:BD75 D1:BD61
+code D1:BD97-D1:BDC4 m8 x16 t1
+immptr D1:BDB3 D1:BD19

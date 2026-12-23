@@ -1,0 +1,290 @@
+# The commands of the event scripts: one line for each number the interpreter knows (ScriptCommands, CC:E8BD).
+# tools/formats/script/handlers.py checks the layouts against the code of the handlers; docs/script-commands.md is made
+# from this file by tools/formats/script/docs.py. docs/script.md explains the language.
+#
+#   <number>[,<number>...]  <name>  [<parameter>:<type> ...]  [; <flags>]  | <what it does>
+#
+# Types of parameters:
+#   expr      expression: a value                        object   expression: an object (its address, or a number of the engine)
+#   addr      expression: address of work RAM            exprs0   expressions up to and with a constant 0
+#   byte      1 byte, a number                           word     2 bytes, a number
+#   tile      1 byte, a place in units of 8 pixels       text     2 bytes, a text: its number * 3
+#   money     3 bytes, an amount of money
+#   kind      2 bytes, kind of object: its number * 2    kind8    1 byte, kind of object: its number
+#   script    2 bytes, a script: its place in ScriptTable (number * 3)
+#   flagS flagT flagL     a flag: saved (word), temporary (word), of this script (byte); 8 * byte + bit
+#   varS varT varL        a variable, in the same three places: offset of its byte
+#   jump16    2 bytes, from the end of the command       jump8    1 byte - 256, from the start of the command
+#   far       3 bytes, address of a script (bank * $8000 + address, from 92:8000)
+#   num8      1 byte, number of a script in the second part of ScriptTable     num16   as `script`
+#   near8     1 byte - 256, near16  2 bytes - 65536: address of a script, from the start of the command
+#   args      1 byte: how many, then that many expressions: the arguments of the script that is started
+# A type may be followed by the width and sign of a variable: varS.s8 .u8 .s16 .u16
+#
+# Flags:  end    the script ends here                    jump   the next command is reached only by a jump
+#         turn   the script gives up its turn: the others go on, and this one in the next frame, or when what it waits for has come
+#         twin   the same as another number: written with its number behind the name (name#NN)
+#         none   the handler is a stop (STP): the number is not used, and no script contains it
+
+00          end                                                                               ; end turn    | ends the script; the script that called it goes on
+01,02,03    -                                                                                 ; none        |
+04          jump                  to:jump16                                                   ; jump        | goes on at another place
+05          jump                  to:jump8                                                    ; jump        | the same, up to 256 bytes back
+06          -                                                                                 ; none        |
+07          start                 script:far                                                                | starts a script that runs beside this one
+08          jump_if               cond:expr to:jump16                                                       | jumps when the value is not 0
+09          jump_unless           cond:expr to:jump16                                                       | jumps when the value is 0
+0A          jump_if_money         purse:expr amount:money to:jump16                                         | jumps when there is at least that much in the purse
+0B          jump_unless_money     purse:expr amount:money to:jump16                                         | jumps when there is less than that in the purse
+0C          set_flag              flag:flagS value:expr                                                     | sets the flag when the value is not 0, else clears it
+0D          set_flag              flag:flagT value:expr                                                     | the same, a temporary flag
+0E          set_flag              flag:flagL value:expr                                                     | the same, a flag of this script
+0F          -                                                                                 ; none        |
+10          set                   var:varS.s8 value:expr                                                    | stores the value
+11          set                   var:varT.s8 value:expr                                                    |
+12          set                   var:varL.s8 value:expr                                                    |
+13          -                                                                                 ; none        |
+14          set                   var:varS.u8 value:expr                                                    |
+15          set                   var:varT.u8 value:expr                                                    |
+16          set                   var:varL.u8 value:expr                                                    |
+17          set_word              var:varS.s16 value:word                                                   | stores a constant
+18          set                   var:varS.s16 value:expr                                                   |
+19          set                   var:varT.s16 value:expr                                                   |
+1A          set                   var:varL.s16 value:expr                                                   |
+1B          set_place             x:varS.s16 y:varS.s16 px:tile py:tile                                     | stores a place in pixels in two variables
+1C          set                   var:varS.u16 value:expr                                                   |
+1D          set                   var:varT.u16 value:expr                                                   |
+1E          set                   var:varL.u16 value:expr                                                   |
+1F          -                                                                                 ; none        |
+20          put_players           x:tile y:tile                                                             | puts the boy and the dog at a place of this map
+21          restart_map           x:tile y:tile                                               ; jump turn   | ends all scripts, puts the players at the place and starts the script of this map again
+22          load_map              x:tile y:tile map:word                                      ; jump turn   | the same with another map: loads it first
+23          set_e6e               value:word                                                                | stores the word in 7E:0E6E
+24,25       -                                                                                 ; none        |
+26          fade_in                                                                                         | starts to fade in to full brightness; when the screen is dark, it is set up around the camera first
+27          fade_out                                                                                        | starts to fade out until the screen is dark
+28          -                                                                                 ; none        |
+29          call                  script:far                                                  ; turn        | runs another script; this one goes on when that has ended
+2A          stop_object           who:object                                                                | takes its path away and leaves it to the scripts (bit 5 of its flags)
+2B          free_object           who:object                                                                | gives it back to its own behaviour (bit 5 off), ends what the scripts told it
+2C          stop_objects          which:byte                                                                | the same as stop_object: 1 the boy, 2 the dog, 8 the object of this script; or a sum of them
+2D          free_objects          which:byte                                                                | the same as free_object: 1 the boy, 2 the dog, 8 the object of this script; or a sum of them
+2E          wait_for              who:object                                                  ; turn        | an object: until its walk or its animation is over. 1: until another area to step on has been reached; 2: until the camera stands still; $100 + n: until map object n shows its state
+2F          -                                                                                 ; none        |
+30          play_sound            sound:byte                                                                | plays a sound effect
+31,32       play_sound            sound:byte                                                  ; twin        | the same handler as $30. Not used
+33          play_music            song:byte                                                                 | loads and starts a piece of music
+34,35,36,37 -                                                                                 ; none        |
+38          yield                                                                             ; turn twin   | the script goes on in the next frame. Not used
+39          sleep                 frames:expr                                                 ; turn twin   | waits that many frames; 0: goes on at once
+3A          yield                                                                             ; turn        | the script goes on in the next frame
+3B          sleep                 frames:expr                                                 ; turn        | the same as $39
+3C          spawn_tile            kind:kind flags:word x:tile y:tile                                        | makes an object of this kind; the new object is `lastSpawned`
+3D          on_talk               who:object script:script                                                  | the script that runs when the player talks to the object (event $40, no other)
+3E          -                                                                                 ; none        |
+3F          on_event              who:object events:word script:script                                      | the script of an object and its events: $40 talk, $100 hit, $200 death, $400 at once. Numbers 1 to 5: see docs/script.md
+40,41       -                                                                                 ; none        |
+42          teleport_tile         who:object x:tile y:tile                                                  | puts an object at a place
+43          teleport              who:object x:expr y:expr                                                  | the same, in pixels
+44          open_window           window:byte column:byte line:byte width:byte height:byte                  | opens a text window, sizes in characters
+45,46       open_window           window:byte column:byte line:byte width:byte height:byte    ; twin        | the same handler as $44
+47          open_plain_window     window:byte column:byte line:byte width:byte height:byte                  | the same without a frame
+48          open_message                                                                                    | opens the message window at the bottom of the screen, in its usual size
+49,4A,4B    open_message                                                                      ; twin        | the same handler as $48
+4C          skip                  unused:byte                                                               | does nothing. Not used
+4D          nop                                                                                             | does nothing
+4E          set_object            who:object                                                                | makes this object the object of the script (`self`)
+4F          -                                                                                 ; none        |
+50          print                 window:byte text:text                                                     | prints a text in a window of open_window and waits until it is done
+51          print                 text:text                                                                 | the same in the message window
+52          notify                text:text                                                                 | puts a text in the queue of the short messages at the top of the screen; does not wait
+53          -                                                                                 ; none        |
+54          close_window          window:byte                                                               | closes a window of open_window
+55          close_message                                                                                   | closes the message window; queued short messages go on
+56,57       -                                                                                 ; none        |
+58          music_fade_in                                                                                   | raises the volume of the music by $10 a frame
+59          music_fade_out                                                                                  | lowers the volume of the music by $10 a frame, then stops it
+5A          open_dialogue                                                                                   | clears the screen for a dialogue: the lower edge slides in, short messages wait
+5B          close_dialogue                                                                                  | ends a dialogue: the lower edge slides out, short messages go on
+5C          set_map_object        which:expr state:expr                                                     | gives a map object (door, chest, switch) a state; from bit 7 on it changes at once
+5D          set_map_object_if     which:expr flag:flagS                                                     | state 127, the last one, when the flag is set, else state 0
+5E          set_map_object_unless which:expr flag:flagS                                                     | state 127, the last one, when the flag is not set, else state 0
+5F          add_map_object        which:expr amount:word                                                    | adds to the state of a map object
+60          next_map_object       which:expr                                                                | adds 1 to the state of a map object
+61          previous_map_object   which:expr                                                                | takes 1 from the state of a map object
+62          animate_tiles         group:byte frame:word count:word                                          | animated tiles of the map: starts the group at a frame ($FF: where it is) for so many frames ($FF: for ever)
+63          choose_formulas                                                                                 | the screen on which the player chooses the alchemy formulas to carry
+64          show_left_face        who:object                                                                | the portrait of the object slides in at the left
+65          show_left_face_again                                                                            | the last left portrait slides in
+66          hide_left_face                                                                                  | the left portrait slides out
+67          -                                                                                 ; none        |
+68          show_right_face       who:object                                                                | the portrait of the object slides in at the right
+69          show_right_face_again                                                                           | the last right portrait slides in
+6A          hide_right_face                                                                                 | the right portrait slides out
+6B          -                                                                                 ; none        |
+6C          walk_to_tile          who:object x:tile y:tile                                                  | the object walks to a place, round what stands in the way
+6D          walk_by               who:object dx:expr dy:expr                                                | the object walks from where it is, in units of 16 pixels
+6E          move_to_tile          who:object x:tile y:tile                                                  | the object goes straight to a place, through everything
+6F          move_by               who:object dx:expr dy:expr                                                | the object goes straight from where it is, in units of 16 pixels
+70          face                  who:object to:object                                                      | turns the first object to the second
+71          face_each_other       who:object to:object                                                      | turns two objects to each other
+72          -                                                                                 ; none        |
+73          move_to               who:object x:expr y:expr                                                  | as $6E, in pixels
+74          face_up               who:object                                                                | direction 0
+75          face_down             who:object                                                                | direction 8
+76          face_left             who:object                                                                | direction 12
+77          face_right            who:object                                                                | direction 4
+78          animate               who:object animation:word mode:expr                                       | starts an animation: a number, or from $8000 on one of the kind of object. Modes: docs/script.md
+79          animate_wait          who:object animation:word mode:expr                         ; turn        | the same, and waits until it is over
+7A          poke_word             where:addr value:expr                                                     | stores a word in work RAM, mostly in a field of an object
+7B          poke_byte             where:addr value:expr                                                     | stores a byte in work RAM
+7C          add_money             purse:expr amount:money                                                   | puts money in a purse
+7D          take_money            purse:expr amount:money                                                   | takes money out of a purse; does not check that there is enough
+7E          change_money          divisor:expr from:expr factor:expr to:expr                                | changes a purse into another currency: amount * factor / divisor. What does not divide stays
+7F          enter_name            which:word                                                                | the screen for a name: 0 the boy, 3 the dog
+80          show_notes                                                                                      | lets the short messages go on
+81          hide_notes                                                                                      | holds the short messages back
+82          set_screen                                                                                      | sets main and sub screen and colour math from the variables 7E:235B-235E
+83          reset_screen                                                                                    | sets them back to what the map wants
+84          add_money             purse:expr amount:expr                                                    | puts money in a purse
+85          take_money            purse:expr amount:expr                                                    | takes money out of a purse; does not check that there is enough
+86          set_music_volume      volume:expr                                                               |
+87          set_sound_volume      volume:expr                                                               | the volume of the sound effects
+88          shop_clear                                                                                      | empties the list of goods
+89          shop_add              item:expr price:expr                                                      | puts an item and its price in the list of goods
+8A          shop_open             who:object                                                                | opens the ring menu with the goods, around the object
+8B          -                                                                                 ; none        |
+8C          save_game             text:text                                                                 | the screen for saving, with the name of the place
+8D          shake                 on:byte                                                                   | 1: the screen shakes, 0: it stands still
+8E          jump_if_money         purse:expr amount:expr to:jump16                                          | jumps when there is at least that much in the purse
+8F          jump_unless_money     purse:expr amount:expr to:jump16                                          | jumps when there is less than that in the purse
+90          fade_to               level:expr                                                                | as $26, to a brightness of 0 to 15
+91          set_brightness        level:expr                                                                | sets the brightness at once
+92          damage                who:object amount:expr                                                    | hurts the object, with number and reaction; nothing when it is dead or cannot be hurt
+93          damage_quietly        who:object amount:expr                                                    | takes the health away without a reaction
+94          show_damage           who:object number:expr                                                    | only shows the number that a hit shows
+95          heal                  who:object amount:expr                                                    | gives health, up to the greatest the kind can have, and wakes the object
+96          shift_world           columns:expr lines:expr                                                   | moves the camera and all objects by whole screens' halves (512 pixels a step): for corridors without an end
+97          tint_colors           red:expr green:expr blue:expr mix:expr color:expr first:expr count:expr              | a range of colours: mixes each with one colour (mix 0 to $100), then adds to red, green and blue
+98          control_player        who:object                                                                | changes the player when it is not this one already
+99          fly                   where:expr a:expr b:expr c:expr d:expr angle:expr                         | the flight over the world map; when it is over the script goes on with the screen off. The place is in landingPlace (7E:237D)
+9A          set_font              font:expr                                                                 | picks the font of the windows: 0 or 2
+9B          remove                who:object                                                                | takes an object away; ends what waits for it
+9C          release               who:object                                                                | takes back one use of the object, so that the engine may take it away
+9D          walk_to               who:object x:expr y:expr                                                  | as $6C, in pixels
+9E          cast                  from:object formula:expr power:expr targets:exprs0                        | casts an alchemy formula at targets
+9F          show_money                                                                                      | opens the small window with the money
+A0          update_money                                                                                    | prints the money in that window anew
+A1          hide_money                                                                                      | closes the window with the money
+A2          spawn                 kind:kind flags:word x:expr y:expr                                        | as $3C, in pixels
+A3          call                  script:num8                                                 ; turn        |
+A4          call                  script:num16                                                ; turn        |
+A5          call                  script:near8                                                ; turn        |
+A6          call                  script:near16                                               ; turn        |
+A7          sleep                 frames:byte                                                 ; turn        | waits that many frames
+A8          sleep                 frames:word                                                 ; turn        |
+A9          set_mode              who:object mode:expr                                                      | changes one of the flags of an object. Numbers: docs/script.md
+AA          heal_status                                                                                     | takes the effect of the variable 7E:23C7 from both players; all effects when that is 0
+AB          reset                                                                             ; end turn    | starts the game anew, as after switching on
+AC          cast_by_dog           from:object formula:expr power:expr targets:exprs0                        | as $9E; 7E:3BC1 keeps the dog out of the targets when it has no health
+AD          set_place             x:varT.s16 y:varT.s16 px:tile py:tile                                     |
+AE          set_place             x:varL.s16 y:varL.s16 px:tile py:tile                                     |
+AF          call                  args:args script:far                                        ; turn        | the same with arguments
+B0          call                  args:args script:num8                                       ; turn        |
+B1          call                  args:args script:num16                                      ; turn        |
+B2          call                  args:args script:near8                                      ; turn        |
+B3          call                  args:args script:near16                                     ; turn        |
+B4          start                 args:args script:far                                                      | the same with arguments
+B5          shoot                 effect:expr from:object x:expr y:expr z:expr toX:expr toY:expr speed:expr              |
+B6          cycle_colors          palette:expr first:expr last:expr speed:expr                              | moves colours of a palette round; a negative speed: the other way
+B7          stop_cycle            palette:expr                                                              | ends the moving of the colours
+B8          -                                                                                 ; none        |
+B9          step_by               who:object dx:expr dy:expr                                                | moves an object by some pixels at once when nothing is in the way; 7E:23E3 tells whether it did
+BA          spawn_tile            kind:kind8 x:tile y:tile                                                  | as $3C without flags
+BB          damage_no_flash       who:object amount:expr                                                    | as $92, bit 5 of the reaction left out
+BC          stop_boy                                                                                        | stop_object for the boy
+BD          free_boy                                                                                        | free_object for the boy
+BE          stop_dog                                                                                        | stop_object for the dog
+BF          free_dog                                                                                        | free_object for the dog
+C0          stop_players                                                                                    | stop_object for both
+C1          free_players                                                                                    | free_object for both
+C2          spawn_later           kind:kind8 x:tile y:tile                                                  | puts an object in the list of those that come when their place is near the screen
+
+
+# Expressions: the operations of a value (ScriptOperations, CC:F041). Bit 7 of the byte ends the expression.
+# The interpreter keeps one value; `push` puts it on the stack, and an operation with two sides takes the left one from there.
+#
+#   expr <number>[-<number>]  <form>  | <what it does>
+#
+# Forms: literal <type> [<first value>]    a number, from the bytes behind it (s8 u8 s16 u16) or from the operation itself
+#        variable <type>                   a variable or flag, types as above
+#        value <name>                      a value of the engine
+#        function <name>                   works on the value so far
+#        prefix <sign>, binary <sign>      operators
+#        push, -                           -: not used, stops the game
+
+expr 00      -                          | end without a bit 7; not used
+expr 01      literal s8                 |
+expr 02      literal u8                 |
+expr 03      literal s16                | not used: the scripts have such numbers as u16
+expr 04      literal u16                |
+expr 05      variable flagS             | 1 when the flag is set, else 0
+expr 06      variable varS.s8           |
+expr 07      variable varS.u8           |
+expr 08      variable varS.s16          |
+expr 09      variable varS.u16          |
+expr 0A      variable flagT             |
+expr 0B      variable varT.s8           |
+expr 0C      variable varT.u8           |
+expr 0D      variable varT.s16          |
+expr 0E      variable varT.u16          |
+expr 0F      variable flagL             |
+expr 10      variable varL.s8           |
+expr 11      variable varL.u8           |
+expr 12      variable varL.s16          |
+expr 13      variable varL.u16          |
+expr 14      prefix !                   | 1 when the value is 0, else 0
+expr 15      prefix ~                   |
+expr 16      prefix -                   |
+expr 17      binary *                   |
+expr 18      binary /                   | the divisor is one byte
+expr 19      -                          |
+expr 1A      binary +                   |
+expr 1B      binary -                   |
+expr 1C      binary <<                  |
+expr 1D      binary >>                  | keeps the sign of a signed value
+expr 1E      binary <                   |
+expr 1F      binary >                   |
+expr 20      binary <=                  |
+expr 21      binary >=                  |
+expr 22      binary ==                  |
+expr 23      binary !=                  |
+expr 24      binary &                   |
+expr 25      binary |                   |
+expr 26      binary ^                   |
+expr 27      binary ||                  | both sides are always worked out
+expr 28      binary &&                  | both sides are always worked out
+expr 29      push                       |
+expr 2A      value randomWord           | a random word
+expr 2B      function random            | a random number from 0 to the value - 1
+expr 2C      function choice            | the player chooses one of so many lines of the message window
+expr 2D      value lastSpawned          | the object made last; it is kept until `release` or `remove`
+expr 2E      value self                 | the object of this script
+expr 2F      -                          |
+expr 30-3F   literal 0                  |
+expr 40-4F   literal -16                |
+expr 50      value boy                  |
+expr 51      value dog                  |
+expr 52      value player               | the one the player controls
+expr 53      value partner              | the other one, 0 when there is no player
+expr 54      value events               | why the script was started (see on_event); $10, $20 after a wait
+expr 55      function word              | the word at an address of work RAM
+expr 56      function byte              | the byte at an address of work RAM
+expr 57      value dogIsPlayer          | 1 when the player controls the dog, else 0
+expr 58      value frames               | counter of the frames, low word
+expr 59      value framesHigh           | the same, high word
+expr 5A      function shopBuy           | the ring menu of the goods around the object: 0, 1, 2
+expr 5B      function shopSell          | the ring menu of what can be sold: 0, 1, 2, 3
+expr 5C      function alive             | 1 when the object has more health than the damage waiting for it, else 0
+expr 5D-5F   -                          |
+expr 60-6F   literal 16                 |

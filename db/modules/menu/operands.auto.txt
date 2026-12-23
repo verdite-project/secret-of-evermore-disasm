@@ -12,7 +12,7 @@ CC:B7EE .loword(data_C41F74)  # ptr24 low word to CC:B7EE, used by [$0026]
 CC:B7F3 ^data_C41F74  # ptr24 bank byte of the pointer at CC:B7EE
 CC:B804 .loword(data_C42FF4)  # ptr24 low word to CC:B804, used by [$0026]
 CC:B809 ^data_C42FF4  # ptr24 bank byte of the pointer at CC:B804
-CC:B845 .loword(data_D0A8CB)  # ptrimm, seeds.txt:41
+CC:B845 .loword(data_D0A8CB)  # ptrimm, seeds.txt:53
 CC:B84F .loword(data_C456C6)  # ptrarg X of the call at CC:B855
 CC:B859 .loword(data_C456C2)  # ptrarg X of the call at CC:B85F
 CC:BC4E .loword(data_C41EA4)  # ptr24 low word to CC:BC4E, used by [$0026]

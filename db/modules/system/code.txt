@@ -7,20 +7,12 @@
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
 code C0:8020-C0:8507 m8 x8 t1
-code C0:8507-C0:8523 m16 x16 t1
-code C0:8523-C0:8552 m16 x16 t2
-code C0:8552-C0:85ED m16 x16 t1
+code C0:8507-C0:8627 m16 x16 t1
 immptr C0:857F C0:858B
-code C0:85ED-C0:85FA m16 x16 t2
-code C0:85FA-C0:8627 m16 x16 t1
 code C0:8627-C0:8686 m8 x16 t1
 code C0:8686-C0:86E3 m8 x16 t1
-code C0:86E3-C0:8757 m8 x16 t1
-code C0:8757-C0:8838 m16 x16 t2
-code C0:8838-C0:885E m16 x16 t1
+code C0:86E3-C0:885E m8 x16 t1
 code C0:885E-C0:8860 m16 x16 t1
 code C0:8860-C0:88A3 m16 x16 t1
-code C0:8B66-C0:8BA0 m16 x16 t1
-code C0:8BA0-C0:8BB1 m16 x16 t2
-code C0:8BB1-C0:8CAD m16 x16 t1
+code C0:8B66-C0:8CAD m16 x16 t1
 code C0:8CB5-C0:8DB2 m16 x16 t1
