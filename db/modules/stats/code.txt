@@ -14,4 +14,3 @@ code CF:9210-CF:936D m16 x16 t1
 code CF:946B-CF:9720 m16 x16 t1
 code CF:973E-CF:97B1 m16 x16 t1
 code CF:97C0-CF:9801 m16 x16 t1
-code CF:9817-CF:9821 m16 x16 t1

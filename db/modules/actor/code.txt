@@ -12,4 +12,3 @@ code CF:B094-CF:B5E6 m16 x16 t1
 code CF:C40F-CF:C618 m16 x16 t1
 jumptable CF:C618-CF:C61E site=CF:C62E bank=8F m16 x16 call
 code CF:C61E-CF:CA50 m16 x16 t1
-jumptable CF:CBE0-CF:CBFE site=CF:CD2E bank=8F m16 x16

@@ -107,15 +107,15 @@ CF:7FDB-CF:8000  gfx  gfx/bgtiles_cf_lo.s
 CF:8000-CF:8710  stats  stats/experience.s  run=8F
 CF:8710-CF:9210  hud  hud/status_bars.s  run=8F
 CF:9210-CF:973E  stats  stats/equipment.s  run=8F
-CF:973E-CF:9821  stats  stats/attack_level.s  run=8F
-CF:9821-CF:ABED  path  actor/path.s  run=8F
+CF:973E-CF:9817  stats  stats/attack_level.s  run=8F
+CF:9817-CF:ABED  path  actor/path.s  run=8F
 CF:ABED-CF:AFAE  walk  actor/walk.s  run=8F
 CF:AFAE-CF:B5E6  actor  actor/actor_list.s  run=8F
 CF:B5E6-CF:C1BB  damage  battle/damage.s  run=8F
 CF:C1BB-CF:C40F  damage  battle/apply_damage.s  run=8F
 CF:C40F-CF:C61E  actor  actor/activate.s  run=8F
-CF:C61E-CF:CC1E  actor  actor/sprites.s  run=8F
-CF:CC1E-CF:D05E  player  player/control.s  run=8F
+CF:C61E-CF:CBE0  actor  actor/sprites.s  run=8F
+CF:CBE0-CF:D05E  player  player/control.s  run=8F
 CF:D05E-CF:D2DA  companion  ai/companion.s  run=8F
 CF:D2DA-CF:DC34  enemy  ai/enemy.s  run=8F
 CF:DC34-CF:DF4F  enemy  ai/generators.s  run=8F
@@ -132,8 +132,8 @@ D0:A320-D0:A7EB  maptiles  map/objects.s  run=90
 D0:A7EB-D0:C9AB  palette  palette/palettes.s  run=90
 D0:C9AB-D0:CBB3  palette  palette/ailments.s  run=90
 D0:CBB3-D0:D61D  palette  palette/slots.s  run=90
-D0:D61D-D0:DB9E  hud  hud/damage_numbers.s  run=90
-D0:DB9E-D0:E081  projectile  battle/projectiles.s  run=90
+D0:D61D-D0:D967  hud  hud/damage_numbers.s  run=90
+D0:D967-D0:E081  projectile  battle/projectiles.s  run=90
 D0:E081-D1:0000  gfx  gfx/bgtiles_d0_hi.s  run=90
 D1:0000-D1:59AE  gfx  gfx/sprites8_d1.s
 D1:59AE-D1:8000  gfx  gfx/bgtiles_d1_lo.s
