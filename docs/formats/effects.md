@@ -57,7 +57,7 @@ A script can grow by what is free: bank $91 is full, and all scripts have to lie
 | `python tools/formats/effects/cli.py stats` | what is used and what is not |
 | `python tools/formats/effects/handlers.py` | reads the code of the 83 routines, 108 paths: each takes the parameters that `commands.txt` says, and ends or goes on as it says |
 | `python tools/formats/effects/effectlog.py` | casts the formulas and the spells of enemies in the emulator (58 jobs) and notes each command that runs: 14,433 at 710 different places of 1,150, all of them the beginning of a command in the file. Seen are the 34 scripts of the formulas and 5 of the other 19, and 69 of the 83 commands; it prints the rest |
-| `python tools/formats/effects/editproof.py` | a longer script for formula 13, with every other script at a new place: the effect lasts 355 frames, not 175, and its damage is the one of the new power |
+| `python tools/formats/effects/editproof.py` | a longer script for formula 13, with every other script at a new place: the effect lasts 180 frames longer (355, not 175; the numbers depend on the start state), and its damage is the one of the new power |
 
 The last two need the emulator plug-in of the game (`tools/game/emu.py`), the job list `tools/emu/joblists/spells.jsonl` and the start state `field`:
 `python tools/emu/mkstate.py --rom baserom.sfc --states build/emu/states`. The helpers' powers and the items (scripts 34, 37 to 39, 41 to 44, 46, 48 to 52) have been read and

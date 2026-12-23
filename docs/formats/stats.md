@@ -88,7 +88,8 @@ ends with level 98: its row 99 reads the two bytes behind the table; it stands a
 
 `editproof.py` gives Death Spider 7777 instead of 6000 hit points and no defences, weapon 1 the attack 200 instead of 10 and Fireball the power 200
 instead of 62, builds with `--mod` and plays the same fight on both games. It needs a start state
-(`python tools/emu/mkstate.py --rom baserom.sfc --states build/emu/states`). It printed:
+(`python tools/emu/mkstate.py --rom baserom.sfc --states build/emu/states`) and an emulator plug-in that can place an enemy and cast. It printed the
+values below; the power of the cast depends on the level of the formula in the start state, the rules in the table hold with every state:
 
 | | Original | Edited |
 |---|---|---|
