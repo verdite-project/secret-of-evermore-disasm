@@ -71,7 +71,7 @@ def plan(rom, walked):
     """[Range]: the tables, then a file for each block of a map; a file never goes over the edge of a bank."""
     dead, tails = pieces(rom, walked)
     owner = {}
-    for v, name in S.entries(rom):
+    for v, name in S.entries(rom, True):
         m = re.match(r"map_(..)_", name)
         if m:
             owner.setdefault(v, m[1])

@@ -7,11 +7,11 @@ import collections
 import os
 
 import scriptlang as L
+import scriptnames as N
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 MANIFEST = os.path.join(ROOT, "db", "assets", "script.txt")
-NAMES = os.path.join(ROOT, "db", "script", "names.txt")
 
 FIRST_BANK, BANKS, HALF = 0xD2, 10, 0x8000
 MAPS = 127                                      # map records: 5 bytes each
@@ -68,6 +68,26 @@ class Rom:
         return out
 
 
+def places(rom, m):
+    """[(index into the table, automatic name, kind, x0, x1, y0, y1)] of the areas of map m: first and last place in units of 8 pixels, as the
+    commands of the scripts count them."""
+    p = int.from_bytes(rom.rom[MAP_HEADERS + 4 * m:MAP_HEADERS + 4 * m + 3], "little")
+    p = (p >> 16 & 0x3F) << 16 | p & 0xFFFF
+    if not p:
+        return []
+    ox, oy, out = rom.rom[p], rom.rom[p + 1], []
+    p += LISTS
+    for kind in ("step", "look"):
+        size = rom.rom[p] | rom.rom[p + 1] << 8
+        p += 2
+        for i in range(0, size, 6):
+            y0, x0, y1, x1 = rom.rom[p + i:p + i + 4]
+            index = (rom.rom[p + i + 4] | rom.rom[p + i + 5] << 8) // 3
+            out.append((index, "map_%02X_%s_%02d" % (m, kind, i // 6), kind, 2 * (x0 - ox), 2 * (x1 - ox) - 1, 2 * (y0 - oy), 2 * (y1 - oy) - 1))
+        p += size
+    return out
+
+
 def address(v):
     """ROM address of a linear address."""
     return FIRST_BANK + (v >> 15) << 16 | HALF | v & 0x7FFF
@@ -79,20 +99,32 @@ def linear(a):
     return bank << 15 | a & 0x7FFF if 0 <= bank < BANKS and a & HALF else None
 
 
-def table_names(rom):
-    """A name for each entry of the table: the area that starts it, or its number."""
+def given():
+    """{linear address: name} of db/script/labels/."""
+    return {linear(at): label.name for at, label in N.flat(N.read_labels()).items()}
+
+
+def table_names(rom, automatic=False):
+    """A name for each entry of the table: the given one, else the area that starts it, or its number."""
+    own = {} if automatic else given()
     names = [None] * len(rom.table)
     for m in range(MAPS):
         for kind, i, index in rom.areas(m):
             if index < rom.split and names[index] is None:
                 names[index] = "map_%02X_%s_%02d" % (m, kind, i)
-    return [n or ("script_%03X" % (i - rom.split) if i >= rom.split else "area_%04d" % i) for i, n in enumerate(names)]
+    return [own.get(rom.table[i]) or n or ("script_%03X" % (i - rom.split) if i >= rom.split else "area_%04d" % i) for i, n in enumerate(names)]
 
 
-def entries(rom):
-    """[(linear address, name)] of all scripts that a table names, in the order of the tables."""
-    return ([(rom.header.startup, "startup")] +
-            [(v, "map_%02X_enter" % m) for m, v in enumerate(rom.map_scripts) if v] + list(zip(rom.table, table_names(rom))))
+def entries(rom, automatic=False):
+    """[(linear address, name)] of all scripts that a table names, in the order of the tables. automatic: without the given names."""
+    own = {} if automatic else given()
+    return ([(rom.header.startup, own.get(rom.header.startup, "startup"))] +
+            [(v, own.get(v, "map_%02X_enter" % m)) for m, v in enumerate(rom.map_scripts) if v] + list(zip(rom.table, table_names(rom, automatic))))
+
+
+def names_now(rom):
+    """{automatic name: name it has now} of all scripts that a table names."""
+    return {a: b for (_v, a), (_w, b) in zip(entries(rom, True), entries(rom))}
 
 
 Walked = collections.namedtuple("Walked", "commands refs")
@@ -148,7 +180,9 @@ Range = collections.namedtuple("Range", "start end name")
 def ranges(path=MANIFEST):
     """The files of the codec, from the manifest: [Range]; the one that starts at 0 is the tables."""
     out = []
-    for line in open(path, encoding="utf-8"):
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    for line in lines:
         t = line.split()
         if t and t[0][0] not in "#!":
             v = linear(int(t[0].replace(":", ""), 16))

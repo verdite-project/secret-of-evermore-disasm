@@ -1,0 +1,160 @@
+# What the players own and know: one cell for each thing. The numbers behind it are those of constants.txt.
+
+# --- ingredients, how many (item $0200 + n)
+$22FF u8  waxCount
+$2300 u8  waterCount
+$2301 u8  vinegarCount
+$2302 u8  rootCount
+$2303 u8  oilCount
+$2304 u8  mushroomCount
+$2305 u8  mudPepperCount
+$2306 u8  meteoriteCount
+$2307 u8  limestoneCount
+$2308 u8  ironCount
+$2309 u8  gunpowderCount
+$230A u8  greaseCount
+$230B u8  featherCount
+$230C u8  ethanolCount
+$230D u8  dryIceCount
+$230E u8  crystalCount
+$230F u8  clayCount
+$2310 u8  brimstoneCount
+$2311 u8  boneCount
+$2312 u8  atlasAmuletCount
+$2313 u8  ashCount
+$2314 u8  acornCount
+# --- things to use (item $0800 + n)
+$2315 u8  petalsCount
+$2316 u8  nectarCount
+$2317 u8  honeyCount
+$2318 u8  dogBiscuitCount
+$2319 u8  wingsCount
+$231A u8  essenceCount
+$231B u8  pixieDustCount
+$231C u8  callBeadCount
+# --- armour, helmets, arm guards, collars (item $0401 + n)
+$231D u8  grassVestCount
+$231E u8  shellPlateCount
+$231F u8  dinoSkinCount
+$2320 u8  bronzeArmorCount
+$2321 u8  stoneVestCount
+$2322 u8  centurionCapeCount
+$2323 u8  silverMailCount
+$2324 u8  goldPlatedVestCount
+$2325 u8  shiningArmorCount
+$2326 u8  magnaMailCount
+$2327 u8  titaniumVestCount
+$2328 u8  virtualVestCount
+$2329 u8  grassHatCount
+$232A u8  shellHatCount
+$232B u8  dinoHelmCount
+$232C u8  bronzeHelmetCount
+$232D u8  obsidianHelmCount
+$232E u8  centurionHelmCount
+$232F u8  titansCrownCount
+$2330 u8  dragonHelmCount
+$2331 u8  knightsHelmCount
+$2332 u8  lightningHelmCount
+$2333 u8  oldReliableCount
+$2334 u8  brainstormCount
+$2335 u8  vineBraceletCount
+$2336 u8  mammothGuardCount
+$2337 u8  clawGuardCount
+$2338 u8  serpentBracerCount
+$2339 u8  bronzeGauntletCount
+$233A u8  glovesOfRaCount
+$233B u8  ironBracerCount
+$233C u8  magiciansRingCount
+$233D u8  dragonsClawCount
+$233E u8  cybergloveCount
+$233F u8  protectorRingCount
+$2340 u8  virtualGloveCount
+$2341 u8  leatherCollarCount
+$2342 u8  spikyCollarCount
+$2343 u8  defenderCollarCount
+$2344 u8  spotsCollarCount
+# --- trade goods
+$2517 u16 annihilationAmuletCount
+$2519 u16 beadCount
+$251B u16 ceramicPotCount
+$251D u16 chickenCount
+$251F u16 goldenJackalCount
+$2521 u16 jeweledScarabCount
+$2523 u16 limestoneTabletCount
+$2525 u16 perfumeCount
+$2527 u16 riceCount
+$2529 u16 spiceCount
+$252B u16 spoonCount
+$252D u16 tapestryCount
+$252F u16 ticketForExhibitionCount
+# --- weapons
+$22DA.1 hasBoneCrusher
+$22DA.2 hasGladiatorSword
+$22DA.3 hasCrusaderSword
+$22DA.4 hasNeutronBlade
+$22DA.5 hasSpidersClaw
+$22DA.6 hasBronzeAxe
+$22DA.7 hasKnightBasher
+$22DB.0 hasAtomSmasher
+$22DB.1 hasHornSpear
+$22DB.2 hasBronzeSpear
+$22DB.3 hasLance
+$22DB.4 hasLaserLance
+$22DB.5 hasBazooka
+# --- charms and rare things
+$2261.5 hasArmorPolish
+$2261.6 hasChocoboEgg
+$2261.7 hasInsectIncense
+$2262.0 hasJadeDisk
+$2262.1 hasJaguarRing
+$2262.2 hasMagicGourd
+$2262.3 hasMoxaStick
+$2262.4 hasOracleBone
+$2262.5 hasRubyHeart
+$2262.6 hasSilverSheath
+$2262.7 hasStaffOfLife
+$2263.0 hasSunStone
+$2263.1 hasThugsCloak
+$2263.2 hasWizardsCoin
+$2264.0 hasDiamondEye
+$2264.1 hasDiamondEyes
+$2264.5 hasEnergyCore
+$2264.2 hasGauge
+$2264.4 hasQueensKey
+$2264.3 hasWheel
+# --- formulas known (formula 2 * n)
+$2258.0 knowsAcidRain
+$2258.1 knowsAtlas
+$2258.2 knowsBarrier
+$2258.3 knowsCallUp
+$2258.4 knowsCorrosion
+$2258.5 knowsCrush
+$2258.6 knowsCure
+$2258.7 knowsDefend
+$2259.0 knowsDoubleDrain
+$2259.1 knowsDrain
+$2259.2 knowsEnergize
+$2259.3 knowsEscape
+$2259.4 knowsExplosion
+$2259.5 knowsFireball
+$2259.6 knowsFirePower
+$2259.7 knowsFlash
+$225A.0 knowsForceField
+$225A.1 knowsHardBall
+$225A.2 knowsHeal
+$225A.3 knowsLance
+$225A.4 knowsLaser
+$225A.5 knowsLevitate
+$225A.6 knowsLightningStorm
+$225A.7 knowsMiracleCure
+$225B.0 knowsNitro
+$225B.1 knowsOneUp
+$225B.2 knowsReflect
+$225B.3 knowsRegrowth
+$225B.4 knowsRevealer
+$225B.5 knowsRevive
+$225B.6 knowsSlowBurn
+$225B.7 knowsSpeed
+$225C.0 knowsSting
+$225C.1 knowsStop
+$225C.2 knowsSuperHeal

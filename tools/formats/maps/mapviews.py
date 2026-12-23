@@ -236,7 +236,7 @@ def attributes_png(path):
 
 LEVELS = ((255, 255, 160), (190, 230, 100), (90, 170, 90), (40, 110, 90))
 STEP, LOOK, PART, WALL = (255, 128, 0), (0, 200, 255), (255, 255, 0), (230, 40, 40)
-PLACED = re.compile(r"\s*(spawn_tile|spawn_later|spawn) (\d+), (?:\S+, )?(\d+), (\d+)\s*$")
+PLACED = re.compile(r"\s*(spawn_tile|spawn_later|spawn) (\d+), (?:[^,]+, )?(\d+), (\d+)\s*$")
 
 
 def placed(texts):

@@ -59,4 +59,4 @@ callers, or every use of a RAM address.
 | Names | 5,337 labels, in the engine, maps, effects, the fights, the script interpreter, the menus and the sound | `python tools/lint.py` |
 | Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus | `tools/build.py --shift rotate=256`, `tools/emu/compare.py` |
 
-The names of the event scripts and pages about the story are not done yet.
+The maps, common scripts, variables and items of the event scripts have names (`db/script/`); most scripts of the single maps and the pages about the story are not done yet.

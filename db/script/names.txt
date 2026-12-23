@@ -1,5 +1,10 @@
-# Names in the files of the event scripts (assets/script/, docs/script.md).
-#   $<address> <s8|u8|s16|u16> <name>    a variable       $<address>.<bit> <name>    a flag       +$<offset> <name>    a field of an object
+# Names in the files of the event scripts (assets/script/). The style: docs/script.md, "Names".
+#   $<address> <s8|u8|s16|u16> <name> [:group]    a variable; group: its numbers have names in constants.txt
+#   $<address>.<bit> <name>                       a flag
+#   +$<offset> <name>                             a field of an object
+#   [map_3B map_3C]                               the names behind this line are valid only in these files; [all]: in all again
+# Here stands what all worlds use. names/things.txt has what the players own, names/<region>.txt what belongs to one part of the story.
+# A cell has one name in one place.
 +$10  flags
 +$12  flags2
 +$14  flags3
@@ -12,12 +17,12 @@
 +$68  events
 +$76  damage
 # --- read by the engine
-$2348 u8  purse           # offset of the purse in use: 0, 3, 6, 9
+$2348 u8  purse         :purse           # offset of the purse in use: 0, 3, 6, 9
 $235B u8  screenTm        # main and sub screen, colour math for set_screen
 $235C u8  screenTs
 $235D u8  screenCgadsub
 $235E u8  screenCgwsel
-$2363 s16 storyEra        # the world the story is in, 2-10
+$2363 s16 storyEra      :era    # the world the players look like: it decides what the dog is
 $237D s16 landingPlace    # where the flight ended, -1 = nowhere
 $23C7 s16 healedStatus    # effect that heal_status ends, 0 = all
 $23CB s16 cyclePalette    # colours loaded by cycle_colors, 0 = none
@@ -40,7 +45,7 @@ $242F s16 cameraSpeed     # 1/16 pixel a frame
 $243B s16 soundPitch      # added to the pitch of the next play_sound
 $246B s16 secondMachine   # not 0: the later flying machine
 # --- used by the scripts for things that are found (script_037 to script_041)
-$2391 s16 giftItem        # what: 0 nothing, 1 money, else a number of the list in docs/script.md
+$2391 s16 giftItem      :item        # what: 0 nothing, 1 money, else a number of the list in docs/script.md
 $2393 s16 giftAmount      # how much money
 $2461 s16 giftExtra       # how many pieces more than one
 $22EA.0   giftTaken       # result: there was room for it
@@ -50,9 +55,60 @@ $2399 s16 giftStateTaken
 $239B s16 lootChance1     # script_03C picks one of three things
 $239D s16 lootChance2
 $239F s16 lootChance3
-$23A1 s16 lootItem1
-$23A3 s16 lootItem2
-$23A5 s16 lootItem3
+$23A1 s16 lootItem1     :item
+$23A3 s16 lootItem2     :item
+$23A5 s16 lootItem3     :item
 $23A7 s16 lootAmount1
 $23A9 s16 lootAmount2
 $23AB s16 lootAmount3
+# --- the players
+$2441 s16 weaponWanted  :weapon # the engine puts it in the hand of the boy; -1 = takes all weapons away
+$2443 s16 storyEraWanted :era   # the engine changes storyEra to it, and with it the dog
+$23BF s16 noAttack        # not 0: the players cannot strike, as in villages. 0 on every new map
+$23CD s16 boyPalette      # colours of a cave or cloud instead of their own, 0 = none
+$23CF s16 dogPalette
+$2261.0   dogAway         # the boy is alone
+$2261.1   boyAway         # the dog is alone
+$2350 u8  partnerWaits    # not 0: the other one stays behind when the map is entered
+$2385 s16 boyLeftX        # where they stood when a scene moved them
+$2387 s16 boyLeftY
+$2381 s16 dogLeftX
+$2383 s16 dogLeftY
+$2445 s16 lastFormula   :formula # the formula learned last: the cursor of the list starts there
+# --- going from map to map
+$22EB.5   arriving        # the players come from another map; 0 on entering means a start in the middle, as when testing
+$238F s16 arrivalWay    :arrival # how script Map_Arrive brings them in
+$234B u8  entrance        # which door led to a map that many doors share
+$22EB.2   titleCredits    # the names run after the title: maps are only background, the players stay still
+$238D s16 musicStopped    # not 0: the music was faded out, the new map starts its own
+$2379 s16 firstMachineAt  # landing place of the first flying machine, -1 = none
+$237B s16 secondMachineAt # the same of the second
+# --- texts, questions, shops
+$2537 u16 number2         # numbers that a text can show
+$2539 u16 number3
+$2545 u16 answer          # what was chosen
+$23B9 s16 shopResult      # how the ring menu of a shop was left. Many scripts use the cell for a place, too
+$2455 s16 shopkeeper      # the ring menu opens around them
+$2457 s16 goodsList       # Shop_ListGoods: which list
+$2459 s16 ingredientList  # Shop_ListIngredients: which list
+$22ED.1   shopDone        # leaves the loop of a shop
+$22EE.1   shopIngredients # the shop sells ingredients
+$2463 s16 tradeGood       # Trade_PrintGood: whose name
+$2449 s16 savePlace       # Save_AtPlace: which name goes into the slot
+$240D s16 otherPurses     # how many of the other currencies the players have some of
+# --- screen
+$22EA.7   screenDark      # Screen_Darken was last, not Screen_Reset
+$2439 s16 titleCreditsPage
+$2475 s16 creditsPage
+$22EA.5   skipPressed     # a button was pressed during the title or the names at the end
+$22EB.3   testMode        # nothing sets it: scripts then report errors and set flags of the story themselves
+$22EE.0   continued       # the map was entered from a saved game
+$22EA.1   smokeOff        # ends Smoke_Rise
+$22EF.4   explosionsOff   # ends Boss_Explode
+$2555 u16 cloudCount      # how many clouds of the two are there, at most 4
+$246D s16 cloudPlace      # 0-7: where the next one appears
+$23AD s16 lightX          # circle of light: middle, radius, how fast it grows, and what it does
+$23AF s16 lightY
+$23B1 s16 lightRadius
+$23B3 s16 lightGrowth
+$23B5 s16 lightMode
