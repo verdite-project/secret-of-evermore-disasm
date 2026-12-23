@@ -19,7 +19,7 @@ Before: [desert.md](desert.md). The trades of the market have a page of their ow
 2. The boy walks through the desert and arrives at the market. The clock starts.
 3. The meeting on the square: the dog chooses the boy as challenger.
 4. The cell, Vigor, and what the ruler says about it.
-5. West of the river the two look for the Diamond Eyes. That is another part of the story.
+5. West of the river the two look for the Diamond Eyes. See [antiqua_forest.md](antiqua_forest.md).
 6. With both eyes back to the market: the ceremony, Aegis, and the news of the tunnel.
 
 ## The dog alone
@@ -72,7 +72,7 @@ A night costs 30 jewels. In the shop a spider runs through a wall and shows that
 
 ## The ceremony
 
-With both Diamond Eyes (`$22D8.6`, `$22D8.7`) the market is empty again, and its ways to the square lead to `NOBILIA_SQUARE_FIGHT`. The ruler has the eyes. They fly into the statue (`Ceremony_WatchStatueWake`); it breaks open,
+With both Diamond Eyes (`rimsalaBeaten`, `megataurBeaten`) the market is empty again, and its ways to the square lead to `NOBILIA_SQUARE_FIGHT`. The ruler has the eyes. They fly into the statue (`Ceremony_WatchStatueWake`); it breaks open,
 and **Aegis** begins. The three ways out are blown up in front of the players (`Ceremony_BlockLeftWay`, `Ceremony_BlockRightWay`, `Ceremony_BlockLowerWay`).
 
 `Ceremony_RunAegis` repeats: the statue opens and shows a face, the face acts, the statue closes. How many faces `Ceremony_ChooseFace` can choose from depends on the health of Aegis: three above 1332, two above 792, then one.
@@ -90,8 +90,8 @@ Afterwards the people thank the two, on the square there is a hole, and the guar
 
 ## After the return
 
-With `$22DC.3` the statue is being built again. The palace is open: Horace rules (`Palace_TalkWithHorace`). He tells that Tiny now leads the Oglins in the pyramid (`horaceToldAboutTiny`) and teaches **Barrier**. When Tiny is
-beaten (`$22E3.5`) he has another text. At the gate a Call Bead can be found (`PalaceGate_FindCallBead`).
+With `$22DC.3` the statue is being built again. The palace is open: Horace rules (`Palace_TalkWithHorace`). He tells that Tiny now leads the Oglins in the pyramid (`horaceToldAboutTiny`; see [the hideout](pyramid.md#the-hideout)) and teaches **Barrier**. When Tiny is
+beaten (`tinyBeaten`) he has another text. At the gate a Call Bead can be found (`PalaceGate_FindCallBead`).
 
 ## The end
 
