@@ -78,14 +78,29 @@ A number at the end is a count (`Unpack_Type1`, `AnimCommand_Set16` for 16 bits,
 
 The comment above a routine says what goes in, what comes out, what is lost and how wide the registers are.
 
-- **In**: registers, cells, `16-bit A and index`, DB if absolute addresses are used. *Any widths* means that the routine sets them itself.
+- **In**: registers, cells, `16-bit A and index`. *Any widths* means that the routine sets them itself.
+- **DB**: `DB = $7E` when it takes objects, slots or script variables with 16-bit addresses, `DB with the PPU registers` for $2100-43FF (`DB = $80` in
+  the menus). `Any DB` and nothing at all: at most the low RAM, which shows in every bank that the game puts into DB.
 - **Clobbers** lists each of A, X, Y that does not come back as it was, and the scratch cells (7E:0002-005F) that the routine **or one it calls** writes. A number
   there is a word: `7E:0012` is 0012 and 0013, `7E:0002-0006` goes up to 0007. The 24-bit pointers count with a fourth byte, for they are written as two
   words: `sourcePtr` 0026-0029, `textPtr` 0022-0025. *The scratch cells 7E:0002-005F* stands where it is nearly all of them, as in everything that lets
-  the game run a frame.
+  the game run a frame. What is named after **Out** is not listed again.
 - Cells outside of the scratch range are named in the text when they are the purpose of the routine.
-- The members of a family have the registers of its table or of its first member, which has them in its header: `AnimCommand_`, `EffectCommand_`, `Script_`,
-  `ScriptOp_`, `ScriptMode_`, `Attack_`, `Missile_`, `Status_`, `TextMeasure_`, `TextCopy_`, `TextLine_`, `Walk_`. "The same" means the routine above.
+
+**Families.** Routines that one dispatcher calls (commands, kinds, states, places in a menu) have the same registers. The contract stands once: above the table
+through which they are called (`ScriptCommands`, `AnimHandlers`, `EffectHandlers`, `AttackTypes`, `StatusKinds`, `RingRoutines`, ...) or, without a table, above
+the first of them. What it says about Clobbers is the sum of all members. The header of a member is one line: number, what it does, parameters, and what differs
+from the contract. The same holds for the short forms *The same* (the routine above), *As NAME* and *Part of NAME*. A label that is only jumped to or fallen into is a
+part of the routine in front of it and needs no contract of its own.
+
+    python tools/headers.py                      every routine and entry has a header, and its clause is what the code does
+    python tools/headers.py --report [MODULE]    the list of what is not so
+    python tools/headers.py NAME                 header and computed result of one routine
+
+The computation (`tools/flow.py`) follows every branch and every table with symbols for what the registers and cells hold at the entry. What it cannot see is checked
+by hand: the hooks `nmiHook` and `irqHook`, a store with an index or through a pointer on the direct page (only its first cell counts), and what a caller gets when
+a routine takes return addresses off the stack, as the flight, the rings and the reader of packed maps do. A register that is loaded again from a cell
+with the same value (`ldy currentObject`) counts as clobbered, unless the header names it after Out.
 
 ## Labels without a name
 

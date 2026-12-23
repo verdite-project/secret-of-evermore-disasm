@@ -25,6 +25,7 @@ def parts(build):
     yield "kit", [py, "tools/kit.py", "verify"]
     yield "trace", [py, "tools/dis/trace.py", "--check"]
     yield "lint", [py, "tools/lint.py"]
+    yield "headers", [py, "tools/headers.py"]
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "build", [py, "tools/build.py", "--build-dir", build]
     yield "packing", [py, "tools/formats/packing.py", "verify"]

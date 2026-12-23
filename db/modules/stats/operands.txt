@@ -1,5 +1,6 @@
 # Meaning of operands. Format: docs/database.md of the toolkit.
 CF:80B4 .loword(boy)
+CF:80C5 OBJ_IDLE
 CF:80E3 BoyExperienceByLevel+$3
 CF:80EA BoyHitRateByLevel+$2
 CF:80F1 BoyEvadeByLevel+$2
@@ -9,6 +10,7 @@ CF:8114 .loword((data_CC37AC) >> 8)
 CF:811A .loword(data_CC3C8E)
 CF:8120 .loword((data_CC3C8E) >> 8)
 CF:813F .loword(dog)
+CF:814D OBJ_IDLE
 CF:816B DogExperienceByLevel+$3
 CF:8172 DogHitRateByLevel+$2
 CF:8179 DogEvadeByLevel+$2
@@ -80,6 +82,7 @@ CF:9265 .loword(boy)
 CF:926C .loword(dog)
 CF:92B8 .loword(data_CA0165)
 CF:92BE .loword((data_CA0165) >> 8)
+CF:932D OBJ2_CHARGING
 CF:9348 .loword(Palettes-$20)
 CF:947C $8F0000+DogShape::facePicture
 CF:9483 $8F0000+DogShape::facePicture+1

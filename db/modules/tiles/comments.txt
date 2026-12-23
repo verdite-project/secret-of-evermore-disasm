@@ -18,7 +18,14 @@ CC:CB19 head Writes a byte of the block, high byte = its inverse.
 CC:CB34 head Writes the last word with a new low byte.
 CC:CB4D head Writes the last word with a new high byte.
 CC:CB66 head Writes the last word 4-19 times: the next command nibble + 4. Jumps into Tiles_RepeatStores.
-CC:CB9D head 19 stores of X to VMDATA, entered so far in front of the end as there are words to write.
+CC:CB9D head 19 stores of X to VMDATA, entered so far in front of the end as there are words to write. 16-bit index, DB with
+CC:CB9D head the PPU registers. Clobbers A, X, Y, 7E:0004-0010, 7E:0014, 7E:002F.
 CC:CC00 head Writes the last word once more.
+CC:CC0F head Writes the last word twice more.
+CC:CC24 head Writes the last word three times more.
+CC:CC40 head The 16 commands of the second format, by 2 * number. In: 16-bit A and index, DB = bank of the block, Y = next
+CC:CC40 head byte of it. They go on in the loop of Tiles_Unpack. Clobbers A, X, Y, 7E:0004-0010, 7E:0014, 7E:002F.
 CC:CC62 head Writes X to VRAM A times (1-64). In: 16-bit A and index. Clobbers A, Y. Jumps into Tiles_FillStores with D =
 CC:CC62 head $2100.
+CC:CC72 head 64 stores of X to VMDATA, entered so far in front of the end as there are words to write. 16-bit A and index.
+CC:CC72 head Clobbers A.

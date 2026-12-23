@@ -13,9 +13,8 @@ CD:91AF head (AxeScreen_Run), Y or Start leaves. In: page printed, 16-bit A and 
 CD:91AF head scratch cells 7E:0002-005F.
 CD:93EF head Row of each box. The three tables behind it: the animation of the large picture, the number of the weapon (2 *
 CD:93EF head 1-4), and for each weapon in the hand the place where the cursor starts.
-CD:9423 head Loads colours and animation of the large picture for the weapon under the cursor; bit 4 of
-CD:9423 head weaponsShown = he does not have it. In: 16-bit A and index, DB = $80. Clobbers A, X, Y,
-CD:9423 head 7E:0002-0005, 7E:0012, sourcePtr, vramArg.
+CD:9423 head Loads colours and animation of the large picture for the weapon under the cursor; bit 4 of weaponsShown = he
+CD:9423 head does not have it. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0012, sourcePtr, vramArg.
 CD:946D head Draws the two signs at the upper edge that name the buttons. In: 16-bit A and index. Clobbers A,
 CD:946D head X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CD:94A7 head As SwordScreen_Run for the axes; R goes over to the spears.

@@ -193,5 +193,5 @@ struct Window size=$2C
   $20 2 pixelHeight    # rows * 8
   $26 2 fill           # address in bank $C4 of the tile that fills the window
   $28 2 paletteBits    # added to the map words
-  $2A 2 state          # 1 = without a frame, 2 = open
+  $2A 2 state          # WINDOW_*
 end

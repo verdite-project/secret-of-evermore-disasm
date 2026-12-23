@@ -1,32 +1,31 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-D0:A0B2 head Notes where each group of animated tiles begins, sets all to their first picture and loads these
-D0:A0B2 head pictures behind the fixed tiles. In: vramArg = place, screen off, 16-bit A and index, DB any.
-D0:A0B2 head Clobbers A, X, Y, 7E:0002-000D, 7E:0010-0014, 7E:0030, sourcePtr, vramArg, 7F:A000 and what
-D0:A0B2 head follows.
+D0:A0B2 head Notes where each group of animated tiles begins, sets all to their first picture and loads these pictures behind
+D0:A0B2 head the fixed tiles. In: vramArg = place, screen off, 16-bit A and index, DB any. Clobbers A, X, Y, 7E:0002-0014,
+D0:A0B2 head 7E:0030, sourcePtr, vramArg, 7F:A000 and what follows.
 D0:A141 head Loads the present picture of each again. In: 16-bit A and index. Clobbers A, X, Y, sourcePtr, vramArg, 7E:0012.
 D0:A1B4 head Counts the frames of all pictures and gives the next ones to vramQueue, at most 10 in a frame; the others follow
 D0:A1B4 head in the next frame. Every picture costs 12 of uploadBudget. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002,
 D0:A1B4 head 7E:0012, sourcePtr, vramArg.
-D0:A268 head A frame without new pictures. Nothing calls it.
+D0:A268 head A frame without new pictures. Nothing calls it. 16-bit index. Clobbers A, X, 7E:0002.
+D0:A273 head The tiles that are not looked at in this frame only wait.
 D0:A283 head In: 7E:0002 = 10 - number of pictures; DB on the stack.
 D0:A2A2 head Lets a group of animated tiles run. In: 7E:0006 = group, 7E:000A = picture to begin with from 1 on, 0 = from the
 D0:A2A2 head start, $FF = where it stands; 7E:000C = with 7E:000D not 0 the number of steps, else the last picture, $FF =
-D0:A2A2 head without an end; 16-bit A and index. Clobbers A, X, Y, 7E:0002, 7E:0012.
+D0:A2A2 head without an end; 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002, 7E:0012.
 D0:A320 head All moving parts of the map to state 0 and at rest; empties the tile queue. In: 16-bit A, DB with the PPU
 D0:A320 head registers. Out: 16-bit A and index. Clobbers A, X.
 D0:A36D head Sends the moving part X to the state A (bits 0-7, at most its last one). With bit 15 of A or the screen off it
 D0:A36D head changes at once and the routine waits for frames as long as the tile queue needs; else MapObjects_Step does it.
-D0:A36D head In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012 and what MapObject_StartStamp and
-D0:A36D head MapObject_DrawStamp do.
+D0:A36D head In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012-0014.
 D0:A41C head A frame of all moving parts: counts their waits, and if no stamp is in work, begins the next one of a part whose
-D0:A41C head time is over. In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y and what MapObject_StartStamp does.
+D0:A41C head time is over. In: 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y.
 D0:A4A6 head Goes on with the stamp in work: changes the cells and queues the words of those that the screen shows, as long
 D0:A4A6 head as tileQueueRoom lasts. Out: carry clear = finished. In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y,
 D0:A4A6 head 7E:0012, 7E:0014.
 D0:A5BA head The same to the end, 30 words for each frame that it waits.
 D0:A5D0 head Makes the stamp that leads from state A to A + 1 of the moving part X the one in work; the same one leads back.
-D0:A5D0 head Out: Y = offset of its record of 5 bytes from mapObjectStates. In: 16-bit A and index, DB with low RAM. Clobbers
-D0:A5D0 head A.
+D0:A5D0 head Out: Y = offset of its record of 5 bytes from mapObjectStates. In: 16-bit A and index, DB with the PPU
+D0:A5D0 head registers. Clobbers A.
 D0:A650 head Takes the next place of an attack from cutAttackList; if a block that can be cut is there, notes it for
 D0:A650 head Cut_Step, one of 24 places. In: DB with low RAM, 16-bit A and index. Clobbers A, X, Y, 7E:0004, xArg, yArg.
 D0:A6EF head Four of the 24 places a frame: each cell goes to the next block of its list, until the list ends. In: DB with
