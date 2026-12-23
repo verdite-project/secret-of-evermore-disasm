@@ -12,7 +12,7 @@ D8:E95C  KeepThrone_OpenPlainWindow
 D8:E963  KeepThrone_FetchCamellia
 
 ; Picture between two pages of names at the end: the king holds court alone.
-D8:EB25  KeepThrone_EndCredits
+D8:EB25  KeepThrone_ShowInCredits
 
 ; The first visit, together with Tinker. Fills the Call Beads up to 6.
 D8:EBE0  KeepThrone_MeetCamellia

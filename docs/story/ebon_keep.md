@@ -35,7 +35,7 @@ Ebon Keep and Ivor Tower use the same maps for their houses and for the dungeon.
 
 | Place | Event | Needs | Sets |
 |---|---|---|---|
-| gate | the doors open for two seconds in front of a player (`KeepGate_OpenMainDoor`, `_OpenLeftDoor`, `_OpenRightDoor`) | | |
+| gate | the doors open for two seconds in front of a player (`KeepGate_OpenMainDoor`, `KeepGate_OpenLeftDoor`, `KeepGate_OpenRightDoor`) | | |
 | entrance hall | `KeepEntrance_MeetVerminator` shuts the way and starts the fight | not `verminatorBeaten` | |
 | entrance hall | `KeepEntrance_DefeatVerminator` | | `verminatorBeaten`, the reward |
 | hall | `KeepHall_MeetTinker`: the Tinker stops the two and climbs the stairs with them (`KeepHall_FollowTinker`) | not `metCamellia` | |

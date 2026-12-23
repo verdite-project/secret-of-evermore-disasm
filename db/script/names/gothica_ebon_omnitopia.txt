@@ -347,11 +347,17 @@ $2836 s16 brightness
 [map_32 map_03]
 $2834 s16 mansionCat
 
+[map_32 map_02]
+$2837 s16 cat
+$2839 s16 girl
+$283D s16 skater
+$283F s16 skaterX               # times 16
+$2841 s16 skaterY
+$2843 s16 skaterGoalX
+
 [map_32]
 $2834.0   flickerPhase
 $2835 s16 brightness
-$2837 s16 cat
-$2839 s16 prop1
 $283B s16 prop2
 $2845 s16 arcX
 $2847 s16 arcY

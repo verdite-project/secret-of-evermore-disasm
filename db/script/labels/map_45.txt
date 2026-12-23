@@ -16,5 +16,5 @@ DB:8B97  FaceHall_DefeatLeftFace
 DB:8BF2  FaceHall_DefeatRightFace
 
 ; The message speaks of 30 Particle Bombs, the script adds 50.
-DB:8C4D  FaceHall_FacesBeaten
+DB:8C4D  FaceHall_EndFight
 DB:8CB0  FaceHall_GoToControlRoom

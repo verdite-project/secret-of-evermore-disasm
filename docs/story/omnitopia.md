@@ -24,7 +24,7 @@ python tools/game/mapscripts.py flags storageLight    # who sets, clears and tes
 
 ## The first visit
 
-The dog runs after a cat into the old mansion and finds the laboratory; the boy follows (maps `PODUNK_1995` and `MANSION_1995`). `Lab_Intro`:
+The dog runs after a cat into the old mansion and finds the laboratory; the boy follows (maps `PODUNK_1995` and `MANSION_1995`; [beginning.md](beginning.md)). `Lab_Intro`:
 
 1. The dog bites through the wires. The machine lifts it, shows it in its four shapes, and it is gone. Then the machine takes the boy.
 2. Carltron finds the boy in the laboratory of the station and leads him to the door of the pod.

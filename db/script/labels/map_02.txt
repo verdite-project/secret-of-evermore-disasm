@@ -1,3 +1,15 @@
 # Names of the scripts in map_02.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
 # docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
 D2:E59F  OldMansion_Enter
+
+; These four belong to PODUNK_1995. The end of the loop is measured from the place that moves, so the end moves along: the cat runs until the map changes.
+D2:E649  Podunk1995_CatRunsAway
+
+; With a doll's pram.
+D2:E6A8  Podunk1995_GirlWalksPast
+
+; The one of the first scene.
+D2:E6FF  Podunk1995_SkaterRidesPast
+
+; The one of the end of the game.
+D2:E763  Podunk1995_SkaterRidesPastAgain
