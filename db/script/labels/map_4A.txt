@@ -85,7 +85,7 @@ DB:B7DB  Arena_ProfessorReadsScreens
 DB:B852  Arena_ProfessorSendsBoy
 DB:B86A  Arena_ProfessorCalculates
 
-; Up and down, the given number of times.
+; To and fro, the given number of times.
 DB:B8C5  Arena_ProfessorPaces
 DB:B928  Arena_DogFallsIn
 
