@@ -1,0 +1,15 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A number that jumps out of an object: damage, healing, or the word for a miss. Four records at 7E:0EC8 (hitNumbers).
+struct HitNumber size=$1B
+  $00 2 time           # frames left of this entry of the script
+  $02 2 script         # place in HitNumberScript, 0 = free
+  $04 2 object
+  $06 1 digits         # how many
+  $07 1 spread         # pixels between the digits
+  $08 5 heights        # of the digits, 1/4 pixel
+  $0D 5 speeds
+  $12 5 pictures       # numbers in HitNumberPictures, first digit first
+  $17 2 value          # $FFFF = miss
+  $19 2 color
+end

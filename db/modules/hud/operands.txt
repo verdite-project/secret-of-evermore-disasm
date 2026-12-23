@@ -1,0 +1,16 @@
+# Meaning of operands. Format: docs/database.md of the toolkit.
+CF:8A7A .loword(boy)
+CF:8B2A .loword(boy)
+CF:8B78 .loword(boy)
+CF:8BCE .loword(boy)
+CF:8C93 .loword(boy)
+CF:8CAF $7E0000+Object::charge
+CF:8E21 .loword(boy)
+CF:8E3D $7E0000+Object::charge
+CF:90C7 .loword(boy)
+CF:9144 .loword(boy)
+CF:91DB $7E0000+Object::kind
+D0:D76D $7E0000+Object::xPos
+D0:D776 $7E0000+Object::yPos
+D0:D8BA .loword(HitNumberMissScript-4)
+D0:D8DB .loword(HitNumberScript-4)
