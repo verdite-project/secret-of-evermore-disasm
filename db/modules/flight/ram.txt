@@ -1,0 +1,61 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:00B3 2 lineDepth            in=C0:BC00-C0:E18F note=depth of the present line (Flight_BuildMatrixTables)
+7E:00B5 2 cosineRow            in=C0:BC00-C0:E18F note=offset of the row for the cosine in the perspective table
+7E:00B7 2 sineRow              in=C0:BC00-C0:E18F
+7E:00B9 2 depthStep            in=C0:BC00-C0:E18F note=growth of the depth a line, 1/256
+7E:00BB 2 flightAngleStep      in=C0:BC00-C0:E18F note=flightAngle rounded to 0-$FF
+7E:00BD 2 viewAngle            in=C0:BC00-C0:E18F note=flightAngleStep - $40
+7E:0B1D 2 smallMapOn
+7E:0B7F 2 fadeCounter          note=brightness during the fades
+7E:0E70 2 flightMode           note=0 steered, 1 take-off, 2 trip from start to end, 3-5 parts of a trip, 10/11/20-23 scripts of AutopilotScripts
+7E:0E72 2 flightTime           note=frames of the present part; of a script: frames left
+7E:0E74 1 flightStartX         note=in 8 pixels
+7E:0E75 1 flightStartY         note=as a word: offset in the script
+7E:0E76 1 flightEndX
+7E:0E77 1 flightEndY
+7E:0E78 2 flightAngleArg       note=angle at the start, 1/256
+7E:0E7A 2 viewShift            note=picture moved to the right for the small map, 0-28
+7E:0E7C 2 cameFromHorizonView
+7E:0E7E 2 smallMapDotColor
+7E:1474 2 maxTurnSpeed
+7E:1476 2 turnStep
+7E:1478 2 maxTurnSlow          note=maxTurnSpeed without the X button
+7E:147A 2 maxTurnFast          note=with it
+7E:147C 2 maxSpeed
+7E:147E 2 minSpeed
+7E:1480 2 speedStep
+7E:1488 4 skyTiles             note=address of the tiles of the sky
+7E:148C 4 skyMap
+7E:1490 4 skyColors
+7E:1494 4 worldMapPacked
+7E:1498 2 matrixA
+7E:149A 2 matrixB
+7E:149C 2 matrixC
+7E:149E 2 matrixD
+7E:14A0 2 centerX              note=M7X
+7E:14A2 2 centerY
+7E:14A4 2 directionX
+7E:14A6 2 directionY
+7E:14A8 2 moveX                note=way of this frame, 1/256
+7E:14AA 2 moveY
+7E:14AC 2 flightX              note=half pixels, 0-$7FF
+7E:14AE 2 flightY
+7E:14B0 2 flightAngle          note=high byte = angle, $100 = a full turn; grows to the left
+7E:14B2 2 turnSpeed
+7E:14B4 2 groundShift
+7E:14B6 2 speed                note=1/256, below 0 backwards
+7E:14B8 2 horizonLine
+7E:14BA 2 descent              note=0 = highest, $9F = on the ground
+7E:14BC 2 descentValue         note=written only
+7E:14BE 2 groundScale
+7E:14C0 2 heightValue          note=written only
+7E:14C2 2 skyX
+7E:14C6 2 tilt                 note=0-31, 15 = level
+7E:14C8 2 skyLift
+7E:2050 $80 skyOffsetRows      note=offset-per-tile rows of BG3
+7E:2363 2 storyEra             note=script variable, 2-10
+7E:237D 2 landingPlace         note=script variable; $FFFF = none
+7E:246B 2 secondMachine        note=script variable: not 0 = the later machine
+7F:D000 $380 matrixTableAB     in=C0:BC00-C0:E18F
+7F:D380 $380 matrixTableCD     in=C0:BC00-C0:E18F
+7F:D700 14 matrixHdmaLists     in=C0:BC00-C0:E18F

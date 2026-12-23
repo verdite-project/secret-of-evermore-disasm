@@ -20,8 +20,8 @@ CC:BC53 ^data_C41EA4  # ptr24 bank byte of the pointer at CC:BC4E
 CC:BCE8 .loword(data_C41924)  # ptrimm, trace.txt:7
 CC:BD1E .loword(data_C41924)  # ptrimm, trace.txt:8
 CC:BD54 .loword(data_C41924)  # ptrimm, trace.txt:9
-CC:BD83 .loword(data_CCBE1C)  # ptr24 low word to CC:BD83, used by [$0022]
-CC:BD88 ^data_CCBE1C  # ptr24 bank byte of the pointer at CC:BD83
+CC:BD83 .loword(TradeGoodsTitle)  # ptr24 low word to CC:BD83, used by [$0022]
+CC:BD88 ^TradeGoodsTitle  # ptr24 bank byte of the pointer at CC:BD83
 CC:BE34 .loword(data_D0AB0B)  # ptrarg A of the call at CC:BE3A
 CC:BE3E .loword(data_D0A98B)  # ptrarg A of the call at CC:BE44
 CC:BE9B .loword(data_CC393E)  # ptr24 low word to CC:BE9B, used by [$0026]
@@ -32,8 +32,8 @@ CC:BFD1 .loword(data_C41924)  # ptrimm, trace.txt:10
 CC:C007 .loword(data_C41924)  # ptrimm, trace.txt:11
 CC:C03D .loword(data_C41924)  # ptrimm, trace.txt:12
 CC:C073 .loword(data_C41924)  # ptrimm, trace.txt:13
-CC:C0BA .loword(data_CCC156)  # ptr24 low word to CC:C0BA, used by [$0022]
-CC:C0BF ^data_CCC156  # ptr24 bank byte of the pointer at CC:C0BA
+CC:C0BA .loword(CharmsTitle)  # ptr24 low word to CC:C0BA, used by [$0022]
+CC:C0BF ^CharmsTitle  # ptr24 bank byte of the pointer at CC:C0BA
 CC:C178 .loword(data_D0A98B)  # ptrarg A of the call at CC:C17E
 CC:C182 .loword(data_D0AB0B)  # ptrarg A of the call at CC:C188
 CC:C18C .loword(data_D0AA6B)  # ptrarg A of the call at CC:C192

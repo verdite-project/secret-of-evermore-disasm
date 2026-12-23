@@ -1,20 +1,21 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:811D .loword(data_C08000)  # ptr24 low word to C0:811D, used by [$4302]
-C0:8123 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at C0:811D
-C0:8139 .loword(data_C08000)  # ptr24 low word to C0:8139, used by [$4302]
-C0:813F ^(data_C08000) | $80  # ptr24 bank byte of the pointer at C0:8139
-C0:815A .loword(data_C08000)  # ptr24 low word to C0:815A, used by [$4302]
-C0:8160 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at C0:815A
-C0:84BB .loword(sub_C084C1-1)  # retaddr pushed for RTS/RTL, $84C0+1 is the instruction after the jump
-C0:84FC .loword(sub_C08502-1)  # retaddr pushed for RTS/RTL, $8501+1 is the instruction after the jump
-C0:8515 .loword(sub_C0858B)  # ptrimm, trace.txt:3
-C0:8582 .loword((sub_C0858B) >> 8)  # upper two bytes of the code address stored at $0128
+C0:811D .loword(Zeros)  # ptr24 low word to C0:811D, used by [$4302]
+C0:8123 ^(Zeros) | $80  # ptr24 bank byte of the pointer at C0:811D
+C0:8139 .loword(Zeros)  # ptr24 low word to C0:8139, used by [$4302]
+C0:813F ^(Zeros) | $80  # ptr24 bank byte of the pointer at C0:8139
+C0:815A .loword(Zeros)  # ptr24 low word to C0:815A, used by [$4302]
+C0:8160 ^(Zeros) | $80  # ptr24 bank byte of the pointer at C0:815A
+C0:84BB .loword(Nmi_Return-1)  # retaddr pushed for RTS/RTL, $84C0+1 is the instruction after the jump
+C0:84FC .loword(Irq_Return-1)  # retaddr pushed for RTS/RTL, $8501+1 is the instruction after the jump
+C0:8515 .loword(Hook_Empty)  # ptrimm, trace.txt:3
+C0:8582 .loword((Hook_Empty) >> 8)  # upper two bytes of the code address stored at $0128
 C0:8BC7 .loword(data_C460AB)  # ptr24 low word to C0:8BC7, used by [$0026]
 C0:8BCC ^data_C460AB  # ptr24 bank byte of the pointer at C0:8BC7
-C0:8BDF .loword(data_C08CAD)  # ptr24 low word to C0:8BDF, used by [$0026]
-C0:8BE4 ^data_C08CAD  # ptr24 bank byte of the pointer at C0:8BDF
-C0:8D4F .loword(data_C08000)  # ptr24 low word to C0:8D4F, used by [$4312]
-C0:8D55 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at C0:8D4F
-C0:8D84 .loword(data_C08000)  # ptr24 low word to C0:8D84, used by [$4312]
-C0:8D8A ^(data_C08000) | $80  # ptr24 bank byte of the pointer at C0:8D84
+C0:8BDF .loword(DefaultDogName)  # ptr24 low word to C0:8BDF, used by [$0026]
+C0:8BE4 ^DefaultDogName  # ptr24 bank byte of the pointer at C0:8BDF
+C0:8D2D .loword(data_C419A4)  # ptrimm, trace.txt:12
+C0:8D4F .loword(Zeros)  # ptr24 low word to C0:8D4F, used by [$4312]
+C0:8D55 ^(Zeros) | $80  # ptr24 bank byte of the pointer at C0:8D4F
+C0:8D84 .loword(Zeros)  # ptr24 low word to C0:8D84, used by [$4312]
+C0:8D8A ^(Zeros) | $80  # ptr24 bank byte of the pointer at C0:8D84

@@ -1,7 +1,7 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:BC63 .loword(data_C08000)  # ptr24 low word to C0:BC63, used by [$4312]
-C0:BC69 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at C0:BC63
+C0:BC63 .loword(Zeros)  # ptr24 low word to C0:BC63, used by [$4312]
+C0:BC69 ^(Zeros) | $80  # ptr24 bank byte of the pointer at C0:BC63
 C0:BCE8 .loword(data_C50000)  # ptrimm, trace.txt:14
 C0:BCEE ^data_C50000  # ptrimm bank, trace.txt:14
 C0:BCF4 .loword(data_C4785D)  # ptrimm, trace.txt:15
@@ -10,8 +10,8 @@ C0:BD00 .loword(data_C47A5D)  # ptrimm, trace.txt:16
 C0:BD06 ^data_C47A5D  # ptrimm bank, trace.txt:16
 C0:BD0C .loword(data_C537DA)  # ptrimm, trace.txt:17
 C0:BD12 ^data_C537DA  # ptrimm bank, trace.txt:17
-C0:BD1B .loword(data_C0E127)  # ptr24 low word to C0:BD1B, used by [$0026]
-C0:BD20 ^data_C0E127  # ptr24 bank byte of the pointer at C0:BD1B
+C0:BD1B .loword(TileAnimationTimes)  # ptr24 low word to C0:BD1B, used by [$0026]
+C0:BD20 ^TileAnimationTimes  # ptr24 bank byte of the pointer at C0:BD1B
 C0:BE85 .loword(data_C56BBB)  # ptr24 low word to C0:BE85, used by [$0026]
 C0:BE8A ^data_C56BBB  # ptr24 bank byte of the pointer at C0:BE85
 C0:BE9E .loword(data_C4781D)  # ptr24 low word to C0:BE9E, used by [$0026]
@@ -39,4 +39,4 @@ C0:C793 .loword(data_C456D6)  # ptrarg X of the call at C0:C796
 C0:C79D .loword(data_C456DA)  # ptrarg X of the call at C0:C7A0
 C0:C7A9 .loword(data_C45436)  # ptrarg X of the call at C0:C7AC
 C0:C7B3 .loword(data_C4543E)  # ptrarg X of the call at C0:C7B6
-C0:E01C .loword(data_C0E061)  # xptr X holds the address, used as the index of C0:E02A
+C0:E01C .loword(LandingPlaces)  # xptr X holds the address, used as the index of C0:E02A

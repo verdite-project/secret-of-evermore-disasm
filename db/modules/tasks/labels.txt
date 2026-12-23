@@ -1,0 +1,5 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+CC:CE2A routine Task_StartFirst
+CC:CE4D routine Task_StartObjectScript
+CC:CE5C routine Task_Start
+CC:CE86 entry Task_AppendToList

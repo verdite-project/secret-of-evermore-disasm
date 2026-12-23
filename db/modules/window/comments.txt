@@ -1,0 +1,72 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+CC:AB10 head Prepares the eight text windows (messageWindow, window1-7): each gets its buffer in bank 7F and its tiles in
+CC:AB10 head VRAM and is closed; empties the message queue; loads two plain tiles, the text colours and the frame of the
+CC:AB10 head chosen style (Window_LoadFrame), and clears the BG3 map. Only with the screen off. In: 16-bit A and index, DB
+CC:AB10 head with the PPU registers. Clobbers A, X, Y.
+CC:AC16 head Loads colours 4-7 and the frame tiles (VRAM $0B80 and $1F40) of the window style windowStyle. In: 16-bit A and
+CC:AC16 head index. Clobbers A, X.
+CC:AC5E head Addresses in bank C4 of the frame tiles of the 11 styles, index 2 * style.
+CC:AC74 head Addresses in bank C4 of their four colours.
+CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins. In: Y = Window
+CC:AC8A head with position, size, margins, fill, 16-bit A and index, DB = $80. Does nothing when it is open. Stops HDMA and
+CC:AC8A head waits a frame first when HDMA runs. Clobbers A, X, 7E:0002-0012, sourcePtr, vramArg; Y stays.
+CC:ACD0 head Writes the map words of the window into textMap and queues them for VRAM, two rows at a time with a game frame
+CC:ACD0 head between them (Game_RunFrame, if the screen is on), so that the window grows downwards; the frame moves along.
+CC:ACD0 head In: Y = Window.
+CC:ADE5 head Closes a window: takes it out of textMap, then removes it from the screen from the bottom up, two rows a frame.
+CC:ADE5 head In: Y = Window; zero flag set = do not stop HDMA and wait a frame first; 16-bit A and index, DB = $80. Does
+CC:ADE5 head nothing when it is closed. Clobbers A, X, 7E:0002-0012, 7E:0032, sourcePtr, vramArg.
+CC:AF23 head Clears the BG3 map in textMap and queues it for VRAM. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-000A.
+CC:AF2B head Fills the pixels of a window with its fill tile, queues them for VRAM and puts the pen at the margins. In: Y =
+CC:AF2B head Window, 16-bit A and index, DB = $80. Waits a frame after each $800 bytes. Clobbers A, X, 7E:0002, 7E:0006,
+CC:AF2B head 7E:0032, sourcePtr, vramArg; Y stays.
+CC:AFD0 head Queues textMap (28 rows) for VRAM $0800. In: 16-bit A and index. Clobbers A, X.
+CC:AFE6 head Window_FillMapRect with the map word $23FF.
+CC:AFEB head Fills the whole textMap with the empty map word $0FFF. Clobbers A, X, Y, 7E:0002-000A.
+CC:AFFC head Fills a rectangle of textMap with the map word A: 7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows.
+CC:AFFC head The DMA reads the word from the result of the PPU multiplier (A * 1). In: 16-bit A and index, DB = $80. Clobbers
+CC:AFFC head A, X, Y, 7E:000A.
+CC:B05F head Draws the frame unless Window::state says that the window has none. Goes on in Window_DrawFrameRect.
+CC:B068 head Builds the frame around a rectangle (7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows) in frameBuffer
+CC:B068 head and queues its four sides for VRAM. In: 16-bit A and index, DB = $80, 7E:008E = Window. Clobbers A, X, 7E:0012,
+CC:B068 head sourcePtr, vramArg; Y = 7E:008E.
+CC:B29E head Next step of the colour bar behind a window: HDMA table of BG3 offsets in 7F:D000. Nothing calls it.
+CC:B311 head Prepares the bar: HDMA channel 6 for BG3VOFS and the interrupts that set colour 1 on lines of the window.
+CC:B311 head Nothing calls it.
+CC:B3B7 head First of seven IRQ hooks that change colour 1 line by line; each waits for the horizontal blank, sets the colour
+CC:B3B7 head and makes the next one irqHook, the last one the first again. In: 8-bit A, 16-bit index. Reached only from
+CC:B3B7 head Window_StartColorBar.
+CC:B55B head Puts the mark for more text into the lower right corner of the frame (none if the window has no frame). In: Y =
+CC:B55B head Window, 16-bit A and index, DB = $80. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
+CC:B5A4 head Puts the plain frame tile back in its place. In and clobbers: as Window_ShowMoreMark.
+CC:B5ED head Window::state = 0. Nothing calls it.
+CC:C436 head Called once a frame: shows the next text of the message queue in messageWindow, closes it after $78 frames, or
+CC:C436 head $3C when three or more texts wait. In: 16-bit A and index. Does nothing while the queue is held (bit 15 of
+CC:C436 head messageTimer). Clobbers A, X, Y.
+CC:C4F6 head Closes messageWindow if it shows a message and empties the queue; a hold stays. In: 16-bit A and index. Clobbers
+CC:C4F6 head A, X, Y.
+CC:C521 head Puts the text at textPtr into the message queue (nine places, no test for a full queue). The text must stay in
+CC:C521 head place until it is shown. In: 16-bit A and index. Clobbers A, X.
+CC:C543 head Closes messageWindow and holds the queue, so that other windows can use the place. In: 16-bit A and index.
+CC:C543 head Clobbers A, X, Y.
+CC:C55D head Ends the hold; a message that was on the screen comes back. In: 16-bit A and index. Clobbers A, X, Y.
+CC:C5E2 head Before large portraits come in: holds and clears the message queue and waits until the status bar has stopped
+CC:C5E2 head moving (portraitFlags $40). In: 16-bit A and index. Clobbers A, X, Y.
+CC:C609 head Afterwards: waits until the status bar has stopped (portraitFlags $80) and resumes the messages. In: 16-bit A
+CC:C609 head and index. Clobbers A, X, Y.
+CC:C627 head Lets the large portraits come up from below: bit 0 of X the left one (portraitLeft), bit 1 the right one
+CC:C627 head (portraitRight). Waits, running game frames, while one of them is still leaving. In: 16-bit A and index.
+CC:C627 head Clobbers A, X, Y.
+CC:C67C head Lets them go down again; waits until they have come up. In: X as in Portrait_Show, 16-bit A and index. Clobbers
+CC:C67C head A, X, Y.
+CC:C6CB head Draws the large portraits once a frame and moves them by two lines, and the status bar by one, as portraitFlags
+CC:C6CB head say. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CC:CCF5 head Address of a text of the scripts. In: A = 3 * number of the text (offset in TextTable, D1:D000), 16-bit A and
+CC:CCF5 head index. Out: textPtr. A packed text (bit 23 of the entry) is unpacked to textBuffer first. Entry: bits 0-14
+CC:CCF5 head address without bit 15 (the texts lie in the lower halves), bits 16-22 bank - $C0. Clobbers A, X, Y, sourcePtr.
+CC:CD33 head Text_Find that unpacks to the next of eight buffers of $50 bytes (messageBuffers), so that texts of the message
+CC:CD33 head queue stay.
+CC:CD84 head Unpacks a text. In: textPtr = packed text, Y = target in bank 7F, 16-bit A and index. Out: 16-bit A and index.
+CC:CD84 head Clobbers A, X, Y, textPtr, sourcePtr. A byte below $40: a letter from the first table; $40-$7F: that many bytes
+CC:CD84 head follow as they are; $80-$BF: a pair of letters; $C1-$FF: a word of the short list; $C0 and a byte: a word of the
+CC:CD84 head long list. Ends with the byte 0.

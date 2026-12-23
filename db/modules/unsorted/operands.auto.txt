@@ -377,14 +377,14 @@ CE:B54B .loword(data_CC32C9)  # ptr24 low word to CE:B54B, used by [$0026]
 CE:B550 ^data_CC32C9  # ptr24 bank byte of the pointer at CE:B54B
 CE:E196 .loword(data_CEE3E9)  # ptr24 low word to CE:E196, used by [$0026]
 CE:E19B ^data_CEE3E9  # ptr24 bank byte of the pointer at CE:E196
-CE:E1CD .loword(data_C08000)  # ptr24 low word to CE:E1CD, used by [$0026]
-CE:E1D2 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at CE:E1CD
+CE:E1CD .loword(Zeros)  # ptr24 low word to CE:E1CD, used by [$0026]
+CE:E1D2 ^(Zeros) | $80  # ptr24 bank byte of the pointer at CE:E1CD
 CE:E27A .loword(data_C41924)  # ptrimm, trace.txt:89
 CE:E2C9 .loword(data_C441BA)  # ptrarg X of the call at CE:E2CC
 CE:E2EE .loword(data_CEE3F1)  # ptr24 low word to CE:E2EE, used by [$0022]
 CE:E2F3 ^data_CEE3F1  # ptr24 bank byte of the pointer at CE:E2EE
-CE:E311 .loword(data_C08000)  # ptr24 low word to CE:E311, used by [$0026]
-CE:E316 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at CE:E311
+CE:E311 .loword(Zeros)  # ptr24 low word to CE:E311, used by [$0026]
+CE:E316 ^(Zeros) | $80  # ptr24 bank byte of the pointer at CE:E311
 CE:E350 .loword(data_C43864)  # ptr24 low word to CE:E350, used by [$002A]
 CE:E355 ^data_C43864  # ptr24 bank byte of the pointer at CE:E350
 CE:E368 .loword(data_C4386C)  # ptr24 low word to CE:E368, used by [$002A]
@@ -418,12 +418,12 @@ CF:8913 ^data_CF8014  # ptr24 bank byte of the pointer at CF:890E
 CF:8928 .loword(data_CF8028)  # ptr24 low word to CF:8928, used by [$0026]
 CF:892D ^data_CF8028  # ptr24 bank byte of the pointer at CF:8928
 CF:934D .loword(data_D0AD0B)  # xcell stored to $0A2F, which indexes D0:CA15
-CF:9588 .loword(data_C08000)  # ptr24 low word to CF:9588, used by [$002A]
-CF:958D ^(data_C08000) | $80  # ptr24 bank byte of the pointer at CF:9588
+CF:9588 .loword(Zeros)  # ptr24 low word to CF:9588, used by [$002A]
+CF:958D ^(Zeros) | $80  # ptr24 bank byte of the pointer at CF:9588
 CF:95F0 .loword(data_CF9720)  # ptr24 low word to CF:95F0, used by [$002A]
 CF:95F5 ^data_CF9720  # ptr24 bank byte of the pointer at CF:95F0
-CF:9673 .loword(data_C08000)  # ptr24 low word to CF:9673, used by [$002A]
-CF:9678 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at CF:9673
+CF:9673 .loword(Zeros)  # ptr24 low word to CF:9673, used by [$002A]
+CF:9678 ^(Zeros) | $80  # ptr24 bank byte of the pointer at CF:9673
 CF:96DB .loword(data_CF9720)  # ptr24 low word to CF:96DB, used by [$002A]
 CF:96E0 ^data_CF9720  # ptr24 bank byte of the pointer at CF:96DB
 CF:9792 .loword(data_CF97B1)  # ptr24 low word to CF:9792, used by [$0026]
@@ -462,14 +462,15 @@ CF:DEE2 .loword(data_CFDEF0)  # ptr24 low word to CF:DEE2, used by [$0022]
 CF:DEE7 ^data_CFDEF0  # ptr24 bank byte of the pointer at CF:DEE2
 D0:8533 .loword(data_C47713)  # ptr24 low word to D0:8533, used by [$0022]
 D0:8538 ^data_C47713  # ptr24 bank byte of the pointer at D0:8533
-D0:93F0 .loword(data_C08000)  # ptr24 low word to D0:93F0, used by [$4312]
-D0:93F8 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at D0:93F0
-D0:A339 .loword(data_C08000)  # ptr24 low word to D0:A339, used by [$4312]
-D0:A33F ^(data_C08000) | $80  # ptr24 bank byte of the pointer at D0:A339
-D0:A35A .loword(data_C08DB2)  # ptr24 low word to D0:A35A, used by [$4312]
-D0:A360 ^data_C08DB2  # ptr24 bank byte of the pointer at D0:A35A
-D0:CBCA .loword(data_C08000)  # ptr24 low word to D0:CBCA, used by [$4312]
-D0:CBD0 ^(data_C08000) | $80  # ptr24 bank byte of the pointer at D0:CBCA
+D0:8CFC .loword(data_C41924)  # ptrimm, trace.txt:3
+D0:93F0 .loword(Zeros)  # ptr24 low word to D0:93F0, used by [$4312]
+D0:93F8 ^(Zeros) | $80  # ptr24 bank byte of the pointer at D0:93F0
+D0:A339 .loword(Zeros)  # ptr24 low word to D0:A339, used by [$4312]
+D0:A33F ^(Zeros) | $80  # ptr24 bank byte of the pointer at D0:A339
+D0:A35A .loword(ByteFF)  # ptr24 low word to D0:A35A, used by [$4312]
+D0:A360 ^ByteFF  # ptr24 bank byte of the pointer at D0:A35A
+D0:CBCA .loword(Zeros)  # ptr24 low word to D0:CBCA, used by [$4312]
+D0:CBD0 ^(Zeros) | $80  # ptr24 bank byte of the pointer at D0:CBCA
 D0:CCBB .loword(data_D0A8EB)  # ptrarg A of the call at D0:CCC1
 D1:9B99 .loword(data_C40004)  # ptrarg X of the call at D1:9BA4
 D1:A790 .loword(data_D1A7A4)  # ptr24 low word to D1:A790, used by [$0022]

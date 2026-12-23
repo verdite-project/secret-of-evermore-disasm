@@ -9,3 +9,4 @@ seed 80:8757 m16 x16 t2
 seed 80:87CB m16 x16 t2
 seed 80:8821 m16 x16 t2
 seed 80:8BA0 m16 x16 t2 entry
+ptrimm C0:8D2D bank=C4  # window fill tile of the menus
