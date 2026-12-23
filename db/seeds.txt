@@ -503,3 +503,11 @@ unit C6:0000-C6:0200
 # the eleven frames of a window, $70 bytes each: $A0 bytes are sent from the start of one, so also a part of the next
 # (8C:AC37, list at CC:AC5E)
 unit C4:19B4-C4:1EB4
+# 256 sines and 65 more, so that the cosine is the same table 64 words further on: angles up to 319 are read from the first name
+unit C0:88A3-C0:8B25
+# the 162 entries of the rings, 8 bytes each, read by columns from the address in the list at CE:8000 (8E:AEC6 on)
+unit CE:8144-CE:8654
+# seven 24-bit addresses, read as two overlapping words (8D:DFEB)
+unit CD:E00B-CD:E020
+# the backgrounds of a window: the choice steps by 16 bytes from the first to the last (WindowScreen_Loop)
+unit C4:1924-C4:19B4
