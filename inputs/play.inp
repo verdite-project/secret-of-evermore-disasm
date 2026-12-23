@@ -1,0 +1,5 @@
+# From the first moment of control to the first saved game, with the pad only: walking, a fight, texts, a saved game, things, all menus.
+# Played on the original; on a moved ROM the fights may take another course.
+include start.inp
+wait 1
+include hut.inp

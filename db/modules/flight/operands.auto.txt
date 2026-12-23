@@ -26,17 +26,17 @@ C0:BF47 .loword(Palettes+5024)  # ptrarg A of the call at C0:BF4D
 C0:BF51 .loword(Palettes+5056)  # ptrarg A of the call at C0:BF57
 C0:C0B7 .loword(PackedPerspective)  # ptr24 low word to C0:C0B7, used by [$0036]
 C0:C0BC ^PackedPerspective  # ptr24 bank byte of the pointer at C0:C0B7
-C0:C6ED .loword(data_C441BE)  # ptrarg X of the call at C0:C6F0
-C0:C71C .loword(data_C4544A)  # ptrarg X of the call at C0:C71F
+C0:C6ED .loword(AnimBoyFalling)  # ptrarg X of the call at C0:C6F0
+C0:C71C .loword(AnimFirstMachine)  # ptrarg X of the call at C0:C71F
 C0:C723 .loword(Palettes+4992)  # ptrarg A of the call at C0:C729
-C0:C73A .loword(data_C45436)  # ptrarg X of the call at C0:C73D
-C0:C744 .loword(data_C4543E)  # ptrarg X of the call at C0:C747
-C0:C750 .loword(data_C4543A)  # ptrarg X of the call at C0:C753
-C0:C75A .loword(data_C45442)  # ptrarg X of the call at C0:C75D
+C0:C73A .loword(AnimSecondMachineRear)  # ptrarg X of the call at C0:C73D
+C0:C744 .loword(AnimRearFlames)  # ptrarg X of the call at C0:C747
+C0:C750 .loword(AnimSecondMachine)  # ptrarg X of the call at C0:C753
+C0:C75A .loword(AnimFlames)  # ptrarg X of the call at C0:C75D
 C0:C77C .loword(Palettes+8384)  # ptrarg A of the call at C0:C782
-C0:C789 .loword(data_C456D2)  # ptrarg X of the call at C0:C78C
-C0:C793 .loword(data_C456D6)  # ptrarg X of the call at C0:C796
-C0:C79D .loword(data_C456DA)  # ptrarg X of the call at C0:C7A0
-C0:C7A9 .loword(data_C45436)  # ptrarg X of the call at C0:C7AC
-C0:C7B3 .loword(data_C4543E)  # ptrarg X of the call at C0:C7B6
+C0:C789 .loword(AnimFirstMachineWings)  # ptrarg X of the call at C0:C78C
+C0:C793 .loword(AnimFirstMachineEngine)  # ptrarg X of the call at C0:C796
+C0:C79D .loword(AnimFirstMachineFunnel)  # ptrarg X of the call at C0:C7A0
+C0:C7A9 .loword(AnimSecondMachineRear)  # ptrarg X of the call at C0:C7AC
+C0:C7B3 .loword(AnimRearFlames)  # ptrarg X of the call at C0:C7B6
 C0:E01C .loword(LandingPlaces)  # xptr X holds the address, used as the index of C0:E02A

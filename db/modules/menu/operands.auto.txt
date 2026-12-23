@@ -13,8 +13,8 @@ CC:B7F3 ^NameEntryTiles  # ptr24 bank byte of the pointer at CC:B7EE
 CC:B804 .loword(NameEntryMap)  # ptr24 low word to CC:B804, used by [$0026]
 CC:B809 ^NameEntryMap  # ptr24 bank byte of the pointer at CC:B804
 CC:B845 .loword(Palettes+224)  # ptrimm, seeds.txt:54
-CC:B84F .loword(data_C456C6)  # ptrarg X of the call at CC:B855
-CC:B859 .loword(data_C456C2)  # ptrarg X of the call at CC:B85F
+CC:B84F .loword(AnimMenuArrow)  # ptrarg X of the call at CC:B855
+CC:B859 .loword(AnimLetterCursor)  # ptrarg X of the call at CC:B85F
 CC:BC4E .loword(TextColors)  # ptr24 low word to CC:BC4E, used by [$0026]
 CC:BC53 ^TextColors  # ptr24 bank byte of the pointer at CC:BC4E
 CC:BCE8 .loword(WindowFills)  # ptrimm, trace.txt:7
@@ -24,8 +24,8 @@ CC:BD83 .loword(TradeGoodsTitle)  # ptr24 low word to CC:BD83, used by [$0022]
 CC:BD88 ^TradeGoodsTitle  # ptr24 bank byte of the pointer at CC:BD83
 CC:BE34 .loword(Palettes+800)  # ptrarg A of the call at CC:BE3A
 CC:BE3E .loword(Palettes+416)  # ptrarg A of the call at CC:BE44
-CC:BE9B .loword(FramesCC+14654)  # ptr24 low word to CC:BE9B, used by [$0026]
-CC:BEA0 ^(FramesCC+14654)  # ptr24 bank byte of the pointer at CC:BE9B
+CC:BE9B .loword(FrameBoyFace+402)  # ptr24 low word to CC:BE9B, used by [$0026]
+CC:BEA0 ^(FrameBoyFace+402)  # ptr24 bank byte of the pointer at CC:BE9B
 CC:BF19 .loword(TextColors)  # ptr24 low word to CC:BF19, used by [$0026]
 CC:BF1E ^TextColors  # ptr24 bank byte of the pointer at CC:BF19
 CC:BFD1 .loword(WindowFills)  # ptrimm, trace.txt:10
@@ -37,7 +37,7 @@ CC:C0BF ^CharmsTitle  # ptr24 bank byte of the pointer at CC:C0BA
 CC:C178 .loword(Palettes+416)  # ptrarg A of the call at CC:C17E
 CC:C182 .loword(Palettes+800)  # ptrarg A of the call at CC:C188
 CC:C18C .loword(Palettes+640)  # ptrarg A of the call at CC:C192
-CC:C2AA .loword(FramesCC+14588)  # ptr24 low word to CC:C2AA, used by [$0026]
-CC:C2AF ^(FramesCC+14588)  # ptr24 bank byte of the pointer at CC:C2AA
-CC:C2C7 .loword(FramesCC+14009)  # ptr24 low word to CC:C2C7, used by [$0026]
-CC:C2CC ^(FramesCC+14009)  # ptr24 bank byte of the pointer at CC:C2C7
+CC:C2AA .loword(FrameBoyFace+336)  # ptr24 low word to CC:C2AA, used by [$0026]
+CC:C2AF ^(FrameBoyFace+336)  # ptr24 bank byte of the pointer at CC:C2AA
+CC:C2C7 .loword(FramesCC+14008)  # ptr24 low word to CC:C2C7, used by [$0026]
+CC:C2CC ^(FramesCC+14008)  # ptr24 bank byte of the pointer at CC:C2C7

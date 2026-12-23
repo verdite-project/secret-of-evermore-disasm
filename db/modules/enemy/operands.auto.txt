@@ -1,18 +1,18 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-CF:D499 .loword(data_C44C26)  # ptrarg X of the call at CF:D49C
-CF:D4F4 .loword(data_C44C86)  # ptrarg X of the call at CF:D4F7
-CF:D558 .loword(data_C4546A)  # ptrarg X of the call at CF:D55B
-CF:D57F .loword(data_C44DCE)  # ptrarg X of the call at CF:D582
-CF:D596 .loword(data_C44DCE)  # ptrarg X of the call at CF:D599
-CF:D5AF .loword(data_C44DCE)  # ptrarg X of the call at CF:D5B2
-CF:D5CB .loword(data_C4546A)  # ptrarg X of the call at CF:D5CE
-CF:D60E .loword(data_C44DCA)  # ptrarg X of the call at CF:D611
-CF:D635 .loword(data_C44DCE)  # ptrarg X of the call at CF:D638
-CF:D64C .loword(data_C44DCE)  # ptrarg X of the call at CF:D64F
-CF:D665 .loword(data_C44DCE)  # ptrarg X of the call at CF:D668
-CF:D67E .loword(data_C44DCA)  # ptrarg X of the call at CF:D681
-CF:D68C .loword(data_C44DE6)  # ptrarg X of the call at CF:D697
-CF:D694 .loword(data_C44DDA)  # ptrarg X of the call at CF:D697
+CF:D499 .loword(AnimSpinnerStart)  # ptrarg X of the call at CF:D49C
+CF:D4F4 .loword(AnimSpinnerEnd)  # ptrarg X of the call at CF:D4F7
+CF:D558 .loword(AnimRollerRollUp)  # ptrarg X of the call at CF:D55B
+CF:D57F .loword(AnimRoll)  # ptrarg X of the call at CF:D582
+CF:D596 .loword(AnimRoll)  # ptrarg X of the call at CF:D599
+CF:D5AF .loword(AnimRoll)  # ptrarg X of the call at CF:D5B2
+CF:D5CB .loword(AnimRollerRollUp)  # ptrarg X of the call at CF:D5CE
+CF:D60E .loword(AnimStrikerRollUp)  # ptrarg X of the call at CF:D611
+CF:D635 .loword(AnimRoll)  # ptrarg X of the call at CF:D638
+CF:D64C .loword(AnimRoll)  # ptrarg X of the call at CF:D64F
+CF:D665 .loword(AnimRoll)  # ptrarg X of the call at CF:D668
+CF:D67E .loword(AnimStrikerRollUp)  # ptrarg X of the call at CF:D681
+CF:D68C .loword(AnimStrikerAttackDown)  # ptrarg X of the call at CF:D697
+CF:D694 .loword(AnimStrikerAttack)  # ptrarg X of the call at CF:D697
 CF:DEE2 .loword(GeneratorText)  # ptr24 low word to CF:DEE2, used by [$0022]
 CF:DEE7 ^GeneratorText  # ptr24 bank byte of the pointer at CF:DEE2

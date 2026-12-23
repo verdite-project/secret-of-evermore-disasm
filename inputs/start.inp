@@ -1,0 +1,5 @@
+# From power-on to the first moment of control: the hall of the space station (map 46), about 13,300 frames.
+include power_on.inp
+mash B 9400 20
+wait 60
+save control
