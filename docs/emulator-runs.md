@@ -105,13 +105,15 @@ The plug-in changes this in the emulator only. What the game does without it is 
 
 A fight does not need the map of the monster: `spawn` makes any of the kinds beside the boy.
 
-`extra.jsonl` flies over the world map (command $99) in each mode of `$0E70`. `saved.jsonl` plays `inputs/menus.inp` with
+`extra.jsonl` flies over the world map (command $99) with the values that the scripts of the game pass. `saved.jsonl` plays `inputs/menus.inp` with
 the save of `python tools/game/saveslot.py example build/example.srm`; a save holds addresses of the ROM that made it, so this one is for the original only.
 
-Three things about maps and scripts that the jobs met:
+Four things about maps and scripts that the jobs met:
 
 - Map 15 has an empty record at 92:8019: the script it starts with is number 0, which is no script. What the game does there is undefined, so `map_15` ends as soon as the map is there.
 - The script command $9E can cast the formulas 0-22 only. With a higher number it reads behind its tables and the processor stops at a BRK.
+- A flight of mode 11 needs the objects of the credits, and a foe of kind 106 on open ground has no animation: the processor comes to a BRK and stops. Two ROMs that have stopped are the same,
+  too, so every job but `map_15` has the requirement `runs`.
 - A map that is lower than the picture shows, in the lines below it, tiles that an earlier map left in the buffers `$08FA`-`$09F9`.
 
 ## Moved ROMs
@@ -127,16 +129,16 @@ Both keep the low byte of every address and with it the timing, so every differe
 | | jobs | `rotate=256` identical | `shuffle=1,keep=256` identical |
 |---|---|---|---|
 | maps, one for each of the 127 | 127 | 127 | 127 |
-| foes | 99 | 99 | 99 |
+| foes | 98 | 98 | 98 |
 | bosses | 20 | 20 | 20 |
 | weapons, and the dog | 38 | 38 | 38 |
 | formulas from the ring, spells by a script | 58 | 56 | 56 |
 | menus, things, shop, screens | 29 | 29 | 29 |
-| flights | 12 | 12 | 12 |
+| flights | 9 | 9 | 9 |
 | opening, hut, defeat | 3 | 3 | 3 |
 
 Identical: picture, sound commands and picture memory in every frame, and on all three ROMs each job did what it says (`require`). The two that differ are `formula_19` and `formula_34`; the
-cause is known, see below. The run takes a quarter of an hour with 6 workers.
+cause is known, see below. The run takes 14 to 18 minutes with 6 workers.
 
 `power_on.inp`, `explore.inp`, `play.inp` and `menus.inp` (with `--sram build/example.srm`) give the same on both:
 `python tools/emu/compare.py --a baserom.sfc --b build/r256/evermore.sfc --inputs inputs/play.inp --channels video,apu,spc,ppu`.
@@ -154,7 +156,7 @@ patterns of the windows (C4:1924, 16 bytes; D0:8CFC takes the first address off 
 one that cuts at every distance: these tables are shorter than 256 bytes.
 
 **`shuffle=1` without `keep`** gives the code another speed. There `verdict.py` asks whether pictures, maps and sound commands are the same in the same order and the picture memory the same in the end: so
-in 362 of 388 jobs. The others:
+in 362 of 388 jobs (the lists had 6 jobs more then). The others:
 
 - `story_*` play in real time and get out of step. The flights have a loop of their own, which `steady` does not reach.
 - `map_37`, `4B`, `50`, `52` and some more differ in single frames, with the same picture memory. In `map_50` both ROMs write the same 16,357 values to the PPU registers in the same order; the
@@ -165,10 +167,26 @@ What a start state brings along depends on how long the way to it took. The plug
 one: the colours of a poisoned figure change in odd frames. `Frame_Wait` compares it with a register, so nothing outside may write it: the program of `steady` does it, in the main loop.
 
 **For every day**: `python tools/emu/movedcheck.py build/moved --sample --layout r256=rotate=256 --layout k256=shuffle=1,keep=256` builds both ROMs and plays the 48 jobs of
-`tools/emu/joblists/sample.txt`. SAMPLETIME
+`tools/emu/joblists/sample.txt`. It takes a little more than three minutes with 6 workers.
 
 ## What runs
 
     python tools/emu/joblists/coderun.py build/cmp/OUT --missing --routines build/never.txt
 
-COVERAGE
+All lists, `saved.jsonl` with them, on the original: 111,668 of the 130,362 bytes of code, 85.7 %. 374 of 2,107 routines (code from one name to the next) have not run, 11,745 bytes; `--routines` lists
+them by length. All that ran outside the code map is D0:1AD1-1AD8, by `map_15`, where the game itself is lost.
+
+What did not run, the most by module:
+
+| module | bytes | what it is |
+|---|---|---|
+| weather | 41.9 % run | the light circle, waves to the side, the fade of waves, which nothing calls |
+| buff | 38.7 % | effects that no formula or thing in the jobs gives: teleport, Horace's, plague |
+| power, item_use | 31.2, 53.1 % | the beings that the ring calls, and the formulas that only they or foes use |
+| script | 81.7 % | 93 short commands |
+| target | 51.7 % | the window with the numbers of a foe, choice backwards |
+| window | 68.1 % | the colour bar, portraits |
+| ring | 84.9 % | entries for tests, ammunition of the bazooka |
+| flight | 92.2 % | the landing by the player's own choice |
+
+The log says which bytes ran. It does not compare register widths and banks with the database; that is what `tools/emu/batch.py` with `coverage.py` is for, and it was not done over these lists.
