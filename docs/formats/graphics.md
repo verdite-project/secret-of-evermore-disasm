@@ -32,6 +32,9 @@ A 16 x 16 picture has 128 bytes: the upper two tiles, then the lower two; a tile
 
 A background tile is stored in the plain form, or in the coded form when that is shorter. The tiles that a map animates always have the plain form.
 
+`Tiles_Unpack` steps its pointer with `inc` and, when the low byte wraps, a second `inc` (CC:CA22). So a tile that moves by a number of bytes that is no multiple of 256 can take
+some cycles more or less, and a map can come one frame earlier or later. In a comparison of a moved ROM (`tools/emu/compare.py`) that is no fault; with `--shift rotate=256` it does not happen.
+
 ## Files in `assets/gfx/`
 
 | File | |
