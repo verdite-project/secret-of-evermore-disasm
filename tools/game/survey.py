@@ -17,15 +17,19 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import anim                                                                             # noqa: E402
+import effects                                                                          # noqa: E402
+import records                                                                          # noqa: E402
 
 BG, BG_N = 0x2E0000, 6688               # background tiles: 24 bits each
 SPR16, SPR16_N = 0x2C0000, 4854         # sprite tiles: 16 bits, then the bank from D9 and the packed flag
 SPR8, SPR8_N = 0x180000, 6265           # the same from D1
 MAPS, MAPS_N = 0x1FFDE7, 127            # 24 bits and a 0
 TEXTS, TEXTS_N = 0x11D000, 3002         # 15 bits of address, the bank from C0, the packed flag
-PALETTES = ((0x1CC322, 365), (0x10A7EB, 270))      # 16 colours each: of the maps (90:D065), of the actors and menus (90:CFB8)
+PALETTES = ((0x1CC322, 365), (0x10A7EB, 269))      # 16 colours each: of the maps (90:D065), of the actors and menus (90:CFB8)
 DIGRAMS, LETTERS = 0x11F32E, 0x11F3AE   # what the packed texts use
-KINDS = ("code", "bg tile", "sprite 16", "sprite 8", "actor picture", "animation", "map", "palette", "text", "list")
+STRINGS = 0x0460AD, 0x047A7D            # the texts of menus, items and formulas: each ends with a 0 (or where the tiles start)
+MORE = ((0x11F32E, 0xB5A), (effects.SCRIPTS - 0xA6, 0x110), (0x0E8000, 0x144), (0x10D986, 32))   # the dictionary; lists of addresses
+KINDS = ("code", "bg tile", "sprite 16", "sprite 8", "actor picture", "animation", "effect script", "map", "palette", "text", "list")
 # how many bytes of the second stream each command of a packed background tile takes, and how many words it makes (8C:CC40)
 OPS = ((0, 1), (0, 1), (0, 1), (0, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (0, 1), (0, 2), (0, 3), (0, None), (1, 1), (1, 1), (1, 1))
 
@@ -157,6 +161,14 @@ class Rom:
         out += [(p, size[p], "animation") for p in starts]
         for a, n, stride in anim.TABLES:
             out.append((a, n * stride, "list"))
+        out += [(a, n * size, "list") for _, a, n, size, _, _ in records.TABLES if a not in {t[0] for t in anim.TABLES}]
+        out += [(a, n, "list") for a, n in MORE]
+        out += [(a, effects.LONG.get(c, (2,))[0], "effect script") for a, c in effects.walk(self.b)[0].items()]
+        a = STRINGS[0]
+        while a < STRINGS[1]:
+            e = min(self.b.index(0, a) + 1, STRINGS[1])
+            out.append((a, e - a, "text"))
+            a = e
         out += [(a + 32 * i, 32, "palette") for a, n in PALETTES for i in range(n)]
         for a, n in ((BG, 3 * BG_N), (SPR16, 3 * SPR16_N), (SPR8, 3 * SPR8_N), (MAPS, 4 * MAPS_N), (TEXTS, 3 * TEXTS_N), (anim.DIRECTORY, 4 * anim.ENTRIES)):
             out.append((a, n, "list"))

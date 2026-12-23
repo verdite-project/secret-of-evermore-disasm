@@ -483,3 +483,16 @@ ptrimm D0:832E bank=C4
 ptrimm D0:833B bank=C4
 # the palettes of the maps: number * 32, sent from bank 9C
 ptrimm D0:D065 bank=9C
+
+# the routine of the interrupt, handed to 80:8523 as `lda #$008E / ldx #$E0FA`
+ptrimm CE:E0F3 bank=8E
+# the row of dashes once more: the bank in 7E:0024 is still that of the first time (8D:A4C9, 8D:AD74)
+ptrimm CD:A4FD bank=8D
+ptrimm CD:ADA8 bank=8D
+
+# places on the map around an actor: a list of (x, y) for each of 8 directions, each ends with $8000 (90:85C1 puts the address
+# in 7E:0FCA, 90:A650 steps through it)
+ptrfield D0:85DC ptr16 bank=90 stride=2 count=8
+# 26 rows of 26 words up to 8F:C02B: the row is (+1F of the target's kind + 1) / 4, the word is compared with a random number
+# (8F:BA31, 8F:BA94)
+ptrfield CF:BAAF ptr16 bank=8F stride=2 count=26
