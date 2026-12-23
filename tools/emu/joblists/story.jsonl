@@ -1,0 +1,3 @@
+{"id": "story_start", "inputs": "inputs/start.inp", "frames": 13544, "set": "legit", "require": [{"player": true}]}
+{"id": "story_hut", "inputs": "inputs/hut.inp", "frames": 20817, "set": "legit", "require": [{"map": "51"}, {"exec": "CD:B1D2"}], "state": "build/emu/states/control.mss"}
+{"id": "story_load", "inputs": "inputs/load.inp", "frames": 2300, "set": "legit", "require": [{"player": true}], "sram": "build/emu/states/saved.srm"}

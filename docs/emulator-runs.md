@@ -18,13 +18,23 @@ Addresses are in bank 7E. "Word" is 16 bits.
 | actor +$1A, +$1C | place in pixels, x and y | the jobs write them, the actor stands there; the picture follows |
 | actor +$22 | looks to: 0 up, 4 right, 8 down, C left | 8C:DF33 |
 | actor +$2A | life | HUD |
-| actor +$2E | stamina, $400 full | 8C:F1A7 |
+| actor +$2E | force of the next blow: $400 full, more while B is held, up to the level of the weapon (table CF:DDB3) | 8C:F1A7, 8F:CC77 |
 | actor +$5E | next in the list that begins at `$3DDF`; 29 records of $8E bytes from `$3DE5` | 8F:B1AC |
 | actor +$60 | address in bank 8E of its kind (record of $4A bytes, table CE:B55A) | 8F:B0A4 |
 | actor +$66, +$68 | script that belongs to it (offset in the table of command $A4) and when it starts; $40: B pressed at it | 8F:AC0E; the jobs talk to people this way |
 | `$0A26`, `$0A70` | figures of boy and dog; +$0F most life (`$0A35`, `$0A7F`), +$2A level (`$0A50`) | 8F:8398; status screen |
 | `$0ABA` | weapon in use, 2-1A | 8E:99D2 |
-| `$2441` | weapon wanted, 2-1A; the menu writes it | 8E:91E8, status screen |
+| `$2441` | weapon wanted, twice its number (1-13); 8F:9273 puts it in the hand in the next frame. FFFF: all are taken away | 8E:91E8, status screen, action `weapon` |
+| `$23BF` | not 0 while the weapons are taken away. With 0 here and no weapon in `$0ABA` the boy has no valid animation, and the program is lost when he strikes | 8F:92EF; a run into it |
+| `$0ADE` + 2 n | level of weapon n, 0-3; `$0B08`: of the dog's bite | 8D:86E5, 8D:8704 |
+| `$0B0B`, `$0B0F` | up to which level boy and dog load up when the other one is played | action screen, 8F:CC77 |
+| `$2363`, `$2443` | shape of the dog, 2-C, and the one it is to take | 8F:9273 and behind it; jobs `dog_*` show the six |
+| `$0AD2`-`$0ADA` | formulas carried: 9 bytes, twice the number (0-34), bit 7: none | 8E:9AAB; jobs `formula_*` |
+| `$2F98` + 2 n, `$2F52` + 2 n | level of formula n, 0-9, and the part of the next one, of 100 | 91:CCD8 |
+| `$143A` | not 0 while a ring menu, or a screen opened from it, is there: its actor | 8E:A0DE sets, 8E:A39E clears |
+| `$0095` | list of the ring that is shown: +0 length, +2 place in front, +4 a word for each icon. `$0810` menus, `$07EC` formulas, `$07A4` weapons, `$07C8` things, `$0834` dog, `$0BA1` a shop, `$0CD9` the beings of the call beads | tables CE:9920 and CE:998C; the profile `ring` steers by it |
+| `$08EE`, `$08F0` | width and height of the map, in blocks of 16 pixels | 90:9DE8 |
+| 7F:0000 on | a word for each block of the map: v; the word at 7F:(v + 4) has its form in bits 0-3 (0 free, F solid, others partly) | 90:9DE8; ways found with it were walked in `hut.inp` |
 | `$0ABE`, `$0AC0`, `$0AC2`, `$0AC4` | collar, armour, helmet, arm guard worn (addresses) | 8E:922B |
 | `$0AC6` + 3 n | money, 3 bytes for each of the currencies; `$2348`: the one that counts here, times 3 | 8E:8D6C (a shop takes from it) |
 | `$2210`, `$2234` | names of boy and dog | the naming screen |
@@ -36,13 +46,13 @@ Addresses are in bank 7E. "Word" is 16 bits.
 | `$2315`-`$231C` | things to use, 8 bytes | things $800-$807 |
 | `$231D`-`$2344` | armour, 40 bytes | things $401-$428 |
 | `$2345`-`$2347`, `$2349` | the three kinds of shells, the one in use | 8E:9A2F |
-| `$2363` | shape of the dog: 2 ..., copied to `$2443` when a map is loaded | 90:8F51 |
 | `$238F` | how the player comes into the next map (0-12) | common script $36 |
 | `$2391`, `$2395`, `$2461` | thing found, its number, how many more | common scripts $39, $3A |
 | `$2834` on | variables of the scripts of this map; empty after each change | 80:8D82 |
 | `$28FC` | 20 script records of $4F bytes: +0 next command (3 bytes), +3 state (0 free), +5 what it waits for, +$0B who started it, +$0D its actor, +$0F its own variables | 8C:CF18 |
 | `$2F28`, `$86` | list of running scripts (words, 0 at the end), its length in bytes | 8C:CFFD |
 | `$1436`, `$143C` | not 0 while the script machine runs; when the boy has fallen | 8C:CFFD, 8E:E45C |
+| 30:6000, 30:6001 | in the save RAM: stereo or mono; the place used last. A game is written by 8D:B1D2 | 8D:D411; `story_hut`, `story_load` |
 | `$1700`-`$1AFF` | used by nothing; the actions of the jobs stand there | no operand in the code, 0 after all runs |
 
 ## Scripts
@@ -50,3 +60,35 @@ Addresses are in bank 7E. "Word" is 16 bits.
 `tools/game/scripts.py` reads the scripts as far as the jobs need them: the lengths of all 195 commands (table CC:E8BD) and 112 parts of expressions (CC:F041). From the
 127 maps it reaches 55,601 commands and meets none that does not exist. `python tools/game/scripts.py entries` prints each place where a
 script sends the player to another map: 123 of the 127 maps have one (not 15, 31, 53, 61).
+
+## Input scripts
+
+| file | frames | what happens |
+|---|---|---|
+| `power_on.inp`, `explore.inp` | | title and first pictures; buttons at random |
+| `start.inp` | 13,544 | power-on, name, opening, first moment of control in map 46; saves the state `control` |
+| `hut.inp` | 20,817 | from there: walking, the bazooka, a fight with two guards, the landing, the jungle, the raptors, the healer's hut, the game saved in place 1, gourds, the ring menus, a thing used, all six screens of the ring, the dog's ring, the change to the dog and back |
+| `play.inp` | 34,370 | `start.inp` and `hut.inp` |
+| `load.inp` | 1,680 | from power-on, with a save RAM: the game in place 1 is loaded |
+
+They use the pad only. `python tools/emu/run.py --inputs inputs/play.inp --out build/emu/runs/play` plays them all; the save RAM it leaves
+goes to `load.inp` with `--sram`.
+
+## Jobs
+
+`python tools/emu/joblists/make.py` writes the lists; it says what each one is. The start states are made on every ROM:
+
+    python tools/emu/mkstate.py --rom baserom.sfc --states build/cmp/states/base          (1 minute)
+    python tools/emu/jobcmp.py run tools/emu/joblists/maps.jsonl build/cmp/maps --states build/cmp/states --workers 6
+
+| list | jobs | what every job has to prove |
+|---|---|---|
+| `story.jsonl` | 3 | control; the hut reached and the game saved; the saved game loaded |
+| `maps.jsonl` | 127 | the map is there and lit |
+| `foes.jsonl` | 99 | the kind of object is there; 87 of them lose life |
+| `bosses.jsonl` | 20 | the map is there, and the boss on it with life |
+| `weapons.jsonl` | 38 | a foe loses life by the weapon, by the dog's bite |
+| `spells.jsonl` | 70 | the ring of formulas was open and the ingredients were taken; the cast command of a script ran |
+| `menu.jsonl` | 29 | the ring was open; the thing was used; the screen was opened |
+
+A fight does not need the map of the monster: `spawn` makes any of the kinds beside the boy.

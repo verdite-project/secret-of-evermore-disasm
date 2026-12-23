@@ -11,8 +11,14 @@ the same on a moved ROM:
                                      boy and the dog stand. kind: the word at $238F before it (how they come in; default 0)
     {"flags": ["048", "-049"]}       command $0C for each: set a story flag, bit n of $2258-... (with - : clear it)
     {"bytes": {"BD": 4}, "words": {"107": 2}}      commands $14, $18: the byte or word at $2258 + key
+    {"weapon": 5}                    this weapon (1-13) is taken in the hand, all of them are there, each at its last level, the bite of the dog too
+    {"spawn": [[44, 0, -64]]}        command $A2 for each: an object of this kind (0-142) that many pixels right of and below the one
+                                     the player controls
+    {"cast": [[5, 200, "at"]]}       command $9E for each: a formula by its number, with a strength, by the object made last ("at": aimed at
+                                     both players) or by the boy ("by": aimed at the object made last)
     {"items": {"800": 1}}            the game's script for things found (call $3A) with its number at $2391: item, ingredient, armour
     {"poke": {"4EB3": 200}}          command $7A: a word of work RAM
+    {"formulas": [0, 5]}             these alchemy formulas (0-34, at most 9) are the ones carried, 99 of every ingredient, all formulas known
     {"fade": 1}                      the picture goes dark first, as at a door
     {"call": ["36"]}                 command $A3 for each: script n of the table of 201 common scripts
     {"script": ["AB4"]}              command $A4 for each: script of the table at 92:8294, by its byte offset
@@ -23,15 +29,20 @@ They can stand together and are done in the order of KINDS; the warp comes last.
 **Job field** `"mix": SEED`: with the action each story flag ($2258-$2357 without the places in KEEP) is set by a chance of
 three in eight. No state that a player can reach; for `forced` jobs.
 
-**Input profile** `visit` (reactive: it reads and writes work RAM): see profile_visit.
+**Input profiles** `visit` (reactive: it reads and writes work RAM) and `ring` (reactive: it reads work RAM and presses
+buttons, for the ring menus) and `fight` (the same, against the nearest foe), `keys` (a list of buttons): see profile_visit, profile_ring, profile_fight, profile_keys.
 
 **Requirements** beside the generic ones:
 
     {"map": "25"}                    the map is there with the picture on
-    {"player": true}                 the player was in control for one frame after the action
+    {"player": true}                 the player was in control for one frame after the action ("25": on this map)
     {"moved": 16}                    the one the player controls came that many pixels away from where it was
     {"flag": "048"}                  the story flag is set
+    {"foe": 44}                      an object of this kind (0-142) with life is there, with the picture on
+    {"hurt": 1}                      foes lost that much life, together
+    {"menu": "weapons"}              the ring menu with this list (a name of RINGS) is open
 """
+import json
 import os
 import random
 import sys
@@ -55,6 +66,13 @@ LIST_LENGTH = 0x86
 FLAGS = 0x2258
 FLAG_BYTES = 0xA0                     # bytes the scripts use for flags only, from FLAGS on
 KEEP = set(range(0x90, 0x98))
+WEAPON_FLAG = 0x411                   # flags of the 13 weapons
+TAKE_WEAPON = 0x2441                  # a script writes twice the number of a weapon here, 8F:9273 puts it in the hand
+DISARMED = 0x23BF                     # not 0 while the weapons have been taken away
+WEAPON_LEVEL, BITE_LEVEL, LEVEL = 0x0AE0, 0x0B08, 3
+FORMULAS, CARRIED, CARRY = 35, 9, 0x0AD2      # the formulas carried: a byte each, twice the number, bit 7: none
+INGREDIENTS, STOCK = 22, 0x22FF       # how many there are of each, a byte
+MENU = 0x143A                         # not 0 while a ring menu or a screen opened from it is there: the actor it belongs to
 KIND = 0x137
 THING, COUNT, AGAIN = 0x139, 0x13D, 0x209
 
@@ -72,7 +90,13 @@ def number(v):
     return b"\x84" + le(v)
 
 
-KINDS = ("flags", "bytes", "words", "poke", "items", "call", "script", "code", "fade", "warp")
+KINDS = ("flags", "bytes", "words", "poke", "weapon", "formulas", "items", "call", "script", "spawn", "cast", "code", "fade", "warp")
+WEAPONS = 13
+
+
+def beside(field, d):
+    """An expression: this word of the object the player controls, and d."""
+    return b"\x52\x29" + b"\x04" + le(field) + b"\x1A\x55\x29\x04" + le(d) + b"\x9A"
 
 
 def program(action):
@@ -90,6 +114,23 @@ def program(action):
         b += b"\x18" + le(int(k, 16)) + number(v)
     for k, v in action.get("poke", {}).items():
         b += b"\x7A" + number(int(k, 16)) + number(v)
+    if "weapon" in action:
+        n = action["weapon"]
+        if not 1 <= n <= WEAPONS:
+            raise ValueError("weapon %r" % (n,))
+        for i in range(WEAPONS):
+            b += b"\x0C" + le(WEAPON_FLAG + i) + b"\xB1" + b"\x7A" + number(WEAPON_LEVEL + 2 * i) + number(LEVEL)
+        b += b"\x7B" + number(BITE_LEVEL) + number(LEVEL) + b"\x14" + le(DISARMED - FLAGS) + b"\xB0" + b"\x7A" + number(TAKE_WEAPON) + number(2 * n) + b"\xA7\x04"      # done by the game in one of the next frames; a map change forgets it
+    if "formulas" in action:
+        carried = action["formulas"]
+        if len(carried) > CARRIED or not all(0 <= n < FORMULAS for n in carried):
+            raise ValueError("formulas %r" % (carried,))
+        for i in range(CARRIED):
+            b += b"\x7B" + number(CARRY + i) + number(2 * carried[i] if i < len(carried) else 0xFF)
+        for i in range(FORMULAS):
+            b += b"\x0C" + le(i) + b"\xB1"
+        for i in range(INGREDIENTS):
+            b += b"\x7B" + number(STOCK + i) + number(99)
     for k, v in action.get("items", {}).items():
         for _ in range(v):
             b += b"\x18" + le(THING) + number(int(k, 16)) + b"\x17" + le(COUNT) + b"\x00\x00\x18" + le(AGAIN) + b"\xB0\xA3\x3A"
@@ -97,6 +138,12 @@ def program(action):
         b += b"\xA3" + bytes((int(n, 16),))
     for n in action.get("script", ()):
         b += b"\xA4" + le(int(n, 16))
+    for kind, dx, dy in action.get("spawn", ()):
+        b += b"\xA2" + le(2 * kind) + le(0) + beside(0x1A, dx) + beside(0x1C, dy)
+    for n, power, way in action.get("cast", ()):
+        made = b"\xAD"                                              # value lastSpawned
+        by, at = {"at": (made, b"\xD0\xD1"), "by": (b"\xD0", made)}[way]
+        b += b"\x9E" + by + number(2 * n) + number(power) + at + b"\x00"
     b += bytes.fromhex(action.get("code", ""))
     if action.get("fade"):
         b += b"\x27\xA7\x10"
@@ -155,6 +202,9 @@ def profile_visit(rng, ctx, opt):
     seen, walk = set(), profile_buttons(rng, ctx, opt)
     while True:
         w = ctx.m.wram()
+        if word(w, MENU):
+            yield from _press(BIT[rng.choice(("Y", "Y", "B", "Right", "Left", "Up", "Down"))], 3, 9)
+            continue
         if not GAME.ready(w):
             yield from _press(BIT["B" if rng.random() < 0.85 else rng.choice(("Down", "Up", "A", "Y"))], 3, 5)
             continue
@@ -190,6 +240,111 @@ def profile_visit(rng, ctx, opt):
                 yield from _press(BIT["B"], 4, 12)
 
 
+RING = 0x0095                         # list of the ring that is shown: +0 length, +2 place in front, +4 a word for each icon
+RINGS = {"menus": 0x0810, "formulas": 0x07EC, "weapons": 0x07A4, "things": 0x07C8, "dog": 0x0834, "shop": 0x0BA1, "beads": 0x0CD9}
+
+
+def profile_ring(rng, ctx, opt):
+    """Opens a ring menu and chooses, with the pad only; work RAM is read to see which icon is in front.
+    opt["ring"]: a name of RINGS; opt["slot"]: the place of the icon in its list; opt["times"] (1): how often;
+    opt["then"]: the buttons pressed after it, one after the other, with opt["gap"] (16) frames between ("B B Down"; "-": none pressed); then profile
+    `visit` when opt["visit"] is set, else presses of B and pauses."""
+    from snesdis.emu.inputs import BIT, _hold, _press, parse_buttons
+    name, slot = opt["ring"], int(opt.get("slot", 0))
+    for _ in range(int(opt.get("times", 1))):
+        while name == "shop" and not word(ctx.m.wram(), MENU):          # a script opens it
+            yield 0
+        while not GAME.ready(ctx.m.wram()) and not word(ctx.m.wram(), MENU):
+            yield from _press(BIT["B"], 3, 21)
+        while not word(ctx.m.wram(), MENU):
+            yield from _press(BIT["X" if name == "dog" else "Y"], 3, 24)
+        for _ in range(12):
+            if word(ctx.m.wram(), RING) == RINGS[name]:
+                break
+            yield from _press(BIT["Down"], 3, 24)
+        for _ in range(24):
+            if word(ctx.m.wram(), RINGS[name] + 2) == slot:
+                break
+            yield from _press(BIT["Right"], 3, 14)
+        yield from _press(BIT["B"], 3, int(opt.get("gap", 16)))
+        for k in opt.get("then", "").split():
+            yield from _press(parse_buttons(k), 3, int(opt.get("gap", 16)))
+    if opt.get("visit"):
+        yield from profile_visit(rng, ctx, {})
+    while True:
+        yield from _hold(0, rng.randint(20, 90))
+        yield from _press(BIT["B"], 3, 5)
+
+
+def profile_keys(rng, ctx, opt):
+    """The buttons of opt["keys"] one after the other, opt["gap"] (16) frames between ("B B Down"; "-": none pressed), then `visit` when
+    opt["visit"] is set, else nothing."""
+    from snesdis.emu.inputs import _press, parse_buttons
+    for k in opt["keys"].split():
+        yield from _press(parse_buttons(k), 3, int(opt.get("gap", 16)))
+    if opt.get("visit"):
+        yield from profile_visit(rng, ctx, {})
+    while True:
+        yield 0
+
+
+KIND_TABLE = 0x0EB55A                 # addresses of the kinds' records in bank 8E, by number
+
+
+def foes(w):
+    """(record, x, y, life, kind record) of every actor that can be hit, but boy and dog."""
+    a, out, seen = word(w, ACTORS), [], set()
+    while 0x3DE5 <= a < 0x4FE5 and a not in seen:
+        seen.add(a)
+        if a not in (BOY, DOG) and 0 < word(w, a + 0x2A) < 0x8000 and not w[a + 0x68] & 0x40:
+            out.append((a, word(w, a + 0x1A), word(w, a + 0x1C), word(w, a + 0x2A), word(w, a + 0x60)))
+        a = word(w, a + 0x5E)
+    return out
+
+
+def signed(v):
+    return v - 0x10000 if v & 0x8000 else v
+
+
+def profile_fight(rng, ctx, opt):
+    """Goes to the nearest foe and strikes, with the pad only; work RAM is read to see where it is. opt["hold"]: B is held so many
+    frames after each blow (the weapon loads up); opt["reach"] (26): pixels; from there on it strikes. Without a foe: walks and presses buttons."""
+    from snesdis.emu.explore import profile_buttons
+    from snesdis.emu.inputs import BIT, _hold, _press
+    walk, reach, last, still = profile_buttons(rng, ctx, opt), int(opt.get("reach", 26)), None, 0
+
+    def way(dx, dy, t=2):
+        return (BIT["Right"] if dx > t else BIT["Left"] if dx < -t else 0) | (BIT["Down"] if dy > t else BIT["Up"] if dy < -t else 0)
+    while True:
+        w = ctx.m.wram()
+        if not GAME.ready(w):
+            yield from _press(BIT["Y" if word(w, MENU) else "B"], 3, 9)
+            continue
+        p = word(w, CONTROLLED)
+        x, y = signed(word(w, p + 0x1A)), signed(word(w, p + 0x1C))
+        near = [(abs(signed(t[1]) - x) + abs(signed(t[2]) - y), signed(t[1]) - x, signed(t[2]) - y) for t in foes(w)]
+        near = [t for t in near if t[0] < 300]
+        if not near:
+            yield next(walk)
+            continue
+        _, dx, dy = min(near)
+        if max(abs(dx), abs(dy)) <= reach and min(abs(dx), abs(dy)) < 14:
+            look = way(dx, 0) if abs(dx) > abs(dy) else way(0, dy)
+            yield from _hold(look, 2)
+            yield from _hold(look | BIT["B"], 3)
+            if opt.get("hold"):
+                yield from _hold(BIT["B"], int(opt["hold"]))
+                yield from _hold(0, 3)
+                yield from _hold(look | BIT["B"], 3)
+            yield from _hold(0, rng.randint(4, 14))
+        else:
+            still = still + 1 if (x, y) == last else 0
+            last = (x, y)
+            if still > 6:                              # something stands in the way
+                yield from _hold(BIT[rng.choice(("Up", "Down", "Left", "Right"))], rng.randint(6, 24))
+            yield from _hold(way(dx if abs(dx) > 5 else 0, dy if abs(dy) > 5 else 0), 2)
+
+
 class InMap(Requirement):
     def prepare(self, v, rom, image):
         return {"map": int(v, 16)}
@@ -199,8 +354,11 @@ class InMap(Requirement):
 
 
 class PlayerFree(Requirement):
+    def prepare(self, v, rom, image):
+        return {"map": None if v is True else int(v, 16)}
+
     def frame(self, it, w):
-        return GAME.ready(w)
+        return GAME.ready(w) and it["map"] in (None, word(w, MAP))
 
 
 class Moved(Requirement):
@@ -225,12 +383,46 @@ class FlagSet(Requirement):
         return bool(w[FLAGS + (it["flag"] >> 3)] >> (it["flag"] & 7) & 1)
 
 
+class FoeThere(Requirement):
+    def prepare(self, v, rom, image):
+        return {"record": rom[KIND_TABLE + 2 * v] | rom[KIND_TABLE + 2 * v + 1] << 8}
+
+    def frame(self, it, w):
+        return GAME.lit(w) and any(t[4] == it["record"] for t in foes(w))
+
+
+class FoeHurt(Requirement):
+    def prepare(self, v, rom, image):
+        return {"left": int(v), "life": {}, "map": None}
+
+    def frame(self, it, w):
+        now = {t[0]: (t[4], t[3]) for t in foes(w)}
+        if it["map"] != word(w, MAP) or not GAME.lit(w):
+            it["life"], it["map"] = {}, word(w, MAP)
+        for a, (kind, life) in it["life"].items():
+            was = life - now[a][1] if a in now and now[a][0] == kind else life if a not in now else 0
+            it["left"] -= max(0, was)
+        it["life"] = now
+        return it["left"] <= 0
+
+
+class MenuOpen(Requirement):
+    def prepare(self, v, rom, image):
+        return {"list": RINGS[v]}
+
+    def frame(self, it, w):
+        return word(w, MENU) and word(w, RING) == it["list"]
+
+
 class Evermore(EmuGame):
-    requirements = {"map": InMap(), "player": PlayerFree(), "moved": Moved(), "flag": FlagSet()}
+    requirements = {"map": InMap(), "player": PlayerFree(), "moved": Moved(), "flag": FlagSet(), "foe": FoeThere(), "hurt": FoeHurt(),
+                    "menu": MenuOpen()}
     boot = (("inputs/start.inp", ("control",)),)
+    recipes = (("field", "control", ('do:{"flags": ["-048", "-049"], "weapon": 2, "warp": "1B", "at": [59, 25], "kind": 2}', "frames:60")),
+               ("saved", "field", ('do:{"code": "8CF402"}', "sram:build/emu/states/saved.srm")))
     confirm = ("B",)
-    profiles = {"visit": profile_visit}
-    reactive = ("visit",)
+    profiles = {"visit": profile_visit, "ring": profile_ring, "fight": profile_fight, "keys": profile_keys}
+    reactive = ("visit", "ring", "fight", "keys")
     sources = ("tools/game/scripts.py",)
     job_fields = ("mix",)
 
@@ -239,7 +431,7 @@ class Evermore(EmuGame):
 
     def ready(self, w):
         p = word(w, CONTROLLED)
-        return self.lit(w) and w[BRIGHT] == 0x0F and not word(w, RUNNING) and not word(w, DEFEAT) and p in (BOY, DOG) and not w[p + 0x10] & 0x20
+        return self.lit(w) and w[BRIGHT] == 0x0F and not word(w, RUNNING) and not word(w, DEFEAT) and not word(w, MENU) and p in (BOY, DOG) and not w[p + 0x10] & 0x20
 
     def room(self, w):
         return word(w, MAP)
@@ -264,8 +456,8 @@ class Evermore(EmuGame):
         put(LIST_LENGTH, le(n + 2))
 
     def step_action(self, kind, arg):
-        """mkstate.py steps: code:HEX, call:NN."""
-        return {"code": {"code": arg}, "call": {"call": [arg]}}.get(kind)
+        """mkstate.py steps: do:ACTION, an action as in a job (JSON)."""
+        return json.loads(arg) if kind == "do" else None
 
     def job_frame(self, m, st, job, w, rel):
         if rel == 0 and "mix" in job:
@@ -279,7 +471,7 @@ class Evermore(EmuGame):
         return ["mix is for forced jobs with an action"] if "mix" in job and (job.get("set") != "forced" or not job.get("action")) else []
 
     def new_run(self, job):
-        return {"maps": [], "last": None, "ready": 0}
+        return {"maps": [], "last": None, "ready": 0, "foes": set()}
 
     def watch(self, st, w, f):
         n = word(w, MAP)
@@ -287,10 +479,12 @@ class Evermore(EmuGame):
             st["last"] = n
             st["maps"].append("%d:%02X" % (f, n))
         st["ready"] += self.ready(w)
+        st["foes"].update("%04X" % t[4] for t in foes(w))
 
     def result(self, st, w):
         return {"maps": st["maps"][:64], "end_map": "%02X" % word(w, MAP), "ready_frames": st["ready"], "ready_end": self.ready(w),
-                "life": word(w, BOY + 0x2A), "scripts_end": word(w, LIST_LENGTH) // 2}
+                "life": word(w, BOY + 0x2A), "scripts_end": word(w, LIST_LENGTH) // 2,
+                "foes": sorted(st["foes"])}                     # their kinds, as addresses in bank 8E
 
 
 GAME = Evermore()
