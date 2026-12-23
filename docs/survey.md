@@ -177,7 +177,7 @@ All data is found through these lists, or through a constant in the code. Each a
 | CE:8000 | 162 | record | 8E:A3FE | entries of the rings, 8 bytes each from CE:8144: name, picture, palette, number |
 | CF:945F | 6 | record | 8F:9477 | shapes of the dog, 40 bytes each from CF:936D |
 | D0:A7EB `Palettes` | 269 | 16 colours each | 90:CFB8, address in X | |
-| D0:C98B | 16 | palette | 90:CB02-CB62 | colours of an ailment or buff |
+| D0:C98B | 16 | palette | 90:CB02-CB62 | colours of a lasting effect |
 | D0:D986 | 16 | record | 90:DC5A; animation command 76 names a record itself | projectiles, 21 of 24 bytes from D0:D9A6 |
 | D1:80A6 | 53 | script | 91:9744 | effect scripts, D1:8110-973D |
 
@@ -211,7 +211,7 @@ Each has a line in `db/seeds.txt`; its length has one of three reasons: the firs
 | 8C:9E5F, 8C:9F8C, 8C:A1C8, 8C:A3C4 | 42 each, some empty (0) | string commands $80-$A9, one table for each pass over the string |
 | 8C:989E, 8C:9BF0 | 8 | number & 7 |
 | 8F:9ECA | 8 | direction |
-| 91:B80A, 91:BC2F (table D1:AE31) | 20 records of 8 bytes: two routines, a mask, a class | buff or ailment |
+| 91:B80A, 91:BC2F (table D1:AE31) | 20 records of 8 bytes: two routines, a mask, a class | lasting effect |
 | 90:D7FD (table D0:D65B) | 13 of 4 bytes: routine, frames | step of a damage number |
 
 One jump stays open. 8C:CC71 pushes an address into a loop of `LDA / STA` pairs, computed from the number of words to copy, and returns to it. All of the loop is in the map (through seeds).
@@ -220,7 +220,7 @@ The routine keeps D in Y (`TDC / TAY` ... `TYA / TCD`), which `reloc.py` does no
 ## Numbers that look like addresses
 
 - C4:0000-0C81, the first font, keeps its place (`fixed`). Readers of records use its first bytes as offsets, `LDA $C40010,x` with the address of the record in X, and a value from $10 up at a place that has a label is always taken for an address.
-- D1:B509 `LDX #$B4E6`: a number of a class of buffs, though a routine starts there.
+- D1:B509 `LDX #$B4E6` is an address where the number of an effect was meant, a fault of the game: it moves with the routine and does nothing in any place.
 - `$2FF4` with a bank set nearby is a buffer in work RAM.
 - Ten commands of animations name C8:0075, the middle of a command. The original shows the same.
 - The first two words of CE:B55A name 7E:0A26 and 7E:0A70, the records of the two players.

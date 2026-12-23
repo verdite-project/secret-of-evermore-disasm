@@ -104,7 +104,7 @@ BG mode 1 with 16 x 16 tiles for BG1 and BG2 (`Screen_SetUpMap`). When the map s
 | 6 | stairs: joins levels. Solid only for an object of the same level as bits 4-5, by the shape |
 | 7 | never set in the 75,203 blocks of the 127 maps, and nothing tests it |
 | 8-11 | one number: 1 an attack that touches it stops there with a sound (`Attack_HitsWall`); 2 the dog can find something here (`Dog_FindSpot`); 3 keeps out all but the players, 5 the dog, 7 the players; 4 the sprites keep the priority of their parts; 8 they are not drawn; 9 no attack with the button of an action trigger |
-| 12 | sprites are in front of all layers |
+| 12 | an object on the level of the block is in front of all layers |
 | 13 | the ground moves who walks here; bits 0-3 are then not a solid part but a row of the table `WalkShapes` (`Walk_ByGround`): 1 and 2 stairs that lead up to the right or to the left, 8 to $F the ground carries in one of the 8 directions. One can come from such a block to every level; it is never solid on its own level nor on the one next to it (its shape comes from the table D0:9E73, which is all zero). 1,320 blocks in 44 maps have it |
 | 14 | the step triggers are tried here; without it the last trigger is forgotten |
 | 15 | the action triggers are tried here |

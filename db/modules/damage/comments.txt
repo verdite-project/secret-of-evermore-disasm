@@ -37,8 +37,8 @@ CF:B9F8 head Attack_Test, but C = 0 at once when the kind of Y cannot be hit by 
 CF:BA06 head Does currentObject hit Y? Sets OBJ4_HAS_HIT, ends OBJ3_STRONG_ATTACK, notes the attacker for 20 frames. 16-bit A
 CF:BA06 head and index, DB = $7E. Out: C = 1 = hit; else OBJ2_MISSED is set. Clobbers A, X, 7E:0012.
 CF:BA06 head 
-CF:BA06 head The chance / 32768 is in HitChances at row (evade + 1) / 4, column hitRate / 4 (hitRate cut at 0 and 100). A
-CF:BA06 head kind with traits 2 has 29 less against the player who is not controlled; enemies have 10 less with CHARM2_DODGE.
+CF:BA06 head The chance / 32768 is in HitChances at row (evade + 1) / 4, column (hitRate + 1) / 4 (cut at 0 and 100). A
+CF:BA06 head kind with traits 2 has 30 less against the player who is not controlled; enemies have 10 less with CHARM2_DODGE.
 CF:BAAF head Addresses of the 26 rows of HitChances, by evade.
 CF:BAE3 head 26 rows of 26 words: chance / 32768 by hitRate; 0 = never.
 CF:C02B head In: X = object; 16-bit A and index, DB = $7E. Out: A = attack of its kind by its charge: a quarter below $200,

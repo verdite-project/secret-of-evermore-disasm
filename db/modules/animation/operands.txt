@@ -9,6 +9,11 @@ D0:82F8 $8E0000+ObjectKind::attackAnim3
 D0:8307 $8E0000+ObjectKind::attackAnim2
 D0:830D $8E0000+ObjectKind::attackAnim1
 D0:8313 $8E0000+ObjectKind::attackAnim
+D0:83E8 .loword(boy)
+D0:84D6 .loword(boy)
+D0:84DF .loword(boy)
+D0:854C .loword(dog)
 D0:8567 $8E0000+ObjectKind::otherDeathChance
 D0:8587 $8E0000+ObjectKind::death2Anim
 D0:858D $8E0000+ObjectKind::deathAnim
+D0:8C67 .loword(boy)

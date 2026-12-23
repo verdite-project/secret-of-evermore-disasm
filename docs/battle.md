@@ -69,9 +69,9 @@ The formula Energize lets the charge rise by $3C a frame. Running halves the cha
 **Hit or miss** (`Attack_Test`). The chance stands in `HitChances` (CF:BAE3), 26 rows of 26 words, 32768 = always:
 
     row    = (evade of the victim + 1) / 4
-    column = hit rate of the attacker, cut to 0-100, / 4
+    column = (hit rate of the attacker + 1), cut to 0-100, / 4
 
-The hit rate is 29 less for a kind with trait 2 against the player who is not controlled, and 10 less against the players when they have the charm for it (`CHARM2_DODGE`).
+The hit rate is 30 less for a kind with trait 2 against the player who is not controlled, and 10 less against the players when they have the charm for it (`CHARM2_DODGE`).
 A miss sets `OBJ2_MISSED`; the victim plays its dodge animation, or a word shows it (`Object_Dodge`).
 
 **Damage of an attack** (`Damage_FromAttacker`, `Damage_Spread`):
@@ -143,7 +143,7 @@ The boy without hit points ends the game (7E:143C). The dog lies down and follow
 **A new level** (`Stats_LevelUpBoy`, `Stats_LevelUpDog`): 99 at most, new stats, full hit points.
 
 **Weapons and the bite** learn by kills: the weapon in his hand gets 4 points while its level is below 2 and then 2, the bite 2; 256 make a level, 3 is the highest
-(`Stats_CountWeaponKill` CF:973E, `Stats_CountBiteKill` CF:97C0; `weaponLevels` 7E:0ADE, a word for each weapon with the level in the upper byte). The bazooka does not learn.
+(`Stats_CountWeaponKill` CF:973E, `Stats_CountBiteKill` CF:97C0; `weaponLevels` 7E:0ADD, a word for each weapon with the level in the upper byte). The bazooka does not learn.
 
 ## Status bar and numbers
 

@@ -61,8 +61,8 @@ CC:C436 shows one after the other.
 ## Names
 
 `boyName` 7E:2210 and `dogName` 7E:2234, $24 bytes each. The width in pixels limits a name, not the number of letters: `NameEntry_AddLetter` (CC:B9A7) takes a letter only if it
-fits into the window. `NameScreen_Run` asks again as long as the name has no letter, then compares it with a list of words
-(`Text_FindSwearWord`).
+fits into the window. `NameScreen_Run` asks again as long as the name has no letter, then looks for one four-letter word in it
+(`Text_FindSwearWord`): it sets bit 5 of 7E:22E9.
 
 ## How the two fight
 

@@ -1,6 +1,8 @@
 # Operands by hand. Format: docs/database.md of the toolkit.
 D0:CC8C $7E0000+Object::palette
 D0:CC93 $7E0000+Object::attr
+D0:CC9D .loword(boy)
+D0:CCDC .loword(boy)
 D0:CFFC $7E0000
 D0:D004 $7E0000
 D0:D495 MapFadeSources+2
