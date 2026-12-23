@@ -1,0 +1,22 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A piece of a picture that flies.
+struct Part size=$E
+  $00 3 frame          # sprite frame, 24-bit address
+  $03 1 depth
+  $04 1 xFrames        # frames that it still moves in x and y
+  $05 1 yFrames
+  $06 2 xPlace             # place, 1/256 pixels
+  $08 2 yPlace
+  $0A 1 xStep          # way in the frame before, for the change of speed
+  $0B 1 yStep
+  $0C 1 xGoal
+  $0D 1 yGoal
+end
+
+# The pieces of one object: head and 9 records.
+struct PartList size=$82
+  $00 2 owner          # object, 0 = free
+  $02 2 count          # number of pieces that move
+  $04 $7E parts        # 9 records Part
+end
