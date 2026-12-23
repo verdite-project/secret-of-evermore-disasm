@@ -1,0 +1,17 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:1443 2 sniffAnim             note=animations of the dog from its DogShape
+7E:1445 2 sniffWalkAnim
+7E:1447 2 downAnim
+7E:1449 2 sitAnim
+7E:144B 2 restAnim
+7E:144F 2 companionTarget       note=monster the partner attacks, 0 = its own choice
+7E:1453 2 sniffX                note=where the dog has smelled something, pixels
+7E:1455 2 sniffY
+7E:1457 2 sniffLevel
+7E:1459 2 sniffFound            note=not 0 = there is such a place
+7E:145B 2 sniffCell             note=address of its cell in mapCells
+7E:146A 2 followRunDistance     note=distances of the partner to the controlled player in pixels: from here on it runs
+7E:146C 2 followClipDistance    note=from here on nothing stops it
+7E:146E 2 followStartDistance   note=from here on it follows
+7E:1470 2 followStopDistance    note=here it stops
+7E:23C3 2 partnerNear           note=script variable: not 0 = the partner keeps close
