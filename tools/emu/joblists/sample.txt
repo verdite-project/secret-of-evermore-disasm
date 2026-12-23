@@ -1,0 +1,50 @@
+# Sample for everyday changes: `jobcmp.py run --sample`. Lines: LIST ID  # what the job was chosen for.
+# Chosen by `jobcmp.py sample` (docs/emulator.md, "The sample"). 48 jobs, 32800 frames per ROM.
+maps.jsonl map_15  # action at+flags+warp+weapon, coverage set forced, field lines, field repoke, field steady, group map of maps.jsonl, input visit, port 2 none, requires ram, state control
+spells.jsonl cast_22  # action cast+spawn, group cast of spells.jsonl
+menu.jsonl take_weapon_6  # action weapon
+spells.jsonl cast_01  # 1449 code bytes no job above runs
+spells.jsonl cast_08  # 1146 code bytes no job above runs
+spells.jsonl cast_19  # 446 code bytes no job above runs
+spells.jsonl cast_02  # 372 code bytes no job above runs
+spells.jsonl cast_18  # 267 code bytes no job above runs
+spells.jsonl formula_29  # action formulas+poke+spawn, field pokes, group formula of spells.jsonl, input ring, option ring of ring, option slot of ring, option then of ring, option times of ring, requires exec, requires menu, state field
+menu.jsonl thing_7  # action words, group thing of menu.jsonl
+menu.jsonl shop_things  # action code
+menu.jsonl sell_things  # action code+words
+spells.jsonl formula_08  # 771 code bytes no job above runs
+spells.jsonl formula_10  # 609 code bytes no job above runs
+menu.jsonl sell_armour  # 553 code bytes no job above runs
+menu.jsonl shop_armour  # 422 code bytes no job above runs
+spells.jsonl formula_01  # 330 code bytes no job above runs
+spells.jsonl formula_21  # 322 code bytes no job above runs
+spells.jsonl formula_14  # 306 code bytes no job above runs
+spells.jsonl formula_13  # 264 code bytes no job above runs
+menu.jsonl thing_4  # 208 code bytes no job above runs
+foes.jsonl foe_138  # action spawn+weapon, group foe of foes.jsonl, input fight, option hold of fight, requires foe, requires hurt
+weapons.jsonl dog_6_quick  # action code+spawn+weapon+words, group dog of weapons.jsonl
+weapons.jsonl weapon_13_quick  # group weapon of weapons.jsonl
+foes.jsonl foe_010  # 956 code bytes no job above runs
+foes.jsonl foe_115  # 369 code bytes no job above runs
+foes.jsonl foe_127  # 354 code bytes no job above runs
+menu.jsonl screen_name_dog  # action code+formulas, input keys, option gap of keys, option keys of keys, option visit of keys, requires player
+menu.jsonl menu_menus_5  # action formulas+weapon, group menu of menu.jsonl, option gap of ring, option visit of ring
+menu.jsonl menu_menus_1  # 1853 code bytes no job above runs
+menu.jsonl screen_alchemy  # 253 code bytes no job above runs
+maps.jsonl map_34  # 6992 code bytes no job above runs
+maps.jsonl map_6E  # 2380 code bytes no job above runs
+maps.jsonl map_2A  # 1669 code bytes no job above runs
+maps.jsonl map_4A  # 1519 code bytes no job above runs
+maps.jsonl map_77  # 1053 code bytes no job above runs
+maps.jsonl map_33  # 968 code bytes no job above runs
+maps.jsonl map_50  # 622 code bytes no job above runs
+maps.jsonl map_46  # 537 code bytes no job above runs
+maps.jsonl map_41  # 497 code bytes no job above runs
+maps.jsonl map_2F  # 353 code bytes no job above runs
+maps.jsonl map_69  # 306 code bytes no job above runs
+maps.jsonl map_63  # 293 code bytes no job above runs
+bosses.jsonl boss_48_123  # action at+flags+kind+warp+weapon, field mix, group boss of bosses.jsonl, requires map
+extra.jsonl flight_23  # action at+code+kind+warp, group flight of extra.jsonl
+extra.jsonl flight_02  # 1648 code bytes no job above runs
+extra.jsonl flight_01  # 575 code bytes no job above runs
+spells.jsonl formula_04  # pictures of the rain (D1:C133)

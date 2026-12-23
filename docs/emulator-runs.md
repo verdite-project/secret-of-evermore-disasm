@@ -116,25 +116,59 @@ Three things about maps and scripts that the jobs met:
 
 ## Moved ROMs
 
-    python tools/build.py --build-dir build/shf --shift shuffle=1
     python tools/build.py --build-dir build/r256 --shift rotate=256
-    python tools/emu/mkstate.py --rom build/shf/evermore.sfc --states build/cmp/states/shf       (the same for r256)
-    python tools/emu/jobcmp.py run LIST build/cmp/OUT --keep-frames --states build/cmp/states --b shf=build/shf/evermore.sfc --b r256=build/r256/evermore.sfc --workers 6
+    python tools/build.py --build-dir build/k256 --shift shuffle=1,keep=256
+    python tools/emu/mkstate.py --rom build/r256/evermore.sfc --states build/cmp/states/r256       (the same for k256, and for baserom.sfc with states/base)
+    python tools/emu/jobcmp.py run LIST build/cmp/OUT --keep-frames --states build/cmp/states --b r256=build/r256/evermore.sfc --b k256=build/k256/evermore.sfc --workers 6
     python tools/emu/joblists/verdict.py build/cmp/OUT
 
-`rotate=256` keeps the low byte of every address and with it the timing, so every difference is an address that nobody knows. `shuffle=1` moves more and parts neighbours, but the code gets
-another speed. There `verdict.py` asks whether all pictures, maps, sound commands and in the end the picture memory are the same in the same order.
+Both keep the low byte of every address and with it the timing, so every difference is an address that nobody knows ([survey](survey.md), "Moving"). LIST was all lists but `saved.jsonl` in one file.
 
-RESULTS
+| | jobs | `rotate=256` identical | `shuffle=1,keep=256` identical |
+|---|---|---|---|
+| maps, one for each of the 127 | 127 | 127 | 127 |
+| foes | 99 | 99 | 99 |
+| bosses | 20 | 20 | 20 |
+| weapons, and the dog | 38 | 38 | 38 |
+| formulas from the ring, spells by a script | 58 | 56 | 56 |
+| menus, things, shop, screens | 29 | 29 | 29 |
+| flights | 12 | 12 | 12 |
+| opening, hut, defeat | 3 | 3 | 3 |
 
-**What was found this way** is in `db/play/trace.txt` and, put back one at a time for `tools/emu/faults.py`, in `tools/emu/joblists/faults.tsv`. Three of the faults were tables of records that are
-read with one base and a step, and that were moved in pieces: the steps of the numbers over a figure (D0:D657, 4 bytes), the table of what works on a figure for a while (D1:AE31, 8 bytes) and the
-nine patterns of the windows (C4:1924, 16 bytes; D0:8CFC takes the first address off to get the number). `rotate` keeps neighbours together and does not see such a fault; `shuffle` does.
+Identical: picture, sound commands and picture memory in every frame, and on all three ROMs each job did what it says (`require`). The two that differ are `formula_19` and `formula_34`; the
+cause is known, see below. The run takes a quarter of an hour with 6 workers.
 
-**A frame at offset 0 is no frame.** `90:81BD`, `90:81D6` and `90:81F0` take a frame address with the low word 0 for "none". The original has an empty frame of one byte at offset 0 of each bank
-$CA to $D0. When a build moves these blocks, a real frame can come to lie at offset 0, and is not drawn: `formula_19` (CC:4000) and `formula_34` (CF:4A00) on `rotate=256`. The first byte of
-those seven banks has to stay where it is.
+`power_on.inp`, `explore.inp`, `play.inp` and `menus.inp` (with `--sram build/example.srm`) give the same on both:
+`python tools/emu/compare.py --a baserom.sfc --b build/r256/evermore.sfc --inputs inputs/play.inp --channels video,apu,spc,ppu`.
 
-**What a shuffled ROM does otherwise and no address is to blame for** are cells that a start state brings along and that depend on how long the way to it took. The plug-in gives them fixed
-values with the action (`LEFT_OVER`, `equal`). The counter of the NMI, `$0100`, is one: the colours of a poisoned figure change in odd frames. `Frame_Wait` compares it with a register, so
-nothing outside may write it: the program of `steady` does it, in the main loop.
+**A frame at offset 0 is no frame.** `90:81BD`, `90:81D6` and `90:81F0` take a frame address with the low word 0 for "none". The original has an empty frame of one byte, which nothing uses,
+at offset 0 of each bank $CA to $D0. When a build moves these blocks, a real frame can come to lie there, and is not drawn: `formula_19` (CC:4000) and `formula_34` (CF:4A00). The first byte
+of those seven banks has to stay where it is; with a ROM built that way both jobs are identical.
+
+**Corrosion** (`formula_04`, `cast_08`) makes rain. While the address of the pictures of the rain, D1:C133, was not known, these two and no other of the 58 sent other bytes to the picture memory on
+`rotate=256`. Put back into a moved ROM, the old address gives this again.
+
+**What was found this way** stands in `db/play/trace.txt` and `db/seeds.txt` and, for `tools/emu/faults.py`, in `tools/emu/joblists/faults.tsv`. Three of the faults were tables of records that are read
+with one base and a step, and that were moved in pieces: the steps of the numbers over a figure (D0:D657, 4 bytes), the table of what works on a figure for a while (D1:AE31, 8 bytes) and the nine
+patterns of the windows (C4:1924, 16 bytes; D0:8CFC takes the first address off to get the number). `rotate` keeps neighbours together and does not see such a fault; `shuffle` does, and only
+one that cuts at every distance: these tables are shorter than 256 bytes.
+
+**`shuffle=1` without `keep`** gives the code another speed. There `verdict.py` asks whether pictures, maps and sound commands are the same in the same order and the picture memory the same in the end: so
+in 362 of 388 jobs. The others:
+
+- `story_*` play in real time and get out of step. The flights have a loop of their own, which `steady` does not reach.
+- `map_37`, `4B`, `50`, `52` and some more differ in single frames, with the same picture memory. In `map_50` both ROMs write the same 16,357 values to the PPU registers in the same order; the
+  time in the line is another. `map_59` and `map_6C` are the same with another number of `lines`.
+- `boss_18_132`, `boss_3F_053`, `foe_107`, `map_3F` and `map_71` are not looked into. All are identical on the two ROMs above.
+
+What a start state brings along depends on how long the way to it took. The plug-in gives such cells fixed values with the action (`LEFT_OVER`, `equal`). The counter of the NMI, `$0100`, is
+one: the colours of a poisoned figure change in odd frames. `Frame_Wait` compares it with a register, so nothing outside may write it: the program of `steady` does it, in the main loop.
+
+**For every day**: `python tools/emu/movedcheck.py build/moved --sample --layout r256=rotate=256 --layout k256=shuffle=1,keep=256` builds both ROMs and plays the 48 jobs of
+`tools/emu/joblists/sample.txt`. SAMPLETIME
+
+## What runs
+
+    python tools/emu/joblists/coderun.py build/cmp/OUT --missing --routines build/never.txt
+
+COVERAGE

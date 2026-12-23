@@ -57,8 +57,8 @@ def armed(n):
 
 FIELD = "build/emu/states/field.mss"
 PEACEFUL = {70, 72, 87, 88, 98, 129}                             # cannot be hit
-HARD = {57, 90, 96, 106, 116, 141}                               # nobody hits them within the job
-NO_FIGHT = {19}                                                  # its record has no address
+HARD = {57, 90, 96, 116, 141}                               # nobody hits them within the job
+NO_FIGHT = {19, 106}                                             # no address of a record; on open ground the processor stops (BRK)
 STRONG = 37                                                      # a foe with 6000 life
 
 
@@ -162,16 +162,19 @@ def menu_jobs():
         yield field("screen_" + i, {"formulas": [3, 4], "code": code}, 700, [need], "keys", {"keys": keys, "gap": 25, "visit": True}, seed=3)
 
 
-FLIGHTS = (0, 1, 2, 3, 4, 5, 10, 11, 20, 21, 22, 23)              # $0E70: steered, take-off, trips, flights by a script
+# as the scripts of the game call it: mode (1 take-off, 2 trip, 4 and 5 parts of one, 20-23 by a list of steps; 11 needs the objects of the credits), start and end in 8 pixels, angle;
+# 0, steered by the pad, follows a take-off
+FLIGHTS = ((0, 54, 13, 0, 0, 0), (1, 0, 0, 0, 0, 192), (2, 54, 13, 67, 24, 128), (4, 0, 0, 52, 28, 64), (5, 0, 0, 0, 0, 192),
+           *((n, 0, 0, 0, 0, 0) for n in (20, 21, 22, 23)))
 FLIGHT_KEYS = "- B - Left B Right - Y - Up - X - Down - A - L - R"
 
 
 def extra_jobs():
-    """Command $99: a flight over the world map from (40, 40) to (60, 60), in units of 8 pixels."""
-    for n in FLIGHTS:
-        code = "99" + "".join(expression(v) for v in (n, 40, 40, 60, 60, 0))
-        yield field("flight_%02d" % n, {"code": code, "warp": "1B", "at": [59, 25], "kind": 2}, 1500, [{"exec": "C0:BC00"}],
-                    "keys", {"keys": FLIGHT_KEYS, "gap": 40}, seed=n)
+    """Command $99: a flight over the world map."""
+    for f in FLIGHTS:
+        code = "99" + "".join(expression(v) for v in f)
+        yield field("flight_%02d" % f[0], {"code": code, "warp": "1B", "at": [59, 25], "kind": 2}, 1500, [{"exec": "C0:BC00"}],
+                    "keys", {"keys": FLIGHT_KEYS, "gap": 40}, seed=f[0])
 
 
 def saved_jobs():
@@ -205,6 +208,7 @@ SLOW = {"map_37", "map_46", "map_4B", "map_50", "map_52", "map_53", "map_59", "m
 def write(name, jobs):
     jobs = [dict(j, seed=SEEDS[j["id"]]) if j["id"] in SEEDS else j for j in jobs]
     jobs = [dict(j, lines=400) if j["id"] in SLOW else j for j in jobs]
+    jobs = [dict(j, require=[*j["require"], {"runs": True}]) if j["id"] != "map_%02X" % EMPTY else j for j in jobs]
     with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
         for j in jobs:
             f.write(json.dumps(j) + "\n")

@@ -1,1 +1,1 @@
-{"id": "saved_menus", "sram": "build/example.srm", "inputs": "inputs/menus.inp", "frames": 12648, "set": "forced", "require": [{"exec": "CC:BF01"}, {"exec": "CD:9792"}, {"exec": "CD:BF71"}]}
+{"id": "saved_menus", "sram": "build/example.srm", "inputs": "inputs/menus.inp", "frames": 12648, "set": "forced", "require": [{"exec": "CC:BF01"}, {"exec": "CD:9792"}, {"exec": "CD:BF71"}, {"runs": true}]}

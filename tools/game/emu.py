@@ -48,6 +48,7 @@ buttons, for the ring menus) and `fight` (the same, against the nearest foe), `k
     {"flag": "048"}                  the story flag is set
     {"foe": 44}                      an object of this kind (0-142) with life is there, with the picture on
     {"hurt": 1}                      foes lost that much life, together
+    {"runs": true}                   the processor did not come to the STP at 00:885F, where a BRK ends: two ROMs that have stopped are the same, too
     {"menu": "weapons"}              the ring menu with this list (a name of RINGS) is open
 """
 import json
@@ -336,6 +337,7 @@ def restarted(inner):
     return profile
 
 
+STOP = 0xC0885F                       # STP, behind the BRK handler
 KIND_TABLE = 0xCEB55A                 # addresses of the kinds' records in bank 8E, by number
 
 
@@ -440,6 +442,14 @@ class FoeThere(Requirement):
         return GAME.lit(w) and any(t[4] == it["record"] for t in foes(w))
 
 
+class Runs(Requirement):
+    def prepare(self, v, rom, image):
+        return {"stop": image(STOP)}
+
+    def finish(self, it, cdl):
+        return not cdl[it["stop"]] & 1
+
+
 class FoeHurt(Requirement):
     def prepare(self, v, rom, image):
         return {"left": int(v), "life": {}, "map": None}
@@ -464,7 +474,7 @@ class MenuOpen(Requirement):
 
 
 class Evermore(EmuGame):
-    requirements = {"map": InMap(), "player": PlayerFree(), "moved": Moved(), "flag": FlagSet(), "foe": FoeThere(), "hurt": FoeHurt(),
+    requirements = {"map": InMap(), "player": PlayerFree(), "moved": Moved(), "flag": FlagSet(), "foe": FoeThere(), "hurt": FoeHurt(), "runs": Runs(),
                     "menu": MenuOpen()}
     boot = (("inputs/start.inp", ("control",)),)
     recipes = (("field", "control", ('do:{"flags": ["-048", "-049"], "weapon": 2, "warp": "1B", "at": [59, 25], "kind": 2, "steady": 12}', "frames:60")),

@@ -29,3 +29,4 @@ codecs = "tools/formats/plugin.py"
 
 [emulator]
 boot = ["inputs/start.inp"]
+sample = "tools/emu/joblists/sample.txt"   # jobs for every day
