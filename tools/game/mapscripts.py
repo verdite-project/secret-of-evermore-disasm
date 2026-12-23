@@ -9,7 +9,8 @@
     python tools/game/mapscripts.py flags --map 25         the cells that scripts of a map name, and which other maps do
     python tools/game/mapscripts.py text 25                the texts of a map by script (dialogue: keep the output under build/)
     python tools/game/mapscripts.py calls NAME             who starts, calls or hangs up a script
-    python tools/game/mapscripts.py unnamed [region]       how many scripts, flags and variables have no name yet
+    python tools/game/mapscripts.py unnamed [gothica]      how many scripts, flags and variables have no name yet: everywhere, or in a region
+    python tools/game/mapscripts.py unnamed 25 [26 ..]     the same for maps, and which they are
 
 Numbers of maps are hexadecimal, or names of maps.txt. The scripts come from the ROM, the names from db/script/ (docs/script.md, "Names").
 A script here is what lies between its label and the next one that is no jump label; what is reached only by a jump belongs to it.
@@ -68,6 +69,8 @@ class Game:
         for n, m in self.names.maps.items():
             if text.upper() in (m.name, "MAP_" + m.name):
                 return n
+        if not re.fullmatch(r"\$?[0-9A-Fa-f]{1,2}", text):
+            raise SystemExit("no map %s" % text)
         return int(text.lstrip("$"), 16)
 
     def file(self, name):
@@ -277,10 +280,13 @@ def show_calls(g, name):
     table(rows)
 
 
-def show_unnamed(g, region):
-    maps = [m for m in range(S.MAPS) if region is None or m in g.names.maps and g.names.maps[m].region == region]
-    rows, total = [], [0] * 4
-    for m in maps + (["common"] if region is None else []):
+def show_unnamed(g, wanted):
+    """wanted: regions or maps; none = all. Maps that are named one by one also list what is left."""
+    regions = {m.region for m in g.names.maps.values()}
+    single = ["common" if w == "common" else g.number(w) for w in wanted if w not in regions]
+    maps = [m for m in range(S.MAPS) if not wanted or m in g.names.maps and g.names.maps[m].region in wanted]
+    rows, total, left = [], [0] * 4, []
+    for m in list(dict.fromkeys(maps + single + (["common"] if not wanted else []))):
         mine = g.of(m)
         if not mine:
             continue
@@ -288,8 +294,12 @@ def show_unnamed(g, region):
         names = g.file(mine[0].file)
         n = [len(mine), sum(not N.SCRIPT.fullmatch(s.name) for s in mine), len(found), sum(t not in names.vars for t in found)]
         total = [a + b for a, b in zip(total, n)]
+        if m in single:
+            left += [["   ", "$%02X" % m if m != "common" else m, x] for x in
+                     [s.name for s in mine if not N.SCRIPT.fullmatch(s.name)] + sorted(L.show_variable(t, L.Names()) for t in found if t not in names.vars)]
         rows.append(["$%02X" % m if m != "common" else m, g.title(m) if m != "common" else ""] + ["%d of %d scripts" % (n[1], n[0]), "%d of %d cells" % (n[3], n[2])])
     table(rows + [["all", "", "%d of %d scripts" % (total[1], total[0]), "%d of %d cells (each counted for every map)" % (total[3], total[2])]])
+    table(left)
 
 
 def main():
@@ -316,7 +326,7 @@ def main():
         elif a.what == "calls":
             show_calls(g, a.names[0])
         else:
-            show_unnamed(g, a.names[0] if a.names else None)
+            show_unnamed(g, a.names)
     except L.ScriptError as e:
         raise SystemExit("error: %s" % e)
 

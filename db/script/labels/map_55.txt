@@ -1,0 +1,125 @@
+# Names of the scripts in map_55.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Only while the gate is open.
+D5:85A8  Pyramid1_GoToPyramidOutside
+D5:85E0  Pyramid1_GoToPyramid2East
+D5:85FB  Pyramid1_GoToPyramid2West
+
+; Does nothing.
+D5:8616  Pyramid1_StepBesideMoat
+D5:8617  Pyramid1_OpenWingsChest
+D5:8631  Pyramid1_OpenCallBeadChest1
+D5:864B  Pyramid1_OpenNectarChest
+D5:8665  Pyramid1_OpenPixieDustChest
+D5:867F  Pyramid1_OpenBoneChest
+D5:869D  Pyramid1_OpenWaxChest
+D5:86BB  Pyramid1_OpenBiscuitChest1
+D5:86D5  Pyramid1_OpenPetalChest
+D5:86EF  Pyramid1_OpenBiscuitChest2
+D5:8709  Pyramid1_OpenVinegarChest
+D5:8727  Pyramid1_OpenLimestoneChest
+D5:8745  Pyramid1_OpenHoneyChest
+D5:875F  Pyramid1_OpenAshChest
+D5:877D  Pyramid1_OpenRootChest
+D5:8797  Pyramid1_OpenEssenceChest
+D5:87B1  Pyramid1_OpenCallBeadChest2
+
+; Horace's Regenerate comes with the Call Beads; the chest stays shut to those who never had beads from the real Horace.
+D5:87CB  Pyramid1_OpenRegenerateChest
+D5:87F5  Pyramid1_OpenDryIceChest
+
+; They come once. After that neither they nor the Bronze Axe come again, even if the fight was left.
+D5:8813  Pyramid1_CallAxeGuards
+
+; One hit in sixteen is answered with a Hard Ball.
+D5:886F  Pyramid1_HitAxeGuard1
+
+; One hit in sixteen is answered with a Laser.
+D5:8921  Pyramid1_HitAxeGuard2
+D5:89D3  Pyramid1_GetBronzeAxe
+
+; Over the moat: only the dog can.
+D5:89FF  Pyramid1_DogJumpsNorth
+D5:8A61  Pyramid1_DogJumpsSouth
+
+; The axe breaks a thin wall for good.
+D5:8AC5  Pyramid1_BreakWall1
+D5:8AE2  Pyramid1_BreakWall2
+D5:8AFF  Pyramid1_BreakWall3
+
+; Behind this one the dog waits: from here on the two are together again.
+D5:8B17  Pyramid1_BreakWall4
+D5:8B45  Pyramid1_BreakWall5
+
+; Seven rows of stones over the moat, 1 in the west to 7 in the east. A row carries once, in one direction, and sinks behind the players for good.
+D5:8B62  Pyramid1_CrossStones1North
+D5:8B83  Pyramid1_CrossStones1South
+D5:8B9E  Pyramid1_CrossStones2North
+D5:8BBF  Pyramid1_CrossStones2South
+D5:8BDA  Pyramid1_CrossStones3
+
+; Rows 4 to 7 can be used only by both together.
+D5:8BF8  Pyramid1_CrossStones4South
+D5:8C43  Pyramid1_CrossStones4North
+D5:8C8F  Pyramid1_CrossStones5South
+D5:8CDA  Pyramid1_CrossStones5North
+
+; Does nothing.
+D5:8D25  Pyramid1_StepOnStones6
+D5:8D35  Pyramid1_CrossStones6
+
+; Does nothing.
+D5:8D6E  Pyramid1_StepOnStones7
+D5:8D7E  Pyramid1_CrossStones7
+D5:8DB7  Pyramid1_ShowGate1
+D5:8DC5  Pyramid1_ShowGate2
+D5:8DD3  Pyramid1_ShowGate3
+D5:8DE1  Pyramid1_ShowGate4
+D5:8DEF  Pyramid1_ShowWall1
+D5:8DFD  Pyramid1_ShowWall2
+D5:8E0B  Pyramid1_ShowWall3
+D5:8E19  Pyramid1_ShowWall4
+D5:8E27  Pyramid1_ShowWall5
+D5:8E35  Pyramid1_ShowStones1
+D5:8E48  Pyramid1_ShowStones2
+D5:8E5B  Pyramid1_ShowStones3
+D5:8E6E  Pyramid1_ShowStones4
+D5:8E81  Pyramid1_ShowStones5
+D5:8E94  Pyramid1_ShowStones6
+D5:8EA7  Pyramid1_ShowStones7
+
+; Four plates in the great chamber. Each holds one gate open while somebody stands on it, and the camera shows which.
+D5:8EBA  Pyramid1_PressPlate1
+D5:8EED  Pyramid1_ReleasePlate1
+D5:8F07  Pyramid1_PressPlate3
+D5:8F3A  Pyramid1_ReleasePlate3
+D5:8F54  Pyramid1_PressPlate2
+D5:8F87  Pyramid1_ReleasePlate2
+D5:8FA1  Pyramid1_PressPlate4
+D5:8FD4  Pyramid1_ReleasePlate4
+D5:8FEE  Pyramid1_MoveCamera
+D5:900A  Pyramid1_ShowWallsAndStones
+D5:9032  Pyramid1_HideBoy
+D5:904A  Pyramid1_HideDog
+D5:9062  Pyramid1_ChangePlayer
+D5:910D  Pyramid1_PlaceMonsters
+
+; Seven of the stone cobras beside the ways wake when the plates in front of them are stepped on.
+D5:91CC  Pyramid1_WakeCobra1
+D5:91EB  Pyramid1_WakeCobra2
+D5:920A  Pyramid1_WakeCobra3
+D5:9229  Pyramid1_WakeCobra4
+D5:9248  Pyramid1_WakeCobra5
+D5:9265  Pyramid1_WakeCobra6
+D5:9284  Pyramid1_WakeCobra7
+
+; The pot is a trap.
+D5:92A3  Pyramid1_WakeCobra8
+
+; He saves the game.
+D5:92C3  Pyramid1_TalkToOldMan
+
+; Brings both out, wherever they are.
+D5:9342  Pyramid1_Escape
+D5:936B  Pyramid1_Enter

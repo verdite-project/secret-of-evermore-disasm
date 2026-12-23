@@ -1,0 +1,22 @@
+# Names of the scripts in map_7C.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:C76D  UpperTown_OpenKeepGate
+D8:C782  UpperTown_GoToLowerTown
+D8:C78A  UpperTown_GoToKeepOrTower
+
+; entrance 5: inn and shop are one house.
+D8:C79E  UpperTown_GoToInn
+D8:C7C0  UpperTown_GoToShop
+D8:C7E2  UpperTown_GoToHouse6
+D8:C7F9  UpperTown_GoToHouse7
+D8:C810  UpperTown_GoToHouse8
+
+; The door at the back.
+D8:C826  UpperTown_GoToHouse8Upstairs
+D8:C832  UpperTown_GoToHouse9
+D8:C83E  UpperTown_OpenGuardWindow
+D8:C845  UpperTown_OpenMessengerWindow
+
+; After the pig race: people bring the two to the gate, the guard opens it.
+D8:C84C  UpperTown_LetWinnerIn
+D8:C9A1  UpperTown_Enter

@@ -1,0 +1,23 @@
+# Names of the scripts in map_1D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:DC6C  Colosseum_IntroduceVigor
+D9:E055  Colosseum_TurnAdviser
+D9:E063  Colosseum_BringBoyIntoView
+D9:E0CA  Colosseum_BlowVigorUp
+D9:E403  Colosseum_StepBack
+D9:E417  Colosseum_DefeatVigor
+D9:E67E  Colosseum_WaitAfterHit
+D9:E69E  Colosseum_HitVigor
+D9:E788  Colosseum_SmashPillar
+D9:E840  Colosseum_ThrowPillarPiece
+D9:E871  Colosseum_BurstPillarPieces
+D9:E8A2  Colosseum_ChooseThrownThing
+D9:E8D6  Colosseum_ThrowThings
+D9:E97F  Colosseum_Strike
+D9:E99F  Colosseum_StrikeOrThrowThings
+D9:E9DC  Colosseum_DoAttack
+D9:EA06  Colosseum_Charge
+D9:EB67  Colosseum_RunOnTheSpot
+D9:EBD5  Colosseum_PlaySteps
+D9:EBE2  Colosseum_RunVigor
+D9:ED10  Colosseum_Enter

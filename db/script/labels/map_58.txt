@@ -1,0 +1,26 @@
+# Names of the scripts in map_58.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:AAEB  PyramidRimsala_GoToPyramidOutside
+
+; Gives a Diamond Eye.
+D5:AAF5  PyramidRimsala_DefeatRimsala
+
+; A blow puts a statue to sleep. The more of them sleep, the longer Rimsala stays in its place, where it can be hit.
+D5:AB6D  PyramidRimsala_HitStatue1
+D5:AB94  PyramidRimsala_HitStatue2
+D5:ABBB  PyramidRimsala_HitStatue3
+D5:ABE2  PyramidRimsala_HitStatue4
+D5:AC09  PyramidRimsala_HitStatue5
+D5:AC30  PyramidRimsala_HitStatue6
+
+; Every seven seconds one of the six casts Atlas, if it is awake. The test for number 1 is missing: statue 2, while awake, takes the turn of all but the first.
+D5:AC57  PyramidRimsala_LetStatueCast
+D5:AD23  PyramidRimsala_WakeStatues
+D5:AE0A  PyramidRimsala_OpenDoor
+D5:AE1D  PyramidRimsala_ShutDoor
+D5:AE36  PyramidRimsala_StartFight
+D5:AEBC  PyramidRimsala_LowerRimsala
+
+; Out of its wrapping for ten seconds: it goes about and cannot be hit.
+D5:AF49  PyramidRimsala_LetRimsalaRoam
+D5:AFF3  PyramidRimsala_Enter

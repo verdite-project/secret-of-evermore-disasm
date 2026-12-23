@@ -1,0 +1,14 @@
+# Names of the scripts in map_0C.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:E5E6  NobiliaRooms_LeaveInn
+D5:E5F8  NobiliaRooms_LeaveShopToSquare
+D5:E60A  NobiliaRooms_LeaveShopToMarket
+
+; A night costs 30 jewels.
+D5:E61C  NobiliaRooms_TalkToInnkeeper
+D5:E720  NobiliaRooms_TalkToShopkeeper
+
+; Throws the boy back and teaches Atlas.
+D5:E749  NobiliaRooms_MeetHiddenRogue
+D5:E8A1  NobiliaRooms_BuyAtlasAmulets
+D5:E919  NobiliaRooms_Enter

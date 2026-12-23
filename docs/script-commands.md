@@ -133,10 +133,10 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | 8F | `jump_unless_money purse, amount, to` | purse:expr amount:expr to:jump16 |  | jumps when there is less than that in the purse |
 | 90 | `fade_to level` | level:expr |  | as $26, to a brightness of 0 to 15 |
 | 91 | `set_brightness level` | level:expr |  | sets the brightness at once |
-| 92 | `damage who, amount` | who:object amount:expr |  | hurts the object, with number and reaction; nothing when it is dead or cannot be hurt |
-| 93 | `damage_quietly who, amount` | who:object amount:expr |  | takes the health away without a reaction |
-| 94 | `show_damage who, number` | who:object number:expr |  | only shows the number that a hit shows |
-| 95 | `heal who, amount` | who:object amount:expr |  | gives health, up to the greatest the kind can have, and wakes the object |
+| 92 | `damage who, amount` | who:object amount:expr |  | hurts the object, with number and hit animation; nothing when it is dead or cannot be hurt |
+| 93 | `damage_quietly who, amount` | who:object amount:expr |  | takes the health away without number and hit animation, also from who cannot be hurt |
+| 94 | `heal_shown who, amount` | who:object amount:expr |  | as $95, with the amount as a green number over the object |
+| 95 | `heal who, amount` | who:object amount:expr |  | gives health, up to the greatest the kind can have, without a number; damage that waits is taken back |
 | 96 | `shift_world columns, lines` | columns:expr lines:expr |  | moves the camera and all objects by whole screens' halves (512 pixels a step): for corridors without an end |
 | 97 | `tint_colors red, green, blue, mix, color, first, count` | red:expr green:expr blue:expr mix:expr color:expr first:expr count:expr |  | a range of colours: mixes each with one colour (mix 0 to $100), then adds to red, green and blue |
 | 98 | `control_player who` | who:object |  | changes the player when it is not this one already |
@@ -173,7 +173,7 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | B7 | `stop_cycle palette` | palette:expr |  | ends the moving of the colours |
 | B9 | `step_by who, dx, dy` | who:object dx:expr dy:expr |  | moves an object by some pixels at once when nothing is in the way; 7E:23E3 tells whether it did |
 | BA | `spawn_tile kind, x, y` | kind:kind8 x:tile y:tile |  | as $3C without flags |
-| BB | `damage_no_flash who, amount` | who:object amount:expr |  | as $92, bit 5 of the reaction left out |
+| BB | `damage_no_flash who, amount` | who:object amount:expr |  | as $92, with the number but without the hit animation |
 | BC | `stop_boy` |  |  | stop_object for the boy |
 | BD | `free_boy` |  |  | free_object for the boy |
 | BE | `stop_dog` |  |  | stop_object for the dog |

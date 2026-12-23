@@ -257,7 +257,7 @@ CC:E385 head Command $8D: byte 1: the earthquake starts, 0: it ends.
 CC:E39A head Command $8C: the screen for saving the game. Parameter: word, 3 * number of the text with the name of the place. Then
 CC:E39A head sets up the map again and starts to fade in.
 CC:E405 head Command $23: stores a word in 7E:0E6E. Nothing reads it.
-CC:E410 head Command $94: a number jumps up over an object as when it is hit. Parameters: object, number.
+CC:E410 head Command $94: command $95 with the amount as a green number over the object. Parameters: object, number.
 CC:E420 head Command $95: gives an object hit points, up to the greatest number of its kind, and takes back what waits in
 CC:E420 head Object::damage. Parameters: object, number.
 CC:E430 head Command $92: hurts an object: adds to Object::damage and sets bits $38 of Object::flags2. Parameters: object, number.

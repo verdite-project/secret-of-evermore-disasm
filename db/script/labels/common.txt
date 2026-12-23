@@ -156,6 +156,9 @@ D2:CAC4  Exchange_Talk
 ; Whom the players have spoken to in the village of Fire Eyes: forgotten when they leave it, so that everybody says the first thing again.
 D2:CC2B  Village_ForgetTalks
 
+; How long until the big meeting in Nobilia. The third test has the number of the second, so 13 never comes.
+D2:CC6C  Meeting_CountMinutes
+
 ; What a trader says when the dog leads. Six of them, spread over the traders.
 D2:CD89  Market_RefuseDogByPolicy
 D2:CD90  Market_RefuseDogNoTreats
@@ -202,6 +205,12 @@ D2:D4E3  Escape_ToTunnelsAtClimateControl
 ; so much damage that it dies, if it is there and lives
 D2:D4EF  Enemy_Kill
 D2:D501  Enemy_KillAndWait
+
+; Of who is given, else of self: 1 health, so that it stays, no more hits, and the last picture of the dying animation is held.
+D2:D519  Boss_PlayDying
+
+; Never ends. Slime is ground that carries who stands on it (bits 13 and 3 of the attribute). Hurts from the second look in a row on.
+D2:D52D  Sewer_HurtInSlime
 
 ; the first or the second of the two
 D2:D594  DiamondEye_Receive

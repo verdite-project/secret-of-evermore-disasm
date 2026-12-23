@@ -1,0 +1,40 @@
+# Names of the scripts in map_30.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:BC16  CrustaciaRooms_OpenWaterChest1
+D5:BC30  CrustaciaRooms_OpenClayChest
+D5:BC4A  CrustaciaRooms_OpenWaxChest
+D5:BC64  CrustaciaRooms_OpenWaterChest2
+D5:BC7E  CrustaciaRooms_OpenNectarChest1
+D5:BC98  CrustaciaRooms_OpenNectarChest2
+D5:BCB2  CrustaciaRooms_LeaveInn
+D5:BCD5  CrustaciaRooms_LeaveShop
+D5:BCDF  CrustaciaRooms_LeaveArmorShop
+D5:BCE9  CrustaciaRooms_LeaveTavern
+D5:BCF4  CrustaciaRooms_LeaveCave
+D5:BD17  CrustaciaRooms_TalkToBoxer1
+D5:BD24  CrustaciaRooms_TalkToBoxer2
+D5:BD34  CrustaciaRooms_TalkToDrinker1
+D5:BD53  CrustaciaRooms_TalkToDrinker2
+
+; About the ruler of Nobilia. No one on the map gets this talk.
+D5:BD63  CrustaciaRooms_TalkToNobody
+D5:BD7D  CrustaciaRooms_TalkToBarkeeper
+D5:BD8A  CrustaciaRooms_TalkToTinysBrother
+D5:BDB4  CrustaciaRooms_TalkToRogue1
+D5:BDE2  CrustaciaRooms_TalkToRogue2
+D5:BE1A  CrustaciaRooms_TalkToExplorer
+
+; A night costs 20 jewels.
+D5:BE90  CrustaciaRooms_TalkToInnkeeper
+D5:BF98  CrustaciaRooms_TalkToShopkeeper
+D5:BFB9  CrustaciaRooms_TalkToArmorSeller
+
+; The dealer in amulets behind the wall. Only for a boy without an Amulet of Annihilation.
+D5:BFDC  CrustaciaRooms_HearWhisper
+D5:C01E  CrustaciaRooms_MeetAmuletDealer
+D5:C077  CrustaciaRooms_BringAmuletDealer
+D5:C0B3  CrustaciaRooms_TakeAmuletDealerAway
+
+; 10,000 jewels, with a charm or Meteorites on top.
+D5:C0C4  CrustaciaRooms_OfferAmulet
+D5:C174  CrustaciaRooms_Enter

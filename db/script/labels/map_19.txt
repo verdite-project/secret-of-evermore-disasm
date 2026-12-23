@@ -1,0 +1,39 @@
+# Names of the scripts in map_19.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:D3D1  Chessboard_StartFight
+
+; The hatch in the west of the board opens.
+D9:D46E  Chessboard_DefeatFootKnight
+D9:D540  Chessboard_GoToIvorBalcony
+D9:D54E  Chessboard_GoToEbonRooms
+D9:D55C  Chessboard_GoDownWestHatch
+
+; To the alchemist and the Energy Core.
+D9:D573  Chessboard_GoDownEastHatch
+
+; A look from the laboratory: the hatch above the Energy Core opens. Back to PROFESSORS_LAB.
+D9:D58E  Chessboard_ShowEastHatch
+D9:D5F8  Chessboard_FindMushroom1
+D9:D616  Chessboard_FindMushroom2
+D9:D634  Chessboard_FindAcorn1
+D9:D652  Chessboard_FindAcorn2
+D9:D670  Chessboard_FindAcorn3
+D9:D68E  Chessboard_FindIron1
+D9:D6A8  Chessboard_FindIron2
+D9:D6C6  Chessboard_FindFeather
+D9:D6E4  Chessboard_FindBrimstone1
+D9:D702  Chessboard_FindBrimstone2
+D9:D720  Chessboard_FindBrimstone3
+D9:D73E  Chessboard_FindRoot1
+D9:D75C  Chessboard_FindRoot2
+D9:D77A  Chessboard_FindRoot3
+D9:D798  Chessboard_FindRoot4
+D9:D7B6  Chessboard_FindAsh1
+D9:D7D4  Chessboard_FindAsh2
+D9:D7F2  Chessboard_FindWater1
+D9:D810  Chessboard_FindWater2
+D9:D82E  Chessboard_ShowTitleCredits
+D9:D8AE  Chessboard_Enter
+
+; Teaches Force Field, and Stop to who has the Oracle Bone.
+D9:D9E4  ChessInside_TalkToAlchemist

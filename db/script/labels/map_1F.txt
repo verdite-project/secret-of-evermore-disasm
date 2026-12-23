@@ -1,0 +1,46 @@
+# Names of the scripts in map_1F.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:C3D5  ForestBridge_GoToForestWest
+D9:C3EA  ForestBridge_GoToForestEast
+D9:C3FF  ForestBridge_GatherGreebles
+
+; Goes on until the third is beaten, a formula every 1,370 frames or so.
+D9:C47D  ForestBridge_CastSpells
+
+; Formula and power. On one of the two or on both.
+D9:C4D3  ForestBridge_CastSpell
+
+; Two Greebles jump onto each other and become one Bad Boy.
+D9:C53E  ForestBridge_FormFirst
+
+; When the first is beaten.
+D9:C637  ForestBridge_FormSecond
+D9:C72C  ForestBridge_FormThird
+
+; When the third is beaten: the six rocks burst, and the Crusader Sword is there.
+D9:C821  ForestBridge_DefeatShapeLifters
+D9:C8A0  ForestBridge_BurstRock1
+D9:C8D1  ForestBridge_BurstRock2
+D9:C902  ForestBridge_BurstRock3
+D9:C933  ForestBridge_BurstRock4
+D9:C964  ForestBridge_BurstRock5
+D9:C995  ForestBridge_BurstRock6
+
+; At one of eight places round the given one.
+D9:C9C6  ForestBridge_MakeExplosion
+D9:CA9E  ForestBridge_Greeble1ClimbsRock
+D9:CADE  ForestBridge_Greeble2ClimbsRock
+D9:CB1E  ForestBridge_Greeble3ClimbsRock
+D9:CB5E  ForestBridge_Greeble4ClimbsRock
+D9:CB9E  ForestBridge_Greeble5ClimbsRock
+D9:CBDE  ForestBridge_Greeble6ClimbsRock
+
+; Object, place, frames.
+D9:CC1E  ForestBridge_JumpTo
+
+; Offers to save, place 31.
+D9:CCA1  ForestBridge_TalkToBoyAfterFight
+
+; On later visits.
+D9:CCBE  ForestBridge_TalkToBoy
+D9:CCDB  ForestBridge_Enter

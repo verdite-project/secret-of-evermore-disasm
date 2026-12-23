@@ -1,0 +1,21 @@
+# Names of the scripts in map_2B.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:E326  HallsOutside_GoToHallsMain
+D5:E330  HallsOutside_GoToAntiquaForest
+D5:E33A  HallsOutside_FindBrimstone1
+D5:E358  HallsOutside_FindBrimstone2
+D5:E372  HallsOutside_FindBrimstone3
+D5:E390  HallsOutside_FindBrimstone4
+D5:E3AE  HallsOutside_FindLimestone1
+D5:E3C8  HallsOutside_FindLimestone2
+D5:E3E6  HallsOutside_FindLimestone3
+D5:E404  HallsOutside_FindBone1
+D5:E422  HallsOutside_FindBone2
+D5:E440  HallsOutside_FindBone3
+D5:E45E  HallsOutside_FindEthanol1
+D5:E47C  HallsOutside_FindEthanol2
+D5:E496  HallsOutside_FindEthanol3
+D5:E4B4  HallsOutside_FindAsh1
+D5:E4CE  HallsOutside_FindAsh2
+D5:E4EC  HallsOutside_FindAsh3
+D5:E506  HallsOutside_Enter

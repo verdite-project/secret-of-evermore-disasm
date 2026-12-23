@@ -1,0 +1,10 @@
+# Names of the scripts in map_7A.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:B438  IvorSewerExit_GoToSewer
+
+; Offers to save, place 14.
+D8:B444  IvorSewerExit_TalkToGomi
+D8:B452  IvorSewerExit_PartnerJumps
+D8:B4B5  IvorSewerExit_JumpDown
+D8:B545  IvorSewerExit_LandWithSterling
+D8:B817  IvorSewerExit_Enter

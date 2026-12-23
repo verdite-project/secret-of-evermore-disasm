@@ -1,0 +1,27 @@
+# Names of the scripts in map_6F.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:BD35  DiningRoom_GoToHall
+DA:BD41  DiningRoom_GoToBalcony
+DA:BD4B  DiningRoom_OpenWaterChest
+DA:BD69  DiningRoom_OpenWaxChest
+
+; The number is the height in lines.
+DA:BD87  DiningRoom_OpenWindowLeft7
+DA:BD8F  DiningRoom_OpenWideWindow
+DA:BD97  DiningRoom_OpenWindowLeft5
+DA:BD9F  DiningRoom_OpenWindowRight7
+DA:BDA7  DiningRoom_OpenWindowRight4
+DA:BDAF  DiningRoom_OpenWindowRight5
+
+; State and direction go in and come back in headState and headTurns.
+DA:BDB7  DiningRoom_NextHeadState
+
+; Runs on and on. Four states are kept, but all four guests are shown with the first.
+DA:BE3D  DiningRoom_MoveHeads
+
+; The dog is missing. The picture goes over to the kitchen.
+DA:BED9  DiningRoom_WaitForDinner
+
+; The dog comes in, the cook behind it. Offers to save; the saved game goes on in the dungeon, as this one does.
+DA:C0F7  DiningRoom_DogRuinsBanquet
+DA:C384  DiningRoom_Enter

@@ -1,0 +1,11 @@
+# Names of the scripts in map_6B.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:DA05  WaterfallCave_GoToCamp
+
+; After the return to the earlier worlds has begun the players refuse.
+D7:DA0D  WaterfallCave_JumpDown
+D7:DBFA  WaterfallCave_Shake
+
+; The same as PyramidOutside_ThrowPlayers.
+D7:DC0A  WaterfallCave_ThrowPlayers
+D7:DD60  WaterfallCave_Enter

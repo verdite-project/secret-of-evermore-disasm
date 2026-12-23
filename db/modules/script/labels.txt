@@ -309,7 +309,7 @@ CC:E385 routine Script_Shake
 CC:E394 local off
 CC:E39A routine Script_SaveGame
 CC:E405 routine Script_SetE6E
-CC:E410 routine Script_ShowDamage
+CC:E410 routine Script_HealShown
 CC:E420 routine Script_Heal
 CC:E430 routine Script_Damage
 CC:E45F local hurt
