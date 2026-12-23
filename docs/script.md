@@ -151,7 +151,7 @@ As in C, from the weakest to the strongest: `||`, `&&`, `|`, `^`, `&`, `==` `!=`
 | `frames`, `framesHigh` | clock of the game, 32 bits |
 | `randomWord`, `random(n)` | 0-65535; 0 to n-1 |
 | `alive(who)` | 1 or 0 |
-| `choice(n)` | the player picks one of the last n lines of the message window: 0 to n-1 |
+| `choice(n)` | the player picks one of the marks `{choice}` of the text in the message window: 0 for the first; the hand starts at mark n |
 | `shopBuy(who)`, `shopSell(who)` | ring menu around an object; how it was left: 0, 1, 2 (3) |
 | `word(a)`, `byte(a)` | work RAM. With an object: `word(boy + .x)` |
 

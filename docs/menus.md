@@ -191,6 +191,9 @@ Script variables outside these four ranges are lost, although they live until th
 **A mistake of the game**: the 14 bytes at $0A1 and $0E2 are read and written with `lda $4F29` and the like while the data bank is $30. Work RAM is
 visible there only up to $1FFF, so nothing arrives; the slot gets $4F4F, what the bus still holds. Bonuses of formulas and the coming back to life are not saved.
 
+**Addresses in the slot**: menuFill ($14B) and the collar, armour, helmet and arm guard ($0F4-$0FB) are addresses in bank C4, not numbers. A saved game of the
+original therefore does not fit a ROM in which these data stand elsewhere: the windows get a wrong background and the equipment is not found.
+
 **Checksum** (`SaveSlot_Checksum`, CD:B478): the sum starts at $043F. The first byte is added to its low half. For each of the other $32E bytes the
 sum goes one bit to the left; then the byte and the bit that fell out at the top are added to the low half, without a carry into the high half.
 
@@ -212,3 +215,6 @@ Every screen in one run, also for the comparison of a moved ROM:
     python tools/game/saveslot.py example build/example.srm
     python tools/emu/run.py --rom baserom.sfc --inputs inputs/menus.inp --sram build/example.srm --shot-every 60 --out build/menus-run
     python tools/emu/compare.py --a baserom.sfc --b build/x/evermore.sfc --inputs inputs/menus.inp --sram build/example.srm --name menus --channels video,apu,spc,ppu
+
+A build with `--shift rotate` moves the tiles of the backgrounds. Its run needs a file of its own, with the new address of C4:1924:
+`python tools/game/saveslot.py set FILE.srm 1 menuFill=$xxxx`.
