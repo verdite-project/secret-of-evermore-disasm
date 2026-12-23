@@ -126,11 +126,10 @@ class Scripts:
                 o += 2
                 starts.append(n + int.from_bytes(self.rom[o - 2:o], "little", signed=True))
             elif f == "A":
-                for _ in range(self.rom[o]):
-                    e, o = self.expression(o + (not _))
+                many, o = self.rom[o], o + 1
+                for _ in range(many):
+                    e, o = self.expression(o)
                     args.append(e)
-                if not self.rom[offset(n) + 1]:
-                    o += 1
             elif f == "L":
                 e = None
                 while e != [(0x30, 0)]:
