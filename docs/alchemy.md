@@ -27,8 +27,7 @@ Formulas from the ingredient to the effect, the powers of the helpers, things to
 
 ## From the ring to the effect
 
-1. B on a formula in the ring calls the routine of the formula from `FormulaRoutines` (CE:A777). There are ten: one each for formulas on friends and on foes, the others for formulas that send one effect to each target or
-   start them one after the other.
+1. B on a formula in the ring calls the routine of the formula from `FormulaRoutines` (CE:A777). There are eight: one each for the formulas on friends (17 of them) and on foes (12), and six for single ones.
 2. It compares the ingredients (`Formula_CountCasts`, D1:CE38), finds a free **effect slot**, and lets the player choose (`Target_Choose`, CC:88CC). With Y the ring comes back and nothing is lost.
 3. `Formula_Cast` (D1:CCD8) computes the power, puts it into the slot, adds to the progress and takes the ingredients.
 4. The boy lifts his hand, the script of the effect begins, the menu ends.
@@ -100,10 +99,10 @@ A bad one is never pushed out: with four of them nothing more can be given. `Sta
 
 The times are constants in the code (`db/modules/buff/`). `Player::colorStates` lets the player glow in the colour of each.
 
-A healing effect removes all bad ones (`Status_End`, D1:B9A7) by clearing the places, without the end routine. Two faults of the game come from this machine:
+Cure, Miracle Cure and the item Essence remove all bad ones (`Status_End`, D1:B9A7) by clearing the places, without the end routine. A plain healing does not. Two faults of the game come from this machine:
 
 - **The cure of Confound is none.** Its flag `OBJ3_CONFOUNDED` is cleared by the end routine only. After Miracle Cure the place is free, the flag stays, and the player walks the wrong way for good; without the
-  cure it is over after 1800 frames. The same holds for the flags of Disrupt and Hypnotize.
+  cure it is over after 1800 frames. By reading, the same holds for the flags of Disrupt and Hypnotize.
 - **Hypnotize keeps its place.** Its end routine (D1:B500) hands over an address instead of the number of the effect, so the place stays taken.
 
 ## Helpers and items
