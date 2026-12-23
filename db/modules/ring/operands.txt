@@ -1,0 +1,2 @@
+# a field of a weapon record: X is its address in bank C4 (0 without a weapon)
+CE:9A0A $C4001E

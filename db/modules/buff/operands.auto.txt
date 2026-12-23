@@ -2,7 +2,7 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 D1:AEFE .loword(data_D1AF16)  # ptr24 low word to D1:AEFE, used by [$0022]
 D1:AF03 ^data_D1AF16  # ptr24 bank byte of the pointer at D1:AEFE
-D1:AF30 .loword(data_D0A8EB)  # ptrarg A of the call at D1:AF34
+D1:AF30 .loword(Palettes+256)  # ptrarg A of the call at D1:AF34
 D1:AF76 .loword(data_D1AFBD)  # ptr24 low word to D1:AF76, used by [$0022]
 D1:AF7B ^data_D1AFBD  # ptr24 bank byte of the pointer at D1:AF76
 D1:AFF0 .loword(data_D1B015)  # ptr24 low word to D1:AFF0, used by [$0022]

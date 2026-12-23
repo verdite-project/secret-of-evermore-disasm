@@ -1,14 +1,14 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:B406 .loword(data_C60100)  # ptr24 low word to C0:B406, used by [$0036]
-C0:B40B ^data_C60100  # ptr24 bank byte of the pointer at C0:B406
-C0:B439 .loword(data_C6174D)  # ptr24 low word to C0:B439, used by [$0036]
-C0:B43E ^data_C6174D  # ptr24 bank byte of the pointer at C0:B439
-C0:B46C .loword(data_C619ED)  # ptr24 low word to C0:B46C, used by [$0036]
-C0:B471 ^data_C619ED  # ptr24 bank byte of the pointer at C0:B46C
-C0:B4B1 .loword(data_C62053)  # ptr24 low word to C0:B4B1, used by [$0026]
-C0:B4B6 ^data_C62053  # ptr24 bank byte of the pointer at C0:B4B1
-C0:B4CF .loword(data_C60000)  # ptr24 low word to C0:B4CF, used by [$0026]
-C0:B4D4 ^data_C60000  # ptr24 bank byte of the pointer at C0:B4CF
-C0:B4EA .loword(data_C619E5)  # ptr24 low word to C0:B4EA, used by [$0026]
-C0:B4EF ^data_C619E5  # ptr24 bank byte of the pointer at C0:B4EA
+C0:B406 .loword(PackedSplashTiles)  # ptr24 low word to C0:B406, used by [$0036]
+C0:B40B ^PackedSplashTiles  # ptr24 bank byte of the pointer at C0:B406
+C0:B439 .loword(PackedSplashMap)  # ptr24 low word to C0:B439, used by [$0036]
+C0:B43E ^PackedSplashMap  # ptr24 bank byte of the pointer at C0:B439
+C0:B46C .loword(PackedSplashTextTiles)  # ptr24 low word to C0:B46C, used by [$0036]
+C0:B471 ^PackedSplashTextTiles  # ptr24 bank byte of the pointer at C0:B46C
+C0:B4B1 .loword(SplashTextMap)  # ptr24 low word to C0:B4B1, used by [$0026]
+C0:B4B6 ^SplashTextMap  # ptr24 bank byte of the pointer at C0:B4B1
+C0:B4CF .loword(SplashColors)  # ptr24 low word to C0:B4CF, used by [$0026]
+C0:B4D4 ^SplashColors  # ptr24 bank byte of the pointer at C0:B4CF
+C0:B4EA .loword(SplashTextColors)  # ptr24 low word to C0:B4EA, used by [$0026]
+C0:B4EF ^SplashTextColors  # ptr24 bank byte of the pointer at C0:B4EA
