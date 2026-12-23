@@ -1,0 +1,26 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:00AD 3 stampCell note=address of the present cell
+7E:00B0 3 stampPtr note=next byte of the stamp in work, 0 = none
+7E:0FB0 2 mapObjectsBusy note=not 0: a moving part waits or changes
+7E:0FB4 2 stampVramRow note=place of the row in the layer's map in VRAM
+7E:0FB6 2 stampRowCell
+7E:0FB8 2 stampX note=in cells
+7E:0FBA 2 stampY
+7E:0FBC 2 stampLeft
+7E:0FBE 2 stampEndX
+7E:0FC0 2 stampEndY
+7E:0FC2 2 stampBits note=bits of the next cells, a 1 above them
+7E:0FCA 2 cutAttackList note=bank $90: pairs of x and y, $8000 ends them; 0 = no attack
+7E:0FCC 2 cutAttackX note=place of the attack, pixels
+7E:0FCE 2 cutAttackY
+7E:0FD0 2 cutTurn note=offset of the next place that Cut_Step looks at
+7E:0FD2 $30 cutLists note=24 places: offset in the map of the next block, 0 = free
+7E:1002 $30 cutCells note=their addresses in mapCells
+7E:1032 $30 cutPlaces note=x and y in cells
+7E:106E 2 animatedTileFirst note=number of the first animated block in VRAM
+7E:111E $50 mapObjectWait note=frames to the next state, $FF = at rest
+7E:116E 2 tileQueueRoom note=words that may still go into the tile queue in this frame; the NMI sets it to 10
+7E:4FE6 $32 tileAnimPicture note=for each animated block: number of its picture
+7E:5018 $32 tileAnimWait note=frames left
+7E:504A $33 tileAnimSteps note=pictures left, $FF = without an end, 0 = stands
+7E:507D $2A tileAnimGroups note=offsets of the first record of each group, negative ends them

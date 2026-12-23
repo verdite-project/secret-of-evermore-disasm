@@ -1,0 +1,50 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+CC:988D head Unpacks a block (docs/formats/packing.md): type byte, size, data. In: packedPtr, unpackPtr, 16-bit A and index.
+CC:988D head The type is not tested: 0, 3 and 7 are there. Clobbers A, X, Y, the scratch cells 7E:0002-0034; type 3 also
+CC:988D head 7F:A000-AFFF.
+CC:98B1 head Type 0: copies the data as they are, in words. In: A = size, Y = 3. packedPtr moves on.
+CC:98C7 head Types 1 and 2 stop the machine: no data have them.
+CC:98C9 head Type 3: LZSS. Every unpacked byte also goes into lzssRing; DB is $7F inside.
+CC:98E8 head The end of the data comes here through a pushed address and restores DB.
+CC:98FD head One bit: 1 = a byte, 0 = a copy. The bits do not fall on bytes, so there is a reader for each of the 8 places.
+CC:98FD head In: Y = offset in the source, lzssBit = 0 to 8.
+CC:9922 head In: high byte of A = the byte.
+CC:9954 head The upper 8 of the 16 bits of a copy are in the high byte of A; reads the others.
+CC:99C9 pre Bits 4-15 = place in the ring, from 1 on; bits 0-3 = length - 2. Near the end of the ring the copy looks for it.
+CC:9A46 head Word mask for the bit 0-15 of a byte pair, highest first.
+CC:9A76 head The upper 8 bits of a copy behind the flag bit; the number is the bit where they begin.
+CC:9ACA head The lower 8 bits of a copy.
+CC:9B22 head A byte behind the flag bit.
+CC:9B64 head Type 4: no data have it.
+CC:9B65 head Type 7: the cells of a map, words with the address of the MapBlock, to mapCells; the target is fixed. In:
+CC:9B65 head mapBlocks (also the end of the cells), mapBlocksSize, cutBlockCount, mapRowBytes. While it works the place of
+CC:9B65 head each MapBlock holds the neighbours that stood last below and right of this block: a new one goes to the front,
+CC:9B65 head the other one moves back.
+CC:9BCA head One cell. The next 5 bits choose the code by CellsCodes. In: Y = place in mapCells.
+CC:9BDD head Out: the next bits from bit 15 of A on, at least 9; cellsBit stays. Clobbers X.
+CC:9BF3 head Notes the cell just written, A, as the neighbour of the blocks above and left of it, and goes on.
+CC:9C30 head The next block that was not used yet.
+CC:9C55 head What stood last below the block above.
+CC:9C75 head What stood there before it.
+CC:9C9B head A block number in cellsNumberBits bits.
+CC:9CEB head In: A = number, Y on the stack.
+CC:9CF7 head By the next five bits.
+CC:9D37 head Shifts for Cells_PeekBits.
+CC:9D6B head Shifts of a number to the right.
+D0:8E80 head Turns the differences of a tile list into numbers: each word at [unpackPtr] gets the one before it added. In: A
+D0:8E80 head = words, 16-bit A and index. Clobbers A, X, Y.
+D0:8E90 head Loads the map mapNumber from the table Maps: script variables of the camera and the players' looks to their
+D0:8E90 head start values, header, triggers, palettes, colour cycles, tiles, cells and blocks, moving parts, animated tiles,
+D0:8E90 head then sprites, windows and status bars from the beginning, and starts the scroll mode. The objects of the old map
+D0:8E90 head go away (Object_ResetForMap); the script that makes new ones is started by the caller (Task_StartMapScript). In:
+D0:8E90 head mapNumber, screen off, 16-bit A and index. The NMI leaves VRAM and CGRAM alone meanwhile. Clobbers A, X, Y, the
+D0:8E90 head scratch cells 7E:0002-005F, 7F:0000-C300 and what follows. docs/scene.md has the record of a map.
+D0:9016 pre The place in the header, which nobody reads later.
+D0:915A pre Bytes of the blocks / 3 * 4: the records in memory have 8 bytes where the map has 6.
+D0:91A2 pre The three planes of the blocks go to VRAM and come back one by one into the records; meanwhile no NMI.
+D0:92C7 head Brings palettes, tiles and layers back after a screen that used VRAM for itself; cells, blocks and objects have
+D0:92C7 head stayed in memory. The camera is placed again around the middle of the old picture. In: screen off, 16-bit A and
+D0:92C7 head index. Clobbers A, X, Y, the scratch cells 7E:0002-005F, 7F:C300 and what follows.
+D0:934B head Unpacks blocks of four tiles into VRAM one after the other, eight in a row. In: A = number, sourcePtr = their
+D0:934B head numbers in BackgroundTiles, words; vramArg = first place; 16-bit A and index, blanked. Out: vramArg = next
+D0:934B head place. Clobbers A, X, Y and what Tiles_Unpack does.

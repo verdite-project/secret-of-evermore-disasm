@@ -1,0 +1,23 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D0:A0B2 routine TileAnim_Load
+D0:A141 routine TileAnim_Restore
+D0:A1B4 routine TileAnim_Step
+D0:A268 routine TileAnim_CountOnly
+D0:A273 entry TileAnim_CountRest
+D0:A283 routine TileAnim_PayUploads
+D0:A2A2 routine TileAnim_Start
+D0:A320 routine MapObjects_Reset
+D0:A36D routine MapObject_SetGoal
+D0:A3AC local changeNow
+D0:A3EC local backwards
+D0:A41C routine MapObjects_Step
+D0:A493 local countWait
+D0:A4A6 routine MapObject_DrawStamp
+D0:A4AC local noRoom
+D0:A56D local nextCell
+D0:A5B0 local stampDone
+D0:A5BA routine MapObject_FinishStamp
+D0:A5D0 routine MapObject_BeginStamp
+D0:A650 routine Cut_StepAttack
+D0:A6EF routine Cut_Step
+D0:A739 routine Map_ChangeCell

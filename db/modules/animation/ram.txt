@@ -1,0 +1,2 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:15D0 2 colorMixStep note=AnimCommand_MixColors: 0 to $FF
