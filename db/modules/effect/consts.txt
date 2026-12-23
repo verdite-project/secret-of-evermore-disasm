@@ -1,2 +1,2 @@
 # Constants of this module. Format: docs/database.md of the toolkit. <NAME> <value> [group]
-EFFECT_ANIM_DONE  $0002  EFFECT   # the animation of the slot has come to its command `behind`
+EFFECT_ANIM_DONE  $0002  EFFECT   # the animation of the slot has come to its command `effect_done`

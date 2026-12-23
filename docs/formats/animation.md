@@ -18,7 +18,7 @@ apart from the [event scripts](../script.md), and lies in banks $C7 to $C9. The 
 
 ## How a script runs
 
-The interpreter is at D0:80D2, the addresses of the 101 handlers at D0:8000. Once a frame it runs the script of a thing until a command that has
+The interpreter is `Anim_Run` (D0:80D2), the addresses of the 101 handlers are in `AnimHandlers` (D0:8000). Once a frame it runs the script of a thing until a command that has
 bit 7 set, and that one too: a **round**. In the files such a command has a `!` behind it.
 
 `wait n` does not stop the round. It says that the rest of the round is done n times, once each frame, and that the script goes on behind it
@@ -44,8 +44,8 @@ The state of a script is the start of the record of the thing:
 | +$0C | palette |
 | +$0E, 2 bytes | counts the rounds |
 
-**Starting one.** D0:817B starts the script whose entry of the table at C4:3E3A is in X: 4 bytes each, the address and a byte. D0:8139 does so only when the
-thing runs another script. With D0:8124 bit 6 of the byte adds one of 4 entries by direction, bit 7 one of 8. Command $78 of the event scripts names an
+**Starting one.** `Anim_Start` starts the script whose entry of the table at C4:3E3A is in X: 4 bytes each, the address and a byte. `Anim_StartUnlessRunning` does so only when the
+thing runs another script. With `Anim_StartForDirection` bit 6 of the byte adds one of 4 entries by direction, bit 7 one of 8. Command $78 of the event scripts names an
 animation by its offset in the list C4:3C92, whose words are places in that table; the files have this offset behind the label (`; number $01E`).
 
 **Fields.** `set8`, `set16`, `repeat` and the like work on the record of the thing, by offset.
@@ -109,45 +109,45 @@ Types: `u8`, `s8` (with sign), `u16`; `field`, an offset in the record, 1 byte; 
 | 3B | `goto to` | to:jump | jumps |
 | 3C | `fade palette, colors, goal, count` | palette:u16 colors:d0 goal:d0 count:u16 | mixes colours toward others, a step for each call, and sends them to the palette |
 | 3D | `colors palette, colors` | palette:u16 colors:d0 | sends 15 colours, from the second on, to a palette |
-| 3E | `fill colors, a, b, c` | colors:d0 a:u16 b:u16 c:u16 | asks for colours to be written during the next blanking; a, b, c are handed on |
+| 3E | `fade_map colors, share, goal, step` | colors:d0 share:u16 goal:u16 step:u16 | fades the colours of the map toward these, as `fade_map` of the effect scripts |
 | 3F | `sound_charged on` | on:u16 | 0: nothing; else a sound whose pitch follows the charge of the boy's weapon |
 | 40 | `sound_pitch pitch` | pitch:u16 | the same sound with this pitch, 0: nothing |
-| 41 | `walk` |  | moves in the direction it faces with the speed of the thing |
+| 41 | `walk` |  | on a cell whose attribute has bit $2000: a step of 0 pixels, so that the cell carries it along |
 | 42 | `walk_by speed` | speed:s8 | moves in the direction it faces, or back when below 0 |
 | 43 | `wait_ground` |  | the script waits while the thing is above the ground or moves up |
 | 44 | `wait_low` |  | the script waits while the thing is higher than 7E:0E96 |
 | 45 | `jump_up speed` | speed:u16 | speed upward; 0 instead when the thing is $640 or more above the ground |
 | 46 | `jump_up_maybe speed` | speed:u16 | the same on the ground, 1 time of 2 |
 | 47 | `hit dx, dy, width, height` | dx:s8 dy:s8 width:u8 height:u8 | hits what is in this box, seen from the place of the thing |
-| 48 | `check_step` |  | looks at the ground under the picture; may start another animation |
+| 48 | `check_wall` |  | stands again if the picture touches a wall |
 | 49 | `palette6 colors` | colors:d0 | palette 6 gets these 16 colours, the thing uses it |
 | 4A | `palette4 colors` | colors:d0 | the same with palette 4 |
 | 4B | `palette colors` | colors:d0 | the thing gets a palette with these 16 colours |
-| 4C | `sprite kind, dx, dy, dz` | kind:d0 dx:s8 dy:s8 dz:s8 | makes a sprite of this kind beside the thing |
+| 4C | `missile kind, dx, dy, dz` | kind:d0 dx:s8 dy:s8 dz:s8 | throws a missile of this kind from a place beside the thing |
 | 4D | `state bits` | bits:u16 | field $16 = bits: what the thing does and allows |
 | 4E | `free` |  | gives up its target, clears $0200 in field $14 |
-| 4F | `dying` |  | with no health left: death, or the end of a fight; may start another animation |
+| 4F | `dying` |  | for somebody without hit points: back to life, or death with its script, experience, money and animation |
 | 50 | `offset x, z` | x:u16 z:u16 | fields $42 and $44: place of the hit or of the picture |
-| 51 | `boy_done` |  | for the boy only: CF:B28D |
-| 52 | `begin` |  | clears state, offset, pictures and target; an animation begins with it |
+| 51 | `boy_done` |  | for the boy only: the time until he plays with his weapon begins again |
+| 52 | `begin` |  | clears state, offset and pictures, sometimes the target; an animation begins with it |
 | 53 | `end` |  | the animation is over: wakes the script that waits, then as the kind of thing wants it |
 | 54 | `goto_if_hit to` | to:jump | jumps when the target of the thing is in state $0040 |
-| 55 | `shake` |  | every 64 frames: a random 3 to 6 added to field $76 |
+| 55 | `poison` |  | every 64 frames: a small damage by chance, about 3 to 6 |
 | 56 | `dim_if_short formula` | formula:u16 | palette $A8EB of bank $D0 when the ingredients in store do not suffice for this entry of C4:601F and 7E:0B27 is 0 |
 | 57 | `parts count, pictures` | count:u8 pictures:parts | pictures of the parts of a chain: (how many, picture) until count parts have one |
 | 58 | `parts_move` |  | moves the parts one step toward their goals |
 | 59 | `part_goal part, kind, framesX, framesY, dx, dy` | part:field kind:u8 framesX:u8 framesY:u8 dx:s8 dy:s8 | byte 3 of a part, and where it moves: to dx, dy in so many frames; part is its place in the list, $04 and $0E more for each |
 | 5A | `draw n` | n:u8 | field $82, the way it is drawn |
-| 5B | `look_ahead` |  | hands a list of places before the thing, by direction, to D0:A650 |
-| 5C | `to_owner` |  | goes to the place of its owner |
-| 5D | `behind` |  | sets bit $0200 in the word $26 |
-| 5E | `big_facing pictures` | pictures:frame24x8 | shows one of 8 big pictures, by direction |
-| 5F | `big picture` | picture:frame24 | shows a big picture |
-| 60 | `big_16 pictures` | pictures:frame24x16 | big pictures of a thing made of many |
-| 61 | `big_4 pictures` | pictures:frame24x4 | the same with 4 |
-| 62 | `big_9 pictures` | pictures:frame24x9 | the same with 9 |
-| 63 | `big_4b pictures` | pictures:frame24x4 | the same with 4, at other places |
-| 64 | `big_17 pictures` | pictures:frame24x17 | the same with 17 |
+| 5B | `cut_ahead` |  | an attack that cuts grass and the like in the cells before the thing, by direction |
+| 5C | `to_target` |  | goes to the place of its target |
+| 5D | `effect_done` |  | tells the effect script that the animation has ended |
+| 5E | `fly_facing pictures` | pictures:frame24x8 | a step toward the target of the effect; one of 8 pictures, by direction |
+| 5F | `fly picture` | picture:frame24 | a step toward the target of the effect, with this picture |
+| 60 | `gauge pictures` | pictures:frame24x16 | a bar up to 96 pixels long, by fields $10 and $12: whole pieces with the first picture, one of the others at the end |
+| 61 | `four_rows pictures` | pictures:frame24x4 | four pictures one below the other at the left edge of the screen |
+| 62 | `window_sample pictures` | pictures:frame24x9 | one of 9, by the filling of the windows |
+| 63 | `purse_unit pictures` | pictures:frame24x4 | one of 4, by the kind of money |
+| 64 | `old_gauge pictures` | pictures:frame24x17 | one of 17, by 7E:0E45, which nothing sets |
 
 ## Another byte code
 

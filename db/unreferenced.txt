@@ -21,3 +21,6 @@ D1:C4C4  code   WaveFade_RunOut
 D1:988F  code   Effect_AimAtNext
 D1:98CF  code   Effect_NextTarget
 D1:9F69  code   Effect_SetWait
+D0:81D6  code   Anim_DrawFrameWithMask
+D0:8271  code   Object_AnimateByRunFlag
+D0:829B  code   Object_AnimateDodge2

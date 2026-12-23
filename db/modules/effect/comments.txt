@@ -43,8 +43,8 @@ D1:9B27 head Command 3: after so many frames EffectCommand_Fly goes on at anothe
 D1:9B42 head Command 1: starts an animation from the beginning and ends the turn.
 D1:9B58 head Command 18: ends the effect of a thing that flew.
 D1:9B5C head Command 17: the slot is free.
-D1:9B62 head Command 46: runs the animation until it is at the target or the time is over. The animation command `toOwner`
-D1:9B62 head makes the steps.
+D1:9B62 head Command 46: runs the animation until it is at the target or the time is over. The animation commands `fly` and
+D1:9B62 head `fly_facing` make the steps.
 D1:9B8B head Command 0: goes over to another animation; the palette stays.
 D1:9BAA head Command 16: draws the picture of the slot over every target, for `frames` frames or until the animation has
 D1:9BAA head ended.
