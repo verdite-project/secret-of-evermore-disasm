@@ -37,7 +37,7 @@ After a menu that needed VRAM for itself, `Map_Restore` brings palettes, tiles a
 1. The goal is `cameraGoalX`, `cameraGoalY`; when they are negative, the place where `controlledObject` is not nearer to an edge of the screen than `cameraMarginLeft`, `Right`, `Top`, `Bottom`. Then the same for `secondCameraObject`.
 2. It stays between `scrollMinX`, `scrollMinY` and `scrollMaxX`, `scrollMaxY`. `Map_Load` sets them to the whole map, a script may narrow them.
 3. The way is at most `cameraSpeed` / 16 pixels; what is left of a pixel stays in `cameraFraction`, and a layer with a speed of its own uses it.
-4. `screenX`, `screenY` = camera + earthquake. `shownLeft` to `shownBottom` tell the scripts what is on the screen.
+4. `screenX`, `screenY` = camera + earthquake. `cameraLeft` to `cameraBottom` tell the scripts what is on the screen.
 
 `Camera_Place` jumps there and draws the layers anew; `fade_in`, `fade_to` and `set_brightness` do this when the screen was dark. `Camera_JumpAll` (script command `shift_world`) moves the camera and all active objects by multiples of 512
 pixels. The maps of the layers in VRAM repeat after 512 pixels, so nobody sees it: a corridor without an end.
@@ -112,7 +112,7 @@ still. Bit 7 of `screenBrightness` is the forced blank; no fade works on it.
 | What | Ordered by | How |
 |---|---|---|
 | **Rain** | script variable `weatherState`: 1 starts, 2 runs, below 0 ends; effect command `rain` | 64 drops as sprites, 32 of them in each frame, moved by the wind and by the camera. The wind changes by chance, and with it one of four pictures with another slant. Takes sprite slots away while it lasts |
-| **Circle of light** | script variables `lightX`, `lightY`, `lightRadius`, `lightSpeed`, `lightState`; effect `teleport` | window 1 for each line by HDMA channel 5, two tables in turn. The radius moves by the speed until the circle is all open or closed |
+| **Circle of light** | script variables `lightX`, `lightY`, `lightRadius`, `lightGrowth`, `lightState`; effect `teleport` | window 1 for each line by HDMA channel 5, two tables in turn. The radius moves by the speed until the circle is all open or closed |
 | **Waves** sideways | effect command `waves_x` | scroll values for each line from the sine table, HDMA channels 3 and 4 |
 | **Waves** up and down | effect command `waves_y` | the same for y, channels 5 and 6 |
 | **Earthquake** | `quakeOn`, `quakeTime`, `shakeWidth`, `shakeHeight`; effect command `quake` | `shakeX`, `shakeY` by chance each frame. Only the picture moves, not the camera |

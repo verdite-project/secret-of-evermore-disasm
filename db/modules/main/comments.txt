@@ -1,8 +1,9 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-CE:E08B head Screen off, then the PPU registers for a map: mode 1 with BG3 in front, large sprites 16 x 16, the maps of BG1,
-CE:E08B head BG2 and BG3 at VRAM $0000, $0400 and $0800, tiles of BG1 and BG2 from $2000, of BG3 from $0000; main screen BG1
-CE:E08B head to BG3 and sprites, sub screen BG1 and sprites, half of the sub screen added to BG2. Then StatusBar_Setup. In:
-CE:E08B head DB with the PPU registers, 16-bit A. Out: 16-bit A and index. Clobbers A, X, Y.
+CE:E08B head Screen off, then the PPU registers for a map: mode 1 with BG3 in front, large sprites 16 x 16, the
+CE:E08B head maps of BG1, BG2 and BG3 at VRAM $0000, $0400 and $0800, tiles of BG1 and BG2 from $2000, of BG3
+CE:E08B head from $0000; main screen BG1 to BG3 and sprites, sub screen BG1 and sprites, half of the sub screen
+CE:E08B head added to BG2. Then StatusBar_SetUp. In: DB with the PPU registers, 16-bit A. Out: 16-bit A and
+CE:E08B head index. Clobbers A, X, Y, 7E:0012, sourcePtr, vramArg.
 CE:E0E5 head Sets StatusBar_ScrollIrq on line $C8 from the next frame on. Nothing calls it. In: 16-bit A and index. Clobbers
 CE:E0E5 head A, X, Y.
 CE:E0FA head IRQ: waits for the blank between two lines, then BG3 gets the scroll value statusBarScroll, so that the status

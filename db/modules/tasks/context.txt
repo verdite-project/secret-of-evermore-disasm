@@ -1,5 +1,6 @@
 # Register contexts. Format: docs/database.md of the toolkit.
 CC:CE4D-CC:CE57 Y=Object
 CC:CE57-CC:CE5A X=Task
+CC:CE57-CC:CE5A X=ScriptTask
 CC:CE78-CC:CE7C X=Task
 CC:CE7F-CC:CE86 Y=Object

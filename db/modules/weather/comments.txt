@@ -1,8 +1,9 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-D1:BDC4 head Rain: 64 drops at places by chance, wind to the right. Takes the 16 words of sprite pictures at VRAM $67F0. In:
-D1:BDC4 head 16-bit A and index. Clobbers A, X, Y, vramArg, 7E:0030.
-D1:BE05 head A frame of the rain. Half of the drops at a time: they move and are put into the list of sprites; the other half
-D1:BE05 head is not seen in this frame. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002, sourcePtr, vramArg.
+D1:BDC4 head Rain: 64 drops at places by chance, wind to the right. Takes the 16 words of sprite pictures at
+D1:BDC4 head VRAM $67F0. In: 16-bit A and index. Clobbers A, X, Y, 7E:0012-0014, 7E:0030, vramArg.
+D1:BE05 head A frame of the rain. Half of the drops at a time: they move and are put into the list of sprites;
+D1:BE05 head the other half is not seen in this frame. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002,
+D1:BE05 head 7E:0012, sourcePtr, vramArg.
 D1:BE42 head Moves the y of 32 drops by 12 lines and by the way of the camera. In: DB $7E.
 D1:BF56 head Moves their x by the wind and by the camera. Every 20 passes the wind goes one step to rainWindGoal; there it
 D1:BF56 head stays for a while, then the goal is 3 or 7 by chance.

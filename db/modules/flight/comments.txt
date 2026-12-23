@@ -9,7 +9,7 @@ C0:BE09 head Clears the BG3 and sky scroll values, tilt = level. In: any widths.
 C0:BE30 head Loads tiles, maps and colours of the world map and the sky, pictures and colours of the small map and the
 C0:BE30 head machine; dims all colours in some modes; starts the colour cycles. In: 16-bit A and index, screen off. Clobbers
 C0:BE30 head A, X, Y, the scratch cells 7E:0002-005F.
-C0:BF0E head Colours of the machine in modes 2 and 3 by storyEra, index 2-10; addresses in bank $90.
+C0:BF0E head Colours of the falling dog in modes 2 and 3 by storyEra, index 2-10; addresses in bank $90.
 C0:C0B5 head Unpacks PackedPerspective to mapCells. In: 16-bit A and index.
 C0:C0D0 head Unpacks the three blocks at worldMapPacked one after the other (each has a word with its length in front) to
 C0:C0D0 head 7F:0000 and puts them into VRAM: mode-7 tiles into the high bytes, colours, map into the low bytes. In: 16-bit A
@@ -39,12 +39,14 @@ C0:C681 head One step higher; at $6F goes over to the view with the horizon if t
 C0:C69E head L or R: goes to the view with the horizon unless descent is $80 or more.
 C0:C6A9 head Fades out and goes on in FlightHorizon_Run; takes the return address of FlightTop_Run's loop off the stack.
 C0:C6BF head Fades out, with the music if flightMode is below 10, and ends the flight.
-C0:C6D2 head Starts the animations of the machine and its shadow for the view from above. In: 16-bit A and index. Clobbers A,
-C0:C6D2 head X, Y, 7E:0012, sourcePtr, vramArg, 7E:005D-0060.
-C0:C707 head Animation of the machine in modes 2 and 3 by storyEra, index 2-10; addresses in bank C4.
-C0:C763 head The same for the view with the horizon.
-C0:C7BC head Steps and draws the pictures of the machine. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells
-C0:C7BC head 7E:0002-005F.
+C0:C6D2 head Starts the animations for the view from above. In the modes 2 and 3: the boy (7E:683D) and the dog
+C0:C6D2 head (7E:682D, FallingDogAnimations), who fall without a machine. Else the machine (7E:681D), and for
+C0:C6D2 head the second machine its flames (7E:682D). In: 16-bit A and index. Clobbers A, X, Y, the scratch
+C0:C6D2 head cells 7E:0002-005F.
+C0:C707 head What the falling dog looks like, by storyEra, index 2-10; addresses in bank $C4.
+C0:C763 head The same for the view with the horizon. The first machine has three parts: wings, engine, funnel.
+C0:C7BC head Steps and draws what FlightTop_StartAnimations has started: the machine, or the boy and the dog
+C0:C7BC head who fall. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 C0:C881 head The same for the view with the horizon; the machine floats up and down on a sine. Nothing in the modes 10-19.
 C0:C95B head The view with the horizon: sky above in mode 2, ground below in mode 7 with a matrix for each line by HDMA. Sets
 C0:C95B head it up, then runs one frame after the other like FlightTop_Run. In: 16-bit A and index, DB = $80.
@@ -85,11 +87,11 @@ C0:D934 head horizonLine; the depth grows by depthStep / 256 a line. In: 16-bit 
 C0:D934 head 7E:0002-000E, 7E:0016. Out: viewAngle.
 C0:D9F5 head Sets up channels 6 and 7 for them: M7A/M7B and M7C/M7D. In: DB = $80. Out: 16-bit A and index. Clobbers A, X.
 C0:DA6B head A (0-$FF) to the angle $00-$40 with the same absolute sine. In: 16-bit A. Clobbers 7E:0016.
-C0:DA9A head Moves the machine by its speed along its angle. In: 16-bit index, DB = $80. Out: 16-bit A. Clobbers A, X,
-C0:DA9A head 7E:0016.
+C0:DA9A head Moves the machine by its speed along its angle. In: any widths, DB = $80. Out: 16-bit A and index.
+C0:DA9A head Clobbers A, X, 7E:0016.
 C0:DAA6 head directionX and directionY = sine and cosine of the angle, 0 without speed.
-C0:DACC head Adds them |speed| / 256 times to moveX and moveY; both 0 without speed.
-C0:DB04 head Takes the whole part of moveX/moveY to the position, against the angle if speed is below 0.
+C0:DACC head Adds them |speed| / 256 times to flightMoveX and flightMoveY; both 0 without speed.
+C0:DB04 head Takes the whole part of flightMoveX/flightMoveY to the position, against the angle if speed is below 0.
 C0:DBB3 head bg1ScrollX/Y and centerX/Y for the position; an odd position is half a pixel and is made up through a shift that
 C0:DBB3 head turns with the picture. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002, 7E:0006, 7E:000A.
 C0:DCE1 head The same for the view with the horizon, in whole pixels.
@@ -124,6 +126,8 @@ C0:F293 head Their y by tilt, 16 words for each step.
 C0:F693 head Shift of the sky by descent / 2.
 C0:F753 head Size of the ground in the view from above by descent, words.
 C0:F933 head Shift of the ground in the view with the horizon by descent / 4.
-C0:C5C6 head The rest of FlightTop_Control: Y leaves the view, X held turns faster, Start switches the small map on or off,
-C0:C5C6 head which moves the picture by $1C lines (viewShift). In: A = buttons, 16-bit A and index, DB = $80. Clobbers A, X.
+C0:C5C6 head The rest of FlightTop_Control: Y leaves the view, X held turns faster, Start switches the small
+C0:C5C6 head map on or off, which moves the picture by $1C lines (viewShift). In: A = buttons, 16-bit A and
+C0:C5C6 head index, DB = $80. When the view is left it does not come back: FlightTop_Leave drops the return
+C0:C5C6 head address. Clobbers A, X, Y.
 C0:C6D1 head Nothing calls it.

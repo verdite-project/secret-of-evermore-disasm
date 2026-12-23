@@ -22,8 +22,8 @@ They lie in 152 ranges between other data, with 68 bytes behind the last picture
 | List | Entries | Entry of 3 bytes | Picture |
 |---|---|---|---|
 | EE:0000 | 6688 | address | background tile, 16 x 16 dots, 16 colours |
-| `BigPictures` EC:0000 | 4854 | address (2), bank - $D9; bit 7 = packed | sprite picture 16 x 16 |
-| `SmallPictures` D8:0000 | 6265 | address (2), bank - $D1; bit 7 = packed | sprite picture 8 x 8; number 6085 has none |
+| `SpriteTiles16` EC:0000 | 4854 | address (2), bank - $D9; bit 7 = packed | sprite picture 16 x 16 |
+| `SpriteTiles8` D8:0000 | 6265 | address (2), bank - $D1; bit 7 = packed | sprite picture 8 x 8; number 6085 has none |
 
 Maps name background tiles by number, frames name sprite pictures by number: nothing else holds the address of a picture. So a picture may lie anywhere, and
 may get longer.

@@ -31,10 +31,10 @@
 7E:23EB 2 scrollMinY
 7E:23ED 2 scrollMaxX
 7E:23EF 2 scrollMaxY
-7E:2401 2 shownLeft note=for the scripts: what the camera shows, pixels
-7E:2403 2 shownRight
-7E:2405 2 shownTop
-7E:2407 2 shownBottom
+7E:2401 2 cameraLeft note=for the scripts: what the camera shows, pixels
+7E:2403 2 cameraRight
+7E:2405 2 cameraTop
+7E:2407 2 cameraBottom
 7E:2409 2 shakeWidth note=script variables: pixels to each side
 7E:240B 2 shakeHeight
 7E:240F 2 cameraMarginLeft note=script variables: least distance of the player from the edges of the screen

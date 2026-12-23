@@ -12,8 +12,9 @@ C0:8E9A head Y.
 C0:8F85 head When the sprite list was shown (spritesReady): the slots it used go to the front of the list of reusable slots,
 C0:8F85 head the upload lists are empty again, uploadBudget = $96. Frame_Wait ends here. In: 16-bit A and index. Clobbers A,
 C0:8F85 head X, Y.
-C0:8FEE head End of the drawing of a frame: moves the entries of the OAM buffer behind the last sprite off the screen, ends
-C0:8FEE head both upload lists with 0 and sets spritesReady for the NMI. In: 16-bit A and index. Clobbers A, X.
+C0:8FEE head End of the drawing of a frame: moves the entries of the OAM buffer behind the last sprite off the
+C0:8FEE head screen, ends both upload lists with 0 and sets spritesReady for the NMI. In: 16-bit A and index.
+C0:8FEE head Clobbers A, X, the high byte of Y.
 C0:9033 head Adds the sprites of a frame to the OAM buffer. In: sourcePtr = frame, 7E:0002 = x and 7E:0004 = y on the screen,
 C0:9033 head 7E:0006 = bits to add to the attributes of each part (priority, palette, tile bit 8), any widths. The part's own
 C0:9033 head attributes are masked with $CE before: its priority is dropped, flips and palette stay. Out: 16-bit A and index.
@@ -21,7 +22,7 @@ C0:9033 head Clobbers A, X, Y, 7E:0007, 7E:0012-0018.
 C0:9033 head 
 C0:9033 head Frame: +0 number of parts, +1 offset of the first part; with 3 parts or more +2 x, +3 y (signed), +4 width, +5 height
 C0:9033 head of a box that saves the clipping tests when it is inside the screen. Part, 5 bytes: +0 attributes, bit 0 = 16 x 16;
-C0:9033 head +1 x, +2 y (signed); +3 word, number of the picture (SmallPictures or BigPictures).
+C0:9033 head +1 x, +2 y (signed); +3 word, number of the picture (SpriteTiles8 or SpriteTiles16).
 C0:9033 head 
 C0:9033 head Parts outside the screen are left out, and all parts when OAM is full. A part whose picture is in no slot loads
 C0:9033 head it (Sprite_LoadSmallPicture, Sprite_LoadBigPicture) if uploadBudget allows; if not, it is missing in this frame.

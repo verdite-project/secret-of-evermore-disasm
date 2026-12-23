@@ -1,3 +1,6 @@
 # Operands by hand. Format: docs/database.md of the toolkit.
 D0:9ADD $7E0000+Object::xPos
 D0:9B07 $7E0000+Object::yPos
+D0:9E09 .loword(boy)
+D0:9E12 .loword(dog)
+D0:9E1B .loword(boy)

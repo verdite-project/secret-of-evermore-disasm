@@ -7,23 +7,24 @@ CC:AC16 head Loads colours 4-7 and the frame tiles (VRAM $0B80 and $1F40) of the
 CC:AC16 head index. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 CC:AC5E head Addresses in bank C4 of the frame tiles of the 11 styles, index 2 * style.
 CC:AC74 head Addresses in bank C4 of their four colours.
-CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins, takes
-CC:AC8A head away all textFlags and the marks of a choice (choiceCount). In: Y = Window
-CC:AC8A head with position, size, margins, fill, 16-bit A and index, DB = $80. Does nothing when it is open. Stops HDMA and
-CC:AC8A head waits a frame first when HDMA runs. Clobbers A, X, 7E:0002-0012, sourcePtr, vramArg, 7E:0032; Y stays.
+CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins,
+CC:AC8A head takes away all textFlags and the marks of a choice (choiceCount). In: Y = Window with position,
+CC:AC8A head size, margins, fill, 16-bit A and index, DB = $80. Does nothing when it is open. Stops HDMA and
+CC:AC8A head waits a frame first when HDMA runs. Clobbers A, X, the scratch cells 7E:0002-005F; Y stays.
 CC:ACD0 head Writes the map words of the window into textMap and queues them for VRAM: two rows, then one more after each
 CC:ACD0 head game frame (CE:E41E, if the screen is on), so that the window grows downwards; the frame moves along. A window
 CC:ACD0 head without a frame comes at once. In: Y = Window, 16-bit A and index, DB = $80.
-CC:ADE5 head Closes a window: takes it out of textMap, then removes it from the screen from the bottom up, a row for each
-CC:ADE5 head game frame, the last rows and a window without a frame at once. In: Y = Window; zero flag set = do not stop HDMA
-CC:ADE5 head and wait a frame first; 16-bit A and index, DB = $80. Does nothing when it is closed. Clobbers A, X,
-CC:ADE5 head 7E:0002-0012, 7E:0032, sourcePtr, vramArg.
-CC:AF23 head Clears the BG3 map in textMap and queues it for VRAM. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-000A,
-CC:AF23 head sourcePtr, vramArg.
+CC:ADE5 head Closes a window: takes it out of textMap, then removes it from the screen from the bottom up, a
+CC:ADE5 head row for each game frame, the last rows and a window without a frame at once. In: Y = Window; zero
+CC:ADE5 head flag set = do not stop HDMA and wait a frame first; 16-bit A and index, DB = $80. Does nothing
+CC:ADE5 head when it is closed. Clobbers A, X, the scratch cells 7E:0002-005F.
+CC:AF23 head Clears the BG3 map in textMap and queues it for VRAM. In: 16-bit A and index. Clobbers A, X, Y,
+CC:AF23 head 7E:0002-000A, 7E:0012, sourcePtr, vramArg.
 CC:AF2B head Fills the pixels of a window with its fill tile, queues them for VRAM and puts the pen at the margins. In: Y =
 CC:AF2B head Window, 16-bit A and index, DB = $80. Waits a frame after each $800 bytes. Clobbers A, X, 7E:0002, 7E:0006,
 CC:AF2B head 7E:0032, sourcePtr, vramArg, 7E:0004, 7E:0012; Y stays.
-CC:AFD0 head Queues textMap (28 rows) for VRAM $0800. In: 16-bit A and index. Clobbers A, X, sourcePtr, vramArg.
+CC:AFD0 head Queues textMap (28 rows) for VRAM $0800. In: 16-bit A and index. Clobbers A, X, 7E:0012,
+CC:AFD0 head sourcePtr, vramArg.
 CC:AFE6 head Window_FillMapRect with the map word $23FF.
 CC:AFEB head Fills the whole textMap with the empty map word $0FFF. Clobbers A, X, Y, 7E:0002-000A.
 CC:AFFC head Fills a rectangle of textMap with the map word A: 7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows.
@@ -33,12 +34,17 @@ CC:B05F head Draws the frame unless Window::state says that the window has none.
 CC:B068 head Builds the frame around a rectangle (7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows) in frameBuffer
 CC:B068 head and queues its four sides for VRAM. In: 16-bit A and index, DB = $80, 7E:008E = Window. Clobbers A, X, 7E:0012,
 CC:B068 head sourcePtr, vramArg; Y = 7E:008E.
-CC:B29E head Next step of the colour bar behind a window: HDMA table of BG3 offsets in 7F:D000. Nothing calls it.
-CC:B311 head Prepares the bar: HDMA channel 6 for BG3VOFS and the interrupts that set colour 1 on lines of the window.
-CC:B311 head Nothing calls it.
-CC:B3B7 head First of eight IRQ hooks that change colour 1 line by line; each waits for the horizontal blank, sets the colour
-CC:B3B7 head and makes the next one irqHook, the last one the first again. In: 8-bit A, 16-bit index. Reached only from
-CC:B3B7 head Window_StartColorBar.
+CC:B29E head Next step of a text that scrolls up without end in its window: writes the BG3 offset of each line
+CC:B29E head of the window to the HDMA table 7F:D000. The lines above softScrollSeam have softScrollOffset1,
+CC:B29E head those below softScrollOffset2: the end of the text and its beginning again. In: Y = Window, 16-bit
+CC:B29E head A and index, DB = $80. Clobbers A, X. Nothing calls it.
+CC:B311 head Prepares the scroll: HDMA channel 6 for BG3VOFS and the interrupts that make the edges of the
+CC:B311 head window soft. In: Y = Window, 16-bit A and index, DB = $80. Out: hdmaChannels = $40. Clobbers A, X,
+CC:B311 head Y. Nothing calls it.
+CC:B3B7 head First of eight IRQ hooks, four lines apart: the first four make colour 1 brighter from black to
+CC:B3B7 head white at the upper edge of the window, the others darker again at the lower edge. Each waits for
+CC:B3B7 head the horizontal blank, sets the colour and makes the next one irqHook, the last one the first
+CC:B3B7 head again. In: 8-bit A, 16-bit index. Reached only from Window_StartSoftScroll.
 CC:B55B head Puts the mark for more text into the lower right corner of the frame (none if the window has no frame). In: Y =
 CC:B55B head Window, 16-bit A and index, DB = $80. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 CC:B5A4 head Puts the plain frame tile back in its place. In and clobbers: as Window_ShowMoreMark.

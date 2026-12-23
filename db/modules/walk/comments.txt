@@ -1,18 +1,21 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-CF:ABED head Is somebody in front of currentObject who talks (scriptFlags $40), within a box of 33 x 33 pixels before him on
-CF:ABED head the same level? Then player place for the script (talkX, talkY...) is set to that object and its script starts.
-CF:ABED head 16-bit A and index, DB = $7E. Out: C = 0 = found. Clobbers A, X, Y, xArg, yArg, levelArg.
+CF:ABED head Is somebody in front of currentObject who talks (scriptFlags $40), within a box of 33 x 33 pixels
+CF:ABED head before him on the same level? Then triggerX, triggerY, triggerLevel and triggerStair are set to the place of
+CF:ABED head that object and its script starts. 16-bit A and index, DB = $7E. Out: C = 0 = found. Clobbers A,
+CF:ABED head X, Y, xArg, yArg, levelArg, sourcePtr.
 CF:AC63 head By direction: left edge of the box, from the place of the player.
 CF:AC83 head Empty, called once a frame.
-CF:AC84 head Starts the script of the look trigger that has the block in front of currentObject. 16-bit A and index, DB =
-CF:AC84 head $7E. Clobbers A, X, Y, xArg, yArg.
-CF:ACB1 head Starts the script of the step trigger that has the block under currentObject, once until he leaves it
-CF:ACB1 head (stepArea). 16-bit A and index, DB = $7E. Clobbers A, X, Y, xArg, yArg.
+CF:AC84 head Starts the script of the look trigger that has the block in front of currentObject. 16-bit A and
+CF:AC84 head index, DB = $7E. Clobbers A, X, Y, xArg, yArg, 7E:0012-0014, sourcePtr.
+CF:ACB1 head Starts the script of the step trigger that has the block under currentObject, once until he leaves
+CF:ACB1 head it (stepArea). 16-bit A and index, DB = $7E. Clobbers A, X, Y, xArg, yArg, 7E:0012-0014,
+CF:ACB1 head sourcePtr.
 CF:ACCE head In: sourcePtr = list of records of 6 bytes (y, x of the upper left block, y, x behind the lower right one,
 CF:ACCE head script), 7E:0012 = their length, 7E:0014 = 0 for step triggers, xArg, yArg in pixels.
-CF:AD51 head currentObject goes 7E:0002 pixels, at most its stepLimit, in direction 7E:0004 (0, 2 .. 14). 16-bit A and index,
-CF:AD51 head DB = $7E. A slanting step is as far in x and in y. Blocks with bit 13 change it (WalkShapes): slanting stairs
-CF:AD51 head lead up and down, others carry it along. Clobbers A, X, Y, 7E:001A, 7E:001C, 7E:0012-0018, xArg, yArg, levelArg.
+CF:AD51 head currentObject goes 7E:0002 pixels, at most its stepLimit, in direction 7E:0004 (0, 2 .. 14).
+CF:AD51 head 16-bit A and index, DB = $7E. A slanting step is as far in x and in y. Blocks with bit 13 change
+CF:AD51 head it (WalkShapes): slanting stairs lead up and down, others carry it along. Clobbers A, X, Y, xArg,
+CF:AD51 head yArg, levelArg, 7E:0002-000D, 7E:0010-001C, 7E:004C-0056, 7E:005D-005E, textPtr, sourcePtr.
 CF:AD64 head A = distance.
 CF:AD94 head In: 7E:001A, 7E:001C = dx, dy. With OBJ2_NO_SLIDE the shape of the block does not count.
 CF:ADB2 head Block with bit 13 and shape 1: a step to the right goes 2 pixels up too, one to the left 2 pixels down, in every
@@ -25,6 +28,8 @@ CF:AE46 head obstacle: at right angles for a straight step, only in x or only in
 CF:AE46 head Sets OBJ2_SLID then, OBJ2_BLOCKED when nothing was possible. OBJ4_NO_REACTION and OBJ2_NO_SLIDE forbid the
 CF:AE46 head sliding. 7E:0002 = 0: stands is no obstacle.
 CF:AF28 head By the shape of a block with bit 13 (its bits 0-3).
-CF:AF48 head May the object in Y stand at xArg, yArg? 16-bit A and index, DB = $7E, currentObject = Y. Out: C = 1 = yes,
-CF:AF48 head levelArg = level it has there. Clobbers A, X. By its flags: OBJ_NO_WALLS always, OBJ_MAP_EDGE_ONLY inside the
-CF:AF48 head map, OBJ_WALLS_ONLY also level and walls, else other objects as well (Object_FindContact).
+CF:AF48 head May the object in Y stand at xArg, yArg? 16-bit A and index, DB = $7E, currentObject = Y. Out: C =
+CF:AF48 head 1 = yes, levelArg = level it has there. Clobbers A, X, 7E:0002-0004, 7E:000A-000D, 7E:0010-0012,
+CF:AF48 head 7E:0016-0018, 7E:0044, 7E:004C, 7E:0050, 7E:0056, 7E:005D-005E, textPtr, sourcePtr. By its flags:
+CF:AF48 head OBJ_NO_WALLS always, OBJ_MAP_EDGE_ONLY inside the map, OBJ_WALLS_ONLY also level and walls, else
+CF:AF48 head other objects as well (Object_FindContact).

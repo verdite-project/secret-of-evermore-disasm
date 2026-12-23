@@ -1,5 +1,7 @@
 # Constants of this module. Format: docs/database.md of the toolkit. <NAME> <value> [group]
 # --- charmsWorn: the charms that do something in a fight, byte by byte
+CHARM_DOG_AWAY       $0001 CHARM     # not a charm: the boy is alone (set by scripts)
+CHARM_BOY_AWAY       $0002 CHARM     # the dog is alone
 CHARM_ARMOR          $0020 CHARM     # a 16th more armour
 CHARM_HIT_POINTS     $0040 CHARM
 CHARM_SAFE           $0080 CHARM     # no poison or plague from attacks

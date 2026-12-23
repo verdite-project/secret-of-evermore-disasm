@@ -358,8 +358,8 @@ $2834 s16 keptScrollMinX
 $2836 s16 keptScrollMinY
 $2838 s16 keptScrollMaxX
 $283A s16 keptScrollMaxY
-$283C s16 flightX               # the whole way
-$283E s16 flightY
+$283C s16 flightWayX               # the whole way
+$283E s16 flightWayY
 $2840 s16 flightStepX           # 1/16 pixel a frame
 $2842 s16 flightStepY
 $2844 s16 flightFrames
@@ -390,8 +390,8 @@ $2846 s16 explosionsMade
 [map_20]
 $2834.0   fightBegun
 $2835 s16 timberdrake
-$2837 s16 flightX
-$2839 s16 flightY
+$2837 s16 flightWayX
+$2839 s16 flightWayY
 $283B s16 flightStepX
 $283D s16 flightStepY
 $283F s16 flightFrames
@@ -414,8 +414,8 @@ $2835 s16 floor1Crossed         # how often
 $2837 s16 floor2Crossed
 $2839 s16 floor3Crossed
 $283B s16 floor4Crossed
-$283F s16 flightX
-$2841 s16 flightY
+$283F s16 flightWayX
+$2841 s16 flightWayY
 $2843 s16 flightStepX
 $2845 s16 flightStepY
 $2847 s16 flightFrames

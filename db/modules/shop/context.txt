@@ -1,2 +1,10 @@
 # Register contexts. Format: docs/database.md of the toolkit.
+CE:8D78-CE:8D94 Y=RingList
+CE:8E45-CE:8E61 Y=RingList
+CE:8F12-CE:8F2E Y=RingList
+CE:8FDC-CE:90C5 Y=RingList
+CE:9135-CE:9175 Y=RingList
 CE:91A2-CE:91A6 X=Object
+CE:91BB-CE:91BE Y=RingList
+CE:91FE-CE:9201 Y=RingList
+CE:923A-CE:923D Y=RingList

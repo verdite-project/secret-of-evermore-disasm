@@ -14,6 +14,9 @@ CC:9515 data DogHitPointsByLevel
 CC:95F3 data DogDefenseByLevel
 CC:96D1 data DogAttackByLevel
 CC:97AF data DogMagicDefenseByLevel
+CF:8000 data StatusBoxTop
+CF:8014 data StatusBoxMiddle
+CF:8028 data StatusBoxBottom
 CF:803C routine Stats_NewGame
 CF:81C9 routine Stats_SetWeaponLooks
 CF:827A routine Stats_GiveExperience

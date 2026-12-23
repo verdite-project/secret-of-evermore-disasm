@@ -144,7 +144,7 @@ The names in the script files stand in `db/script/`. Change them there: after th
 | `constants.txt` | numbers in the commands that take them: `KIND_`, `ITEM_`, `GOOD_`, `FORMULA_`, `PURSE_`, `SOUND_`, `ERA_`, `WEAPON_`, `ARRIVE_`, `ON_`, `EVENT_`, `OBJ_`, `SET_`, `FACE_`, `PLAY_` |
 
 Songs have the names of `tools/formats/sound/songs.txt` (`SONG_DEFEAT`). A script may have the number or the name of a constant; the bytes are the
-same. A name used twice, a cell, number or script named twice, a line that cannot be read and a name for a place that is no script are errors
+same. A variable that the engine reads or writes has the name of the engine (`db/modules/*/ram.txt`; `tools/formats/script/cellnames.py` compares them). A name used twice, a cell, number or script named twice, a line that cannot be read and a name for a place that is no script are errors
 with file and line.
 
 **Style.** Names are English and say what a thing does in the story, not how.
@@ -189,7 +189,7 @@ As in C, from the weakest to the strongest: `||`, `&&`, `|`, `^`, `&`, `==` `!=`
 | `alive(who)` | 1 or 0 |
 | `choice(n)` | the player picks one of the marks `{choice}` of the text in the message window: 0 for the first; the hand starts at mark n |
 | `shopBuy(who)`, `shopSell(who)` | ring menu around an object; how it was left: 0, 1, 2 (3) |
-| `word(a)`, `byte(a)` | work RAM. With an object: `word(boy + .x)` |
+| `word(a)`, `byte(a)` | work RAM. With an object: `word(boy + .xPos)` |
 
 In the bytes an expression is a stack machine: a value, `push`, the other value, an operation. The operands of a chain of additions can only
 stand in one order, so the text gives back the same bytes.
@@ -206,7 +206,7 @@ A script has a number when it stands in the script table: 1,917 scripts of areas
 
 ## Objects
 
-An object is a person, a monster, a chest: 30 records, `Object` in `db/global/structs.txt`. `spawn_tile kind, flags, x, y` makes one, `on_talk
+An object is a person, an enemy, a chest: 30 records, `Object` in `db/global/structs.txt`. `spawn_tile kind, flags, x, y` makes one, `on_talk
 lastSpawned, script` gives it a script. An object that a script holds has bit $20 of its flags set:
 
 | | |
@@ -262,7 +262,7 @@ state; a number that is too large means the last one, so 99 or 127 is "open". Th
 
 ## Things that are found
 
-Chests, gifts and the loot of monsters go through the scripts `Gift_...` and `Loot_...` in `common.txt`. Before the call: `giftItem`, and `giftExtra` for
+Chests, gifts and the loot of enemies go through the scripts `Gift_...` and `Loot_...` in `common.txt`. Before the call: `giftItem`, and `giftExtra` for
 more than one piece or `giftAmount` for money. After it `giftTaken` tells whether there was room.
 
 | `giftItem` | Counter |

@@ -8,7 +8,7 @@ C0:A8A1 head Bit n of a word, for n = 0-15 (index 2n); behind them the same thre
 C0:A927 head Square root of 0-255, rounded down.
 C0:AA27 head Squares of 0-255 as words.
 C0:AC27 head A = square root of A, rounded down, by a search in Squares. In: 16-bit A and index. Clobbers X, Y, 7E:0012.
-C0:AC27 head Nothing calls it.
+C0:AC27 head Called only by Sound_PlaceOwner, which nothing calls.
 C0:AC6F head A = square root of A by subtracting odd numbers. In: 16-bit A and index. Clobbers X, 7E:0014. Nothing calls it.
 C0:ACF5 head 24-bit product. In: A = 0-255 (16-bit), 7E:0006 = word. Out: 7E:0002-0004 = A * word, 7E:0005 = 0. DB must show
 C0:ACF5 head the multiplier. Clobbers A, 7E:0012.

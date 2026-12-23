@@ -1,1 +1,16 @@
 D1:9B99 $0004      # the next entry: a step, no address
+D1:9C40 .loword(boy)
+D1:9CA6 .loword(boy)
+D1:9D70 .loword(dog)
+D1:9D87 .loword(dog)
+D1:9DC3 CHARM2_HEALING
+D1:A054 .loword(boy)
+D1:A06C .loword(boy)
+D1:A751 .loword(boy)
+D1:A760 .loword(dog)
+D1:A844 .loword(boy)
+D1:AC62 .loword(boy)
+D1:AC70 .loword(dog)
+D1:ACC9 StatusKinds+StatusKind::colorState
+D1:C601 .loword(boy)
+D1:C60A .loword(boy)

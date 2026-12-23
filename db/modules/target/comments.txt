@@ -8,10 +8,14 @@ CC:8762 head The last one that can be chosen in front of Y in the list of object
 CC:879B head The first eight that can be chosen into targetList. With TARGET_THREE only the three nearest to the boy, by half
 CC:879B head the square of the way. 16-bit A and index, DB = $7E. Out: C = 1: there is none. Clobbers A, X, Y, 7E:0002-000A,
 CC:879B head 7E:0012, 7E:0042.
-CC:888F head The hand at each object in the list. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-0006.
-CC:88CC head The player chooses a target; the game waits here, only the rings and sprites go on. In: targetFlags, targetList
-CC:88CC head = address of the list to fill (words, 0 ends it), Y = object to begin with; 16-bit A and index, any DB. Out: C =
-CC:88CC head 0: chosen, X = the object, 0 = several; C = 1: left with Y, or nobody is there. Left, right, up, down go through
-CC:88CC head the objects; behind the last one all of them when TARGET_ALL_TOO is set. Clobbers A, Y.
-CC:89DF head Name of the object, or a word for several, in the message window. 16-bit A and index. Clobbers A, X, Y.
-CC:8A25 head Hit points, attack, defence and so on of the target in window1. Called by nothing. Clobbers A, X, Y.
+CC:888F head The hand at each object in the list. 16-bit A and index, DB = $7E. Clobbers A, X, Y, the scratch
+CC:888F head cells 7E:0002-005F.
+CC:88CC head The player chooses a target; the game waits here, only the rings and sprites go on. In:
+CC:88CC head targetFlags, targetList = address of the list to fill (words, 0 ends it), Y = object to begin
+CC:88CC head with; 16-bit A and index, any DB. Out: C = 0: chosen, X = the object, 0 = several; C = 1: left
+CC:88CC head with Y, or nobody is there. Left, right, up, down go through the objects; behind the last one all
+CC:88CC head of them when TARGET_ALL_TOO is set. Clobbers A, Y, the scratch cells 7E:0002-005F.
+CC:89DF head Name of the object, or a word for several, in the message window. 16-bit A and index. Clobbers A,
+CC:89DF head X, Y, the scratch cells 7E:0002-005F.
+CC:8A25 head Hit points, attack, defence and so on of the target in window1. Called by nothing. Clobbers A, X,
+CC:8A25 head Y, the scratch cells 7E:0002-005F.

@@ -1,2 +1,18 @@
 # Meaning of operands. Format: docs/database.md of the toolkit.
+CC:CEDF $7E0000+Task::self
+CC:CFF4 $7E0000+ScriptTask::events
+CC:CFF8 $7E0000+ScriptTask::events
+CC:D0C3 .loword(dog)
+CC:DAA8 .loword(boy)
+CC:DAF6 .loword(boy)
+CC:DB06 .loword(dog)
+CC:DB4B .loword(boy)
+CC:DB5B .loword(dog)
+CC:E0C2 .loword(boy)
+CC:E7F4 .loword(boy)
+CC:E7FC .loword(dog)
+CC:E809 .loword(boy)
+CC:E811 .loword(dog)
 CC:E8A6 .loword(Palettes-$20)
+CC:EF43 .loword(boy)
+CC:EF46 .loword(dog)

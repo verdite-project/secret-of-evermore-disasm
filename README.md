@@ -46,6 +46,7 @@ make check                                     # everything that has to stay tru
 | [docs/story/](docs/story/README.md) | the story as the scripts tell it: maps, people, events, flags |
 | [docs/menus.md](docs/menus.md) | windows, texts on the screen, menus, saving, shops |
 | [docs/survey.md](docs/survey.md) | what lies in each bank |
+| [docs/names.md](docs/names.md) | which word stands for which thing in the names, what the comment above a routine says |
 
 The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
 callers, or every use of a RAM address.

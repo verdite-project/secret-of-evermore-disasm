@@ -18,10 +18,13 @@ CF:B7F3 routine Attack_MaybePoisonCharm
 CF:B7FB routine Attack_MaybePoison
 CF:B82B entry Attack_PoisonDone
 CF:B82D routine Attack_Poison
+CF:B856 data TextPoisoned
 CF:B85E routine Attack_MaybePlague
 CF:B879 entry Attack_GivePlague
 CF:B896 entry Attack_PlagueDone
 CF:B898 routine Attack_MaybePlagueOrConfusion
+CF:B8CF data TextPlague
+CF:B8D7 data TextConfounded
 CF:B8E3 routine Attack_MissileSure
 CF:B8F0 routine Attack_HitsWall
 CF:B9F8 routine Attack_TestMissile

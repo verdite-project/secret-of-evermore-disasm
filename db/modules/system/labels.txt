@@ -25,7 +25,7 @@ C0:870C routine Number_ToDigits
 C0:8757 routine Number_ToText
 C0:87CB routine Number_ToPaddedText
 C0:8821 routine Number_LongToText
-C0:8838 routine Pad_RepeatKey
+C0:8838 routine Pad_RepeatButton
 C0:885E routine Vector_Cop
 C0:885F routine Vector_Brk
 C0:8860 routine Vram_CopyBlock

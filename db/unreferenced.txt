@@ -4,12 +4,9 @@
 CC:82E3  code   Sound_LoadAndPlayEffect
 CC:8328  code   Sound_FindPack
 CC:8589  code   Sound_PlaceOwner
-CC:D9C4  code   ScriptErrorNoObject
-CC:DE67  code   ScriptUnusedSetMapObject
+CC:D9C4  code   Script_ErrorNoObject
+CC:DE67  code   Script_UnusedSetMapObject
 C4:3E3A  raw  AnimStarts
-C7:0000  codec  AnimScriptsC7
-C8:0000  codec  AnimScriptsC8
-C9:0000  codec  AnimScriptsC9
 CE:E0E5  code   Screen_StartStatusBarIrq
 CE:E5DD  code   Screen_FadeIn
 D0:9DE3  code   ScrollStripes_Stop
@@ -66,3 +63,29 @@ CD:A07E  code  ControlScreen_Unused
 CD:E077  raw  CoinPictures
 CC:AC11  code  Window_Unused
 CC:B819  code  Menu_Unused
+C0:85ED  code   Screen_SetFull
+C0:8821  code   Number_LongToText
+C0:8BA0  code   Main_SkipIntro
+C0:AC6F  code   Math_SquareRootBySteps
+C0:AD54  code   Math_Sub32
+C0:B1D8  code   Number_ToHexText
+C0:B51A  code   Splash_WaitFramesOnly
+C0:D1FF  code   Flight_StepTiltToLevel
+C0:DE4D  code   FlightTop_FadeIn
+C0:DE70  code   FlightHorizon_FadeIn
+CC:9DFA  code   Text_PrintByLetter
+CC:A29A  code   TextLine_WaitButtonUnused
+CC:A591  code   Text_MovePenToLine2
+CC:B29E  code   Window_StepSoftScroll
+CC:B311  code   Window_StartSoftScroll
+CC:B5ED  code   Window_MarkClosed
+D0:CFBF  code   Palette_LoadPart
+D0:D0A4  code   ColorFade_Start
+D0:D10D  code   ColorFade_Step
+CC:CB9D  code   Tiles_RepeatStores   # entered in the middle, at an address counted from its end (loc_CCCBD6)
+CC:CC72  code   Tiles_FillStores     # the same (loc_CCCCF2)
+C4:1904  codec  WindowUnusedColors
+E1:FE96  codec  MapNameOffsets
+EC:8000  codec  MapNames
+EF:66DD  codec  SpareRoom
+EF:7000  codec  SpareMapRoom

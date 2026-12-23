@@ -23,10 +23,10 @@
 7E:72D1 $A80 bigPictures       note=up to 21 pictures of 128 bytes
 7E:7D51 $1854 smallSlotOf      note=slot by number of the 8 x 8 picture; true only if smallSlotPicture says so too
 7E:95A5 $100 smallSlotPicture  note=picture in each of the 128 slots, $FFFF = none
-7E:96A5 $82 smallSlotPrev      note=links of the slots; entry $80 is the end of the list of reusable slots, $81 of the list of those in use
+7E:96A5 $82 smallSlotPrevious      note=links of the slots; entry $80 is the end of the list of reusable slots, $81 of the list of those in use
 7E:9727 $82 smallSlotNext
 7E:97A9 $12AF bigSlotOf        note=the same for the 96 slots of 16 x 16 pictures
 7E:AA58 $C0 bigSlotPicture
-7E:AB18 $62 bigSlotPrev        note=ends of the lists: $60, $61
+7E:AB18 $62 bigSlotPrevious        note=ends of the lists: $60, $61
 7E:AB7A $62 bigSlotNext
 7E:ABDE $220 oamBuffer

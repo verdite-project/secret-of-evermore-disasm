@@ -37,3 +37,4 @@ CF:C905 routine Parts_Move
 CF:CA02 routine Parts_Init
 CF:CA50 data PartSpeedShare
 CF:CB18 data PartGoalShare
+CE:DF84 routine Path_DebugShow

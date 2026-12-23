@@ -16,7 +16,7 @@ The number of the place where the machine came down is in `landingPlace` ($FFFF 
 |---|---|---|
 | 0 | from above | the player steers |
 | 1 | from above | take-off from the place `landingPlace`: the machine rises and turns by itself; at a `descent` below $1F it goes over to the view with the horizon and the player steers, or, with bit 8 of `scriptState22EE`, the flight ends there |
-| 2 | from above | from start to end by itself, with the sound of the machine; $200 frames, at the end it leaves |
+| 2 | from above | from start to end by itself, with the sound of the machine, but the picture is of the boy and the dog, who fall; $200 frames, at the end it leaves |
 | 3, 4 | from above | the second half of such a way: `flightTime` begins at $100. Mode 4 turns faster |
 | 5 | horizon | the picture appears during a short descent, then the player steers |
 | 10, 11, 20-23 | horizon | without the player: a script of `AutopilotScripts` presses the buttons |
@@ -65,7 +65,7 @@ The table is unpacked to 7F:0000, over the cells of the map: this is why the map
 
 ## Looks
 
-The world has 256 tiles of 256 colours and 128 x 128 cells, in one packed block each. In the modes 2 and 3 the colours and the animation of the machine follow the script variable `storyEra` (2 to 10). `secondMachine` chooses the later machine.
+The world has 256 tiles of 256 colours and 128 x 128 cells, in one packed block each. In the modes 2 and 3 no machine is to be seen: the boy and the dog fall through the picture, the dog as it looks in the time `storyEra` (`FallingDogAnimations`, `FallingDogPalettes`). `secondMachine` chooses the later machine.
 
 ## Left over
 

@@ -1,5 +1,5 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
-CF:8710 routine StatusBar_Setup
+CF:8710 routine StatusBar_SetUp
 CF:87FE routine StatusBar_Draw
 CF:89A3 routine StatusBar_Step
 CF:8A72 routine StatusBar_DrawCharge
@@ -20,9 +20,10 @@ D0:D6EB routine HitNumber_SpreadAndBounce
 D0:D6F9 routine HitNumber_Bounce
 D0:D6FB entry HitNumber_BounceDigits
 D0:D72C entry HitNumber_JustDraw
-D0:D732 routine HitNumber_Close
+D0:D732 routine HitNumber_CloseUp
 D0:D743 routine HitNumber_End
 D0:D749 routine HitNumber_Draw
 D0:D7CB routine HitNumber_ResetAll
 D0:D7DD routine HitNumber_StepAll
+D0:D800 local afterStep
 D0:D858 routine HitNumber_Show

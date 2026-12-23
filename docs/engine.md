@@ -70,9 +70,9 @@ A frame that takes longer than 1/60 second simply shows later. `Sprite_FinishLis
 **NMI** (`Vector_Nmi`), in this order: brightness; sprite pictures and OAM if `spritesReady`; scroll registers; CGRAM queue; VRAM queue and tile queue; `frameCount`; HDMA; pads;
 `nmiHook`. `vramLock` and `cgramLock` keep it off the PPU while a map is loaded. `nextNmiHook` becomes the hook at the end of the NMI in which it is found.
 
-**IRQ** (`Vector_Irq`) calls `irqHook` at the line and dot that `Irq_SetHandler` was given. A handler sets the next one itself. Three users: the coloured
-bar behind the chosen line of a window (`Window_ColorIrq1` to `8`, one after the other), the striped scroll modes of maps (`ScrollStripes_Irq`), the horizon of the
-flying machine (`Flight_SkyIrq`, `Flight_GroundIrq`).
+**IRQ** (`Vector_Irq`) calls `irqHook` at the line and dot that `Irq_SetHandler` was given. A handler sets the next one itself. Two users: the
+striped scroll mode of maps (`ScrollStripes_Irq`) and the horizon of the flying machine (`Flight_SkyIrq`, `Flight_GroundIrq`). The handlers for a window whose text
+scrolls (`Window_SoftEdgeIrq1` to `8`), for the status bar (`StatusBar_ScrollIrq`) and for a curtain of light (`Curtain_InIrqTop`) are there too, but nothing starts them.
 
 **Pads**: `padHeld` is what is down. A bit in `padPressed` stays until somebody takes it with `Pad_UsePresses` or the button goes up.
 
@@ -93,7 +93,7 @@ sprite whose picture does not fit any more is missing for that frame.
 - Map positions are pixels from the upper left corner of the map, 16 bits, y downwards. `Object::xPos` and `yPos` are the middle of the feet.
 - A **block** is 16 x 16 pixels, a cell of `mapCells`. `cell = 2 * (y / 16 * mapColumns + x / 16)`. Scripts place objects in units of 8 pixels.
 - `zPos` is the height above the ground in 1/16 pixel; it changes only the picture, not the depth.
-- `level` is not a height in pixels but the storey ($00 the highest, $10, $20, $30). The blocks carry it too, and an object meets walls of its own storey only
+- `level` is not a height in pixels but the storey ($00 the highest, $10, $20, $30). The blocks carry it too, and an object meets walls of its own level only
   ([attributes](scene.md#attributes-of-a-block)).
 - Directions are 0 up, 2 up-right, 4 right .. $E up-left (`Math_Direction8`).
 - **Camera** (`Camera_Step`): `cameraX`, `cameraY` follow the `controlledObject` when it leaves an inner window (`cameraMarginLeft` to `cameraMarginBottom`: distances to the edges) and stay inside
@@ -103,7 +103,7 @@ sprite whose picture does not fit any more is missing for that frame.
 
 ## Objects
 
-30 records of $8E bytes (`Object`) at 7E:3DE5 for the persons, monsters and things of a map, then the two players with $AE bytes (`Player`): `boy` and `dog`.
+30 records of $8E bytes (`Object`) at 7E:3DE5 for the persons, enemies and things of a map, then the two players with $AE bytes (`Player`): `boy` and `dog`.
 The `Player` records follow the array, so a comparison of the address with `boy` tells players from others.
 
 | List | Head | Holds |
@@ -186,7 +186,7 @@ the tables D8:0000 and EC:0000 ([packing.md](formats/packing.md#sprite-pictures)
 ## Sprites on the screen
 
 1. `Object_DrawAll` writes a `DrawRequest` for the picture and one for the shadow of each object; `Sprite_InsertRequest` puts it into a list by `depth` (y, with
-   the storey added; larger = in front). 17 marks divide the list into classes of 64 lines, so that the search is short.
+   the level added; larger = in front). 17 marks divide the list into classes of 64 lines, so that the search is short.
 2. `Sprite_DrawRequests` goes from the front to the back, as the first sprites in OAM lie on top, and calls `Sprite_DrawFrame`.
 3. Each part looks its picture up in the slots of VRAM $6000. If it is in none, it takes the slot that has been unused for the longest time, unpacks the picture
    and notes it for the NMI. There are 128 slots for 8 x 8 pictures and 96 for 16 x 16.
