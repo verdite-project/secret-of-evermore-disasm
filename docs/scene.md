@@ -20,7 +20,7 @@ The columns give what an editor needs: every table with its length and the layou
 | DC:C322 | 365 | 32: 16 colours | background palettes. Ends at DC:F0C2 |
 | EC:0000 | 4854 | 3: address, bank and flag | sprite pictures 16 x 16 ([packing.md](formats/packing.md#sprite-pictures)). Ends at EC:38E2 |
 | D8:0000 | 6265 | 3: the same | sprite pictures 8 x 8. Ends at D8:496B |
-| D0:A7EB | | 32: 15 colours from colour 1 on, 2 bytes not read | sprite palettes; code and kind records give the address in bank $90 |
+| D0:A7EB | | 32: 2 bytes not read, then the colours 1-15 | sprite palettes; code and kind records give the address in bank $90 |
 | CE:B55A | 143 | 2: address in bank $8E | kinds of persons, monsters and things; index = number of the kind * 2 in the scripts. The first two are the copies of the players' records in RAM, the last is empty |
 | CE:B678 | 142 | $4A: ObjectKind ([engine.md](engine.md#kinds)) | the kinds; boy and dog first. Ends at CE:DF84, no gaps |
 | D2:801B | 127 | 5: script (3 bytes), 2 bytes not read by the loader | the script that runs when a map is entered; index mapNumber |
