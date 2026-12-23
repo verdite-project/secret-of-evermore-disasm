@@ -34,8 +34,7 @@ C4:3C92-C4:599A  anim_data  anim/directory.s
 C4:599A-C4:7A7D  item_data  item/tables.s
 C4:7A7D-C4:8000  gfx  gfx/bgtiles_c4_lo.s
 C4:8000-C5:0000  sound  sound/data_c4.s  fixed  run=84
-C5:0000-C5:1800  unsorted  unsorted/leftover_c5.s
-C5:1800-C5:77BB  flight  flight/graphics.s
+C5:0000-C5:77BB  flight  flight/graphics.s
 C5:77BB-C5:8000  gfx  gfx/bgtiles_c5_lo.s
 C5:8000-C6:0000  sound  sound/data_c5.s  fixed  run=85
 C6:0000-C6:20B3  splash  splash/graphics.s

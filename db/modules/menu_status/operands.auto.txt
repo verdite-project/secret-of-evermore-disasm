@@ -60,6 +60,7 @@ CD:A1AB .loword(data_C41924)  # ptrimm, trace.txt:39
 CD:A1E8 .loword(data_C41924)  # ptrimm, trace.txt:40
 CD:A225 .loword(data_C41924)  # ptrimm, trace.txt:41
 CD:A262 .loword(data_C41924)  # ptrimm, trace.txt:42
+CD:A2AC .loword(data_CDA692)  # ptrimm, seeds.txt:444
 CD:A2B3 .loword(data_CDA69B)  # ptr24 low word to CD:A2B3, used by [$0022]
 CD:A2BB ^data_CDA69B  # ptr24 bank byte of the pointer at CD:A2B3
 CD:A2C7 .loword(data_CDA6A3)  # ptr24 low word to CD:A2C7, used by [$0022]
@@ -74,7 +75,7 @@ CD:A485 .loword(data_CDA491)  # ptr24 low word to CD:A485, used by [$0022]
 CD:A48A ^data_CDA491  # ptr24 bank byte of the pointer at CD:A485
 CD:A4D7 .loword(data_CDA6E6)  # ptr24 low word to CD:A4D7, used by [$0022]
 CD:A4DC ^data_CDA6E6  # ptr24 bank byte of the pointer at CD:A4D7
-CD:A4FD .loword(data_CDA6E6)  # ptrimm, seeds.txt:432
+CD:A4FD .loword(data_CDA6E6)  # ptrimm, seeds.txt:433
 CD:A575 .loword(data_CDA6BB)  # ptr24 low word to CD:A575, used by [$0022]
 CD:A57A ^data_CDA6BB  # ptr24 bank byte of the pointer at CD:A575
 CD:A58A .loword(data_CDA6CA)  # ptr24 low word to CD:A58A, used by [$0022]
@@ -100,6 +101,7 @@ CD:AA62 .loword(data_C41924)  # ptrimm, trace.txt:43
 CD:AA9F .loword(data_C41924)  # ptrimm, trace.txt:44
 CD:AADC .loword(data_C41924)  # ptrimm, trace.txt:45
 CD:AB19 .loword(data_C41924)  # ptrimm, trace.txt:46
+CD:AB57 .loword(data_CDAF68)  # ptrimm, seeds.txt:445
 CD:AB5E .loword(data_CDAF71)  # ptr24 low word to CD:AB5E, used by [$0022]
 CD:AB66 ^data_CDAF71  # ptr24 bank byte of the pointer at CD:AB5E
 CD:AB72 .loword(data_CDAF79)  # ptr24 low word to CD:AB72, used by [$0022]
@@ -114,7 +116,7 @@ CD:AD30 .loword(data_CDAD3C)  # ptr24 low word to CD:AD30, used by [$0022]
 CD:AD35 ^data_CDAD3C  # ptr24 bank byte of the pointer at CD:AD30
 CD:AD82 .loword(data_CDAFCA)  # ptr24 low word to CD:AD82, used by [$0022]
 CD:AD87 ^data_CDAFCA  # ptr24 bank byte of the pointer at CD:AD82
-CD:ADA8 .loword(data_CDAFCA)  # ptrimm, seeds.txt:433
+CD:ADA8 .loword(data_CDAFCA)  # ptrimm, seeds.txt:434
 CD:ADE0 .loword(data_CDAFBC)  # ptr24 low word to CD:ADE0, used by [$0022]
 CD:ADE5 ^data_CDAFBC  # ptr24 bank byte of the pointer at CD:ADE0
 CD:AE4B .loword(data_CDAF91)  # ptr24 low word to CD:AE4B, used by [$0022]
