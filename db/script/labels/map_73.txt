@@ -1,0 +1,48 @@
+# Names of the scripts in map_73.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Shows the hidden part with the woman for 40 frames, until she is found.
+D8:9161  Vents_FlashMaze
+
+; For 90 frames, not again within 500.
+D8:917B  Vents_ShowPassage
+
+; Five places that let the maze flash up, each with its own waiting time.
+D8:91AF  Vents_FlashMaze1
+D8:91DA  Vents_FlashMaze2
+D8:9205  Vents_FlashMaze3
+D8:9230  Vents_FlashMaze4
+D8:925B  Vents_FlashMaze5
+D8:9286  Vents_ClimbUp
+
+; The dog comes out to the right of the vent (entrance 4) or to the left (8).
+D8:92FA  Vents_ClimbUpToRight
+D8:9301  Vents_ClimbUpToLeft
+D8:9308  Vents_GoToWings1
+D8:931C  Vents_GoToWings2
+D8:9330  Vents_GoToRooms1
+D8:933C  Vents_GoToRooms2
+D8:9348  Vents_GoToWings3
+D8:935C  Vents_GoToRooms3
+D8:9368  Vents_GoToRooms4
+D8:9374  Vents_GoToRooms5
+D8:9380  Vents_GoToRooms6
+D8:938C  Vents_GoToRooms7
+D8:9398  Vents_GoToRooms8
+D8:93A4  Vents_GoToRooms9
+D8:93B0  Vents_GoToRooms10
+D8:93C4  Vents_GoToWings4
+D8:93D8  Vents_GoToRooms11
+
+; Where the boy waits: the entrance is one higher than at the others.
+D8:93E4  Vents_GoToRooms12
+D8:93F9  Vents_GoToWings5
+D8:940D  Vents_GoToRooms13
+D8:941A  Vents_GoToRooms14
+D8:9427  Vents_GoToRooms15
+D8:9434  Vents_FallIn
+
+; She puts the key round the neck of the dog. The boy finds it later, in the throne room.
+D8:9495  Vents_TalkToWoman
+D8:94CE  Vents_FindWoman
+D8:94ED  Vents_Enter

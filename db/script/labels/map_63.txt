@@ -1,0 +1,23 @@
+# Names of the scripts in map_63.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:ABB1  Exhibit_GoToSideShow
+
+; The colours of the room behind the lit exhibit.
+DA:ABDF  Exhibit_Darken
+DA:ABED  Exhibit_Lighten
+
+; Four exhibits: a man without a body, a goat with one horn, an empty cage whose beast, Mungola, has got away, and the dog, dressed up as a pig. The dog runs off, into the race.
+DA:AC11  Exhibit_TourExhibition
+
+; Offers a job with a false beard. He is only there before the race, so his text for the dog after it is never seen.
+DA:B1B2  Exhibit_TalkToOwner
+DA:B22A  Exhibit_RefuseBeard
+DA:B22E  Exhibit_AcceptBeard
+DA:B232  Exhibit_TalkToSylvia
+
+; One of the pictures behind the names at the end of the game.
+DA:B247  Exhibit_ShowCredits
+DA:B34A  Exhibit_Enter
+
+; For map GOTHICA_WELL: the pictures of the boy who leaps out of the well.
+DA:B3E2  Well_AnimateLeap

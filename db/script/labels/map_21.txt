@@ -1,0 +1,5 @@
+# Names of the scripts in map_21.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:A7DC  ForestEntry_GoToChessInside
+D9:A7E6  ForestEntry_GoToForest
+D9:A7FA  ForestEntry_Enter

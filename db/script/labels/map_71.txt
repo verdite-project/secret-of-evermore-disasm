@@ -1,0 +1,139 @@
+# Names of the scripts in map_71.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; A sound in the passage in front of the doors, then nothing for 150 frames.
+D7:E9C5  IvorRooms_HearNoise
+
+; The husband of the woman in the vents. For the key he teaches Fire Power, then he sells ingredients.
+D7:E9CA  IvorRooms_TalkToKeyGuard
+
+; x, y, and whether to the left (0) or to the right (1). The cook follows as soon as the dog is far enough.
+D7:EA57  IvorRooms_MoveDogAndCook
+
+; The kitchen: the cook finds out that the pig is none.
+D7:EB8A  IvorRooms_FleeFromCook
+D7:ECF0  IvorRooms_RunToBanquet
+
+; One step back, by so many places.
+D7:EDC1  IvorRooms_PrintLocked
+
+; Number of the door, negative from above. Needs the Queen's key.
+D7:EDD8  IvorRooms_TryDoor
+
+; Whoever stands in front of a door opens it if the Queen's key is there; it stays open for this visit. There is no door 7.
+D7:EFF0  IvorRooms_OpenDoor1
+D7:EFFC  IvorRooms_OpenDoor2
+D8:8000  IvorRooms_OpenDoor3
+D8:800C  IvorRooms_OpenDoor4
+D8:8018  IvorRooms_OpenDoor5
+D8:8024  IvorRooms_OpenDoor6
+D8:8030  IvorRooms_OpenDoor8
+D8:803C  IvorRooms_OpenDoor9
+D8:8048  IvorRooms_OpenDoor10
+D8:8054  IvorRooms_OpenDoor11
+D8:8060  IvorRooms_OpenDoor12
+D8:806C  IvorRooms_OpenDoor13
+D8:8078  IvorRooms_OpenDoor14
+D8:8084  IvorRooms_OpenDoor15
+D8:8090  IvorRooms_OpenDoor16
+D8:809C  IvorRooms_OpenDoor17
+D8:80A8  IvorRooms_OpenDoor18
+
+; The only one with a script on the upper side alone.
+D8:80B4  IvorRooms_OpenDoor19
+D8:80C0  IvorRooms_OpenDoor1FromAbove
+D8:80CC  IvorRooms_OpenDoor2FromAbove
+D8:80D8  IvorRooms_OpenDoor3FromAbove
+D8:80E4  IvorRooms_OpenDoor4FromAbove
+D8:80F0  IvorRooms_OpenDoor5FromAbove
+D8:80FC  IvorRooms_OpenDoor6FromAbove
+D8:8108  IvorRooms_OpenDoor8FromAbove
+D8:8114  IvorRooms_OpenDoor9FromAbove
+D8:8120  IvorRooms_OpenDoor10FromAbove
+D8:812C  IvorRooms_OpenDoor11FromAbove
+D8:8138  IvorRooms_OpenDoor12FromAbove
+D8:8144  IvorRooms_OpenDoor13FromAbove
+D8:8150  IvorRooms_OpenDoor14FromAbove
+D8:815C  IvorRooms_OpenDoor15FromAbove
+D8:8168  IvorRooms_OpenDoor16FromAbove
+D8:8174  IvorRooms_OpenDoor17FromAbove
+
+; Behind it a second piece, for door 19, that nothing reaches.
+D8:8181  IvorRooms_OpenDoor18FromAbove
+
+; May the dog jump? The boy never does, and once the woman was met he calls the dog back. Then both turn round.
+D8:819B  IvorRooms_CheckVent
+D8:8215  IvorRooms_FindMushroom1
+D8:8233  IvorRooms_FindMushroom2
+D8:8251  IvorRooms_FindAcorn1
+D8:826B  IvorRooms_FindAcorn2
+D8:8289  IvorRooms_FindAcorn3
+D8:82A7  IvorRooms_FindIron1
+D8:82C5  IvorRooms_FindIron2
+D8:82E3  IvorRooms_FindFeather1
+D8:8301  IvorRooms_FindFeather2
+D8:831F  IvorRooms_FindFeather3
+D8:833D  IvorRooms_FindBrimstone1
+D8:835B  IvorRooms_FindBrimstone2
+D8:8379  IvorRooms_FindBrimstone3
+D8:8397  IvorRooms_FindRoot1
+D8:83B5  IvorRooms_FindRoot2
+D8:83CF  IvorRooms_FindRoot3
+D8:83ED  IvorRooms_FindRoot4
+D8:840B  IvorRooms_FindAsh1
+D8:8429  IvorRooms_FindAsh2
+D8:8447  IvorRooms_FindWater1
+D8:8465  IvorRooms_FindWater2
+D8:8483  IvorRooms_FindEthanol1
+D8:84A1  IvorRooms_FindEthanol2
+D8:84BF  IvorRooms_FindEthanol3
+D8:84DD  IvorRooms_FindEthanol4
+
+; Empty.
+D8:84FB  IvorRooms_LookAtNothing
+D8:84FC  IvorRooms_OpenBiscuitChest
+D8:8516  IvorRooms_OpenWingsChest
+D8:8530  IvorRooms_OpenMushroomChest
+D8:854E  IvorRooms_OpenAcornChest
+D8:856C  IvorRooms_OpenIronChest
+D8:858A  IvorRooms_OpenHoneyChest
+
+; Once: the dog runs off, and the boy stays behind.
+D8:85A4  IvorRooms_DogRunsIntoVents
+
+; Does not open for the dog alone.
+D8:85DF  IvorRooms_GoToDungeonStairs
+D8:860D  IvorRooms_GoToWestWing
+D8:8627  IvorRooms_GoToEastWing
+D8:8641  IvorRooms_GoToWestBalcony
+D8:865B  IvorRooms_GoToEastBalcony
+D8:8675  IvorRooms_JumpIntoVent
+D8:86E4  IvorRooms_JumpLeft
+D8:86FD  IvorRooms_JumpRight
+
+; 15 ways down for the dog. Each leads to another place in IVOR_TOWER_VENTS.
+D8:8716  IvorRooms_GoToVents1
+D8:8729  IvorRooms_GoToVents2
+D8:8744  IvorRooms_GoToVents3
+D8:8757  IvorRooms_GoToVents4
+D8:876A  IvorRooms_GoToVents5
+D8:877D  IvorRooms_GoToVents6
+D8:8790  IvorRooms_GoToVents7
+D8:87A3  IvorRooms_GoToVents8
+D8:87B6  IvorRooms_GoToVents9
+
+; The only one without a jump. Behind it a piece for a sixteenth way that nothing reaches.
+D8:87C9  IvorRooms_GoToVents10
+D8:8806  IvorRooms_GoToVents11
+
+; The first way in: IvorRooms_DogRunsIntoVents calls it.
+D8:881A  IvorRooms_GoToVents12
+D8:882E  IvorRooms_GoToVents13
+D8:8842  IvorRooms_GoToVents14
+D8:8856  IvorRooms_GoToVents15
+
+; With so many sixteenths of a pixel to the side in each frame.
+D8:886A  IvorRooms_ClimbOut
+D8:88F0  IvorRooms_ClimbOutLeft
+D8:88F5  IvorRooms_ClimbOutRight
+D8:88FA  IvorRooms_Enter

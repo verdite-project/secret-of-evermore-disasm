@@ -1,0 +1,16 @@
+# Names of the scripts in map_70.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:D222  Balcony_GoToDiningRoom
+DA:D22C  Balcony_GoToRooms1
+DA:D238  Balcony_GoToWings1
+DA:D245  Balcony_GoToWings2
+DA:D252  Balcony_GoToWings3
+DA:D25F  Balcony_GoToRooms2
+DA:D26B  Balcony_GoToWings4
+DA:D278  Balcony_GoToWings5
+DA:D285  Balcony_GoToWings6
+DA:D292  Balcony_GoToChessboard
+
+; The Tinker's telescope shows it: the Queen sends Eronio for a device. Back to TINKERS_WORKSHOP.
+DA:D29C  Balcony_WatchEronioSent
+DA:D361  Balcony_Enter

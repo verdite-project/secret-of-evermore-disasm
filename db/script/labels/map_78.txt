@@ -1,0 +1,32 @@
+# Names of the scripts in map_78.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:959B  IvorThrone_GoToHall
+D8:95AA  IvorThrone_GoToTheater1
+D8:95B9  IvorThrone_GoToTheater2
+
+; The boy sees what the dog wears round its neck.
+D8:95C8  IvorThrone_FindQueensKey
+D8:9637  IvorThrone_FleeWithKing
+D8:969A  IvorThrone_GuardPaces
+
+; The number is the height in lines.
+D8:96DB  IvorThrone_OpenWindowRight7
+D8:96E3  IvorThrone_OpenWindowRight4
+D8:96EB  IvorThrone_OpenWindowRight5
+
+; Behind it two lower windows that nothing opens.
+D8:96F3  IvorThrone_OpenWindowLeft7
+D8:970B  IvorThrone_HearQueensWish
+D8:977E  IvorThrone_TalkToQueen
+D8:97AE  IvorThrone_TalkToGuard
+D8:97C6  IvorThrone_StartMarch
+D8:97E5  IvorThrone_StopMarch
+D8:9803  IvorThrone_KeepPlaces
+D8:9838  IvorThrone_BroughtToQueen
+D8:9AF7  IvorThrone_FadeIn
+D8:9B11  IvorThrone_FadeOut
+D8:9B2B  IvorThrone_QueenTalksToEronio
+
+; When the players first leave the stairs under the chessboard. On to DARK_FOREST_ENTRY.
+D8:9BB5  IvorThrone_WatchQueensPlot
+D8:9C84  IvorThrone_Enter

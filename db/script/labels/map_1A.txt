@@ -1,0 +1,17 @@
+# Names of the scripts in map_1A.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:DA5E  ChessInside_SeeEnergyCore
+D9:DAC2  ChessInside_TakeEnergyCore
+D9:DADE  ChessInside_GoToWestHatch
+D9:DAE8  ChessInside_GoToEastHatch
+
+; The first time the Queen's plot comes in between, in IVOR_TOWER_THRONE_ROOM.
+D9:DAF2  ChessInside_GoToForestEntry
+D9:DB19  ChessInside_ShowTitleCredits
+D9:DB84  ChessInside_Enter
+
+; For map COLOSSEUM: so many times, one every quarter of a second.
+D9:DC40  Colosseum_PlaySomeSteps
+
+; For map COLOSSEUM: at each shot of Vigor.
+D9:DC5F  Colosseum_BoyFlinches

@@ -1,0 +1,424 @@
+# Gothica, the way through Ivor Tower: bazaar, side show, tower, chessboard, Dark Forest, Gomi's Tower. docs/story/ivor_tower.md, dark_forest.md
+# --- the story, in this order
+$22F5.5   pigRaceRuns           # from the end of the tour through the exhibition to the end of the race
+$22EE.3   exhibitionSeen        # nothing reads it
+$22EE.4   beardOfferMade
+$22DC.7   beardOfferAccepted
+$22DC.0   pigRaceWon            # the people know the dog; an invitation from the Queen waits
+$22DE.4   banquetBegun          # the first half: the two wait for the dinner
+$22F4.1   dogAloneInVents       # the boy waits at the vent
+$22DC.1   dogFledFromCook       # out of the kitchen, through the vents
+$22DE.5   banquetRuined         # by the dog; a game saved there goes on in the dungeon
+$2351 u8  ivorExitCell          # the cell of the dungeon that is the way out, 0 = not yet known. This one under Ivor Tower
+$234F u8  ebonExitCell          # and this one under Ebon Keep
+$22F4.3   cell1Open
+$22F4.4   cell2Open
+$22F4.5   cell3Open
+$22F4.6   cell4Open
+$22F4.7   cell5Open
+$22F5.0   cell6Open
+$22F5.1   cell7Open
+$2354 u8  audienceHeld          # the Queen has asked the two to open the drawbridge of Ebon Keep
+$22F4.2   dogRanIntoVents       # by itself, away from the boy
+$2352 u8  metVentWoman          # the dog wears her key
+$2353 u8  queensKeyFits         # the players have the key: the locked rooms open. Back to 0 when the guard gets it
+$22F5.4   puppetShowSeen
+$22E6.0   footKnightBeaten
+$22DE.2   queensPlotSeen        # after it the throne room is empty
+$22DF.0   shapeLiftersBeaten
+$22DD.2   timberdrakeBeaten
+$22E8.0   oglinGaveThanks
+$22DD.1   sterlingBeaten
+$22F5.3   ridesSterling         # from Gomi's Tower to the exit of the sewer
+$22DC.3   mungolaBeaten         # the return to the earlier worlds begins; people there speak of what was done
+$22EE.7   fleesWithKing         # out of the theater, down to the hall
+$22E5.6   ivorTowerRuined       # the rooms show the damage
+$22DE.3   kingHasFled           # a guard watches the rubble
+# --- later, under the chessboard
+$22EF.5   cameByEastHatch       # to the alchemist; no Bone Buzzards
+$22E7.7   metChessAlchemist
+$22E7.5   energyCoreSeen
+$22E7.6   energyCoreTaken
+# --- the bazaar
+$22DD.3   dragonHelmSold
+$22DD.4   goldPlatedVestSold
+$22DD.5   magiciansRingSold
+# --- the forest and the tower
+$24F7 s16 forestPlaceFrom       # where the maze is entered: -6 entry, 119 west of the bridge, 169 east of it, 146 clearing
+$24EF s16 fallX                 # through a broken floor or in the lift
+$24F1 s16 fallY
+$24F3 s16 fallToX               # nothing reads it
+$24F5 s16 fallToY
+# --- things found and chests
+$22CA.0   chessboardMushroom1Found
+$22CA.1   chessboardMushroom2Found
+$22CA.2   chessboardAcorn1Found
+$22CA.3   chessboardAcorn2Found
+$22CA.4   chessboardAcorn3Found
+$22CA.5   chessboardIron1Found
+$22CA.6   chessboardIron2Found
+$22CA.7   chessboardFeatherFound
+$22CB.0   chessboardBrimstone1Found
+$22CB.1   chessboardBrimstone2Found
+$22CB.2   chessboardBrimstone3Found
+$22CB.3   chessboardRoot1Found
+$22CB.4   chessboardRoot2Found
+$22CB.5   chessboardRoot3Found
+$22CB.6   chessboardRoot4Found
+$22CB.7   chessboardAsh1Found
+$22CC.0   chessboardAsh2Found
+$22CC.1   chessboardWater1Found
+$22CC.2   chessboardWater2Found
+$22C8.1   forestMushroom1Found
+$22C8.2   forestMushroom2Found
+$22C8.3   forestMushroom3Found
+$22C8.4   forestIron1Found
+$22C8.5   forestIron2Found
+$22C8.6   forestFeather1Found
+$22C8.7   forestFeather2Found
+$22C9.0   forestFeather3Found
+$22C9.1   forestRoot1Found
+$22C9.2   forestRoot2Found
+$22C9.3   forestRoot3Found
+$22C9.4   forestAcornFound
+$22C9.5   forestAshFound
+$22C9.6   forestBrimstone1Found
+$22C9.7   forestBrimstone2Found
+$2273.6   gomisTowerEthanolTaken
+$2273.7   gomisTowerAshTaken
+$2274.0   gomisTowerAcornTaken
+$2274.1   gomisTowerFeatherTaken
+$22D5.4   gomisTowerEthanol1Found
+$22D5.5   gomisTowerEthanol2Found
+$22D5.6   gomisTowerEthanol3Found
+$22D5.7   gomisTowerAsh1Found
+$22D6.0   gomisTowerAsh2Found
+$22D6.1   gomisTowerIron1Found
+$22D6.2   gomisTowerIron2Found
+$22D6.3   gomisTowerFeather1Found
+$22D6.4   gomisTowerFeather2Found
+$22D6.5   gomisTowerFeather3Found
+$22D6.6   gomisTowerRoot1Found
+$22D6.7   gomisTowerRoot2Found
+$22D7.0   gomisTowerMushroom1Found
+$22D7.1   gomisTowerMushroom2Found
+$22D7.2   gomisTowerAcorn1Found
+$22D7.3   gomisTowerAcorn2Found
+$22D7.4   gomisTowerWater1Found
+$22D7.5   gomisTowerWater2Found
+$22D8.0   diningRoomWaterTaken
+$22D8.1   diningRoomWaxTaken
+$22CD.0   ivorRoomsMushroom1Found
+$22CD.1   ivorRoomsMushroom2Found
+$22CC.5   ivorRoomsAcorn1Found
+$22CC.6   ivorRoomsAcorn2Found
+$22CC.7   ivorRoomsAcorn3Found
+$22CC.3   ivorRoomsIron1Found
+$22CC.4   ivorRoomsIron2Found
+$22CD.5   ivorRoomsFeather1Found
+$22CD.6   ivorRoomsFeather2Found
+$22CD.7   ivorRoomsFeather3Found
+$22CD.2   ivorRoomsBrimstone1Found
+$22CD.3   ivorRoomsBrimstone2Found
+$22CD.4   ivorRoomsBrimstone3Found
+$22CE.0   ivorRoomsRoot1Found
+$22CE.1   ivorRoomsRoot2Found
+$22CE.2   ivorRoomsRoot3Found
+$22CE.3   ivorRoomsRoot4Found
+$22CE.4   ivorRoomsAsh1Found
+$22CE.5   ivorRoomsAsh2Found
+$22CE.6   ivorRoomsWater1Found
+$22CE.7   ivorRoomsWater2Found
+$22CF.0   ivorRoomsEthanol1Found
+$22CF.1   ivorRoomsEthanol2Found
+$22CF.2   ivorRoomsEthanol3Found
+$22CF.3   ivorRoomsEthanol4Found
+$2282.5   ivorRoomsBiscuitTaken
+$2282.6   ivorRoomsWingsTaken
+$2282.7   ivorRoomsMushroomTaken
+$2283.0   ivorRoomsAcornTaken
+$2283.1   ivorRoomsIronTaken
+$2283.2   ivorRoomsHoneyTaken
+$22D7.6   wingsWaxTaken
+$22D7.7   wingsRootTaken
+$22D3.6   wingsIron1Found
+$22D3.7   wingsIron2Found
+$22D4.0   wingsAsh1Found
+$22D4.1   wingsAsh2Found
+$22D4.2   wingsEthanol1Found
+$22D4.3   wingsEthanol2Found
+$22D4.4   wingsFeather1Found
+$22D4.5   wingsFeather2Found
+$22D4.6   wingsFeather3Found
+$22D4.7   wingsAcorn1Found
+$22D5.0   wingsAcorn2Found
+$22D5.1   wingsAcorn3Found
+$22D5.2   wingsWater1Found
+$22D5.3   wingsWater2Found
+$22D8.2   dungeonIronBracerFound
+$2285.5   ivorSewerHoneyTaken
+$2285.6   ivorSewerMushroomTaken
+$2285.7   ivorSewerWaterTaken
+$2286.0   ivorSewerAcornTaken
+$2286.1   ivorSewerIronTaken
+$2286.2   ivorSewerOilTaken
+$2286.3   ivorSewerBiscuitTaken
+$2286.4   ivorSewerCallBeadTaken
+
+# --- cells of single maps
+[map_4E]
+$2834 s16 eggTrader
+$2836 s16 spiceTrader
+$2838 s16 charmTrader
+$283A s16 armorTrader
+$283C s16 lostCharms            # how many; while the list is printed, the number of the line
+$283E s16 sunStoneLine          # in the list of the charm trader
+$2840 s16 jadeDiskLine
+$2842 s16 silverSheathLine
+$2844 s16 moxaStickLine
+$2846 s16 jarsWanted
+$287A u16 tradeAnswer
+$2848 s16 crowd1
+$284A s16 crowd2
+$284C s16 crowd3
+$284E s16 crowd4
+$2850 s16 crowd5
+$2852 s16 crowd6
+$2854 s16 crowd7
+$2856 s16 crowd8
+$285A s16 raceMan
+$285C s16 raceX
+$285E s16 raceY
+$2860 s16 pig1
+$2862 s16 pig2
+$2864 s16 pig3
+$2866 s16 pig1X
+$2868 s16 pig1Y
+$286A s16 pig2X
+$286C s16 pig2Y
+$286E s16 pig3X
+$2870 s16 pig3Y
+$2872 s16 dogX
+$2874 s16 dogY
+$2876 s16 pigStartX
+$2878 s16 pigStartY             # at the end the finish, in between the speed of the dog
+[map_62]
+$2834.0   barkerWatched
+$2835 s16 barker
+$2837 s16 dogCatcher
+$2839 s16 thrownThing
+$283B s16 spectatorMan
+$283D s16 spectatorBoy
+$283F s16 brightness
+$2841 s16 dogX
+$2843 s16 dogY
+$2845 s16 dogRunX
+$2847 s16 dogRunToX
+$2849 s16 dogRunY
+[map_63]
+$2834 s16 brightness
+$2836 s16 owner
+$2838 s16 dogStartX            # the way of the dog out of the exhibition: down, left, down
+$283C s16 dogStartY
+$283E s16 dogTurnY
+$283A s16 dogEndX
+$2840 s16 dogEndY
+[map_1A]
+$284D s16 stepsWanted          # both for COLOSSEUM
+$284F s16 stepsPlayed
+[map_6E]
+$2834.0   kingSentOff
+$2835 s16 king
+$2837 s16 rubbleGuardTalks      # 0 to 2
+[map_6F]
+$2834.0   guestsHoldStill       # all heads go to state 2
+$2835 s16 dogX
+$2837 s16 dogY
+$2839 s16 headsMovedAt          # frames
+$283B s16 head1State            # 1 to 3
+$283D s16 head2State
+$283F s16 head3State
+$2841 s16 head4State
+$2847 s16 head1Turns            # 1 upwards, 0 downwards
+$2849 s16 head2Turns
+$284B s16 head3Turns
+$284D s16 head4Turns
+$24B3 s16 headState             # what DiningRoom_NextHeadState gives back
+$24B5 s16 headTurns
+[map_70]
+$2836 s16 queen
+$2838 s16 eronio
+[map_71]
+$2834.0   dogMayJump            # during a scene
+$2834.1   door1Open
+$2834.2   door2Open
+$2834.3   door3Open
+$2834.4   door4Open
+$2834.5   door5Open
+$2834.6   door6Open
+$2835.0   door8Open
+$2835.1   door9Open
+$2835.2   door10Open
+$2835.3   door11Open
+$2835.4   door12Open
+$2835.5   door13Open
+$2835.6   door14Open
+$2835.7   door15Open
+$2836.0   door16Open
+$2836.1   door17Open
+$2836.2   door18Open
+$2836.3   door19Open
+$2839 s16 keyGuardTalks
+$283B s16 cook
+$283D s16 cookX
+$283F s16 cookY
+$2841 s16 dogX
+$2843 s16 dogY
+$2845 s16 cookGoalX
+$2847 s16 chaseSpeed
+$2849 s16 cookStartX            # to the right of it the cook begins to run down
+[map_72]
+$2834.0   door1Open
+$2834.1   door2Open
+$2834.2   door3Open
+$2834.3   door4Open
+$2834.4   door5Open
+$2834.5   door6Open
+[map_71 map_72]
+$24B3 s16 jumpForbidden
+$24B5 s16 stepBackSide          # 1 right, -1 left
+$24B7 s16 ventSide
+$24A7 s16 climbStep             # -15 to 15
+[map_73]
+$2834.0   womanFound
+$2835 s16 mazeFlash1At          # frames
+$2837 s16 mazeFlash2At
+$2839 s16 mazeFlash3At
+$283B s16 mazeFlash4At
+$283D s16 mazeFlash5At
+$283F s16 passageShownAt
+$2841 s16 woman
+$2843 s16 womanTalks
+$24B3 s16 shaftFacesRight       # which picture of the dog in the shaft; at the start the place where it lands
+$24B5 s16 fallFromY
+[map_74]
+$2834.0   allEnemiesBeaten
+$2834.1   inSlime
+$2834.2   boyFreed
+$2835 s16 vipersOut             # up to 2 of a kind
+$2837 s16 miniTaursOut
+$2839 s16 woodMitesOut
+$283B s16 raptorsOut
+$283D s16 enemiesLeft           # 5 at the start
+$283F s16 enemiesOut
+$2841 s16 plateCell             # the plate stepped on, by the number of its cell
+$2843 s16 enteredCell
+$2845 s16 slimeHurtAt           # frames
+$2847 s16 slimeTime
+$2849 s16 guard
+$284B s16 fallSpeed
+$284D s16 dogFallX
+$284F s16 boyFallX
+$2851 s16 fallY2
+$24B3 s16 nearDistance
+$24B5 s16 isNear
+[map_77]
+$2834.0   puppetsFlinch         # a hit is shown, no second one
+$2834.1   showRuns
+$2834.2   isPuppetShow          # not the fight
+$2835 s16 spectator             # after the fight the King
+$2837 s16 queen
+$2839 s16 puppet1               # in the fight Old Nick, in the show Mephista
+$283B s16 puppet2               # the other of the two
+$283D s16 fightPart             # 1 puppets on the floor, 2 on the stage, 3 with Mungola
+$283F s16 mungola
+$2841 s16 spectatorTalks
+$2843 s16 showLine
+$2845 s16 oldNickX
+$2847 s16 oldNickY
+$2849 s16 mephistaX
+$284B s16 mephistaY             # also where Old Nick stops
+$284D s16 oldNickTopY
+$284F s16 showWatchedAt         # frames
+$2851 u16 puppetHealth
+[map_78]
+$2834 s16 king
+$2836 s16 queen
+$2838 s16 guard
+$283A s16 eronio
+$283C s16 boyX
+$283E s16 boyY
+$2840 s16 dogX
+$2842 s16 dogY
+$2844 s16 guardX
+$2846 s16 guardY
+$2848 s16 queenTalks
+[map_7A]
+$2834 s16 keptScrollMinX
+$2836 s16 keptScrollMinY
+$2838 s16 keptScrollMaxX
+$283A s16 keptScrollMaxY
+$283C s16 flightX               # the whole way
+$283E s16 flightY
+$2840 s16 flightStepX           # 1/16 pixel a frame
+$2842 s16 flightStepY
+$2844 s16 flightFrames
+$2846 s16 sterling
+$2848 s16 gomi
+$24A7 s16 jumpSpeed
+[map_19]
+$2834 s16 footKnight
+$283C s16 keptScrollMinX
+$283E s16 keptScrollMinY
+$2840 s16 keptScrollMaxX
+$2842 s16 keptScrollMaxY
+[map_1A]
+$2834 s16 energyCore
+$2836 s16 keptCameraX
+$2838 s16 keptCameraY
+[map_1F]
+$2834 s16 greeble1
+$2836 s16 greeble2
+$2838 s16 greeble3
+$283A s16 greeble4
+$283C s16 greeble5
+$283E s16 greeble6
+$2840 s16 badBoy
+$2842 s16 badBoysFormed         # 1 to 3
+$2844 s16 explosionPlace        # 0 to 7
+$2846 s16 explosionsMade
+[map_20]
+$2834.0   fightBegun
+$2835 s16 timberdrake
+$2837 s16 flightX
+$2839 s16 flightY
+$283B s16 flightStepX
+$283D s16 flightStepY
+$283F s16 flightFrames
+$2841 u16 spellWait
+$2843 u16 grabWait
+[map_22]
+$2834.0   placeShown            # not the first place after entering
+$2835 s16 forestPlace           # the maze is a grid: right is 1 more, down 10 more
+$2837 s16 forestPlaceBefore
+$2839 s16 pathShape             # 1 to 14
+$283B s16 wayTaken              # 1 down, 2 right, 3 up, 4 left
+$283D s16 enemy1                # also the alchemist or the Oglin
+$283F s16 enemy2
+$2841 s16 watchingGreeble       # stands in the part of the map with the branches
+[map_37]
+$2834.0   fightBegun
+$2835 s16 floor1Crossed         # how often
+$2837 s16 floor2Crossed
+$2839 s16 floor3Crossed
+$283B s16 floor4Crossed
+$283F s16 flightX
+$2841 s16 flightY
+$2843 s16 flightStepX
+$2845 s16 flightStepY
+$2847 s16 flightFrames
+[map_37 map_40]
+$283D s16 sterling
+[map_40]
+$2849 u16 spellWait             # the fight with Sterling is in this file
+$284B u16 grabWait

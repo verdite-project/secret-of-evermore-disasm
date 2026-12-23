@@ -1,0 +1,49 @@
+# Names of the scripts in map_72.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:8B58  Wings_OpenWaxChest
+D8:8B72  Wings_OpenRootChest
+
+; The doors open only when the boy is there.
+D8:8B8C  Wings_OpenDoor1
+D8:8BAB  Wings_OpenDoor2
+D8:8BCA  Wings_OpenDoor3
+D8:8BE9  Wings_OpenDoor4
+D8:8C08  Wings_OpenDoor5
+D8:8C27  Wings_OpenDoor6
+
+; As in IVOR_TOWER_ROOMS, but the boy always calls the dog back when he is there.
+D8:8C46  Wings_CheckVent
+D8:8CAE  Wings_JumpIntoVent
+D8:8D1B  Wings_JumpLeft
+D8:8D33  Wings_JumpRight
+D8:8D4B  Wings_GoToVents1
+D8:8D5E  Wings_GoToVents2
+D8:8D71  Wings_GoToVents3
+D8:8D84  Wings_GoToVents4
+D8:8D97  Wings_GoToVents5
+D8:8DAA  Wings_GoToRooms1
+D8:8DB6  Wings_GoToRooms2
+D8:8DC2  Wings_GoToBalcony1
+D8:8DCF  Wings_GoToBalcony2
+D8:8DDC  Wings_GoToBalcony3
+D8:8DE9  Wings_GoToBalcony4
+D8:8DF6  Wings_GoToBalcony5
+D8:8E03  Wings_GoToBalcony6
+D8:8E10  Wings_ClimbOut
+D8:8E91  Wings_ClimbOutLeft
+D8:8E96  Wings_ClimbOutRight
+D8:8E9B  Wings_FindIron1
+D8:8EB9  Wings_FindIron2
+D8:8ED7  Wings_FindAsh1
+D8:8EF5  Wings_FindAsh2
+D8:8F13  Wings_FindEthanol1
+D8:8F31  Wings_FindEthanol2
+D8:8F4F  Wings_FindFeather1
+D8:8F6D  Wings_FindFeather2
+D8:8F8B  Wings_FindFeather3
+D8:8FA9  Wings_FindAcorn1
+D8:8FC7  Wings_FindAcorn2
+D8:8FE5  Wings_FindAcorn3
+D8:9003  Wings_FindWater1
+D8:9021  Wings_FindWater2
+D8:903F  Wings_Enter

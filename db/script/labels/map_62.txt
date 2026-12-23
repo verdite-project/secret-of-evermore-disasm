@@ -1,0 +1,26 @@
+# Names of the scripts in map_62.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+DA:A45F  SideShow_GoToBazaar
+DA:A469  SideShow_GoToOwnersWagon
+DA:A47D  SideShow_GoToSylviasWagon
+DA:A491  SideShow_TryMiddleDoor
+
+; Once for each visit.
+DA:A4A9  SideShow_WatchBarker
+DA:A5EA  SideShow_TalkToMan
+DA:A611  SideShow_TalkToBoy
+
+; Takes the ticket. The dog has to stay outside and is caught while the boy goes in.
+DA:A638  SideShow_TalkToBarker
+DA:A8D4  SideShow_DragDogAway
+
+; Something flies past from left to right, and the dog runs after it.
+DA:A905  SideShow_ThrowPastDog
+
+; x, y, and whether to the right (1) or to the left (0). Calls itself for each step.
+DA:A975  SideShow_MoveDogTo
+DA:AA29  SideShow_AnnounceRace1
+DA:AA36  SideShow_AnnounceRace2
+DA:AA47  SideShow_AnnounceRace3
+DA:AA54  SideShow_DogRunsIntoRace
+DA:AAE8  SideShow_Enter
