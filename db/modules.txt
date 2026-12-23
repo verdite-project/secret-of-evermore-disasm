@@ -52,7 +52,7 @@ CC:CE99-CC:F220  unsorted  unsorted/bank_cc_ce99.s  run=8C
 CC:F220-CD:0000  gfx  gfx/bgtiles_cc_hi.s  run=8C
 CD:0000-CD:400E  anim_data  anim/pictures_cd.s
 CD:400E-CD:8000  anim_data  anim/pictures_cd_2.s
-CD:8000-CD:82F0  menu_setup  menu/name_entry.s  run=8D
+CD:8000-CD:82F0  menu_setup  menu/name_screen.s  run=8D
 CD:82F0-CD:896C  menu_setup  menu/actions.s  run=8D
 CD:896C-CD:9B2A  menu_status  menu/weapon_levels.s  run=8D
 CD:9B2A-CD:9DB4  menu_setup  menu/window_prefs.s  run=8D

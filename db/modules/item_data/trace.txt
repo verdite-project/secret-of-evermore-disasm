@@ -2084,6 +2084,13 @@ ptrfield CE:DF76 ptr16 bank=C4
 ptrfield CE:DF78 ptr16 bank=C4
 ptrfield CE:DF7A ptr16 bank=C4
 ptrfield CE:DF7C ptr16 bank=C4
+# the dog's shapes by number, from 1 on: CF:945F, 6 of 2 bytes; read at 8F:9477
+ptrfield CF:945F ptr16 bank=8F
+ptrfield CF:9461 ptr16 bank=8F
+ptrfield CF:9463 ptr16 bank=8F
+ptrfield CF:9465 ptr16 bank=8F
+ptrfield CF:9467 ptr16 bank=8F
+ptrfield CF:9469 ptr16 bank=8F
 # the dog's shapes: picture, palette, animations: CF:936D, 6 of 40 bytes; read at 8F:947C
 ptrfield CF:9370 ptr24
 ptrfield CF:9373 ptr16 bank=90

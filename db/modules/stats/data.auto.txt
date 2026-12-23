@@ -1,115 +1,121 @@
 # Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
-CF:8704 +$3 ptr24  # ptrfield, trace.txt:2191
+CF:8704 +$3 ptr24  # ptrfield, trace.txt:2198
 CF:8704 +$C ptr16 bank=C4  # loaded at CF:86E3 into pointer $0026
-CF:8707 +$3 ptr24  # ptrfield, trace.txt:2192
-CF:870A +$3 ptr24  # ptrfield, trace.txt:2193
-CF:870D +$3 ptr24  # ptrfield, trace.txt:2194
-CF:9370 +$3 ptr24  # ptrfield, trace.txt:2088
+CF:8707 +$3 ptr24  # ptrfield, trace.txt:2199
+CF:870A +$3 ptr24  # ptrfield, trace.txt:2200
+CF:870D +$3 ptr24  # ptrfield, trace.txt:2201
+CF:9370 +$3 ptr24  # ptrfield, trace.txt:2095
 CF:9373 +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
-CF:9373 +$2 ptr16 bank=90  # ptrfield, trace.txt:2089
-CF:9377 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2090
-CF:9379 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2091
-CF:937B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2092
-CF:937D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2093
-CF:937F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2094
-CF:9381 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2095
-CF:9383 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2096
-CF:9385 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2097
-CF:9387 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2098
-CF:9389 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2099
-CF:938B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2100
-CF:938D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2101
-CF:938F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2102
-CF:9391 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2103
-CF:9393 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2104
-CF:9398 +$3 ptr24  # ptrfield, trace.txt:2105
+CF:9373 +$2 ptr16 bank=90  # ptrfield, trace.txt:2096
+CF:9377 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2097
+CF:9379 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2098
+CF:937B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2099
+CF:937D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2100
+CF:937F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2101
+CF:9381 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2102
+CF:9383 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2103
+CF:9385 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2104
+CF:9387 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2105
+CF:9389 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2106
+CF:938B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2107
+CF:938D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2108
+CF:938F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2109
+CF:9391 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2110
+CF:9393 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2111
+CF:9398 +$3 ptr24  # ptrfield, trace.txt:2112
 CF:939B +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
-CF:939B +$2 ptr16 bank=90  # ptrfield, trace.txt:2106
-CF:939F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2107
-CF:93A1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2108
-CF:93A3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2109
-CF:93A5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2110
-CF:93A7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2111
-CF:93A9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2112
-CF:93AB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2113
-CF:93AD +$2 ptr16 bank=C4  # ptrfield, trace.txt:2114
-CF:93AF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2115
-CF:93B1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2116
-CF:93B3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2117
-CF:93B5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2118
-CF:93B7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2119
-CF:93B9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2120
-CF:93BB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2121
-CF:93C0 +$3 ptr24  # ptrfield, trace.txt:2122
+CF:939B +$2 ptr16 bank=90  # ptrfield, trace.txt:2113
+CF:939F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2114
+CF:93A1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2115
+CF:93A3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2116
+CF:93A5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2117
+CF:93A7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2118
+CF:93A9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2119
+CF:93AB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2120
+CF:93AD +$2 ptr16 bank=C4  # ptrfield, trace.txt:2121
+CF:93AF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2122
+CF:93B1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2123
+CF:93B3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2124
+CF:93B5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2125
+CF:93B7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2126
+CF:93B9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2127
+CF:93BB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2128
+CF:93C0 +$3 ptr24  # ptrfield, trace.txt:2129
 CF:93C3 +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
-CF:93C3 +$2 ptr16 bank=90  # ptrfield, trace.txt:2123
-CF:93C7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2124
-CF:93C9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2125
-CF:93CB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2126
-CF:93CD +$2 ptr16 bank=C4  # ptrfield, trace.txt:2127
-CF:93CF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2128
-CF:93D1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2129
-CF:93D3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2130
-CF:93D5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2131
-CF:93D7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2132
-CF:93D9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2133
-CF:93DB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2134
-CF:93DD +$2 ptr16 bank=C4  # ptrfield, trace.txt:2135
-CF:93DF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2136
-CF:93E1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2137
-CF:93E3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2138
-CF:93E8 +$3 ptr24  # ptrfield, trace.txt:2139
+CF:93C3 +$2 ptr16 bank=90  # ptrfield, trace.txt:2130
+CF:93C7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2131
+CF:93C9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2132
+CF:93CB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2133
+CF:93CD +$2 ptr16 bank=C4  # ptrfield, trace.txt:2134
+CF:93CF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2135
+CF:93D1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2136
+CF:93D3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2137
+CF:93D5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2138
+CF:93D7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2139
+CF:93D9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2140
+CF:93DB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2141
+CF:93DD +$2 ptr16 bank=C4  # ptrfield, trace.txt:2142
+CF:93DF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2143
+CF:93E1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2144
+CF:93E3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2145
+CF:93E8 +$3 ptr24  # ptrfield, trace.txt:2146
 CF:93EB +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
-CF:93EB +$2 ptr16 bank=90  # ptrfield, trace.txt:2140
-CF:93EF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2141
-CF:93F1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2142
-CF:93F3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2143
-CF:93F5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2144
-CF:93F7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2145
-CF:93F9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2146
-CF:93FB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2147
-CF:93FD +$2 ptr16 bank=C4  # ptrfield, trace.txt:2148
-CF:93FF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2149
-CF:9401 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2150
-CF:9403 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2151
-CF:9405 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2152
-CF:9407 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2153
-CF:9409 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2154
-CF:940B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2155
-CF:9410 +$3 ptr24  # ptrfield, trace.txt:2156
+CF:93EB +$2 ptr16 bank=90  # ptrfield, trace.txt:2147
+CF:93EF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2148
+CF:93F1 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2149
+CF:93F3 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2150
+CF:93F5 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2151
+CF:93F7 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2152
+CF:93F9 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2153
+CF:93FB +$2 ptr16 bank=C4  # ptrfield, trace.txt:2154
+CF:93FD +$2 ptr16 bank=C4  # ptrfield, trace.txt:2155
+CF:93FF +$2 ptr16 bank=C4  # ptrfield, trace.txt:2156
+CF:9401 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2157
+CF:9403 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2158
+CF:9405 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2159
+CF:9407 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2160
+CF:9409 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2161
+CF:940B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2162
+CF:9410 +$3 ptr24  # ptrfield, trace.txt:2163
 CF:9413 +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
-CF:9413 +$2 ptr16 bank=90  # ptrfield, trace.txt:2157
-CF:9417 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2158
-CF:9419 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2159
-CF:941B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2160
-CF:941D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2161
-CF:941F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2162
-CF:9421 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2163
-CF:9423 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2164
-CF:9425 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2165
-CF:9427 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2166
-CF:9429 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2167
-CF:942B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2168
-CF:942D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2169
-CF:942F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2170
-CF:9431 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2171
-CF:9433 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2172
-CF:9438 +$3 ptr24  # ptrfield, trace.txt:2173
+CF:9413 +$2 ptr16 bank=90  # ptrfield, trace.txt:2164
+CF:9417 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2165
+CF:9419 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2166
+CF:941B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2167
+CF:941D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2168
+CF:941F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2169
+CF:9421 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2170
+CF:9423 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2171
+CF:9425 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2172
+CF:9427 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2173
+CF:9429 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2174
+CF:942B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2175
+CF:942D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2176
+CF:942F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2177
+CF:9431 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2178
+CF:9433 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2179
+CF:9438 +$3 ptr24  # ptrfield, trace.txt:2180
 CF:943B +$2 ptr16 bank=90  # ptrfield, seeds.txt:51
-CF:943B +$2 ptr16 bank=90  # ptrfield, trace.txt:2174
-CF:943F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2175
-CF:9441 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2176
-CF:9443 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2177
-CF:9445 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2178
-CF:9447 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2179
-CF:9449 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2180
-CF:944B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2181
-CF:944D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2182
-CF:944F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2183
-CF:9451 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2184
-CF:9453 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2185
-CF:9455 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2186
-CF:9457 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2187
-CF:9459 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2188
-CF:945B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2189
+CF:943B +$2 ptr16 bank=90  # ptrfield, trace.txt:2181
+CF:943F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2182
+CF:9441 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2183
+CF:9443 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2184
+CF:9445 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2185
+CF:9447 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2186
+CF:9449 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2187
+CF:944B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2188
+CF:944D +$2 ptr16 bank=C4  # ptrfield, trace.txt:2189
+CF:944F +$2 ptr16 bank=C4  # ptrfield, trace.txt:2190
+CF:9451 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2191
+CF:9453 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2192
+CF:9455 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2193
+CF:9457 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2194
+CF:9459 +$2 ptr16 bank=C4  # ptrfield, trace.txt:2195
+CF:945B +$2 ptr16 bank=C4  # ptrfield, trace.txt:2196
+CF:945F +$2 ptr16 bank=8F  # ptrfield, trace.txt:2088
+CF:9461 +$2 ptr16 bank=8F  # ptrfield, trace.txt:2089
+CF:9463 +$2 ptr16 bank=8F  # ptrfield, trace.txt:2090
+CF:9465 +$2 ptr16 bank=8F  # ptrfield, trace.txt:2091
+CF:9467 +$2 ptr16 bank=8F  # ptrfield, trace.txt:2092
+CF:9469 +$2 ptr16 bank=8F  # ptrfield, trace.txt:2093

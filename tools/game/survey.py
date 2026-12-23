@@ -110,6 +110,26 @@ class Rom:
             elif c == 0xC0:
                 a += 1
 
+    def actor_pictures(self, named, tiles):
+        """The pictures that programs name, and what stands between them when it is nothing but pictures: code, menus and
+        lists name some of those, others nothing."""
+        out = [(p, end - p, "actor picture") for p, end in named.items()]
+        for bank in range(0x0A0000, 0x110000, 0x10000):
+            here = sorted(p for p in named if p & 0x3F0000 == bank)
+            limit = min(t for t in tiles + [bank + 0x8000] if t > here[-1])
+            for a, stop in zip([bank] + [named[p] for p in here], here + [limit]):
+                found = []
+                while a < stop:
+                    n, first = self.b[a], self.b[a + 1]
+                    if n and first != (6 if n >= 3 else 2):
+                        break
+                    size = first + 5 * n if n else 1
+                    found.append((a, size, "actor picture"))
+                    a += size
+                if a == stop:
+                    out += found
+        return out
+
     def things(self):
         """[(offset, length or None, kind)]"""
         out = []
@@ -130,8 +150,8 @@ class Rom:
             p = (v >> 15 & 0xFF) << 16 | v & 0x7FFF
             out.append((p, self.text(p, v >> 23), "text"))
         walk = anim.Walk(self.b)
-        for p, end in walk.pictures().items():
-            out.append((p & 0x3FFFFF, end - p, "actor picture"))
+        out += self.actor_pictures({p & 0x3FFFFF: end & 0x3FFFFF for p, end in walk.pictures().items()},
+                                   [t[0] for t in out if t[2] == "bg tile"])
         starts = sorted(set(walk.owner.values()))
         size = collections.Counter(walk.owner.values())
         out += [(p, size[p], "animation") for p in starts]

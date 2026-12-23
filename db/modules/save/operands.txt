@@ -1,0 +1,11 @@
+# 24 bits of address in two stores of 16, the second one byte further on
+CD:DFBB .loword(data_CA0165)
+CD:DFC0 .loword((data_CA0165) >> 8)
+CD:E02F .loword(data_D035F9)
+CD:E034 .loword((data_D035F9) >> 8)
+CD:E042 .loword(data_D03600)
+CD:E047 .loword((data_D03600) >> 8)
+CD:E055 .loword(data_D03607)
+CD:E05A .loword((data_D03607) >> 8)
+CD:E068 .loword(data_D0360E)
+CD:E06D .loword((data_D0360E) >> 8)

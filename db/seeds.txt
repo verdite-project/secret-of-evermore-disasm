@@ -325,8 +325,8 @@ seed 8C:82E3 m16 x16 t1
 entry 8C:82E3 D=$0000
 seed 8C:8328 m16 x16 t1
 entry 8C:8328 D=$0000
-seed 8C:8590 m16 x16 t1  # volume and side of a sound from its place on the screen
-entry 8C:8590 D=$0000
+seed 8C:8589 m16 x16 t1  # volume and side of a sound from its place on the screen
+entry 8C:8589 D=$0000
 seed 8C:8A25 m16 x16 t1  # shows the values of a target
 entry 8C:8A25 D=$0000
 seed 8C:A29A m16 x16 t1
@@ -481,7 +481,5 @@ ptrimm CF:8234 bank=C4
 ptrimm D0:8319 bank=C4
 ptrimm D0:832E bank=C4
 ptrimm D0:833B bank=C4
-# the first picture of the boy, 24 bits in two stores (+75 is one byte further on)
-ptrimm CF:810E bank=CC
 # the palettes of the maps: number * 32, sent from bank 9C
 ptrimm D0:D065 bank=9C

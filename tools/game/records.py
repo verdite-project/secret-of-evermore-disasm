@@ -13,8 +13,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "db", "modules", "item_data", "trace.txt")
-ANIM, PAL, TEXT, REC, PIC = "animation", "palette", "text", "record", "picture"
-BANK = {ANIM: 0xC4, PAL: 0x90, TEXT: 0xC4, REC: 0xC4}
+ANIM, PAL, TEXT, REC, PIC, DOG = "animation", "palette", "text", "record", "picture", "shape of the dog"
+BANK = {DOG: 0x8F, ANIM: 0xC4, PAL: 0x90, TEXT: 0xC4, REC: 0xC4}
 
 # what, first record, records, bytes each, {offset: kind} (a picture and a "far" text have 24 bits), who reads it
 TABLES = [
@@ -34,6 +34,7 @@ TABLES = [
     ("ingredients: names", 0x045FF3, 22, 2, {0: TEXT}, "8D:BF71"),
     ("kinds of actors: name, two palettes, animations", 0x0EB678, 142, 0x4A,
      dict([(0, "far text"), (9, PAL), (0xB, PAL)] + [(o, ANIM) for o in range(0x32, 0x4A, 2)]), "8C-91, by +60 of the actor"),
+    ("the dog's shapes by number, from 1 on", 0x0F945F, 6, 2, {0: DOG}, "8F:9477"),
     ("the dog's shapes: picture, palette, animations", 0x0F936D, 6, 40,
      dict([(3, PIC), (6, PAL)] + [(o, ANIM) for o in range(0xA, 0x28, 2)]), "8F:947C"),
     ("texts of a new level", 0x0F8704, 4, 3, {0: "far text"}, "8F:86E3"),
@@ -45,6 +46,8 @@ def good(rom, kind, v):
         return 0x3E3A <= v < 0x599A and not (v - 0x3E3A) & 3
     if kind == PAL:
         return 0xA7EB <= v < 0xC9AB and not (v - 0xA7EB) & 31
+    if kind == DOG:
+        return 0x936D <= v < 0x945D and not (v - 0x936D) % 40
     if kind == REC:
         return 0x38E6 <= v < 0x3C92
     if kind == PIC:
