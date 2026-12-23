@@ -84,7 +84,7 @@ D4:CA26  Village_PlaceForScene
 
 ; Evermore breaks up: the two fetch Fire Eyes, who takes leave of Strong Heart and the village.
 D4:CA42  Village_SayFarewell
-D4:CD21  Village_FetchFireEyes
+D4:CD21  Village_StartFarewell
 
 ; During the names at the end: the people come together once more, and Strong Heart steps out of the hut.
 D4:CD25  Village_ShowInCredits

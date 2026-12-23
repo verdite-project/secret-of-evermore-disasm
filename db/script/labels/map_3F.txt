@@ -23,5 +23,5 @@ D4:BB17  Core_LetMagmarJumpOut
 ; In the lava he heals himself: 61 to 116 points.
 D4:BC20  Core_LetMagmarJumpBack
 D4:BD40  Core_StartScene
-D4:BD53  Core_BeatMagmar
+D4:BD53  Core_DefeatMagmar
 D4:BD7C  Core_Enter

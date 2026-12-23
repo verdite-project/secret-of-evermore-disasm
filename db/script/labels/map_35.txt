@@ -32,5 +32,5 @@ D4:A573  Caves_TalkToInnkeeper
 D4:A66F  Caves_TalkToRiverAlchemist
 
 ; The third dead one opens the way out and leaves a Dino Skin, or 100 talons.
-D4:A727  Caves_BeatRaptors
+D4:A727  Caves_DefeatRaptor
 D4:A7A2  Caves_Enter

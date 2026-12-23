@@ -2,10 +2,10 @@
 # docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
 D3:D54C  Graveyard_GoToVolcanoSlope
 D3:D556  Graveyard_GoToNorthJungle
-D3:D560  Graveyard_CountDeadViper1
-D3:D577  Graveyard_CountDeadViper2
-D3:D58E  Graveyard_CountDeadViper3
-D3:D5A5  Graveyard_CountDeadViper4
+D3:D560  Graveyard_DefeatViper1
+D3:D577  Graveyard_DefeatViper2
+D3:D58E  Graveyard_DefeatViper3
+D3:D5A5  Graveyard_DefeatViper4
 
 ; All four are dead: the fight is won, or their commander jumps down for good.
 D3:D5BC  Graveyard_EndWhenVipersDead

@@ -30,7 +30,7 @@ D3:8EA0  Raptors_ShakeBush1
 D3:8EF2  Raptors_ShakeBush2
 D3:8F44  Raptors_ShakeBush3
 D3:8F96  Raptors_ShakeBush4
-D3:8FE8  Raptors_CountDead
+D3:8FE8  Raptors_DefeatRaptor
 
 ; Not the end of the game here: the dog drags the boy into the village.
 D3:8FF2  Raptors_CarryBoyToInn

@@ -41,6 +41,7 @@ make check                                     # everything that has to stay tru
 | [docs/engine.md](docs/engine.md), [docs/scene.md](docs/scene.md) | main loop, objects, maps and how they are loaded |
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
 | [docs/formats/](docs/formats/README.md) | the data formats: packings, pictures, maps, frames, sound, scripts, animations |
+| [docs/story/](docs/story/README.md) | the story as the scripts tell it: maps, people, events, flags |
 | [docs/menus.md](docs/menus.md) | windows, texts on the screen, menus, saving, shops |
 | [docs/survey.md](docs/survey.md) | what lies in each bank |
 

@@ -5,11 +5,11 @@ D7:86EC  BlimpsHut_GoInside
 D7:86F8  BlimpsHut_KillWisps
 
 ; Blimp thanks the two, builds the bridge and takes them in.
-D7:8741  BlimpsHut_BeatSalabog
+D7:8741  BlimpsHut_DefeatSalabog
 D7:89BE  BlimpsHut_ChooseWispPlace
-D7:8AFA  BlimpsHut_LoseWisp1
-D7:8B20  BlimpsHut_LoseWisp2
-D7:8B46  BlimpsHut_LoseWisp3
+D7:8AFA  BlimpsHut_DefeatWisp1
+D7:8B20  BlimpsHut_DefeatWisp2
+D7:8B46  BlimpsHut_DefeatWisp3
 
 ; up to three, where Salabog went down
 D7:8B6C  BlimpsHut_SpawnWisps

@@ -6,7 +6,7 @@ D4:92F8  Lava_GoToWestCaves2
 D4:9304  Lava_GoToWestCaves3
 
 ; Leaves a Mud Pepper.
-D4:9310  Lava_BeatCommander
+D4:9310  Lava_DefeatCommander
 D4:9341  Lava_LevitateStone
 
 ; The boulder rolls into the lava and cools: a new piece of path.

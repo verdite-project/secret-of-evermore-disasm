@@ -8,12 +8,12 @@ D3:C702  Thraxx_FreeStrongHeart
 
 ; 10 Wax and 10 Oil, or 300 talons when the boy cannot carry them.
 D3:C759  Thraxx_GiveReward
-D3:C7A5  Thraxx_LoseRightClaw
-D3:C7AA  Thraxx_LoseLeftClaw
-D3:C7AF  Thraxx_LoseMaggot1
-D3:C7C1  Thraxx_LoseMaggot2
-D3:C7D3  Thraxx_LoseMaggot3
-D3:C7E5  Thraxx_LoseMaggot4
+D3:C7A5  Thraxx_DefeatRightClaw
+D3:C7AA  Thraxx_DefeatLeftClaw
+D3:C7AF  Thraxx_DefeatMaggot1
+D3:C7C1  Thraxx_DefeatMaggot2
+D3:C7D3  Thraxx_DefeatMaggot3
+D3:C7E5  Thraxx_DefeatMaggot4
 D3:C7F7  Thraxx_SpawnMaggot
 
 ; Each hit adds damage: the number of hits so far times 1 to 10.
@@ -43,8 +43,8 @@ D3:CD45  Thraxx_StartFight
 D3:CE25  Thraxx_FallApart
 
 ; Leaves the Spider's Claw.
-D3:D036  Thraxx_BeatThraxx
-D3:D0D6  Thraxx_BeatColeoptera
+D3:D036  Thraxx_DefeatThraxx
+D3:D0D6  Thraxx_DefeatColeoptera
 
 ; Strong Heart is inside; after Coleoptera the wheel of the volcano machine.
 D3:D151  Thraxx_SearchRemains
