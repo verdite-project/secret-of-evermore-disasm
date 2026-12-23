@@ -6,8 +6,8 @@ CE:DFB2 head One step of a controller with three parts: the output changes by th
 CE:DFB2 head change, each with a factor / 256. In: X = Homing with `value` and `goal` set, 16-bit A and index, DB $7E. Out:
 CE:DFB2 head Homing::output. lastError is never written, so that the third part adds to the first. Clobbers A.
 D1:8000 head Routines of the 83 commands of an effect script, by command * 2 (docs/formats/effects.md).
-D1:80A6 head The 53 effect scripts, by number * 2: the formulas in the order of formulaLevels first, then the helpers, items
-D1:80A6 head and spells of monsters.
+D1:80A6 head The 53 effect scripts, by number * 2: 0 to 33 of formulas (which one: C4:5DDF), 34 to 49 of the powers of
+D1:80A6 head helpers (C4:5F57), 50 to 52 of items (C4:5A92). Monsters take theirs from the same list (C4:5F97).
 D1:973E head Starts an effect: the script number X / 2 in the slot Y. Caster, power and targets are filled in by the caller.
 D1:973E head In: 16-bit A and index. Clobbers A.
 D1:9750 head Runs one command. In: X = its address (EffectSlot::script), Y = slot, currentObject = caster, DB $7E, 16-bit A

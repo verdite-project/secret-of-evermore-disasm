@@ -84,7 +84,8 @@ D0:88AE head Command 59: goal of a part; the parameters are read behind the call
 D0:88BC head Command 3F: the sound of a charged weapon with the charge of the boy as its pitch. This and the other sounds are
 D0:88BC head left out for an Object with bit $0020 of flags3, and then the parameter stays unread and is run as a command.
 D0:88F3 head Command 40: the same with a fixed pitch.
-D0:8921 head Command 2E: an effect of Sound_ScriptEffects.
+D0:8921 head Command 2E: an effect of Sound_ScriptEffects. An object with bit $20 of flags3 makes no sound; then the
+D0:8921 head parameter is not taken either and runs as the next command.
 D0:894E head Command 2F: the same 3 times of 4.
 D0:8984 head Command 5F, only in a LongEffectSlot: flies a step (Effect_Fly) and draws a picture there.
 D0:89C8 head Command 5E: the same with one of eight pictures by direction.
