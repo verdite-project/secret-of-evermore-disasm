@@ -41,13 +41,13 @@ C5:8000-C6:0000  sound  sound/data_c5.s  fixed  run=85
 C6:0000-C6:20B3  splash  splash/graphics.s
 C6:20B3-C6:8000  gfx  gfx/bgtiles_c6_lo.s
 C6:8000-C7:0000  sound  sound/data_c6.s  fixed  run=86
-C7:0000-C7:5C1A  anim_data  anim/programs_c7.s
+C7:0000-C7:5C1A  animation  animation/data/bank_c7.s
 C7:5C1A-C7:8000  gfx  gfx/bgtiles_c7_lo.s
 C7:8000-C8:0000  sound  sound/data_c7.s  fixed  run=87
-C8:0000-C8:15A3  anim_data  anim/programs_c8.s
+C8:0000-C8:15A3  animation  animation/data/bank_c8.s
 C8:15A3-C8:8000  gfx  gfx/bgtiles_c8_lo.s
 C8:8000-C9:0000  sound  sound/data_c8.s  fixed  run=88
-C9:0000-C9:5E3B  anim_data  anim/programs_c9.s
+C9:0000-C9:5E3B  animation  animation/data/bank_c9.s
 C9:5E3B-C9:8000  gfx  gfx/bgtiles_c9_lo.s
 C9:8000-CA:0000  sound  sound/data_c9.s  fixed  run=89
 CA:0000-CA:7FE8  anim_data  anim/pictures_ca.s
@@ -72,7 +72,10 @@ CC:C5E2-CC:C88C  window  window/portraits.s  run=8C
 CC:C88C-CC:CCF5  tiles  tiles/unpack.s  run=8C
 CC:CCF5-CC:CE2A  window  window/text_lookup.s  run=8C
 CC:CE2A-CC:CE99  tasks  tasks/start.s  run=8C
-CC:CE99-CC:F220  unsorted  unsorted/bank_cc_ce99.s  run=8C
+CC:CE99-CC:D0C3  script  script/scheduler.s  run=8C
+CC:D0C3-CC:EA43  script  script/commands.s  run=8C
+CC:EA43-CC:F121  script  script/expressions.s  run=8C
+CC:F121-CC:F220  script  script/buttons.s  run=8C
 CC:F220-CD:0000  gfx  gfx/bgtiles_cc_hi.s  run=8C
 CD:0000-CD:400E  anim_data  anim/pictures_cd.s
 CD:400E-CD:8000  anim_data  anim/pictures_cd_2.s
@@ -148,43 +151,166 @@ D1:D000-D1:FE88  unsorted  unsorted/bank_d1_d000.s  fixed  run=91
 D1:FE88-D2:0000  gfx  gfx/bgtiles_d1_hi.s  run=91
 D2:0000-D2:5BB0  gfx  gfx/sprites8_d2.s
 D2:5BB0-D2:8000  gfx  gfx/bgtiles_d2_lo.s
-D2:8000-D2:F05C  unsorted  unsorted/bank_d2_hi.s  fixed  run=92
+D2:8000-D2:9E0C  script  script/data/tables.s  run=92
+D2:9E0C-D2:E0CA  script  script/data/common.s  run=92
+D2:E0CA-D2:E41E  script  script/data/map_61.s  run=92
+D2:E41E-D2:E59F  script  script/data/map_31.s  run=92
+D2:E59F-D2:E7C7  script  script/data/map_02.s  run=92
+D2:E7C7-D2:EDD8  script  script/data/map_32.s  run=92
+D2:EDD8-D2:F05C  script  script/data/map_03.s  run=92
 D2:F05C-D3:0000  gfx  gfx/bgtiles_d2_hi.s  run=92
 D3:0000-D3:6224  gfx  gfx/sprites8_d3.s
 D3:6224-D3:8000  gfx  gfx/bgtiles_d3_lo.s
-D3:8000-D3:F02C  unsorted  unsorted/bank_d3_hi.s  fixed  run=93
+D3:8000-D3:86C7  script  script/data/map_38.s  run=93
+D3:86C7-D3:9224  script  script/data/map_5C.s  run=93
+D3:9224-D3:9671  script  script/data/map_41.s  run=93
+D3:9671-D3:AE09  script  script/data/map_59.s  run=93
+D3:AE09-D3:AF64  script  script/data/map_5A.s  run=93
+D3:AF64-D3:B2E7  script  script/data/map_5B.s  run=93
+D3:B2E7-D3:B9BF  script  script/data/map_67.s  run=93
+D3:B9BF-D3:C44C  script  script/data/map_16.s  run=93
+D3:C44C-D3:C6AE  script  script/data/map_17.s  run=93
+D3:C6AE-D3:D54C  script  script/data/map_18.s  run=93
+D3:D54C-D3:E102  script  script/data/map_27.s  run=93
+D3:E102-D3:F02C  script  script/data/map_69.s  run=93
 D3:F02C-D4:0000  gfx  gfx/bgtiles_d3_hi.s  run=93
 D4:0000-D4:5EDA  gfx  gfx/sprites8_d4.s
 D4:5EDA-D4:8000  gfx  gfx/bgtiles_d4_lo.s
-D4:8000-D4:F07E  unsorted  unsorted/bank_d4_hi.s  fixed  run=94
+D4:8000-D4:86A1  script  script/data/map_52.s  run=94
+D4:86A1-D4:86F5  script  script/data/map_50.s  run=94
+D4:86F5-D4:89A6  script  script/data/map_66.s  run=94
+D4:89A6-D4:92E2  script  script/data/map_65.s  run=94
+D4:92E2-D4:9B99  script  script/data/map_3B.s  run=94
+D4:9B99-D4:A1F1  script  script/data/map_3C.s  run=94
+D4:A1F1-D4:A9DC  script  script/data/map_35.s  run=94
+D4:A9DC-D4:AD4C  script  script/data/map_3D.s  run=94
+D4:AD4C-D4:B4BE  script  script/data/map_3E.s  run=94
+D4:B4BE-D4:BE91  script  script/data/map_3F.s  run=94
+D4:BE91-D4:D05B  script  script/data/map_25.s  run=94
+D4:D05B-D4:E4C9  script  script/data/map_51.s  run=94
+D4:E4C9-D4:E5E7  script  script/data/map_26.s  run=94
+D4:E5E7-D4:E637  script  script/data/map_33.s  run=94
+D4:E637-D4:E7E1  script  script/data/map_34.s  run=94
+D4:E7E1-D4:E8DF  script  script/data/map_6A.s  run=94
+D4:E8DF-D4:EBA6  script  script/data/map_53.s  run=94
+D4:EBA6-D4:F07E  script  script/data/map_68.s  run=94
 D4:F07E-D5:0000  gfx  gfx/bgtiles_d4_hi.s  run=94
 D5:0000-D5:5D3E  gfx  gfx/sprites8_d5.s
 D5:5D3E-D5:8000  gfx  gfx/bgtiles_d5_lo.s
-D5:8000-D5:F0A3  unsorted  unsorted/bank_d5_hi.s  fixed  run=95
+D5:8000-D5:85A8  script  script/data/map_68_part2.s  run=95
+D5:85A8-D5:94CD  script  script/data/map_55.s  run=95
+D5:94CD-D5:9B4D  script  script/data/map_56.s  run=95
+D5:9B4D-D5:AAEB  script  script/data/map_57.s  run=95
+D5:AAEB-D5:B140  script  script/data/map_58.s  run=95
+D5:B140-D5:B3FB  script  script/data/map_2E.s  run=95
+D5:B3FB-D5:BC16  script  script/data/map_4F.s  run=95
+D5:BC16-D5:C358  script  script/data/map_30.s  run=95
+D5:C358-D5:CB9A  script  script/data/map_1C.s  run=95
+D5:CB9A-D5:D065  script  script/data/map_1E.s  run=95
+D5:D065-D5:D545  script  script/data/map_4D.s  run=95
+D5:D545-D5:D770  script  script/data/map_4C.s  run=95
+D5:D770-D5:E326  script  script/data/map_08.s  run=95
+D5:E326-D5:E5E6  script  script/data/map_2B.s  run=95
+D5:E5E6-D5:E9E8  script  script/data/map_0C.s  run=95
+D5:E9E8-D5:F0A3  script  script/data/map_0A.s  fixed  run=95
 D5:F0A3-D6:0000  gfx  gfx/bgtiles_d5_hi.s  run=95
 D6:0000-D6:4FBC  gfx  gfx/sprites8_d6.s
 D6:4FBC-D6:8000  gfx  gfx/bgtiles_d6_lo.s
-D6:8000-D6:F08E  unsorted  unsorted/bank_d6_hi.s  fixed  run=96
+D6:8000-D6:B90E  script  script/data/map_0A_part2.s  fixed  run=96
+D6:B90E-D6:BDB8  script  script/data/map_07.s  run=96
+D6:BDB8-D6:C4E7  script  script/data/map_05.s  run=96
+D6:C4E7-D6:D072  script  script/data/map_06.s  run=96
+D6:D072-D6:D6B1  script  script/data/map_0B.s  run=96
+D6:D6B1-D6:E0A7  script  script/data/map_2F.s  run=96
+D6:E0A7-D6:F08E  script  script/data/map_1B.s  fixed  run=96
 D6:F08E-D7:0000  gfx  gfx/bgtiles_d6_hi.s  run=96
 D7:0000-D7:0A8C  gfx  gfx/sprites8_d7.s
 D7:0A8C-D7:8000  gfx  gfx/bgtiles_d7_lo.s
-D7:8000-D7:F008  unsorted  unsorted/bank_d7_hi.s  fixed  run=97
+D7:8000-D7:86E4  script  script/data/map_1B_part2.s  fixed  run=97
+D7:86E4-D7:8E8C  script  script/data/map_01.s  run=97
+D7:8E8C-D7:90EF  script  script/data/map_23.s  run=97
+D7:90EF-D7:95D7  script  script/data/map_29.s  run=97
+D7:95D7-D7:9B89  script  script/data/map_24.s  run=97
+D7:9B89-D7:9D47  script  script/data/map_2C.s  run=97
+D7:9D47-D7:A3CD  script  script/data/map_2D.s  run=97
+D7:A3CD-D7:A83A  script  script/data/map_2A.s  run=97
+D7:A83A-D7:AF91  script  script/data/map_28.s  run=97
+D7:AF91-D7:BFDE  script  script/data/map_09.s  run=97
+D7:BFDE-D7:C216  script  script/data/map_04.s  run=97
+D7:C216-D7:C73A  script  script/data/map_3A.s  run=97
+D7:C73A-D7:CDA5  script  script/data/map_36.s  run=97
+D7:CDA5-D7:DA05  script  script/data/map_4B.s  run=97
+D7:DA05-D7:DDC7  script  script/data/map_6B.s  run=97
+D7:DDC7-D7:E024  script  script/data/map_64.s  run=97
+D7:E024-D7:E9C5  script  script/data/map_6D.s  run=97
+D7:E9C5-D7:F008  script  script/data/map_71.s  fixed  run=97
 D7:F008-D8:0000  gfx  gfx/bgtiles_d7_hi.s  run=97
 D8:0000-D8:496B  gfx  gfx/sprites8.s
 D8:496B-D8:8000  gfx  gfx/bgtiles_d8_lo.s
-D8:8000-D8:F00E  unsorted  unsorted/bank_d8_hi.s  fixed  run=98
+D8:8000-D8:8B58  script  script/data/map_71_part2.s  fixed  run=98
+D8:8B58-D8:9161  script  script/data/map_72.s  run=98
+D8:9161-D8:959B  script  script/data/map_73.s  run=98
+D8:959B-D8:9D36  script  script/data/map_78.s  run=98
+D8:9D36-D8:A3FC  script  script/data/map_6E.s  run=98
+D8:A3FC-D8:B15B  script  script/data/map_74.s  run=98
+D8:B15B-D8:B1B2  script  script/data/map_75.s  run=98
+D8:B1B2-D8:B438  script  script/data/map_79.s  run=98
+D8:B438-D8:B8E8  script  script/data/map_7A.s  run=98
+D8:B8E8-D8:BE3A  script  script/data/map_76.s  run=98
+D8:BE3A-D8:C76D  script  script/data/map_7B.s  run=98
+D8:C76D-D8:CB89  script  script/data/map_7C.s  run=98
+D8:CB89-D8:E349  script  script/data/map_7D.s  run=98
+D8:E349-D8:E878  script  script/data/map_0D.s  run=98
+D8:E878-D8:E8D8  script  script/data/map_0E.s  run=98
+D8:E8D8-D8:F00E  script  script/data/map_11.s  run=98
 D8:F00E-D9:0000  gfx  gfx/bgtiles_d8_hi.s  run=98
 D9:0000-D9:708A  gfx  gfx/sprites16_d9.s
 D9:708A-D9:8000  gfx  gfx/bgtiles_d9_lo.s
-D9:8000-D9:F08F  unsorted  unsorted/bank_d9_hi.s  fixed  run=99
+D9:8000-D9:835B  script  script/data/map_10.s  run=99
+D9:835B-D9:8D97  script  script/data/map_14.s  run=99
+D9:8D97-D9:91AE  script  script/data/map_12.s  run=99
+D9:91AE-D9:923A  script  script/data/map_13.s  run=99
+D9:923A-D9:988A  script  script/data/map_40.s  run=99
+D9:988A-D9:A7DC  script  script/data/map_37.s  run=99
+D9:A7DC-D9:A861  script  script/data/map_21.s  run=99
+D9:A861-D9:C3D5  script  script/data/map_22.s  run=99
+D9:C3D5-D9:CDC7  script  script/data/map_1F.s  run=99
+D9:CDC7-D9:D3D1  script  script/data/map_20.s  run=99
+D9:D3D1-D9:DA5E  script  script/data/map_19.s  run=99
+D9:DA5E-D9:DC6C  script  script/data/map_1A.s  run=99
+D9:DC6C-D9:EDB0  script  script/data/map_1D.s  run=99
+D9:EDB0-D9:EF0C  script  script/data/map_5D.s  run=99
+D9:EF0C-D9:F08F  script  script/data/map_5E.s  run=99
 D9:F08F-DA:0000  gfx  gfx/bgtiles_d9_hi.s  run=99
 DA:0000-DA:6592  gfx  gfx/sprites16_da.s
 DA:6592-DA:8000  gfx  gfx/bgtiles_da_lo.s
-DA:8000-DA:F050  unsorted  unsorted/bank_da_hi.s  fixed  run=9A
+DA:8000-DA:825A  script  script/data/map_5E_part2.s  run=9A
+DA:825A-DA:8375  script  script/data/map_5F.s  run=9A
+DA:8375-DA:8448  script  script/data/map_60.s  run=9A
+DA:8448-DA:92DE  script  script/data/map_77.s  run=9A
+DA:92DE-DA:A45F  script  script/data/map_4E.s  run=9A
+DA:A45F-DA:ABB1  script  script/data/map_62.s  run=9A
+DA:ABB1-DA:B3FB  script  script/data/map_63.s  run=9A
+DA:B3FB-DA:BB32  script  script/data/map_6C.s  run=9A
+DA:BB32-DA:BD35  script  script/data/map_0F.s  run=9A
+DA:BD35-DA:C437  script  script/data/map_6F.s  run=9A
+DA:C437-DA:D222  script  script/data/map_39.s  run=9A
+DA:D222-DA:D3DF  script  script/data/map_70.s  run=9A
+DA:D3DF-DA:F050  script  script/data/map_48.s  run=9A
 DA:F050-DB:0000  gfx  gfx/bgtiles_da_hi.s  run=9A
 DB:0000-DB:6796  gfx  gfx/sprites16_db.s
 DB:6796-DB:8000  gfx  gfx/bgtiles_db_lo.s
-DB:8000-DB:E385  unsorted  unsorted/bank_db_hi.s  fixed  run=9B
+DB:8000-DB:85C1  script  script/data/map_43.s  run=9B
+DB:85C1-DB:88DB  script  script/data/map_44.s  run=9B
+DB:88DB-DB:8CE6  script  script/data/map_45.s  run=9B
+DB:8CE6-DB:8FB5  script  script/data/map_47.s  run=9B
+DB:8FB5-DB:92E1  script  script/data/map_00.s  run=9B
+DB:92E1-DB:994C  script  script/data/map_7E.s  run=9B
+DB:994C-DB:9FE4  script  script/data/map_54.s  run=9B
+DB:9FE4-DB:BA21  script  script/data/map_4A.s  run=9B
+DB:BA21-DB:BCD9  script  script/data/map_42.s  run=9B
+DB:BCD9-DB:DE41  script  script/data/map_46.s  run=9B
+DB:DE41-DB:E385  script  script/data/map_49.s  run=9B
 DB:E385-DC:0000  gfx  gfx/bgtiles_db_hi.s  run=9B
 DC:0000-DC:63AE  gfx  gfx/sprites16_dc.s
 DC:63AE-DC:8000  gfx  gfx/bgtiles_dc_lo.s

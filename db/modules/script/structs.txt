@@ -1,0 +1,10 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# A script that runs: Task of db/global/structs.txt with the fields that only the interpreter uses. docs/script.md.
+struct ScriptTask size=$4F include=Task
+  $05 2 wait           # what the state waits for: low word of frameClock, events, a step-on area, a map object, the camera
+  $07 2 waitHigh       # high word of frameClock
+  $09 2 events         # why it was started: $40 talk, $100 hit, $200 death, $400 at once; $10, $20: a walk, an animation is over
+  $0B 2 caller         # task that goes on when this one ends, 0 = none
+  $0F $40 locals       # variables of the script; the first ten words are its arguments
+end

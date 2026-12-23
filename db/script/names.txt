@@ -1,0 +1,58 @@
+# Names in the files of the event scripts (assets/script/, docs/script.md).
+#   $<address> <s8|u8|s16|u16> <name>    a variable       $<address>.<bit> <name>    a flag       +$<offset> <name>    a field of an object
++$10  flags
++$12  flags2
++$14  flags3
++$18  layer
++$1A  x
++$1C  y
++$22  direction
++$2A  health
++$66  script
++$68  events
++$76  damage
+# --- read by the engine
+$2348 u8  purse           # offset of the purse in use: 0, 3, 6, 9
+$235B u8  screenTm        # main and sub screen, colour math for set_screen
+$235C u8  screenTs
+$235D u8  screenCgadsub
+$235E u8  screenCgwsel
+$2363 s16 storyEra        # the world the story is in, 2-10
+$237D s16 landingPlace    # where the flight ended, -1 = nowhere
+$23C7 s16 healedStatus    # effect that heal_status ends, 0 = all
+$23CB s16 cyclePalette    # colours loaded by cycle_colors, 0 = none
+$23D3 s16 keepMessages    # not 0: notify leaves the older messages in the queue
+$23D5 s16 damageNoFlash   # not 0: for the next damage
+$23D7 s16 damageDefended
+$23D9 s16 animateDead     # not 0: for the next animate
+$23DB s16 teleportLevel   # height level for the next teleport, -1 = as the map says
+$23E3 s16 stepDone        # result of step_by
+$23E9 s16 scrollMinX      # part of the map that the camera may show, pixels
+$23EB s16 scrollMinY
+$23ED s16 scrollMaxX
+$23EF s16 scrollMaxY
+$2409 s16 shakeWidth      # of shake, pixels to each side
+$240B s16 shakeHeight
+$2429 s16 stepArea        # last area to step on: place of its script in the table, -1 = none
+$242B s16 cameraGoalX     # where the camera goes, -1 = with the player
+$242D s16 cameraGoalY
+$242F s16 cameraSpeed     # 1/16 pixel a frame
+$243B s16 soundPitch      # added to the pitch of the next play_sound
+$246B s16 secondMachine   # not 0: the later flying machine
+# --- used by the scripts for things that are found (script_037 to script_041)
+$2391 s16 giftItem        # what: 0 nothing, 1 money, else a number of the list in docs/script.md
+$2393 s16 giftAmount      # how much money
+$2461 s16 giftExtra       # how many pieces more than one
+$22EA.0   giftTaken       # result: there was room for it
+$2395 s16 giftObject      # map object of the chest or place
+$2397 s16 giftStateLeft   # its state when the thing stays, and when it was taken
+$2399 s16 giftStateTaken
+$239B s16 lootChance1     # script_03C picks one of three things
+$239D s16 lootChance2
+$239F s16 lootChance3
+$23A1 s16 lootItem1
+$23A3 s16 lootItem2
+$23A5 s16 lootItem3
+$23A7 s16 lootAmount1
+$23A9 s16 lootAmount2
+$23AB s16 lootAmount3

@@ -23,8 +23,8 @@ trap = ["BRK", "STP"]
 expand = 0x400000            # size of an output with room to grow (build.py --move)
 numbers = 2048     # build/ holds the generated source, not git: data without a codec stands in it as numbers
 
-[emulator]
-boot = ["inputs/power_on.inp"]
-
 [plugins]
 codecs = "tools/formats/plugin.py"
+
+[emulator]
+boot = ["inputs/power_on.inp"]
