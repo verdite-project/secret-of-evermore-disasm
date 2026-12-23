@@ -1,0 +1,82 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+CF:B5E6 head Attack_HitWithType with the attackType of the kind of currentObject. Command `hit` of the animations.
+CF:B5F2 head currentObject hits everything of the other side inside a box. In: attackType, xArg, yArg = middle, 7E:003E,
+CF:B5F2 head 7E:0040 = width and height in pixels, 7E:004A = height above the ground in 1/16 pixel, levelArg; 16-bit A and
+CF:B5F2 head index, DB = $7E. Clobbers A, X, Y, 7E:004A.
+CF:B5F2 head 
+CF:B5F2 head Left out: the own side, the dead, OBJ4_NO_HIT, those it has hit already (attacker, 20 frames), Aura, Barrier,
+CF:B5F2 head just hit, untouchable, resting... : flags3 with any of $070D, flags with $5002 (for others than players also
+CF:B5F2 head $0020, led by a script). The box is met when the distance of the body in x and y, less its radius, is below half
+CF:B5F2 head the size. Heights may differ by -40 to +29 pixels, levels must be equal unless one is on a stair. The handler in
+CF:B5F2 head AttackTypes ends the search with C = 0.
+CF:B68E eol same storey
+CF:B6AE head What an attack does to the object it meets; ObjectKind::attackType and ProjectileKind::attackType are offsets
+CF:B6AE head here. Each handler: currentObject = attacker, Y = object hit; 16-bit A and index, DB = $7E; C = 1 = look for
+CF:B6AE head more objects. Clobbers A, X, Y.
+CF:B6CC head Type 0: hit test, attack power against defence.
+CF:B6E0 head Type 2: a missile with attackPower that ends with the hit.
+CF:B6FC head When the damage was at least the hit points that were left, the weapon or the bite of the player who threw it
+CF:B6FC head gets its points. Keeps C.
+CF:B724 head Type 4: like type 2, but the missile flies on.
+CF:B73C head Type 6: like type 2, but the defence does not count.
+CF:B75A head Type 8: plain, with points for the weapon when it kills.
+CF:B77D head Type $A: plain, with points for the bite.
+CF:B7A0 head Type $C: plain; if the one that is hit can react, the attacker holds it: BEHAVIOUR_GRAB and another animation.
+CF:B7D7 head Type $E: Attack_Quiet, but nothing at all with CHARM_SAFE.
+CF:B7DF head Type $10: damage without the hit animation.
+CF:B7F3 head Type $14: Attack_MaybePoison, but nothing at all with CHARM_SAFE.
+CF:B7FB head Type $12: plain, and 1 time of 4 poison.
+CF:B82D head Type $18: plain, and always poison.
+CF:B85E head Type $16: plain, and 1 time of 8 plague.
+CF:B898 head Type $1C: plain, 1 time of 8 plague, 1 time of 8 confusion.
+CF:B8E3 head Type $1A: attackPower less defence, without hit test and anger.
+CF:B8F0 head Do the corners of the picture of currentObject (box in the header of its frame, which must have the short kind
+CF:B8F0 head 6), one cell further inside than the box, lie on a block with number 1 in bits 8-11 of the attribute? 16-bit A
+CF:B8F0 head and index, DB = $7E. Out: C = 0: yes, and the sound for it is played. Clobbers A, X, Y, 7E:0012-0018, sourcePtr.
+CF:B9F8 head Attack_Test, but C = 0 at once when the kind of Y cannot be hit by missiles (traits $10).
+CF:BA06 head Does currentObject hit Y? Sets OBJ4_HAS_HIT, ends OBJ3_STRONG_ATTACK, notes the attacker for 20 frames. 16-bit A
+CF:BA06 head and index, DB = $7E. Out: C = 1 = hit; else OBJ2_MISSED is set. Clobbers A, X, 7E:0012.
+CF:BA06 head 
+CF:BA06 head The chance / 32768 is in HitChances at row (evade + 1) / 4, column hitRate / 4 (hitRate cut at 0 and 100). A
+CF:BA06 head kind with traits 2 has 29 less against the player who is not controlled; enemies have 10 less with CHARM_DODGE.
+CF:BAAF head Addresses of the 26 rows of HitChances, by evade.
+CF:BAE3 head 26 rows of 26 words: chance / 32768 by hitRate; 0 = never.
+CF:C02B head In: X = object; 16-bit A and index, DB = $7E. Out: A = attack of its kind by its charge: a quarter below $200,
+CF:C02B head half below $400, once below $800, twice below $C00, then four times. The bazooka in the boy's hand has
+CF:C02B head bazookaPower instead of the attack. X, Y kept.
+CF:C067 head Damage of a hit of currentObject on Y: power less a quarter of the defence, at random (Damage_Spread). 16-bit A
+CF:C067 head and index, DB = $7E. Out: A. Clobbers X, 7E:0002, 7E:0012.
+CF:C06D head The same with the power in A.
+CF:C07E head In: A = n; 16-bit A and index. Out: A = (n + random 0..n) * 3 / 4, where n is at least 1. Keeps Y. Clobbers X,
+CF:C07E head 7E:0002, 7E:0012.
+CF:C09A head Object_Heal with the amount as a green number over the object. Clobbers A, X.
+CF:C0A5 head In: A = hit points to add, Y = object; 16-bit A and index, DB = $7E. Not above the highest value. Takes damage
+CF:C0A5 head back that waits. A player's number on the status bar is written anew. Clobbers A, X.
+CF:C0D3 head In: A = damage, Y = object; 16-bit A and index, DB = $7E. Adds up in Object::damage, which Object_TakeDamage
+CF:C0D3 head subtracts two frames later, with a number and the hit animation. Nothing for OBJ_INVULNERABLE, Aura, Barrier,
+CF:C0D3 head revival and OBJ3_UNTOUCHABLE; Force Field takes it (OBJ2_ABSORBED); half with Shield; 999 at most. Out:
+CF:C0D3 head damageDone. Keeps X. Clobbers A.
+CF:C121 head In: A, Y as above. With number and hit animation, without any exception. Keeps X.
+CF:C132 head The same without number and animation.
+CF:C143 head With number, without hit animation; Force Field and Shield do not help, the other exceptions hold. Out:
+CF:C143 head damageDone.
+CF:C16E head With number, without hit animation and exception.
+CF:C17F head currentObject has hit Y: it becomes foe and target of Y. If Y is no player, both players take Y as their foe,
+CF:C17F head and all active objects of the same kind take the attacker as theirs. 16-bit A and index, DB = $7E. Keeps Y.
+CF:C17F head Clobbers A, X.
+CF:C1BB head currentObject was missed: starts its dodge animation, or shows the word for a miss when it has none. 16-bit A
+CF:C1BB head and index, DB = $7E. Clobbers A, X, Y.
+CF:C1F0 head Subtracts the damage of currentObject from its hit points. In the first frame (OBJ2_DAMAGE_NEW) it only tells
+CF:C1F0 head its script (reason $100). Then number, status bar, and the hit animation if asked for or if no hit points are
+CF:C1F0 head left; it turns to the attacker. With OBJ4_NO_REACTION it stays in a single animation. 16-bit A and index, DB =
+CF:C1F0 head $7E. Clobbers A, X, Y.
+CF:C2D1 head In: xArg, yArg, currentObject. Out: levelArg = level it has there (Path_LevelFromAttr). 16-bit A and index, DB =
+CF:C2D1 head $7E. Clobbers A, X, Y.
+CF:C2E4 head currentObject stands at xArg, yArg on levelArg from now on: position, block, cell, attribute; the walks that it
+CF:C2E4 head follows take note (Path_EnterCell). 16-bit A and index, DB = $7E. Outside the map cell and attribute stay.
+CF:C2E4 head Clobbers A, X, Y, 7E:0012, 7E:004E.
+CF:C377 head A = offset of a cell; out: A = its neighbour. 16-bit A and index, DB = $7E.
+CF:C393 head Neighbours by direction.
+CF:C3A3 head By direction, but only up, right, down, left: the slanting ones count as right and left.
+CF:C3B3 head Moves xArg, yArg by 7E:0012 pixels. 16-bit A and index. Clobbers A.
+CF:C3FF head As CellStepsFacing.
