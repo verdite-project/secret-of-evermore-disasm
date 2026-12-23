@@ -1,0 +1,136 @@
+# Every screen behind the settings ring, then the other rings. Needs the saved game of `python tools/game/saveslot.py example build/example.srm`
+# (run.py and compare.py: --sram build/example.srm).
+wait 600
+press Start 4 60
+wait 300
+# the start screen, the details, yes
+press B 4 200
+press B 4 700
+# values of the two
+press Y 4 100
+press B 4 120
+press R 4 120
+press R 4 120
+press Y 4 120
+# weapons
+press Y 4 100
+press Right 4 50
+press B 4 120
+press Down 4 30
+press Down 4 30
+press R 4 120
+press Down 4 30
+press R 4 120
+press Right 4 30
+press Right 4 30
+press R 4 120
+press Up 4 30
+press Y 4 120
+# equipment
+press Y 4 100
+press Right 4 50
+press B 4 120
+press Right 4 30
+press B 4 120
+press Down 4 30
+press Right 4 30
+press B 4 120
+press Down 4 30
+press B 4 120
+press Down 4 30
+press B 4 120
+press Y 4 120
+press Y 4 120
+press Y 4 120
+# alchemy
+press Y 4 100
+press Right 4 50
+press B 4 120
+press R 4 120
+press L 4 120
+press R 4 120
+press Y 4 120
+# target
+press Y 4 100
+press Right 4 50
+press B 4 120
+press Y 4 120
+# windows
+press Y 4 100
+press Right 4 50
+press B 4 120
+press Right 4 30
+press Right 4 30
+press Left 4 30
+press Left 4 30
+press Left 4 30
+press Down 4 30
+press Down 4 30
+press Up 4 30
+press Up 4 30
+press Up 4 30
+press Y 4 120
+# pad and sound
+press Y 4 100
+press Right 4 50
+press B 4 120
+press Right 4 30
+press Select 4 30
+press Right 4 30
+press Select 4 30
+press Left 4 30
+press Y 4 120
+# how they fight
+press Y 4 100
+press Right 4 50
+press B 4 120
+press Right 4 30
+press Right 4 30
+press Left 4 30
+press B 4 120
+press Right 4 30
+press B 4 120
+press Right 4 30
+press Right 4 30
+press Left 4 30
+press B 4 120
+press Right 4 30
+press Left 4 30
+press B 4 120
+press Y 4 120
+# goods and charms
+press Y 4 100
+press Down 4 50
+press Down 4 50
+press Down 4 50
+press B 4 120
+press R 4 120
+press L 4 120
+press R 4 120
+press Y 4 120
+# goods and charms from the next ring
+press Y 4 100
+press Down 4 50
+press B 4 120
+press Right 4 30
+press Down 4 30
+press R 4 120
+press L 4 120
+press Y 4 120
+press Y 4 120
+# weapons
+press Y 4 100
+press Down 4 50
+press Right 4 30
+press Right 4 30
+press B 4 120
+# a formula
+press Y 4 100
+press Down 4 50
+press Right 4 30
+press B 4 120
+press Right 4 30
+press B 4 120
+# anything else
+press Y 4 100
+random 1500 seed=7 profile=buttons

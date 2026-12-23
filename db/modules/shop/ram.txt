@@ -1,0 +1,10 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0BA1 $24 goodsRing           note=ring of the shop: number, chosen one, entries of CE:8000
+7E:0BF5 2 sellPrice            note=what the trader pays for the chosen thing: half of his own price, else ItemSellPrices or EquipmentSellPrices
+7E:0CD9 $A helperRing          note=ring of the four helpers: number, chosen one, entries
+7E:144F 2 companionTarget      note=monster the companion attacks, 0 = its own choice
+7E:2315 8 itemCounts           note=number of each of the 8 things to use; the last are the call beads
+7E:231D $28 equipmentCounts    note=number of each of the 40 pieces of armour, helmet, arm guard, collar
+7E:2349 1 shotKind             note=shot of the bazooka: 0, 2, 4
+7E:2441 2 weaponWanted         note=script variable: CF:9210 puts it in the boy's hand; 0 = nothing to do, negative = takes all weapons away
+7E:0BF9 2 goodsPicked         note=place in the ring of the thing that blinks: the next B buys or sells it; $FFFF = none

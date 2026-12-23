@@ -1,2 +1,5 @@
+# Meaning of operand values. Format: docs/database.md of the toolkit.
 # a field of a weapon record: X is its address in bank C4 (0 without a weapon)
 CE:9A0A $C4001E
+# numbers of equipment are 2 * (1-40) here
+CE:AC9B EquipmentSellPrices-2

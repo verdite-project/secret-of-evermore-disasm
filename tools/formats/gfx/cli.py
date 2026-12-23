@@ -1,4 +1,4 @@
-"""The pictures, palettes and fonts as editable files.
+"""The pictures and palettes as editable files.
 
     python tools/formats/gfx/cli.py extract  [--assets assets/gfx]
     python tools/formats/gfx/cli.py build    [--build-dir build/gfx] [--assets assets/gfx]

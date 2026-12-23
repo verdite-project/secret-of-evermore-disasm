@@ -1,0 +1,31 @@
+# Headers of the module shop. Format: docs/database.md of the toolkit.
+CE:8D05 head B on the call beads: makes the ring of the four helpers (7E:0CD9: number, chosen one, entries of the ring table
+CE:8D05 head CE:8000) - the first is always there, the others by 7E:225C bit 7, 7E:225D bit 0 and bit 1 - and goes one ring
+CE:8D05 head further. In: 16-bit A and index, DB = $80. Out: A = 8, X = 0, Y = ring menu so far, ringMenuPtr = the ring of
+CE:8D05 head the helpers, carry set. Clobbers nothing else.
+CE:8D6C head B in the ring of a trader with ingredients: five pieces of the chosen one for its price (shopPrices), into
+CE:8D6C head ingredients, at most 99. In: 7E:0095 = ring (number, chosen one, entries), 16-bit A and index, DB = $80. Out:
+CE:8D6C head carry clear, new sum in window3. Without enough money it sets bit $10 of ringResult, with too many pieces bit
+CE:8D6C head $20, and leaves all rings (CE:AD67, which takes the stack back). Clobbers A, X, Y, the scratch cells
+CE:8D6C head 7E:0002-005F, numberText.
+CE:8E39 head As Shop_BuyIngredients for one piece of the things to use (itemCounts), at most 6.
+CE:8F06 head As Shop_BuyIngredients for one piece of armour (equipmentCounts), at most 6.
+CE:8FD0 head B in the ring of the armour to sell: takes one piece away and adds sellPrice to the purse. The last piece of
+CE:8FD0 head something worn is not taken: bit $40 of ringResult, and the rings are left. In: 7E:0095 = ring, sellPrice,
+CE:8FD0 head 16-bit A and index, DB = $80. Out: carry clear: go on; carry set and A = $80: this kind is used up, the ring was
+CE:8FD0 head made anew. With nothing left bit $10 of ringResult, and the rings are left. Clobbers A, X, Y, the scratch cells
+CE:8FD0 head 7E:0002-005F, numberText.
+CE:90CA head As Shop_SellEquipment for the things to use (itemCounts).
+CE:917A head B on the targeting entry of the settings: lets the player choose a monster (CC:88CC), which the companion
+CE:917A head attacks from then on (companionTarget). In: 7E:05AF = object at which the choice starts, 16-bit A and index, DB
+CE:917A head = $80. Out: carry set and A = 4: nothing chosen; else the rings are left. Clobbers A, X, Y, the scratch cells
+CE:917A head 7E:0002-005F.
+CE:91AC head B in the ring of the weapons: weaponWanted = the chosen one (CF:9210 puts it in the boy's hand) and the rings
+CE:91AC head are left. The bazooka opens the ring of its kinds of shot instead. In: 7E:0095 = ring, 16-bit A and index, DB =
+CE:91AC head $80. Out for the bazooka: A = 8, X = 0, Y = ring menu so far, ringMenuPtr = ring of the shots, carry set.
+CE:91AC head Clobbers A, X, Y, 7E:0002-0047.
+CE:91EF head B in this ring: shotKind = the chosen one, the bazooka as weapon, and the rings are left. In: 7E:0095 = ring,
+CE:91EF head 16-bit A and index, DB = $80. Clobbers A, X, Y.
+CE:922B head B in the rings of armour, helmets, arm guards and collars: puts the piece on, or takes it off if it is worn, and
+CE:922B head works out the values of both again (CF:8398, CF:857D). In: 7E:0095 = ring, 16-bit A and index, DB = $80. Out:
+CE:922B head carry clear. Clobbers A, X, Y, 7E:0012.

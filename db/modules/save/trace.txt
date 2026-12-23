@@ -1,0 +1,9 @@
+# Seeds and address constants of this module. Format: docs/database.md of the toolkit.
+ptrimm CD:B4C1 bank=C4   # last background of the menus
+ptrimm CD:DD35 bank=CD   # the bank stands in textPtr since the call before
+ptrimm CD:DD41 bank=CD
+# SlotDogPalettes: 0 = no dog
+ptrfield CD:DFAF ptr16 bank=90
+ptrfield CD:DFB3 ptr16 bank=90
+ptrfield CD:DFB5 ptr16 bank=90
+ptrfield CD:DFB9 ptr16 bank=90

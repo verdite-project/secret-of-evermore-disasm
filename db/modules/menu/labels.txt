@@ -33,3 +33,4 @@ CC:C38B routine Charms_ShowDescription
 CC:C3D0 data CharmDescriptions
 CC:C3F8 routine Charms_Count
 CC:C41B routine TradeGoods_Count
+CC:B819 routine Menu_Unused

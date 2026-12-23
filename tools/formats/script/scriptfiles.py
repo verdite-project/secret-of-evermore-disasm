@@ -6,6 +6,7 @@ labels are; Tree puts the addresses in.
 import collections
 import os
 import re
+import sys
 
 import scriptlang as L
 import scriptrom as S
@@ -46,9 +47,21 @@ HEADING = """; %s
 """
 
 
+SHOWN = 100                                       # letters of a text that stand behind the command
+
+
+def texts(rom):
+    """The script texts by number, in one line each, for comments (docs/formats/text.md)."""
+    sys.path.append(os.path.join(S.ROOT, "tools", "formats", "text"))
+    import textcode
+    import textfiles
+    out = [textcode.show(t).replace("\n", " | ") for t in textfiles.script_texts(rom)]
+    return [t if len(t) <= SHOWN else t[:SHOWN] + " ..." for t in out]
+
+
 class Extractor:
     def __init__(self, rom, names):
-        self.rom, self.names = S.Rom(rom), names
+        self.rom, self.names, self.texts = S.Rom(rom), names, texts(rom)
         self.walked = S.walk(self.rom)
         self.ranges = S.ranges()
         self.table = S.table_names(self.rom)
@@ -117,7 +130,8 @@ class Extractor:
             reached = now
             out += ["%s:" % n for n in mine]
             placed.add(c.at)
-            out.append("    " + self.text(c, label, placed, r))
+            said = [self.texts[v] for p, v in zip(L.SPECS[c.number].params, c.args) if p.type == "text" and v < len(self.texts)]
+            out.append("    " + self.text(c, label, placed, r) + "".join("    ; " + t for t in said))
             before = L.ends(c)
         return "\n".join(out) + "\n"
 

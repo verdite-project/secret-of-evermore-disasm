@@ -1,0 +1,87 @@
+# Structs of this module. Format: docs/database.md of the toolkit; the page is docs/menus.md.
+
+# A saved game: four of them at $30:6002. X = address, DB = $30, or `long,x` with base 30:0000.
+struct SaveSlot size=$331
+  $000 2 checksum          # SaveSlot_Checksum of all bytes behind it
+  $002 $24 place           # text: name of the place, given by the script
+  $026 $24 boyName         # text
+  $04A $24 dogName         # text
+  $06E 2 boyHitPoints
+  $070 $18 boyStatuses     # Object::statuses
+  $088 2 boyColorStates    # Player::colorStates and the two words behind it
+  $08A 2 boyColor9C
+  $08C 2 boyColor9E
+  $08E 2 boyMaxHitPoints   # from here to boyChargeLimit: fields of boyKind
+  $090 2 boyAttack
+  $092 2 boyDefense
+  $094 2 boyMagicDefense
+  $096 2 boyEvade
+  $098 2 boyHitRate
+  $09A 3 boyExperience
+  $09D 2 boyLevel
+  $09F 2 boyChargeLimit
+  $0A1 2 boyAttackBonus    # from here to boyReviveCharge: fields of Player, but the game reads and writes them in the wrong
+                           # bank ($30:4F29 is no memory): they are not saved, and what stands here has no meaning
+  $0A3 2 boyDefenseBonus
+  $0A5 2 boyEvadeBonus
+  $0A7 2 boyHitRateBonus
+  $0A9 2 boyMagicDefenseBonus
+  $0AB 2 boyLastDamage
+  $0AD 2 boyReviveCharge
+  $0AF 2 dogHitPoints      # the same for the dog, with the same mistake
+  $0B1 $18 dogStatuses
+  $0C9 2 dogColorStates
+  $0CB 2 dogColor9C
+  $0CD 2 dogColor9E
+  $0CF 2 dogMaxHitPoints
+  $0D1 2 dogAttack
+  $0D3 2 dogDefense
+  $0D5 2 dogMagicDefense
+  $0D7 2 dogEvade
+  $0D9 2 dogHitRate
+  $0DB 3 dogExperience
+  $0DE 2 dogLevel
+  $0E0 2 dogChargeLimit
+  $0E2 2 dogAttackBonus
+  $0E4 2 dogDefenseBonus
+  $0E6 2 dogEvadeBonus
+  $0E8 2 dogHitRateBonus
+  $0EA 2 dogMagicDefenseBonus
+  $0EC 2 dogLastDamage
+  $0EE 2 dogReviveCharge
+  $0F0 $C equipment        # 7E:0ABA-0AC5: boyWeapon, a free word, dogCollar, boyArmor, boyHelmet, boyArmGuard
+  $0FC $C money            # four purses of 3 bytes
+  $108 9 setFormulas
+  $111 2 mapNumber
+  $113 $1A weaponLevels
+  $12D $10 cells0AF7       # 7E:0AF7-0B06, which nothing names
+  $13D 2 dogAttackLevel
+  $13F 2 boyDistance
+  $141 2 boyChargeGoal
+  $143 2 dogDistance
+  $145 2 dogChargeGoal
+  $147 4 cells0B11         # 7E:0B11-0B14, which nothing names
+  $14B 2 menuFill
+  $14D 2 windowStyle
+  $14F 4 frameClock
+  $153 2 smallMapOn
+  $155 $46 formulaProgress
+  $19B $46 formulaLevels
+  $1E1 $16 ingredientsUsed
+  $1F7 $92 variables2258   # script variables 7E:2258-22E9
+  $289 $16 ingredients     # script variables 7E:22FF-235A, down to variables234A
+  $29F 8 itemCounts
+  $2A7 $28 equipmentCounts
+  $2CF 3 variables2345
+  $2D2 1 moneyPurse
+  $2D3 1 shotKind
+  $2D4 $11 variables234A
+  $2E5 2 variables2361     # script variables 7E:2361-238C, down to variables237F
+  $2E7 2 storyEra
+  $2E9 $18 variables2365
+  $301 2 landingPlace
+  $303 $E variables237F
+  $311 4 variables2513     # script variables 7E:2513-2532, down to variables2531
+  $315 $1A tradeGoods
+  $32F 2 variables2531
+end

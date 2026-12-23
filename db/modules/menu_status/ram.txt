@@ -1,0 +1,16 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0D13 2 menuShown            note=menuCursor as shown, $FFFF = nothing yet
+7E:0D15 2 weaponsShown         in=CD:896C-CD:9B2A note=bits 0-3 the four weapons of the page he has, bit 4: he does not have the chosen one
+7E:0D63 $78 statusGauges       of=Gauge in=CD:A0E9-CD:B1D2 note=five gauges: attack, defence, hit rate, evade, magic defence
+7E:06A3 $90 menuPictures       of=MenuPicture in=CD:896C-CD:C905 note=pictures of weapons, armour and formulas
+7E:2FF4 $C numberText          note=text of a number, made by Number_ToTextWithCommas
+# --- equipment; numbers of docs/formats/tables.md
+7E:0ABA 2 boyWeapon            note=2 * weapon 1-13, 0 = none
+7E:0ABE 2 dogCollar            note=address of the equipment record in bank $C4, 0 = none
+7E:0AC0 2 boyArmor             note=the same
+7E:0AC2 2 boyHelmet
+7E:0AC4 2 boyArmGuard
+7E:0ADD $1A weaponLevels       note=level of each weapon, a word: low byte = part of 256, high byte = level 1-3; the first word is not used
+7E:0B07 2 dogAttackLevel       note=the same for the dog
+7E:1434 2 weaponLoaded         note=weapon whose values and pictures boyKind has, $FFFF = none
+7E:22DA 2 weaponsOwned         note=bit 1-13 = weapon 1-13

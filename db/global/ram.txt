@@ -3,6 +3,8 @@
 7E:3DE5 $10A4 objects          of=Object note=30 objects of the map
 7E:4E89 $AE boy                of=Player
 7E:4F37 $AE dog                of=Player
+7E:0A26 $4A boyKind            of=ObjectKind note=copies that levels and equipment change
+7E:0A70 $4A dogKind            of=ObjectKind
 7E:3DDF 2 firstObject          note=objects that act, in a list by Object::next; 0 = none
 7E:3DE1 2 firstIdleObject      note=objects of the map that are switched off
 7E:3DE3 2 firstFreeObject      note=free records
@@ -16,6 +18,7 @@
 7E:0435 $2C window5            of=Window note=followed by more cells for lists, up to 7E:046D
 7E:046D $2C window6            of=Window
 7E:0499 $2C window7            of=Window
+7E:04C5 $2C window8            of=Window note=used only by the page with the details of a saved game
 7E:051D 8 boyStatusBox         of=StatusBox
 7E:0561 8 dogStatusBox         of=StatusBox
 # --- who is who

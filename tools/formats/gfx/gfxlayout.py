@@ -132,8 +132,6 @@ def _o(path, address, size, kind, **args):
 OBJECTS = [
     _o("palettes/maps.txt", 0xDCC322, 365 * 32, "palettes"),
     _o("palettes/sprites.txt", 0xD0A7EB, 270 * 32, "palettes", names=True),
-    _o("fonts/font_a.png", 0xC40000, 0xC82, "font"),
-    _o("fonts/font_b.png", 0xC40C82, 0xC82, "font"),
     _o("windows/unused_colors.txt", 0xC41904, 0x20, "colors"),
     _o("windows/fills.png", 0xC41924, 0x90, "tiles", fmt="2", across=9, colors=0xC41E84),
     _o("windows/frames.png", 0xC419B4, 11 * 0x70, "tiles", fmt="2", across=7, colors=0xC41E84),

@@ -43,3 +43,4 @@ CC:C6CB routine Portrait_Draw
 CC:CCF5 routine Text_Find
 CC:CD33 routine Text_FindForQueue
 CC:CD84 routine Text_Unpack
+CC:AC11 routine Window_Unused

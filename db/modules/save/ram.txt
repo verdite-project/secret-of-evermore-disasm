@@ -1,0 +1,10 @@
+# RAM and save RAM of this module. Format: docs/database.md of the toolkit.
+30:6000 1 soundSetting         note=bit 0: SND_MONO sends C4:59A2 + this bit
+30:6001 1 lastSlot             note=2 * slot saved in or loaded last
+30:6002 $CC4 saveSlots         of=SaveSlot note=four saved games
+7E:2443 2 storyEraWanted       note=script variable: CF:946B sets storyEra to it; 0 = nothing to do
+7E:0B33 2 slotBit              note=bit of the slot in validSlots while a loop goes over the slots
+7E:0B35 2 slotEntry            note=offset of its window in the list of windows
+7E:0B37 2 slotAddr             note=its address in bank $30
+7E:0B39 2 validSlots           note=bits 0-3: slots with a right checksum
+7E:0B3B 2 saveSlot             note=2 * slot; negative on the start screen = new game

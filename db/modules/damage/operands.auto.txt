@@ -7,5 +7,5 @@ CF:B846 .loword(data_CFB856)  # ptr24 low word to CF:B846, used by [$0022]
 CF:B84B ^data_CFB856  # ptr24 bank byte of the pointer at CF:B846
 CF:B888 .loword(data_CFB8CF)  # ptr24 low word to CF:B888, used by [$0022]
 CF:B88D ^data_CFB8CF  # ptr24 bank byte of the pointer at CF:B888
-CF:B8BF .loword(data_CFB8D7)  # ptr24 low word to CF:B8BF, used by [$0022]
-CF:B8C4 ^data_CFB8D7  # ptr24 bank byte of the pointer at CF:B8BF
+CF:B8BF .loword(data_CFB8CF+8)  # ptr24 low word to CF:B8BF, used by [$0022]
+CF:B8C4 ^(data_CFB8CF+8)  # ptr24 bank byte of the pointer at CF:B8BF

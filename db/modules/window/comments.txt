@@ -7,7 +7,8 @@ CC:AC16 head Loads colours 4-7 and the frame tiles (VRAM $0B80 and $1F40) of the
 CC:AC16 head index. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 CC:AC5E head Addresses in bank C4 of the frame tiles of the 11 styles, index 2 * style.
 CC:AC74 head Addresses in bank C4 of their four colours.
-CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins. In: Y = Window
+CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins, takes
+CC:AC8A head away all textFlags and the marks of a choice (choiceCount). In: Y = Window
 CC:AC8A head with position, size, margins, fill, 16-bit A and index, DB = $80. Does nothing when it is open. Stops HDMA and
 CC:AC8A head waits a frame first when HDMA runs. Clobbers A, X, 7E:0002-0012, sourcePtr, vramArg, 7E:0032; Y stays.
 CC:ACD0 head Writes the map words of the window into textMap and queues them for VRAM: two rows, then one more after each
@@ -64,12 +65,13 @@ CC:C67C head Lets them go down again; waits until they have come up. In: X as in
 CC:C67C head A, X, Y and, as it runs game frames, the scratch cells 7E:0002-005F.
 CC:C6CB head Draws the large portraits once a frame and moves them by two lines, and the status bar by one, as portraitFlags
 CC:C6CB head say. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr, 7E:0012-0019.
-CC:CCF5 head Address of a text of the scripts. In: A = 3 * number of the text (offset in TextTable, D1:D000), 16-bit A and
+CC:CCF5 head Address of a text of the scripts. In: A = 3 * number of the text (offset in TextDirectory), 16-bit A and
 CC:CCF5 head index. Out: textPtr. A packed text (bit 23 of the entry) is unpacked to textBuffer first. Entry: bits 0-14
-CC:CCF5 head address without bit 15 (the texts lie in the lower halves), bits 16-22 bank - $C0. Clobbers A, X, Y, sourcePtr.
+CC:CCF5 head address without bit 15 (the texts lie in the lower halves), bits 15-22 bank - $C0. Clobbers A, X, Y, sourcePtr.
 CC:CD33 head Text_Find that unpacks to the next of eight buffers of $50 bytes (messageBuffers), so that texts of the message
 CC:CD33 head queue stay.
 CC:CD84 head Unpacks a text. In: textPtr = packed text, Y = target in bank 7F, 16-bit A and index. Out: 16-bit A and index.
 CC:CD84 head Clobbers A, X, Y, textPtr, sourcePtr. A byte below $40: a letter from the first table; $40-$7F: that many bytes
 CC:CD84 head follow as they are; $80-$BF: a pair of letters; $C1-$FF: a word of the short list; $C0 and a byte: a word of the
 CC:CD84 head long list. Ends with the byte 0.
+CC:AC11 head A single rtl; nothing reaches it.

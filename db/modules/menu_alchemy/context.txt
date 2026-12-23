@@ -1,0 +1,3 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+CD:BA5A-CD:BA6A Y=Window
+CD:BDCF-CD:BDD6 Y=MenuPicture
