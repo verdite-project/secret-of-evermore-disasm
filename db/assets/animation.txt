@@ -1,0 +1,5 @@
+# Animation scripts; docs/formats/animation.md describes the codec.
+!build {python} tools/formats/animation/cli.py build --build-dir {build}
+C7:0000  +$5C1A  {build}/assets/animation/bank_C7.bin  label=AnimScriptsC7
+C8:0000  +$15A3  {build}/assets/animation/bank_C8.bin  label=AnimScriptsC8
+C9:0000  +$5E3B  {build}/assets/animation/bank_C9.bin  label=AnimScriptsC9

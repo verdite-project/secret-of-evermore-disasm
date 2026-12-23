@@ -40,7 +40,6 @@ tablelen 8C:A3C4 42
 tablelen 8C:A1C8 42
 # the button codes: a list of addresses of (codes, 0, routine-1); the routine is entered by pha : rts at 8C:F17B
 ptrfield CC:F216 ptr16 bank=8C
-ptrfield CC:F21E ptr16 bank=8C
 seed 8C:F17C m16 x16 t1 entry
 ijump 8C:F17B 8C:F17C
 ptrimm CC:F173 bank=8C
@@ -50,16 +49,11 @@ ptrfield CE:B55E ptr16 bank=8E stride=2 count=141
 # records of 40 bytes from CF:936D: palette at +6
 ptrfield CF:9373 ptr16 bank=90 stride=40 count=6
 # palettes named in scripts (command $4B, routine 90:885A)
-ptrfield C9:33C9 ptr16 bank=90
-ptrfield C9:34CD ptr16 bank=90
-ptrfield C9:5DF5 ptr16 bank=90
 # addresses in constants
 ptrimm CC:B845 bank=90
 ptrimm CC:CCFC bank=91
 ptrimm CC:CDEE bank=91
 ptrimm CC:CE20 bank=91
-ptrfield C9:3352 ptr16 bank=90
-ptrfield C9:3477 ptr16 bank=90 stride=29 count=3
 # a record of 36 bytes from C4:38E6 (the first of 13 at C4:3876): palette at +4
 ptrfield C4:38EA ptr16 bank=90 stride=36 count=13
 wramstack 7E:1E00-7E:2000
@@ -67,30 +61,6 @@ wramstack 7E:1E00-7E:2000
 # The same kinds of fields, all of them. The palettes are 32 bytes each from 90:A7CB on, so an address of one is
 # told from a number by its place on that grid.
 # scripts: command $4B after (command, $xx52); all 58 places of bank C9 in which the word is on the grid
-ptrfield C9:0A9E ptr16 bank=90
-ptrfield C9:1559 ptr16 bank=90
-ptrfield C9:16CD ptr16 bank=90
-ptrfield C9:1726 ptr16 bank=90
-ptrfield C9:1801 ptr16 bank=90
-ptrfield C9:180C ptr16 bank=90
-ptrfield C9:24B0 ptr16 bank=90
-ptrfield C9:24CC ptr16 bank=90
-ptrfield C9:24E8 ptr16 bank=90
-ptrfield C9:2504 ptr16 bank=90
-ptrfield C9:250F ptr16 bank=90
-ptrfield C9:2526 ptr16 bank=90
-ptrfield C9:324E ptr16 bank=90
-ptrfield C9:3373 ptr16 bank=90
-ptrfield C9:3394 ptr16 bank=90
-ptrfield C9:3404 ptr16 bank=90
-ptrfield C9:3411 ptr16 bank=90
-ptrfield C9:342C ptr16 bank=90
-ptrfield C9:3465 ptr16 bank=90
-ptrfield C9:34E9 ptr16 bank=90
-ptrfield C9:3E11 ptr16 bank=90
-ptrfield C9:3E5C ptr16 bank=90
-ptrfield C9:586A ptr16 bank=90
-ptrfield C9:5D9D ptr16 bank=90
 # kinds of objects (CE:B55A): palette at +9 of the record, 0 = none
 ptrfield CE:B715 ptr16 bank=90
 ptrfield CE:B75F ptr16 bank=90
@@ -228,33 +198,6 @@ ptrfield D0:DAC8 ptr16 bank=90
 ptrfield D0:DAE0 ptr16 bank=90
 ptrfield D0:DAF8 ptr16 bank=90
 # the same three kinds, palettes from 90:C00B to 90:C6AB
-ptrfield C9:1791 ptr16 bank=90
-ptrfield C9:17B1 ptr16 bank=90
-ptrfield C9:17E1 ptr16 bank=90
-ptrfield C9:1817 ptr16 bank=90
-ptrfield C9:1822 ptr16 bank=90
-ptrfield C9:182D ptr16 bank=90
-ptrfield C9:58B2 ptr16 bank=90
-ptrfield C9:58FC ptr16 bank=90
-ptrfield C9:595F ptr16 bank=90
-ptrfield C9:59A9 ptr16 bank=90
-ptrfield C9:59F3 ptr16 bank=90
-ptrfield C9:5A56 ptr16 bank=90
-ptrfield C9:5AA0 ptr16 bank=90
-ptrfield C9:5AED ptr16 bank=90
-ptrfield C9:5B13 ptr16 bank=90
-ptrfield C9:5B6A ptr16 bank=90
-ptrfield C9:5B8B ptr16 bank=90
-ptrfield C9:5B9D ptr16 bank=90
-ptrfield C9:5BA8 ptr16 bank=90
-ptrfield C9:5BC9 ptr16 bank=90
-ptrfield C9:5BF3 ptr16 bank=90
-ptrfield C9:5C29 ptr16 bank=90
-ptrfield C9:5C47 ptr16 bank=90
-ptrfield C9:5C6D ptr16 bank=90
-ptrfield C9:5C78 ptr16 bank=90
-ptrfield C9:5C83 ptr16 bank=90
-ptrfield C9:5CB7 ptr16 bank=90
 ptrfield CE:BD27 ptr16 bank=90
 ptrfield CE:BD71 ptr16 bank=90
 ptrfield CE:CC2F ptr16 bank=90
@@ -287,7 +230,6 @@ ptrimm D0:D871 bank=90
 # their caller off the stack (80:C6CF)
 returns 80:C192 m16 x16
 seed 80:BC1D m16 x16 t1 entry
-seed 8C:E6B4 m16 x16 t1 entry
 seed 8E:9888 m16 x16 t1 entry
 
 # ---- routines that nothing calls: no address of them stands anywhere in the ROM. They are whole routines, between
@@ -325,6 +267,8 @@ seed 8C:82E3 m16 x16 t1
 entry 8C:82E3 D=$0000
 seed 8C:8328 m16 x16 t1
 entry 8C:8328 D=$0000
+seed 8C:8589 m16 x16 t1  # volume and side of a sound from its place on the screen
+entry 8C:8589 D=$0000
 seed 8C:8A25 m16 x16 t1  # shows the values of a target
 entry 8C:8A25 D=$0000
 seed 8C:A29A m16 x16 t1
@@ -479,7 +423,18 @@ ptrimm CF:8234 bank=C4
 ptrimm D0:8319 bank=C4
 ptrimm D0:832E bank=C4
 ptrimm D0:833B bank=C4
-# the first picture of the boy, 24 bits in two stores (+75 is one byte further on)
-ptrimm CF:810E bank=CC
 # the palettes of the maps: number * 32, sent from bank 9C
 ptrimm D0:D065 bank=9C
+
+# the routine of the interrupt, handed to 80:8523 as `lda #$008E / ldx #$E0FA`
+ptrimm CE:E0F3 bank=8E
+# the row of dashes once more: the bank in 7E:0024 is still that of the first time (8D:A4C9, 8D:AD74)
+ptrimm CD:A4FD bank=8D
+ptrimm CD:ADA8 bank=8D
+
+# places on the map around an actor: a list of (x, y) for each of 8 directions, each ends with $8000 (90:85C1 puts the address
+# in 7E:0FCA, 90:A650 steps through it)
+ptrfield D0:85DC ptr16 bank=90 stride=2 count=8
+# 26 rows of 26 words up to 8F:C02B: the row is (+1F of the target's kind + 1) / 4, the word is compared with a random number
+# (8F:BA31, 8F:BA94)
+ptrfield CF:BAAF ptr16 bank=8F stride=2 count=26

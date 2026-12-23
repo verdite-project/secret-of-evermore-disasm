@@ -13,8 +13,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "db", "modules", "item_data", "trace.txt")
-ANIM, PAL, TEXT, REC, PIC = "animation", "palette", "text", "record", "picture"
-BANK = {ANIM: 0xC4, PAL: 0x90, TEXT: 0xC4, REC: 0xC4}
+ANIM, PAL, TEXT, REC, PIC, DOG = "animation", "palette", "text", "record", "picture", "shape of the dog"
+BANK = {DOG: 0x8F, ANIM: 0xC4, PAL: 0x90, TEXT: 0xC4, REC: 0xC4}
 
 # what, first record, records, bytes each, {offset: kind} (a picture and a "far" text have 24 bits), who reads it
 TABLES = [
@@ -29,13 +29,22 @@ TABLES = [
     ("pictures of the menus", 0x045A4E, 13, 3, {0: PIC}, "8C:BED8"),
     ("pictures of the ring", 0x045A75, 5, 3, {0: PIC}, "8E:B33D"),
     ("alchemy: what each formula does", 0x045D51, 36, 2, {0: TEXT}, "8D:BAA2"),
+    ("ingredients: pictures", 0x045CC7, 22, 3, {0: PIC}, "8D:B7D6 to 8D:C905, five places"),
+    ("the two pictures of a button setting", 0x0DA0E3, 2, 3, {0: PIC}, "8D:A0BE"),
+    ("the dog in the list of saved games, by shape", 0x0DE00B, 7, 3, {0: PIC}, "8D:DFE8"),
+    ("four pictures without a reader; 8D:E02F to 8D:E06D have the same as constants", 0x0DE077, 4, 3, {0: PIC}, "nothing"),
+    ("alchemy: names of the formulas in the menus", 0x045D09, 36, 2, {0: TEXT}, "8D:BE12, 91:CD9E"),
     ("alchemy: pictures", 0x045D99, 35, 2, {0: ANIM}, "8D:BDDC"),
     ("alchemy: names of formulas", 0x045FC5, 23, 2, {0: TEXT}, "8C:D12C"),
     ("ingredients: names", 0x045FF3, 22, 2, {0: TEXT}, "8D:BF71"),
     ("kinds of actors: name, two palettes, animations", 0x0EB678, 142, 0x4A,
      dict([(0, "far text"), (9, PAL), (0xB, PAL)] + [(o, ANIM) for o in range(0x32, 0x4A, 2)]), "8C-91, by +60 of the actor"),
-    ("the dog's shapes: picture, palette, animations", 0x0F936D, 6, 40,
-     dict([(3, PIC), (6, PAL)] + [(o, ANIM) for o in range(0xA, 0x28, 2)]), "8F:947C"),
+    ("projectiles: picture (the palettes at +2 are in db/seeds.txt)", 0x10D9A6, 21, 24, {0: ANIM}, "90:DBF0, through the list at D0:D986"),
+    ("a palette for each ailment and buff", 0x10C98B, 16, 2, {0: PAL}, "90:CB02 to 90:CB62"),
+    ("the dog's shapes by number, from 1 on", 0x0F945F, 6, 2, {0: DOG}, "8F:9477"),
+    ("the dog's shapes: two pictures, palette, animations", 0x0F936D, 6, 40,
+     dict([(0, PIC), (3, PIC), (6, PAL)] + [(o, ANIM) for o in range(0xA, 0x28, 2)]), "8F:947C"),
+    ("the entries of the rings: name, picture, palette, number", 0x0E8144, 162, 8, {0: TEXT, 2: ANIM, 4: PAL}, "8E:A3FE, through the list at CE:8000"),
     ("texts of a new level", 0x0F8704, 4, 3, {0: "far text"}, "8F:86E3"),
 ]
 
@@ -45,6 +54,8 @@ def good(rom, kind, v):
         return 0x3E3A <= v < 0x599A and not (v - 0x3E3A) & 3
     if kind == PAL:
         return 0xA7EB <= v < 0xC9AB and not (v - 0xA7EB) & 31
+    if kind == DOG:
+        return 0x936D <= v < 0x945D and not (v - 0x936D) % 40
     if kind == REC:
         return 0x38E6 <= v < 0x3C92
     if kind == PIC:

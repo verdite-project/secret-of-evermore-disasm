@@ -3,4 +3,4 @@
 D0:CBCA .loword(Zeros)  # ptr24 low word to D0:CBCA, used by [$4312]
 D0:CBD0 ^(Zeros) | $80  # ptr24 bank byte of the pointer at D0:CBCA
 D0:CCBB .loword(Palettes+256)  # ptrarg A of the call at D0:CCC1
-D0:D065 .loword(MapPalettes)  # ptrimm, seeds.txt:485
+D0:D065 .loword(MapPalettes)  # ptrimm, seeds.txt:427

@@ -10,3 +10,14 @@ CF:8218 $C40016
 CF:821F $C40018
 CF:8226 $C4001A
 CF:822D $C4001C
+# 24 bits of address in two stores of 16, the second one byte further on
+CF:810E .loword(data_CC37AC)
+CF:8114 .loword((data_CC37AC) >> 8)
+CF:811A .loword(data_CC3C8E)
+CF:8120 .loword((data_CC3C8E) >> 8)
+CF:81A3 .loword(data_C800CF)
+CF:81A9 .loword((data_C800CF) >> 8)
+CF:81AF .loword(data_CC3C8E)
+CF:81B5 .loword((data_CC3C8E) >> 8)
+CF:92B8 .loword(data_CA0165)
+CF:92BE .loword((data_CA0165) >> 8)
