@@ -394,3 +394,4 @@ EF:0000-EF:66DD  gfx  gfx/bgtiles_ef_lo.s
 EF:66DD-EF:8000  unsorted  unsorted/leftover_ef.s
 EF:8000-EF:C023  gfx  gfx/bgtiles_ef_hi.s  run=AF
 EF:C023-F0:0000  gfx  gfx/bgtiles_ef_hi_2.s  run=AF
+extra system play/trace.txt

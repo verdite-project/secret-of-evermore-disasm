@@ -1,0 +1,13 @@
+# Addresses that the running game showed and nothing else in the database names (docs/emulator-runs.md, "Moved ROMs").
+
+# the pattern of the windows: 7E:0B15 holds the address of one of nine, C4:1924 on, 16 bytes each; the last one, where the choice goes round
+ptrimm CD:9D0C bank=C4
+ptrimm CD:9D21 bank=C4
+
+# the numbers over a figure: the last two of the pictures of the digits (read at D0:D7A4)
+ptrfield D0:D657 ptr16 bank=CC stride=2 count=2
+# behind them the steps of a number, 4 bytes each (routine, frames): D0:D7F1 goes on to the next one by adding 4, from D0:D657
+unit D0:D61D-D0:D68D
+
+# what works on a figure for a while: 20 records of 8 bytes (routine at the end, routine of each step, two numbers), read by D1:B6A4 and D1:B80A
+unit D1:AE31-D1:AED1

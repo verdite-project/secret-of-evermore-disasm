@@ -52,7 +52,7 @@ Addresses are in bank 7E. "Word" is 16 bits.
 | `$28FC` | 20 script records of $4F bytes: +0 next command (3 bytes), +3 state (0 free), +5 what it waits for, +$0B who started it, +$0D its actor, +$0F its own variables | 8C:CF18 |
 | `$2F28`, `$86` | list of running scripts (words, 0 at the end), its length in bytes | 8C:CFFD |
 | `$1436`, `$143C` | not 0 while the script machine runs; when the boy has fallen | 8C:CFFD, 8E:E45C |
-| 30:6000, 30:6001 | in the save RAM: stereo or mono; the place used last. A game is written by 8D:B1D2 | 8D:D411; `story_hut`, `story_load` |
+| 30:6000, 30:6001 | in the save RAM: stereo or mono; the place used last. A game is written by 8D:B1D2 | 8D:D411; `story_hut`, `story_defeat` |
 | `$1700`-`$1AFF` | used by nothing; the actions of the jobs stand there | no operand in the code, 0 after all runs |
 
 ## Scripts
@@ -83,17 +83,24 @@ goes to `load.inp` with `--sram`.
 
 | list | jobs | what every job has to prove |
 |---|---|---|
-| `story.jsonl` | 3 | control; the hut reached and the game saved; the saved game loaded |
+| `story.jsonl` | 3 | control; the hut reached and the game saved; boy and dog defeated and the saved game loaded |
 | `maps.jsonl` | 127 | the map is there and lit |
 | `foes.jsonl` | 99 | the kind of object is there; 87 of them lose life |
 | `bosses.jsonl` | 20 | the map is there, and the boss on it with life |
 | `weapons.jsonl` | 38 | a foe loses life by the weapon, by the dog's bite |
-| `spells.jsonl` | 70 | the ring of formulas was open and the ingredients were taken; the cast command of a script ran |
+| `spells.jsonl` | 58 | 35 formulas: the ring of formulas was open and the ingredients were taken; 23 of them, all that a script can cast (tables C4:5F97, C4:5FC5): the cast command ran |
 | `menu.jsonl` | 29 | the ring was open; the thing was used; the screen was opened |
 
-Nearly all jobs carry `"steady": 12`. The game fills what is left of a frame with steps that look for ways for its actors (8F:9821), so a
-program that is a little faster or slower gives them other ways, asks for other random numbers and plays another fight. With this field a frame
-gets 12 such steps, and random numbers (`$0133`-`$013A`) and frame counter (`$0B19`) begin at fixed values with the action and after each loading. The
-plug-in changes the loop in the emulator only. What is lost is told by the jobs without it: `story.jsonl`, and the comparison of the input scripts.
+Nearly all jobs carry `"steady": 12, "lines": 100`. With them a ROM of another speed does the same things in the same order, which the game itself does not:
+
+- What is left of a frame goes to steps that look for ways for the actors (8F:9821), one after the other until the next frame begins. A program that is a
+  little faster or slower gives them other ways, asks for other random numbers and plays another fight. `steady` gives every pass of the main loop 12 such steps.
+- Much is never reset by a change of maps: the frame counter `$0B19`, the random numbers `$0133`-`$013A`, whose turn it is in half a dozen lists (`LEFT_OVER`
+  in the plug-in, with the place in the code for each), the pictures in the 128 + 96 slots for sprites, the counters of the moving tiles (`$4FE6`, `$5018`, `$504A`), the points of
+  old ways (`$3BC9`, 6 places of $59 bytes). These get fixed values with the action, in the dark, and when the picture comes back.
+- `lines` adds 100 lines without a picture behind the start of the NMI. Without them the NMI ends sometimes in the first line of the picture, or sends a
+  picture of a moving tile one frame later.
+
+The plug-in changes this in the emulator only. What the game does without it is told by `story.jsonl` and by the comparison of the input scripts.
 
 A fight does not need the map of the monster: `spawn` makes any of the kinds beside the boy.

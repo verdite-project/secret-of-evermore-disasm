@@ -24,10 +24,8 @@ expand = 0x400000            # size of an output with room to grow (build.py --m
 numbers = 2048     # build/ holds the generated source, not git: data without a codec stands in it as numbers
 
 [plugins]
+emulator = "tools/game/emu.py"
 codecs = "tools/formats/plugin.py"
 
 [emulator]
 boot = ["inputs/start.inp"]
-
-[plugins]
-emulator = "tools/game/emu.py"

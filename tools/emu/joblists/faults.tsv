@@ -1,0 +1,13 @@
+# Relocation faults that a run found, put back one at a time (tools/emu/faults.py): id, group, layout, edits, why
+ring_text	known	shf	old CE:A34F 2	the list of a ring menu: low word of the pointer $0097
+ring_text2	known	shf	old CE:A3D0 2	the same, when a ring is shown again
+ring_main	known	shf	old CE:E515 2	the ring of the menus, opened from the main loop
+ring_shop	known	shf	old CE:91DE 2	the ring of a shop
+ring_shop2	known	shf	old CE:8D62 2	the ring of a shop, the things sold
+ring_beads	known	shf	old CE:9916 2	the ring of the beings to call
+window_last	known	shf	old CD:9D0C 2	last of the nine patterns of the windows
+menu_text	known	shf	old CD:AB57 2	a text of the screens behind the menus
+weather	known	shf	old D1:C133 2	pictures of the weather
+digit_last	known	shf	old D0:D659 2	last of the pictures of the digits
+number_steps	known	shf	db db/play/trace.txt - unit D0:D61D	the steps of a number over a figure, a list walked by adding 4, was cut
+buff_table	known	shf	db db/play/trace.txt - unit D1:AE31	the records of what works on a figure for a while were cut

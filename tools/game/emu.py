@@ -14,7 +14,7 @@ the same on a moved ROM:
     {"weapon": 5}                    this weapon (1-13) is taken in the hand, all of them are there, each at its last level, the bite of the dog too
     {"spawn": [[44, 0, -64]]}        command $A2 for each: an object of this kind (0-142) that many pixels right of and below the one
                                      the player controls
-    {"cast": [[5, 200, "at"]]}       command $9E for each: a formula by its number, with a strength, by the object made last ("at": aimed at
+    {"cast": [[5, 200, "at"]]}       command $9E for each: a formula by its number (0-22), with a strength, by the object made last ("at": aimed at
                                      both players) or by the boy ("by": aimed at the object made last)
     {"items": {"800": 1}}            the game's script for things found (call $3A) with its number at $2391: item, ingredient, armour
     {"poke": {"4EB3": 200}}          command $7A: a word of work RAM
@@ -29,9 +29,11 @@ They can stand together and are done in the order of KINDS; the warp comes last.
 **Job field** `"mix": SEED`: with the action each story flag ($2258-$2357 without the places in KEEP) is set by a chance of
 three in eight. No state that a player can reach; for `forced` jobs.
 
+**Job field** `"lines": N`: the emulator adds N lines without a picture to every frame, behind the start of the NMI, so that it ends in time.
+
 **Job field** `"steady": N`: what is left of a frame the game spends on the ways of its actors (8F:9821): one step for one of six places after
 the other until the next frame begins, so a program of another speed gets other ways and soon other random numbers. With this field
-a pass of the main loop gets N steps, and random numbers, frame counter and the cells CARRIED get fixed values when the action starts and each time a picture comes
+a pass of the main loop gets N steps, and random numbers, frame counter and the cells LEFT_OVER get fixed values when the action starts and each time a picture comes
 back: two ROMs that do the same then do it in the same frames. A few bytes at 8F:9821 are changed in the emulator for it, and a program at 7E:1B00
 counts. The jobs without an action play the game as it is.
 
@@ -52,6 +54,7 @@ import json
 import os
 import random
 import sys
+import types
 
 from snesdis.emu.game import EmuGame, Requirement
 
@@ -82,9 +85,13 @@ MENU = 0x143A                         # not 0 while a ring menu or a screen open
 IDLE, IDLE_STEP, IDLE_END = 0xCF9821, 0xCF9828, 0xCF9861     # the loop that fills the rest of a frame
 COUNTER = 0x1B00                      # the program of `steady`
 RANDOM, FRAMES = 0x0133, 0x0B19       # 8 bytes; 4 bytes
+SLOTS = ((0x95A5, 0x96A5, 0x9727, 128), (0xAA58, 0xAB18, 0xAB7A, 96))      # pictures in the slots for sprites, links back and on, slots
+EDGES = 0x08FA, 0x09FA                # rows and columns of the map on their way to VRAM; a map that is lower or narrower fills them in part
+TILES = (0x4FE6, 0x5018, 0x504A)      # set to their start at 90:A0F8, then they count in the dark
 PATHS = 0x3BC9                        # 6 places of $59 bytes for the search for ways; the word at +$4B: the actor that has it
-CARRIED = ((0x0EBC, 0x3DE5), (0x0FD0, 0), (0x3BC3, 0), (0x3BC5, 0),     # words that no map change resets: whose turn it is (8F:DCA8,
-           (0x107C, 0), (0x1464, 0x600))                               # 90:A6F2, 8F:9828), passes counted at 8F:DC5F, wait drawn at 8F:B28D
+LEFT_OVER = ((0x0EBC, 0x3DE5), (0x0FD0, 0), (0x3BC3, 0), (0x3BC5, 0),     # words that no map change resets: whose turn it is (8F:DCA8,
+             (0x107C, 0), (0x1464, 0x600), (0x0EBE, 0x5DC3), (0x0F36, 0), (0x0E96, 0x200), (0x0E98, 60))
+# (in this order: 8F:DCA8, 90:A6F2, 8F:9828 twice, passes counted at 8F:DC5F, wait drawn at 8F:B28D, 8F:DDC1, 8F:AFD0, height and wait drawn at 8F:DC34)
 KIND = 0x137
 THING, COUNT, AGAIN = 0x139, 0x13D, 0x209
 
@@ -460,16 +467,17 @@ class Evermore(EmuGame):
     requirements = {"map": InMap(), "player": PlayerFree(), "moved": Moved(), "flag": FlagSet(), "foe": FoeThere(), "hurt": FoeHurt(),
                     "menu": MenuOpen()}
     boot = (("inputs/start.inp", ("control",)),)
-    recipes = (("field", "control", ('do:{"flags": ["-048", "-049"], "weapon": 2, "warp": "1B", "at": [59, 25], "kind": 2}', "frames:60")),
+    recipes = (("field", "control", ('do:{"flags": ["-048", "-049"], "weapon": 2, "warp": "1B", "at": [59, 25], "kind": 2, "steady": 12}', "frames:60")),
                ("saved", "field", ('do:{"code": "8CF402"}', "sram:build/emu/states/saved.srm")))
     confirm = ("B",)
     profiles = {"visit": restarted(profile_visit), "ring": profile_ring, "fight": restarted(profile_fight), "keys": profile_keys,
                 "again": profile_again}
     reactive = ("visit", "ring", "fight", "keys", "again")
     sources = ("tools/game/scripts.py",)
-    job_fields = ("mix", "steady")
+    job_fields = ("mix", "steady", "lines")
     moved = None                      # shift map of the ROM that runs
     patched = False
+    recipe = None                     # a step of mkstate.py
 
     def use_rom(self, rom_path, shift_map):
         self.moved, self.patched = shift_map, False
@@ -493,6 +501,17 @@ class Evermore(EmuGame):
                     + b"\xAD\x00\x01\xC3\x01\xF0\xF9" + jump(IDLE_END))      # wait for the next frame
             for i, b in enumerate(code):
                 m.write(W + COUNTER + i, b)
+
+    def lines(self, m, n):
+        """The emulator adds n lines without a picture to every frame, behind the start of the NMI."""
+        dll, made = m.dll, []
+        m.dll = types.SimpleNamespace(SetSnesConfig=made.append)
+        try:
+            m.set_port2(m.port2)
+        finally:
+            m.dll = dll
+        made[0].PpuExtraScanlinesAfterNmi = n
+        dll.SetSnesConfig(made[0])
 
     def lit(self, w):
         return bool(w[BRIGHT] & 0x0F) and not w[BRIGHT] & 0x80
@@ -522,30 +541,69 @@ class Evermore(EmuGame):
         put(rec, le(PROGRAM) + b"\x7E" + le(2) + bytes(RECORD - 5))
         put(LIST + n, le(rec) + le(0))
         put(LIST_LENGTH, le(n + 2))
+        if self.recipe and self.recipe[1] is not None:
+            self.recipe[0] = m
+            self.steady(m, self.recipe[1])
 
     def step_action(self, kind, arg):
-        """mkstate.py steps: do:ACTION, an action as in a job (JSON)."""
-        return json.loads(arg) if kind == "do" else None
+        """mkstate.py steps: do:ACTION, an action as in a job (JSON); with "steady": N in it the state is made as jobs with that field run."""
+        if kind != "do":
+            return None
+        act = json.loads(arg)
+        self.recipe = [None, act.pop("steady", None), self.new_run(act), 0]      # emulator, steps, what equal() remembers, frame of the action
+        return act
+
+    def settled(self, w):
+        m, steps, st, rel = self.recipe or (None,) * 4
+        if m and steps is not None:
+            self.equal(m, st, w, rel, 1)
+            self.recipe[3] += 1
+        return super().settled(w)
+
+    def equal(self, m, st, w, rel, seed):
+        """What an earlier map left gets fixed values: in the frames 0 and 1 of the action, in the dark, and when the picture comes back."""
+        from snesdis.emu import mesen
+        lit = self.lit(w)
+        if rel == 0 or w[BRIGHT] & 0x80:
+            for k in range(PATHS, PATHS + 6 * 0x59, 0x59):              # points of old ways, and a counter that nothing resets
+                for i in (*range(2, 0x36), *range(0x3A, 0x46), 0x47, 0x48, 0x4D, 0x4E):
+                    m.write(W + k + i, 0)
+                for i, v in ((0x33, 0xFFFF), (0x36, k - PATHS + 3), (0x38, k - PATHS)):         # an empty way, as 8F:9937 makes it
+                    for n, b in enumerate(le(v)):
+                        m.write(W + k + i + n, b)
+        if w[BRIGHT] & 0x80 and not st["blank"]:
+            for i in range(*EDGES):
+                m.write(W + i, 0)
+            for i in range(0xA000, 0x10000):                            # pictures of the figures and of the slots
+                m.write(i, 0, mesen.MEM_VRAM)
+            for pictures, before, after, n in SLOTS:                    # no picture is loaded, all slots are free, in order
+                for i in range(2 * n):
+                    m.write(W + pictures + i, 0xFF)
+                for i, (b, a) in enumerate(zip((n, *range(n), n + 1), (*range(1, n + 1), 0, n + 1))):
+                    m.write(W + before + i, b)
+                    m.write(W + after + i, a)
+        st["blank"] = w[BRIGHT] & 0x80
+        if rel < 2 or lit and not st["lit"]:
+            n = word(w, FRAMES) + 0x100 & 0xFF00
+            for i, b in enumerate(le(n) + bytes(2)):
+                m.write(W + FRAMES + i, b)
+            for a, v in LEFT_OVER:
+                for i, b in enumerate(le(v)):
+                    m.write(W + a + i, b)
+            for i in range(50):                                         # moving tiles: count, phase, picture shown
+                for a, b in zip(TILES, (0, 0, 0xFF)):
+                    m.write(W + a + i, b)
+            for i in range(8):
+                m.write(W + RANDOM + i, 0x35 * (i + 1 + seed) & 0xFF)
+        st["lit"] = lit
 
     def job_frame(self, m, st, job, w, rel):
         if rel == 0:
             self.steady(m, job.get("steady"))
+            if "lines" in job:                  # each job begins with the usual settings
+                self.lines(m, job["lines"])
         if "steady" in job:
-            lit = self.lit(w)
-            if rel == 0 or w[BRIGHT] & 0x80:
-                for k in range(PATHS, PATHS + 6 * 0x59, 0x59):              # points of old ways, and a counter that nothing resets
-                    for i in (*range(2, 0x36), *range(0x3A, 0x46), 0x4D, 0x4E):
-                        m.write(W + k + i, 0)
-            if rel == 0 or lit and not st["lit"]:
-                n = word(w, FRAMES) + 0x100 & 0xFF00
-                for i, b in enumerate(le(n) + bytes(2)):
-                    m.write(W + FRAMES + i, b)
-                for a, v in CARRIED:
-                    for i, b in enumerate(le(v)):
-                        m.write(W + a + i, b)
-                for i in range(8):
-                    m.write(W + RANDOM + i, 0x35 * (i + 1 + job.get("seed", 1)) & 0xFF)
-            st["lit"] = lit
+            self.equal(m, st, w, rel, job.get("seed", 1))
         if rel == 0 and "mix" in job:
             r = random.Random(job["mix"])
             for i in range(FLAG_BYTES):
@@ -557,7 +615,7 @@ class Evermore(EmuGame):
         return ["mix is for forced jobs with an action"] if "mix" in job and (job.get("set") != "forced" or not job.get("action")) else []
 
     def new_run(self, job):
-        return {"maps": [], "last": None, "ready": 0, "foes": set(), "lit": True}
+        return {"maps": [], "last": None, "ready": 0, "foes": set(), "lit": True, "blank": 0}
 
     def watch(self, st, w, f):
         n = word(w, MAP)

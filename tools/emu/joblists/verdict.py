@@ -20,7 +20,9 @@ later and the sound CPU sees a command earlier. `jobcmp.py` compares frame by fr
                           at most --tail frames before the end. The hash can only be equal when every write before it
                           was the same, so this says that the whole stream is the same
                   ppu     VRAM, CGRAM and OAM are the same again at a frame at most --tail frames before the end
-                At the end one ROM may be ahead by at most --tail frames (default 30).
+                At the end one ROM may be ahead by at most --tail frames (default 30). The start state is made by each ROM at its own
+                speed, so a figure can be in another step of its walk in it: pictures of the first --head frames (default 30) are
+                left out until ten in a row are the same.
     different   anything else, with the reason. Only these count: exit status 1 when there is one
 
 The sound CPU's RAM and the values it reads (spc, spcio) are not judged: it runs on its own clock, and what the game
@@ -59,7 +61,7 @@ import ppubytes                     # noqa: E402
 from snesdis.emu import jobcmp      # noqa: E402
 from snesdis.emu.env import P       # noqa: E402
 
-LAYOUTS = (("rot", "rotate"), ("r256", "rotate=256"))
+LAYOUTS = (("shf", "shuffle=1"), ("r256", "rotate=256"))
 COLS = dict(jobcmp.CHANNELS)
 VERDICTS = ("identical", "shifted", "explained", "different")
 
@@ -83,6 +85,18 @@ def same_order(a, b, tail):
     return None if len(starts) == n or starts[n] >= len(longer) - tail else int(starts[n]) + 1
 
 
+def begins(a, b, head):
+    """The first frames from which a and b show the same pictures, 10 in a row at least, both among the first `head`: (0, 0) when there are none"""
+    sa, sb = (np.flatnonzero(np.r_[True, x[1:] != x[:-1]]) for x in (a, b))
+    ra, rb = a[sa].tolist(), b[sb].tolist()
+    for t in range(2 * head):
+        for i in range(min(t + 1, len(sa))):
+            j = t - i
+            if j < len(sb) and sa[i] <= head and sb[j] <= head and ra[i:i + 10] == rb[j:j + 10] and min(len(ra) - i, len(rb) - j) > 9:
+                return int(sa[i]), int(sb[j])
+    return 0, 0
+
+
 def last_equal(a, b, tail):
     """None when a row of the last `tail` frames of a is also one of the last `tail` frames of b, else the last frame
     in which both were the same (0: never)."""
@@ -94,13 +108,14 @@ def last_equal(a, b, tail):
     return int(eq[-1]) + 1 if len(eq) else 0
 
 
-def judge(a, b, tail):
+def judge(a, b, tail, head=0):
     """The reasons why b is not a only shifted: [(channel, words)]"""
     out = []
+    i, j = begins(a[:, COLS["video"][0]], b[:, COLS["video"][0]], head)
     for ch in ("video", "map"):
-        f = same_order(a[:, COLS[ch][0]], b[:, COLS[ch][0]], tail)
+        f = same_order(a[i:, COLS[ch][0]], b[j:, COLS[ch][0]], tail)
         if f is not None:
-            out.append((ch, "%s: another order from frame %d on" % (ch, f)))
+            out.append((ch, "%s: another order from frame %d on" % (ch, f + i)))
     for ch in ("apu", "ppu"):
         f = last_equal(a[:, list(COLS[ch])], b[:, list(COLS[ch])], tail)
         if f is not None:
@@ -227,6 +242,7 @@ def main():
     ap.add_argument("--states", default=os.path.join(ROOT, "build", "cmp", "states"))
     ap.add_argument("--ids")
     ap.add_argument("--tail", type=int, default=30)
+    ap.add_argument("--head", type=int, default=30)
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
     if bool(a.out) == bool(a.moved):
@@ -265,7 +281,7 @@ def main():
                     if not jobcmp.differs(c):
                         found[name][i] = ("identical", [])
                         continue
-                    r = judge(np.load(os.path.join(out, "base", i + ".npy")), np.load(os.path.join(out, name, i + ".npy")), a.tail)
+                    r = judge(np.load(os.path.join(out, "base", i + ".npy")), np.load(os.path.join(out, name, i + ".npy")), a.tail, a.head)
                     found[name][i] = ("different" if r else "shifted", r)
     apart = {int(x.replace(":", ""), 16) & 0x3FFFFF for x in a.apart.split(",") if x}
     for name, rom in roms.items():

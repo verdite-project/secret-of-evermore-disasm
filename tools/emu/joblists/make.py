@@ -8,7 +8,7 @@ maps.jsonl    one job for each of the 127 maps: the game's own map change (scrip
 foes.jsonl    each kind of object that can fight, monsters and bosses, put beside the boy on open ground, and a fight with it
 bosses.jsonl  bosses on their own maps
 weapons.jsonl each of the 13 weapons at its last level, and the dog in each of its six shapes, against a strong foe
-spells.jsonl  each of the 35 formulas, chosen in the ring menu and aimed at a foe, and cast by a foe at both players
+spells.jsonl  each of the 35 formulas, chosen in the ring menu and aimed at a foe, and the 23 that scripts can cast, by a foe at both players
 menu.jsonl    each icon of the ring menus with the screen behind it, each thing used, a shop, the screens that scripts open
 
 The lists are tracked; docs/emulator-runs.md says how they are run.
@@ -27,6 +27,7 @@ LIFE = [["7E0A35", "E703"], ["7E4EB3", "E703"], ["7E0A7F", "E703"], ["7E4F61", "
 POINTS = {0x15: (20, 20), 0x31: (20, 20), 0x53: (20, 20), 0x61: (20, 20)}                    # maps to which no script leads
 
 
+EMPTY = 0x15                                                     # its record at 92:8019 is empty: the script it starts with is no script. The job ends before
 ENTRY = {0x13: 1, 0x2B: 1, 0x39: 1, 0x4C: 1, 0x5D: 1, 0x63: 1, 0x64: 1}     # maps where another place than the first gives more frames of control
 
 
@@ -41,7 +42,7 @@ def warp(m, entries, k=0):
 def job(i, action, frames, require, **more):
     d = {"id": i, "state": CONTROL}
     if action:
-        d["action"], d["steady"] = action, 12
+        d.update(action=action, steady=12, lines=100)
     d.update({"frames": frames, "set": "forced" if action else "legit"}, **more)
     d["require"] = require
     return d
@@ -129,7 +130,8 @@ def spell_jobs():
         yield field("formula_%02d" % n, d, 500,
                     [{"menu": "formulas"}, {"exec": "D1:CCD8"}], "ring", {"ring": "formulas", "slot": 0, "then": "- B - - - B", "times": 2}, seed=n,
                     **({"pokes": [["7E4F61", "0000"]]} if n == REVIVE else {}))
-        yield field("cast_%02d" % n, {"spawn": [[STRONG, 0, 64]], "cast": [[n, 100, "by" if n == 24 else "at"]]}, 400, [{"foe": STRONG}, {"exec": "CC:D0D0"}], seed=n)
+        if n < 23:                                              # the tables of command $9E, C4:5F97 and C4:5FC5, have no more
+            yield field("cast_%02d" % n, {"spawn": [[STRONG, 0, 64]], "cast": [[n, 100, "at"]]}, 400, [{"foe": STRONG}, {"exec": "CC:D0D0"}], seed=n)
 
 
 MENU_KEYS = "- Down Right B - Up Left B - Down B Down Right Right B - Y - Y"
@@ -164,12 +166,16 @@ def story_jobs():
     # both fall; from the title the game is loaded that this very ROM has saved: it holds addresses. The reset clears the work RAM `steady` needs
     d = job("story_defeat", {"poke": {"4EB3": 1, "4F61": 1}, "spawn": [[100, 0, -32], [85, 24, 24], [60, -24, 16]]}, 3300,
             [{"map": "1B"}, {"exec": "CD:B4FA"}], profile="again")
-    del d["steady"]
+    del d["steady"], d["lines"]
     yield dict(d, state="build/emu/states/saved.mss")
 
 
+# with the seed that is their number nobody hits in time, or the boss does not come out
+SEEDS = {"boss_18_020": 200, "dog_3_quick": 200, "dog_5_quick": 200, "foe_042": 200, "foe_054": 200, "foe_066": 200, "foe_073": 200, "foe_074": 200, "foe_102": 200, "foe_117": 200, "foe_130": 200, "foe_138": 200}
+
+
 def write(name, jobs):
-    jobs = list(jobs)
+    jobs = [dict(j, seed=SEEDS[j["id"]]) if j["id"] in SEEDS else j for j in jobs]
     with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
         for j in jobs:
             f.write(json.dumps(j) + "\n")
@@ -185,7 +191,7 @@ def main():
     write("weapons.jsonl", list(weapon_jobs()) + list(dog_jobs()))
     write("spells.jsonl", spell_jobs())
     write("menu.jsonl", menu_jobs())
-    write("maps.jsonl", [job("map_%02X" % m, dict(armed(m), **warp(m, entries, ENTRY.get(m, 0))), 900, [{"map": "%02X" % m}],
+    write("maps.jsonl", [job("map_%02X" % m, dict(armed(m), **warp(m, entries, ENTRY.get(m, 0))), *((900, [{"map": "%02X" % m}]) if m != EMPTY else (100, [{"ram": [["7E0ADB", "FF", "%02X" % m]]}])),
                              profile="visit", seed=m, input_after=60, repoke=LIFE) for m in range(scripts.MAPS)])
 
 
