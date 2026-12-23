@@ -6,6 +6,7 @@ the bytes of the ROM. The build uses the files; without a change it gives the or
 | Codec | Files in `assets/` | Page |
 |---|---|---|
 | `script` | event scripts as text, one file for each map | [script.md](script.md), language: [../script.md](../script.md) |
+| `text` | all texts and the two fonts | [text.md](text.md) |
 | `sound` | songs and effects as text, samples as WAV, driver as source | [sound.md](sound.md) |
 | `animation` | animation scripts of everything on the map as text, one file for each bank | [animation.md](animation.md) |
 

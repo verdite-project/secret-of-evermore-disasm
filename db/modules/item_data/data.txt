@@ -5,5 +5,6 @@ C4:5A84-C4:5BDE bytes
 C4:5D97 +2 words
 C4:5D99-C4:5DDF ptr16 bank=C4
 C4:5DDF-C4:5EAF bytes
+C4:5FC5-C4:5FF3 ptr16 bank=C4
 C4:5FF3-C4:601F ptr16 bank=C4
-C4:601F-C4:6165 bytes
+C4:601F-C4:60AE bytes

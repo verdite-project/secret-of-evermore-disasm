@@ -8,34 +8,34 @@ CD:8BD6 .loword(data_C41924)  # ptrimm, trace.txt:30
 CD:8C13 .loword(data_C41924)  # ptrimm, trace.txt:31
 CD:8C26 .loword(data_CD8DF8)  # ptr24 low word to CD:8C26, used by [$0022]
 CD:8C2B ^data_CD8DF8  # ptr24 bank byte of the pointer at CD:8C26
-CD:8C40 .loword(data_C4601F+222)  # ptr24 low word to CD:8C40, used by [$0022]
-CD:8C45 ^(data_C4601F+222)  # ptr24 bank byte of the pointer at CD:8C40
-CD:8CB0 .loword(data_C4601F+177)  # ptr24 low word to CD:8CB0, used by [$0022]
-CD:8CB5 ^(data_C4601F+177)  # ptr24 bank byte of the pointer at CD:8CB0
-CD:8D20 .loword(data_C4601F+193)  # ptr24 low word to CD:8D20, used by [$0022]
-CD:8D25 ^(data_C4601F+193)  # ptr24 bank byte of the pointer at CD:8D20
-CD:8D90 .loword(data_C4601F+208)  # ptr24 low word to CD:8D90, used by [$0022]
-CD:8D95 ^(data_C4601F+208)  # ptr24 bank byte of the pointer at CD:8D90
+CD:8C40 .loword(MenuTexts+79)  # ptr24 low word to CD:8C40, used by [$0022]
+CD:8C45 ^(MenuTexts+79)  # ptr24 bank byte of the pointer at CD:8C40
+CD:8CB0 .loword(MenuTexts+34)  # ptr24 low word to CD:8CB0, used by [$0022]
+CD:8CB5 ^(MenuTexts+34)  # ptr24 bank byte of the pointer at CD:8CB0
+CD:8D20 .loword(MenuTexts+50)  # ptr24 low word to CD:8D20, used by [$0022]
+CD:8D25 ^(MenuTexts+50)  # ptr24 bank byte of the pointer at CD:8D20
+CD:8D90 .loword(MenuTexts+65)  # ptr24 low word to CD:8D90, used by [$0022]
+CD:8D95 ^(MenuTexts+65)  # ptr24 bank byte of the pointer at CD:8D90
 CD:8DFF .loword(data_CD8FD1)  # ptr24 low word to CD:8DFF, used by [$0022]
 CD:8E04 ^data_CD8FD1  # ptr24 bank byte of the pointer at CD:8DFF
-CD:8E19 .loword(data_C4601F+235)  # ptr24 low word to CD:8E19, used by [$0022]
-CD:8E1E ^(data_C4601F+235)  # ptr24 bank byte of the pointer at CD:8E19
-CD:8E89 .loword(data_C4601F+249)  # ptr24 low word to CD:8E89, used by [$0022]
-CD:8E8E ^(data_C4601F+249)  # ptr24 bank byte of the pointer at CD:8E89
-CD:8EF9 .loword(data_C4601F+260)  # ptr24 low word to CD:8EF9, used by [$0022]
-CD:8EFE ^(data_C4601F+260)  # ptr24 bank byte of the pointer at CD:8EF9
-CD:8F69 .loword(data_C4601F+274)  # ptr24 low word to CD:8F69, used by [$0022]
-CD:8F6E ^(data_C4601F+274)  # ptr24 bank byte of the pointer at CD:8F69
+CD:8E19 .loword(MenuTexts+92)  # ptr24 low word to CD:8E19, used by [$0022]
+CD:8E1E ^(MenuTexts+92)  # ptr24 bank byte of the pointer at CD:8E19
+CD:8E89 .loword(MenuTexts+106)  # ptr24 low word to CD:8E89, used by [$0022]
+CD:8E8E ^(MenuTexts+106)  # ptr24 bank byte of the pointer at CD:8E89
+CD:8EF9 .loword(MenuTexts+117)  # ptr24 low word to CD:8EF9, used by [$0022]
+CD:8EFE ^(MenuTexts+117)  # ptr24 bank byte of the pointer at CD:8EF9
+CD:8F69 .loword(MenuTexts+131)  # ptr24 low word to CD:8F69, used by [$0022]
+CD:8F6E ^(MenuTexts+131)  # ptr24 bank byte of the pointer at CD:8F69
 CD:8FD6 .loword(data_CD91A8)  # ptr24 low word to CD:8FD6, used by [$0022]
 CD:8FDB ^data_CD91A8  # ptr24 bank byte of the pointer at CD:8FD6
-CD:8FF0 .loword(data_C4601F+287)  # ptr24 low word to CD:8FF0, used by [$0022]
-CD:8FF5 ^(data_C4601F+287)  # ptr24 bank byte of the pointer at CD:8FF0
-CD:9060 .loword(data_C4601F+298)  # ptr24 low word to CD:9060, used by [$0022]
-CD:9065 ^(data_C4601F+298)  # ptr24 bank byte of the pointer at CD:9060
-CD:90D0 .loword(data_C4601F+311)  # ptr24 low word to CD:90D0, used by [$0022]
-CD:90D5 ^(data_C4601F+311)  # ptr24 bank byte of the pointer at CD:90D0
-CD:9140 .loword(data_C4601F+317)  # ptr24 low word to CD:9140, used by [$0022]
-CD:9145 ^(data_C4601F+317)  # ptr24 bank byte of the pointer at CD:9140
+CD:8FF0 .loword(MenuTexts+144)  # ptr24 low word to CD:8FF0, used by [$0022]
+CD:8FF5 ^(MenuTexts+144)  # ptr24 bank byte of the pointer at CD:8FF0
+CD:9060 .loword(MenuTexts+155)  # ptr24 low word to CD:9060, used by [$0022]
+CD:9065 ^(MenuTexts+155)  # ptr24 bank byte of the pointer at CD:9060
+CD:90D0 .loword(MenuTexts+168)  # ptr24 low word to CD:90D0, used by [$0022]
+CD:90D5 ^(MenuTexts+168)  # ptr24 bank byte of the pointer at CD:90D0
+CD:9140 .loword(MenuTexts+174)  # ptr24 low word to CD:9140, used by [$0022]
+CD:9145 ^(MenuTexts+174)  # ptr24 bank byte of the pointer at CD:9140
 CD:9245 .loword(data_D0AA8B)  # ptrarg A of the call at CD:9248
 CD:924F .loword(data_D0A98B)  # ptrarg A of the call at CD:9252
 CD:946D .loword(data_CC3AD2)  # ptr24 low word to CD:946D, used by [$0026]
@@ -60,31 +60,31 @@ CD:A1AB .loword(data_C41924)  # ptrimm, trace.txt:39
 CD:A1E8 .loword(data_C41924)  # ptrimm, trace.txt:40
 CD:A225 .loword(data_C41924)  # ptrimm, trace.txt:41
 CD:A262 .loword(data_C41924)  # ptrimm, trace.txt:42
-CD:A2B3 .loword(data_CDA69B)  # ptr24 low word to CD:A2B3, used by [$0022]
-CD:A2BB ^data_CDA69B  # ptr24 bank byte of the pointer at CD:A2B3
-CD:A2C7 .loword(data_CDA6A3)  # ptr24 low word to CD:A2C7, used by [$0022]
-CD:A2CC ^data_CDA6A3  # ptr24 bank byte of the pointer at CD:A2C7
-CD:A2DC .loword(data_CDA6A7)  # ptr24 low word to CD:A2DC, used by [$0022]
-CD:A2E1 ^data_CDA6A7  # ptr24 bank byte of the pointer at CD:A2DC
-CD:A2F1 .loword(data_CDA6AE)  # ptr24 low word to CD:A2F1, used by [$0022]
-CD:A2F6 ^data_CDA6AE  # ptr24 bank byte of the pointer at CD:A2F1
-CD:A306 .loword(data_CDA6B3)  # ptr24 low word to CD:A306, used by [$0022]
-CD:A30B ^data_CDA6B3  # ptr24 bank byte of the pointer at CD:A306
+CD:A2B3 .loword(data_CDA692+9)  # ptr24 low word to CD:A2B3, used by [$0022]
+CD:A2BB ^(data_CDA692+9)  # ptr24 bank byte of the pointer at CD:A2B3
+CD:A2C7 .loword(data_CDA692+17)  # ptr24 low word to CD:A2C7, used by [$0022]
+CD:A2CC ^(data_CDA692+17)  # ptr24 bank byte of the pointer at CD:A2C7
+CD:A2DC .loword(data_CDA692+21)  # ptr24 low word to CD:A2DC, used by [$0022]
+CD:A2E1 ^(data_CDA692+21)  # ptr24 bank byte of the pointer at CD:A2DC
+CD:A2F1 .loword(data_CDA692+28)  # ptr24 low word to CD:A2F1, used by [$0022]
+CD:A2F6 ^(data_CDA692+28)  # ptr24 bank byte of the pointer at CD:A2F1
+CD:A306 .loword(data_CDA692+33)  # ptr24 low word to CD:A306, used by [$0022]
+CD:A30B ^(data_CDA692+33)  # ptr24 bank byte of the pointer at CD:A306
 CD:A485 .loword(data_CDA491)  # ptr24 low word to CD:A485, used by [$0022]
 CD:A48A ^data_CDA491  # ptr24 bank byte of the pointer at CD:A485
-CD:A4D7 .loword(data_CDA6E6)  # ptr24 low word to CD:A4D7, used by [$0022]
-CD:A4DC ^data_CDA6E6  # ptr24 bank byte of the pointer at CD:A4D7
-CD:A4FD .loword(data_CDA6E6)  # ptrimm, seeds.txt:432
-CD:A575 .loword(data_CDA6BB)  # ptr24 low word to CD:A575, used by [$0022]
-CD:A57A ^data_CDA6BB  # ptr24 bank byte of the pointer at CD:A575
-CD:A58A .loword(data_CDA6CA)  # ptr24 low word to CD:A58A, used by [$0022]
-CD:A58F ^data_CDA6CA  # ptr24 bank byte of the pointer at CD:A58A
-CD:A59F .loword(data_CDA6DB)  # ptr24 low word to CD:A59F, used by [$0022]
-CD:A5A4 ^data_CDA6DB  # ptr24 bank byte of the pointer at CD:A59F
-CD:A5B4 .loword(data_CDA6D2)  # ptr24 low word to CD:A5B4, used by [$0022]
-CD:A5B9 ^data_CDA6D2  # ptr24 bank byte of the pointer at CD:A5B4
-CD:A5C9 .loword(data_CDA6C3)  # ptr24 low word to CD:A5C9, used by [$0022]
-CD:A5CE ^data_CDA6C3  # ptr24 bank byte of the pointer at CD:A5C9
+CD:A4D7 .loword(data_CDA692+84)  # ptr24 low word to CD:A4D7, used by [$0022]
+CD:A4DC ^(data_CDA692+84)  # ptr24 bank byte of the pointer at CD:A4D7
+CD:A4FD .loword(data_CDA692+84)  # ptrimm, seeds.txt:432
+CD:A575 .loword(data_CDA692+41)  # ptr24 low word to CD:A575, used by [$0022]
+CD:A57A ^(data_CDA692+41)  # ptr24 bank byte of the pointer at CD:A575
+CD:A58A .loword(data_CDA692+56)  # ptr24 low word to CD:A58A, used by [$0022]
+CD:A58F ^(data_CDA692+56)  # ptr24 bank byte of the pointer at CD:A58A
+CD:A59F .loword(data_CDA692+73)  # ptr24 low word to CD:A59F, used by [$0022]
+CD:A5A4 ^(data_CDA692+73)  # ptr24 bank byte of the pointer at CD:A59F
+CD:A5B4 .loword(data_CDA692+64)  # ptr24 low word to CD:A5B4, used by [$0022]
+CD:A5B9 ^(data_CDA692+64)  # ptr24 bank byte of the pointer at CD:A5B4
+CD:A5C9 .loword(data_CDA692+49)  # ptr24 low word to CD:A5C9, used by [$0022]
+CD:A5CE ^(data_CDA692+49)  # ptr24 bank byte of the pointer at CD:A5C9
 CD:A6F6 .loword(data_D0AAAB)  # ptrarg A of the call at CD:A6FC
 CD:A700 .loword(data_D0AACB)  # ptrarg A of the call at CD:A706
 CD:A70A .loword(data_D0AA8B)  # ptrarg A of the call at CD:A710
@@ -100,33 +100,33 @@ CD:AA62 .loword(data_C41924)  # ptrimm, trace.txt:43
 CD:AA9F .loword(data_C41924)  # ptrimm, trace.txt:44
 CD:AADC .loword(data_C41924)  # ptrimm, trace.txt:45
 CD:AB19 .loword(data_C41924)  # ptrimm, trace.txt:46
-CD:AB5E .loword(data_CDAF71)  # ptr24 low word to CD:AB5E, used by [$0022]
-CD:AB66 ^data_CDAF71  # ptr24 bank byte of the pointer at CD:AB5E
-CD:AB72 .loword(data_CDAF79)  # ptr24 low word to CD:AB72, used by [$0022]
-CD:AB77 ^data_CDAF79  # ptr24 bank byte of the pointer at CD:AB72
-CD:AB87 .loword(data_CDAF7D)  # ptr24 low word to CD:AB87, used by [$0022]
-CD:AB8C ^data_CDAF7D  # ptr24 bank byte of the pointer at CD:AB87
-CD:AB9C .loword(data_CDAF84)  # ptr24 low word to CD:AB9C, used by [$0022]
-CD:ABA1 ^data_CDAF84  # ptr24 bank byte of the pointer at CD:AB9C
-CD:ABB1 .loword(data_CDAF89)  # ptr24 low word to CD:ABB1, used by [$0022]
-CD:ABB6 ^data_CDAF89  # ptr24 bank byte of the pointer at CD:ABB1
+CD:AB5E .loword(data_CDAF68+9)  # ptr24 low word to CD:AB5E, used by [$0022]
+CD:AB66 ^(data_CDAF68+9)  # ptr24 bank byte of the pointer at CD:AB5E
+CD:AB72 .loword(data_CDAF68+17)  # ptr24 low word to CD:AB72, used by [$0022]
+CD:AB77 ^(data_CDAF68+17)  # ptr24 bank byte of the pointer at CD:AB72
+CD:AB87 .loword(data_CDAF68+21)  # ptr24 low word to CD:AB87, used by [$0022]
+CD:AB8C ^(data_CDAF68+21)  # ptr24 bank byte of the pointer at CD:AB87
+CD:AB9C .loword(data_CDAF68+28)  # ptr24 low word to CD:AB9C, used by [$0022]
+CD:ABA1 ^(data_CDAF68+28)  # ptr24 bank byte of the pointer at CD:AB9C
+CD:ABB1 .loword(data_CDAF68+33)  # ptr24 low word to CD:ABB1, used by [$0022]
+CD:ABB6 ^(data_CDAF68+33)  # ptr24 bank byte of the pointer at CD:ABB1
 CD:AD30 .loword(data_CDAD3C)  # ptr24 low word to CD:AD30, used by [$0022]
 CD:AD35 ^data_CDAD3C  # ptr24 bank byte of the pointer at CD:AD30
-CD:AD82 .loword(data_CDAFCA)  # ptr24 low word to CD:AD82, used by [$0022]
-CD:AD87 ^data_CDAFCA  # ptr24 bank byte of the pointer at CD:AD82
-CD:ADA8 .loword(data_CDAFCA)  # ptrimm, seeds.txt:433
-CD:ADE0 .loword(data_CDAFBC)  # ptr24 low word to CD:ADE0, used by [$0022]
-CD:ADE5 ^data_CDAFBC  # ptr24 bank byte of the pointer at CD:ADE0
-CD:AE4B .loword(data_CDAF91)  # ptr24 low word to CD:AE4B, used by [$0022]
-CD:AE50 ^data_CDAF91  # ptr24 bank byte of the pointer at CD:AE4B
-CD:AE60 .loword(data_CDAFA0)  # ptr24 low word to CD:AE60, used by [$0022]
-CD:AE65 ^data_CDAFA0  # ptr24 bank byte of the pointer at CD:AE60
-CD:AE75 .loword(data_CDAFB1)  # ptr24 low word to CD:AE75, used by [$0022]
-CD:AE7A ^data_CDAFB1  # ptr24 bank byte of the pointer at CD:AE75
-CD:AE8A .loword(data_CDAFA8)  # ptr24 low word to CD:AE8A, used by [$0022]
-CD:AE8F ^data_CDAFA8  # ptr24 bank byte of the pointer at CD:AE8A
-CD:AE9F .loword(data_CDAF99)  # ptr24 low word to CD:AE9F, used by [$0022]
-CD:AEA4 ^data_CDAF99  # ptr24 bank byte of the pointer at CD:AE9F
+CD:AD82 .loword(data_CDAF68+98)  # ptr24 low word to CD:AD82, used by [$0022]
+CD:AD87 ^(data_CDAF68+98)  # ptr24 bank byte of the pointer at CD:AD82
+CD:ADA8 .loword(data_CDAF68+98)  # ptrimm, seeds.txt:433
+CD:ADE0 .loword(data_CDAF68+84)  # ptr24 low word to CD:ADE0, used by [$0022]
+CD:ADE5 ^(data_CDAF68+84)  # ptr24 bank byte of the pointer at CD:ADE0
+CD:AE4B .loword(data_CDAF68+41)  # ptr24 low word to CD:AE4B, used by [$0022]
+CD:AE50 ^(data_CDAF68+41)  # ptr24 bank byte of the pointer at CD:AE4B
+CD:AE60 .loword(data_CDAF68+56)  # ptr24 low word to CD:AE60, used by [$0022]
+CD:AE65 ^(data_CDAF68+56)  # ptr24 bank byte of the pointer at CD:AE60
+CD:AE75 .loword(data_CDAF68+73)  # ptr24 low word to CD:AE75, used by [$0022]
+CD:AE7A ^(data_CDAF68+73)  # ptr24 bank byte of the pointer at CD:AE75
+CD:AE8A .loword(data_CDAF68+64)  # ptr24 low word to CD:AE8A, used by [$0022]
+CD:AE8F ^(data_CDAF68+64)  # ptr24 bank byte of the pointer at CD:AE8A
+CD:AE9F .loword(data_CDAF68+49)  # ptr24 low word to CD:AE9F, used by [$0022]
+CD:AEA4 ^(data_CDAF68+49)  # ptr24 bank byte of the pointer at CD:AE9F
 CD:AFDA .loword(data_D0AAAB)  # ptrarg A of the call at CD:AFE0
 CD:AFE4 .loword(data_D0AACB)  # ptrarg A of the call at CD:AFEA
 CD:AFEE .loword(data_D0C3AB)  # ptrarg A of the call at CD:AFF4

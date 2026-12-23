@@ -51,8 +51,8 @@ CD:C611 .loword(data_C41924)  # ptrimm, trace.txt:61
 CD:C647 .loword(data_C41924)  # ptrimm, trace.txt:62
 CD:C65A .loword(data_CDC6CE)  # ptr24 low word to CD:C65A, used by [$0022]
 CD:C65F ^data_CDC6CE  # ptr24 bank byte of the pointer at CD:C65A
-CD:C699 .loword(data_CDC6DF)  # ptr24 low word to CD:C699, used by [$0022]
-CD:C69E ^data_CDC6DF  # ptr24 bank byte of the pointer at CD:C699
+CD:C699 .loword(data_CDC6CE+17)  # ptr24 low word to CD:C699, used by [$0022]
+CD:C69E ^(data_CDC6CE+17)  # ptr24 bank byte of the pointer at CD:C699
 CD:C80F .loword(data_D0AA4B)  # ptrarg A of the call at CD:C815
 CD:C819 .loword(data_D0A98B)  # ptrarg A of the call at CD:C81F
 CD:C86A .loword(data_CC38B5)  # ptr24 low word to CD:C86A, used by [$0026]

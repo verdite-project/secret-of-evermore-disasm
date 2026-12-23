@@ -1,6 +1,6 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
-C0:0000-C0:8000  unsorted  unsorted/bank_c0_lo.s
+C0:0000-C0:8000  text  text/data/bank_c0.s  fixed
 C0:8000-C0:8507  system  system/boot.s  run=00
 C0:8507-C0:885E  system  system/queues.s  run=80
 C0:885E-C0:8860  system  system/stop.s  run=00
@@ -18,12 +18,12 @@ C0:BC00-C0:CE35  flight  flight/control.s  run=80
 C0:CE35-C0:E18F  flight  flight/draw.s  run=80
 C0:E18F-C0:FFB0  flight  flight/tables.s  run=80
 C0:FFB0-C1:0000  system  system/header.s  fixed  run=00
-C1:0000-C1:8000  unsorted  unsorted/bank_c1_lo.s
+C1:0000-C1:8000  text  text/data/bank_c1.s  fixed
 C1:8000-C1:9900  sound  sound/programs.s  run=81
 C1:9900-C2:0000  sound  sound/data_c1.s  fixed  run=81
-C2:0000-C2:8000  unsorted  unsorted/bank_c2_lo.s
+C2:0000-C2:8000  text  text/data/bank_c2.s  fixed
 C2:8000-C3:0000  sound  sound/data_c2.s  fixed  run=82
-C3:0000-C3:2DB4  unsorted  unsorted/bank_c3_lo.s  fixed
+C3:0000-C3:2DB4  text  text/data/bank_c3.s  fixed
 C3:2DB4-C3:8000  gfx  gfx/bgtiles_c3_lo.s
 C3:8000-C4:0000  sound  sound/data_c3.s  fixed  run=83
 C4:0000-C4:0C82  gfx  gfx/font_a.s  fixed
@@ -147,7 +147,7 @@ D1:C5AE-D1:C73F  effect  effect/impact.s  run=91
 D1:C73F-D1:CB9A  weather  effect/light.s  run=91
 D1:CB9A-D1:CF13  alchemy  item/alchemy.s  run=91
 D1:CF13-D1:D000  gfx  gfx/bgtiles_d1_cf13.s  run=91
-D1:D000-D1:FE88  unsorted  unsorted/bank_d1_d000.s  fixed  run=91
+D1:D000-D1:FE88  text  text/data/directory.s  run=91
 D1:FE88-D2:0000  gfx  gfx/bgtiles_d1_hi.s  run=91
 D2:0000-D2:5BB0  gfx  gfx/sprites8_d2.s
 D2:5BB0-D2:8000  gfx  gfx/bgtiles_d2_lo.s
