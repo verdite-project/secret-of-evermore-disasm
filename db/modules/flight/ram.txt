@@ -36,8 +36,8 @@
 7E:14A2 2 centerY
 7E:14A4 2 directionX
 7E:14A6 2 directionY
-7E:14A8 2 moveX                note=way of this frame, 1/256
-7E:14AA 2 moveY
+7E:14A8 2 flightMoveX                note=way of this frame, 1/256
+7E:14AA 2 flightMoveY
 7E:14AC 2 flightX              note=half pixels, 0-$7FF
 7E:14AE 2 flightY
 7E:14B0 2 flightAngle          note=high byte = angle, $100 = a full turn; grows to the left

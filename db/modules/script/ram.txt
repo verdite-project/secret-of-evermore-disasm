@@ -15,11 +15,11 @@
 7E:2258 2 savedVariables       note=start of the saved script variables, up to 7E:2833
 7E:2834 $C8 tempVariables      note=script variables that each change of the map clears
 7E:22EE 2 scriptState22EE      note=flags; bit 0 is cleared when all tasks are removed
-7E:2348 1 moneyPurse           note=offset from money of the purse in use: 0, 3, 6, 9
-7E:235B 1 scriptTm             note=for Script_SetScreen
-7E:235C 1 scriptTs
-7E:235D 1 scriptCgadsub
-7E:235E 1 scriptCgwsel
+7E:2348 1 purse           note=offset from money of the purse in use: 0, 3, 6, 9
+7E:235B 1 screenTm             note=for Script_SetScreen
+7E:235C 1 screenTs
+7E:235D 1 screenCgadsub
+7E:235E 1 screenCgwsel
 7E:23C7 2 healedStatus         note=effect that Script_HealStatus ends, 0 = all
 7E:23CB 2 cyclePalette         note=offset in the palettes at D0:A7CB for the colour cycle commands, 0 = none
 7E:23D3 2 keepMessages         note=not 0: Script_Notify leaves older messages in the queue
@@ -27,7 +27,7 @@
 7E:23D7 2 damageDefended       note=not 0: the next Script_Damage minds the defence
 7E:23D9 2 animateDead          note=not 0: the next Script_Animate also takes objects without hit points
 7E:23DB 2 teleportLevel        note=height level for the next Script_Teleport, negative = as the map says
-7E:23E3 2 scriptMoved          note=1 when Script_StepBy could move the object
+7E:23E3 2 stepDone          note=1 when Script_StepBy could move the object
 7E:2429 2 stepArea             note=last step-on area the player reached: offset of its script in ScriptTable, negative = none
 # --- shops and money
 7E:0AC6 $C money               note=four purses of 3 bytes

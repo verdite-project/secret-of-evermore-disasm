@@ -124,7 +124,7 @@ A script fills a list and opens it:
 | 7E:0BA1 | goodsRing | the ring made of it: number of entries, chosen one, then the entries |
 | 7E:0BC5 | shopPrices | price of each, words |
 | 7E:0BF5 | sellPrice | what the shop pays for the chosen thing |
-| 7E:0AC6 | money | four purses of 3 bytes; `moneyPurse` 7E:2348 is the offset of the one in use |
+| 7E:0AC6 | money | four purses of 3 bytes; `purse` 7E:2348 is the offset of the one in use |
 
 - The first B makes the thing blink (its place in the ring goes to 7E:0BF9), the second B on the same thing buys or sells it, Y takes the choice back.
 - B buys one piece of an item or of equipment, at most 6 of each, or five pieces of an ingredient at once, at most 99 (CE:8E39, CE:8F06, CE:8D6C).
@@ -182,7 +182,7 @@ A slot (record `SaveSlot` in `db/modules/save/structs.txt`, which has every fiel
 | $155, $19B | $46 each | 7E:2F52, 2F98 | progress and level of the formulas |
 | $1E1 | $16 | 7E:2FDE | ingredientsUsed |
 | $1F7 | $92 | 7E:2258-22E9 | script variables: flags of the story, weapons and charms owned, formulas known |
-| $289 | $5C | 7E:22FF-235A | ingredients, items ($29F), equipment ($2A7), moneyPurse ($2D2), shotKind ($2D3) |
+| $289 | $5C | 7E:22FF-235A | ingredients, items ($29F), equipment ($2A7), purse ($2D2), shotKind ($2D3) |
 | $2E5 | $2C | 7E:2361-238C | storyEra ($2E7), landingPlace ($301) and other script variables |
 | $311 | $20 | 7E:2513-2532 | trade goods ($315) |
 

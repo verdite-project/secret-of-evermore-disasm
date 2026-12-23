@@ -90,8 +90,8 @@ C0:DA6B head A (0-$FF) to the angle $00-$40 with the same absolute sine. In: 16-
 C0:DA9A head Moves the machine by its speed along its angle. In: any widths, DB = $80. Out: 16-bit A and index.
 C0:DA9A head Clobbers A, X, 7E:0016.
 C0:DAA6 head directionX and directionY = sine and cosine of the angle, 0 without speed.
-C0:DACC head Adds them |speed| / 256 times to moveX and moveY; both 0 without speed.
-C0:DB04 head Takes the whole part of moveX/moveY to the position, against the angle if speed is below 0.
+C0:DACC head Adds them |speed| / 256 times to flightMoveX and flightMoveY; both 0 without speed.
+C0:DB04 head Takes the whole part of flightMoveX/flightMoveY to the position, against the angle if speed is below 0.
 C0:DBB3 head bg1ScrollX/Y and centerX/Y for the position; an odd position is half a pixel and is made up through a shift that
 C0:DBB3 head turns with the picture. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002, 7E:0006, 7E:000A.
 C0:DCE1 head The same for the view with the horizon, in whole pixels.

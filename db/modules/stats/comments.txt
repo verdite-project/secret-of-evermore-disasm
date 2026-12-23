@@ -25,11 +25,11 @@ CF:8398 head attack of its shot, his own attack + 18 goes to bazookaPower. CHARM
 CF:84F5 head Stats_LevelUpBoy for the dog.
 CF:857D head The same for the dog: level, bonuses, charms, collar. In the shape $C it has 80 more attack and 250 more
 CF:857D head defence.
-CF:8689 head The money of the dead currentObject goes into the purse in use (moneyPurse); from 500 on with a
+CF:8689 head The money of the dead currentObject goes into the purse in use (purse); from 500 on with a
 CF:8689 head message. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-000A, textPtr, sourcePtr.
 CF:8704 head Names of the four currencies in bank $C4, 3 bytes each.
-CF:9210 head Does what scripts have asked for: a charm given (charmGiven) or taken (charmTaken), a weapon
-CF:9210 head (weaponWanted; negative: all weapons are taken away). Then, when weapon or noWeapon changed, the
+CF:9210 head Does what scripts have asked for: a charm given (charmWanted) or taken (charmToTake), a weapon
+CF:9210 head (weaponWanted; negative: all weapons are taken away). Then, when weapon or noAttack changed, the
 CF:9210 head looks of the boy. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:000E, 7E:0012-0014,
 CF:9210 head sourcePtr, vramArg.
 CF:936D head Six records of 40 bytes (DogShape): the dog of each era.

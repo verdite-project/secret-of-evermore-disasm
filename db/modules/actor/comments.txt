@@ -68,14 +68,15 @@ CF:C618 head Drawing of an object by Object::drawKind.
 CF:C61E head Writes the DrawRequest of all active objects and draws the two faces of the status bar when it is
 CF:C61E head shown. 16-bit A and index, any DB. Clobbers A, X, Y, 7E:0002-0008, 7E:0012-0018, 7E:0042, 7E:004C,
 CF:C61E head sourcePtr.
-CF:C6C5 head drawKind 0: a request for the shadow and one for the picture zPos / 16 pixels higher. Higher than drawOverHeight
+CF:C6C5 head drawKind 0: a request for the shadow and one for the picture zPos / 16 pixels higher. Higher than frontHeight
 CF:C6C5 head it gets the highest priority. In: currentObject.
 CF:C75A head drawKind 2: only finds out whether it is on the screen.
 CF:C761 head drawKind 4: Parts_Draw for its partList.
-CF:C773 head In: Y = object; 16-bit A and index, DB = $7E. Out: 7E:0002, 7E:0004 = x, y on the screen, 7E:0006 = bits and
-CF:C773 head mask for DrawRequest::attr: priority from its level and the attribute of the block, its palette, 7E:0008 =
-CF:C773 head Object::onScreen = depth, 0 and Z = 1 when it is too far outside or the block hides everything (number 8 in bits
-CF:C773 head 8-11 of the attribute). Clobbers A, X, 7E:0012.
+CF:C773 head In: Y = object; 16-bit A and index, DB = $7E. Out: 7E:0002, 7E:0004 = x, y on the screen, 7E:0006
+CF:C773 head = bits and mask for DrawRequest::attr: priority from its level and the attribute of the block, its
+CF:C773 head palette, 7E:0008 = Object::onScreen = depth, 0 and Z = 1 when it is too far outside or the block
+CF:C773 head hides everything (number 8 in bits 8-11 of the attribute). With flyersInFront an object with
+CF:C773 head OBJ_MAP_EDGE_ONLY gets the highest priority whatever the block says. Clobbers A, X, 7E:0012.
 CF:C824 head In: Y = object; 16-bit A and index, DB = $7E. Out: 7E:0002, 7E:0004 = place of its body on the screen: x +
 CF:C824 head bodyX, y - zPos / 16 + bodyHeight. Clobbers A.
 CF:C84C head The same without bodyX and bodyHeight.

@@ -1,7 +1,7 @@
 # Names
 
 One thing has one word, in every module, in the comments and on the pages. This is the list for the engine and the data; names in the event scripts follow
-[script.md](script.md#names).
+[script.md](script.md#names). A cell or a field of an object that both sides use has the same name in both (`python tools/formats/script/cellnames.py`).
 
 | Form | For |
 |---|---|
@@ -31,7 +31,7 @@ Names have the American `color`; the prose has `colour`.
 | spell | only for the second list of the same effects, those that scripts cast for enemies (`SpellEffects`) | |
 | helper | who comes when a call bead is used; bead = the thing that is used up | |
 | status | an effect that lasts, one of the four in `Object::statuses` | buff, ailment |
-| hit points | of an object | health, energy |
+| hit points | of an object, `hitPoints` | health, energy |
 | money, purse | an amount; the place for one of the four currencies | |
 | era | one of the times of the story, `storyEra` (`ERA_` in the scripts) | age |
 | stats | attack, defence and the other numbers of a person | figures |

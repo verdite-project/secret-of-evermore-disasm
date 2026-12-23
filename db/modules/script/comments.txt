@@ -88,7 +88,7 @@ CC:D5AA head Command $7E: changes money. Parameters: divisor, purse to take from
 CC:D5AA head money * factor / divisor (24 bits, factor and divisor 8 bits), the old one keeps the remainder of the division, in
 CC:D5AA head units of the new purse. Clobbers as Script_Evaluate.
 CC:D6A7 head Command $30 ($31, $32): plays a sound effect. Parameter: byte, offset in Sound_ScriptEffects; a negative entry =
-CC:D6A7 head no sound. Its pitch is scriptEffectPitch, which is set back to 0.
+CC:D6A7 head no sound. Its pitch is soundPitch, which is set back to 0.
 CC:D6D6 head Command $33: loads a song and starts it. Parameter: byte, offset in Sound_ScriptSongs; a negative entry: only
 CC:D6D6 head silence. Gives the sound CPU commands $1A, $2A (volume of effects $A0) and $2C before; NMI and IRQ are off until it
 CC:D6D6 head is done.
@@ -217,7 +217,7 @@ CC:E00D head Command $43: puts an object at a place. Parameters: object, x and y
 CC:E00D head teleportLevel, which is set back to $FFFF; with $FFFF the level comes from the map. Nothing happens when bit 3 of
 CC:E00D head Object::flags is set (it is being removed).
 CC:E01D head In: currentObject, xArg, yArg. As Script_Teleport.
-CC:E040 head Command $B9: moves an object by some pixels at once. Parameters: object, distance in x and y. scriptMoved = 1, or 0
+CC:E040 head Command $B9: moves an object by some pixels at once. Parameters: object, distance in x and y. stepDone = 1, or 0
 CC:E040 head when something was in the way or the object is being removed.
 CC:E08E head Command $7A: stores a word. Parameters: address in 7E, value.
 CC:E09D head Command $7B: stores a byte. Parameters: address in 7E, value.
@@ -242,8 +242,8 @@ CC:E17A head starts with the text at C4:60AC. Then sets up the map again and sta
 CC:E1FD head Where the names are kept: address and bank, 3 bytes each.
 CC:E203 head Command $80: lets the message queue go on (Message_Resume).
 CC:E209 head Command $81: holds the message queue (Message_Hold).
-CC:E20F head Command $82: sets the layers of main and sub screen and the colour math to scriptTm, scriptTs, scriptCgadsub and
-CC:E20F head scriptCgwsel. Bit 0 of 7E:0B29 = bit 7 of 7E:22EA.
+CC:E20F head Command $82: sets the layers of main and sub screen and the colour math to screenTm, screenTs, screenCgadsub and
+CC:E20F head screenCgwsel. Bit 0 of 7E:0B29 = bit 7 of 7E:22EA.
 CC:E247 head Command $83: the same with the values of the map, mapTm to mapCgwsel.
 CC:E27B head Command $86: volume of the music, 0-$FF (musicVolume).
 CC:E295 head Command $87: volume of the sound effects, 0-$FF.
@@ -272,7 +272,7 @@ CC:E4B1 head colour, number of colours. The source is the copy of the colours at
 CC:E4B1 head 7E:65F1. Clobbers the scratch cells 7E:0002-005F.
 CC:E5A1 head Command $98: makes the boy or the dog the one the player moves. Parameter: object.
 CC:E5B0 head Command $9F: opens the small window for the money (window5), with a picture of a coin beside it.
-CC:E628 head Command $A0: prints the money of the present purse (moneyPurse) in it.
+CC:E628 head Command $A0: prints the money of the present purse (purse) in it.
 CC:E65F head Command $A1: closes it.
 CC:E66F head Command $99: the flight over the world map (Flight_Run), then sets up the map again; the screen stays off. Parameters:
 CC:E66F head six expressions for flightMode and the cells flightStartX to flightAngleArg.

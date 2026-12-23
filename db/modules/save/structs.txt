@@ -73,7 +73,7 @@ struct SaveSlot size=$331
   $29F 8 itemCounts
   $2A7 $28 equipmentCounts
   $2CF 3 variables2345
-  $2D2 1 moneyPurse
+  $2D2 1 purse
   $2D3 1 shotKind
   $2D4 $11 variables234A
   $2E5 2 variables2361     # script variables 7E:2361-238C, down to variables237F

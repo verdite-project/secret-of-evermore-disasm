@@ -43,7 +43,7 @@
 7E:23AD 2 lightX note=script variables: centre on the screen
 7E:23AF 2 lightY
 7E:23B1 2 lightRadius note=0-$FF
-7E:23B3 2 lightSpeed note=pixels a frame, below 0 = it closes
+7E:23B3 2 lightGrowth note=pixels a frame, below 0 = it closes
 7E:23B5 2 lightState note=0 off, 1 start, 2 runs, 3 new centre and speed, 4 end, more: counts down to 4
 7E:684D 8 lightHdmaList
 7E:6869 $214 lightTable1 note=left and right edge of the window for each line

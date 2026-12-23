@@ -1,6 +1,6 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 CF:ABED head Is somebody in front of currentObject who talks (scriptFlags $40), within a box of 33 x 33 pixels
-CF:ABED head before him on the same level? Then talkX, talkY, talkLevel and talkStair are set to the place of
+CF:ABED head before him on the same level? Then triggerX, triggerY, triggerLevel and triggerStair are set to the place of
 CF:ABED head that object and its script starts. 16-bit A and index, DB = $7E. Out: C = 0 = found. Clobbers A,
 CF:ABED head X, Y, xArg, yArg, levelArg, sourcePtr.
 CF:AC63 head By direction: left edge of the box, from the place of the player.
