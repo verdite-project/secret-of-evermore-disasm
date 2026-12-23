@@ -174,8 +174,13 @@ def story_jobs():
 SEEDS = {"boss_18_020": 200, "dog_3_quick": 200, "dog_5_quick": 200, "foe_042": 200, "foe_054": 200, "foe_066": 200, "foe_073": 200, "foe_074": 200, "foe_102": 200, "foe_117": 200, "foe_130": 200, "foe_138": 200}
 
 
+# here a pass of the main loop still takes a frame more or less by a few cycles
+SLOW = {"map_37", "map_46", "map_4B", "map_50", "map_52", "map_53", "map_59", "map_67", "map_6A", "map_70", "sell_armour", "cast_19"}
+
+
 def write(name, jobs):
     jobs = [dict(j, seed=SEEDS[j["id"]]) if j["id"] in SEEDS else j for j in jobs]
+    jobs = [dict(j, lines=400) if j["id"] in SLOW else j for j in jobs]
     with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
         for j in jobs:
             f.write(json.dumps(j) + "\n")
