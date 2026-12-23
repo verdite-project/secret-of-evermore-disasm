@@ -21,7 +21,8 @@ CC:9E62 head Code $80: goes over the number behind it.
 CC:9E68 head Code $8A: adds the width of the letter $80.
 CC:9E8A head Code $8B: adds the width of the letter $81; one pixel less than TextMeasure_ChoiceLeft in bold text.
 CC:9EA3 head A letter; a new line, a blank and a tabulator end the word.
-CC:9EFA head Index 2 * (code - $80). A code that is not listed here ends the word: text may be put in, so its width is not known.
+CC:9EFA head Index 2 * (code - $80). For most codes the word ends: text may be put in, so its width is not known. 0 = no routine,
+CC:9EFA head the game would crash.
 CC:9F4E head The word goes to the next line when it does not fit and is not longer than a whole line. With TEXT_NO_WRAP it stays.
 CC:9F74 head Copies the word to textLine, X = place there.
 CC:9F8F head Index 2 * (code - $80); 0 = no routine, the game would crash.

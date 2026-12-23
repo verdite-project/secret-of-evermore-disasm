@@ -71,8 +71,8 @@ What the one of the two does who is not led by the player:
 | RAM | | |
 |---|---|---|
 | 7E:0B09 | boyDistance | 0-6: how near he goes to a monster; 0 = he does not attack |
-| 7E:0B0B | boyChargeGoal | 0-3: he waits until his weapon is charged to this level; at most the level of the weapon in his hand |
-| 7E:0B0D, 0B0F | dogDistance, dogChargeGoal | the same for the dog; the limit is the level of its attack |
+| 7E:0B0B | boyChargeGoal | 2 * level (0-3): he waits until his weapon is charged to this level; at most the level of the weapon in his hand |
+| 7E:0B0D, 7E:0B0F | dogDistance, dogChargeGoal | the same for the dog; the limit is the level of its attack |
 
 B goes from field to field, the direction pad changes the value.
 

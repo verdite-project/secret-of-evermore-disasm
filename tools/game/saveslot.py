@@ -2,6 +2,7 @@
 
     python tools/game/saveslot.py show FILE.srm                         every slot with a right checksum, field by field
     python tools/game/saveslot.py set FILE.srm SLOT field=value ...     changes fields and the checksum; SLOT 1-4
+    python tools/game/saveslot.py example FILE.srm                      a game that has nearly everything, for inputs/menus.inp
     python tools/game/saveslot.py prove [--out build/saveslot]          makes a file, loads it in the emulator, compares
 
 The fields are those of the record SaveSlot in db/modules/save/structs.txt; docs/menus.md describes them. A value is a number ($ = hexadecimal),
@@ -133,6 +134,23 @@ press B 4 400
 """
 
 
+def example(path):
+    owned = bytearray(0x92)                      # 7E:2258-22E9: formulas from the first byte on, charms, weapons
+    for i in (*range(8), 9, 10, 11, 12):
+        owned[i] = 0xFF
+    owned[0x82:0x84] = b"\xFE\x3F"
+    free = b"\xff\xff\0\0\0\0" * 4
+    what = {"place": "Test", "boyName": "Boy", "dogName": "Dog", "boyHitPoints": 90, "dogHitPoints": 80, "boyMaxHitPoints": 100, "dogMaxHitPoints": 100,
+            "boyAttack": 30, "boyDefense": 20, "boyLevel": 5, "dogLevel": 5, "dogAttack": 20, "mapNumber": 0x26, "storyEra": 2, "landingPlace": 0xFFFF,
+            "dogAttackLevel": 0x100, "menuFill": 0x1924, "variables2258": owned, "ingredients": b"\x0a" * 22, "itemCounts": b"\3" * 8,
+            "equipmentCounts": b"\1" * 40, "tradeGoods": b"\3\0" * 13, "weaponLevels": b"\0\1" * 13, "formulaLevels": b"\1\0" * 35,
+            "money": b"\x10\x27\0" * 4, "setFormulas": bytes((0, 2, 4, 6, 8, 16, 18, 20, 22)), "equipment": b"\2" + bytes(11),
+            "boyStatuses": free, "dogStatuses": free}
+    with open(path, "wb") as f:
+        f.write(bytes(FILE_SIZE))
+    return change(path, 1, ["%s=%s" % (n, v.hex() if isinstance(v, (bytes, bytearray)) else v) for n, v in what.items()])
+
+
 def prove(out):
     os.makedirs(out, exist_ok=True)
     slot = bytearray((i * 7 + 13 * (i >> 8) + 1) & 0x7F for i in range(SIZE))
@@ -198,12 +216,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("show").add_argument("file")
+    sub.add_parser("example").add_argument("file")
     p = sub.add_parser("set")
     p.add_argument("file")
     p.add_argument("slot", type=int)
     p.add_argument("field", nargs="+")
     sub.add_parser("prove").add_argument("--out", default=os.path.join(ROOT, "build", "saveslot"))
     a = ap.parse_args()
+    if a.command == "example":
+        return example(a.file)
     return show(a.file) if a.command == "show" else change(a.file, a.slot, a.field) if a.command == "set" else prove(a.out)
 
 

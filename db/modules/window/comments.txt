@@ -7,7 +7,8 @@ CC:AC16 head Loads colours 4-7 and the frame tiles (VRAM $0B80 and $1F40) of the
 CC:AC16 head index. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 CC:AC5E head Addresses in bank C4 of the frame tiles of the 11 styles, index 2 * style.
 CC:AC74 head Addresses in bank C4 of their four colours.
-CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins. In: Y = Window
+CC:AC8A head Opens a window: clears it, shows it row by row (Window_ShowRows), puts the pen at the margins, takes
+CC:AC8A head away all textFlags and the marks of a choice (choiceCount). In: Y = Window
 CC:AC8A head with position, size, margins, fill, 16-bit A and index, DB = $80. Does nothing when it is open. Stops HDMA and
 CC:AC8A head waits a frame first when HDMA runs. Clobbers A, X, 7E:0002-0012, sourcePtr, vramArg, 7E:0032; Y stays.
 CC:ACD0 head Writes the map words of the window into textMap and queues them for VRAM: two rows, then one more after each
