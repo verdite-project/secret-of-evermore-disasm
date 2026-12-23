@@ -72,7 +72,7 @@ def look(rom, assets):
         log.end()
     finally:
         m.close()
-    count = log.read()
+    count = L.read(log.path)
     known = L.places(E.Script.read(os.path.join(assets, "effects")).data, L.find(rom)[1] & 0xFFFF)
     strange = set(count) - set(known)
     expected = POWER * 4 * (64 - magic) // 256

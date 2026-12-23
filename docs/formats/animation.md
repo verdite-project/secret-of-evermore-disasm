@@ -66,6 +66,8 @@ A script may grow where its bank has room, and the banks are full. Either take o
 `python tools/formats/animation/editproof.py` does this with all three files, gives each script a command more, and compares the pictures of
 4,084 frames.
 
+`python tools/formats/animation/handlers.py` reads the code of the 101 routines, 141 paths, and compares what they take with `commands.txt`.
+
 `python tools/formats/animation/animlog.py --inputs inputs/explore.inp` notes the commands that run in the emulator: 99,626 of them at 762
 places, all of them commands in the files.
 
@@ -148,9 +150,3 @@ Types: `u8`, `s8` (with sign), `u16`; `field`, an offset in the record, 1 byte; 
 | 62 | `window_sample pictures` | pictures:frame24x9 | one of 9, by the filling of the windows |
 | 63 | `purse_unit pictures` | pictures:frame24x4 | one of 4, by the kind of money |
 | 64 | `old_gauge pictures` | pictures:frame24x17 | one of 17, by 7E:0E45, which nothing sets |
-
-## Another byte code
-
-The effects of formulas have a third one: interpreter D1:973E, handlers of the 84 commands at D1:8000, 52 starts in
-the table D1:80A8 (number 0 is not used), scripts between D1:8110 and D1:973E with code among them. Commands and parameters are words. No codec
-covers it.

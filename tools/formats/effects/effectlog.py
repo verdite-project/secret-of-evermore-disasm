@@ -12,7 +12,10 @@ import collections
 import json
 import os
 import re
+import subprocess
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
@@ -21,7 +24,7 @@ sys.path[:0] = [HERE, os.path.join(ROOT, "tools"), os.path.join(HERE, "..", "scr
 import effectfiles as E       # noqa: E402
 from runlog import Moved      # noqa: E402
 
-RUN_COMMAND = 0xD19750
+RUN_COMMAND, WORKERS = 0xD19750, 3
 SLOTS = [0x3364 + 0x40 * i for i in range(8)] + [0x3564 + 0x76 * i for i in range(8)]
 LUA = """
 local out, seen, slots = assert(io.open(%r, "w")), {}, {%s}
@@ -49,7 +52,7 @@ def find(rom):
 
 
 class Log:
-    """Begins after the ROM is loaded; end(), and read() when the emulator is closed: {address in the bank of the scripts: how often}."""
+    """Begins after the ROM is loaded; end(), and read(path) when the emulator is closed."""
 
     def __init__(self, m, rom, path):
         self.m, self.path = m, path.replace("\\", "/")
@@ -59,9 +62,24 @@ class Log:
     def end(self):
         self.m.remove_script(self.id)
 
-    def read(self):
-        with open(self.path, encoding="utf-8") as f:
-            return collections.Counter({int(a, 16): int(n) for a, n in map(str.split, f)})
+
+def read(path):
+    """{address in the bank of the scripts: how often}"""
+    with open(path, encoding="utf-8") as f:
+        return collections.Counter({int(a, 16): int(n) for a, n in map(str.split, f)})
+
+
+def play(rom, job, out):
+    from snesdis.emu import jobs, mesen
+    os.makedirs(out, exist_ok=True)
+    m = mesen.Mesen(os.path.join(out, "home"))
+    try:
+        m.load(os.path.abspath(rom))
+        log = Log(m, rom, os.path.join(out, "commands.txt"))
+        jobs.run_job(m, job)
+        log.end()
+    finally:
+        m.close()
 
 
 def places(data, first):
@@ -81,24 +99,26 @@ def main():
     ap.add_argument("--assets", default=os.environ.get("EVERMORE_ASSETS") or os.path.join(ROOT, "assets"))
     ap.add_argument("--jobs", default=os.path.join(ROOT, "tools", "emu", "joblists", "spells.jsonl"))
     ap.add_argument("--only", help="names of jobs, commas between them")
+    ap.add_argument("--play", help=argparse.SUPPRESS)
     ap.add_argument("--out", default=os.path.join(ROOT, "build", "emu", "effectlog"))
     a = ap.parse_args()
-    from snesdis.emu import jobs, mesen
-    os.makedirs(a.out, exist_ok=True)
     script = E.Script.read(os.path.join(a.assets, "effects"))
     first = find(a.rom)[1] & 0xFFFF
     known = places(script.data, first)
     todo = [j for j in map(json.loads, open(a.jobs, encoding="utf-8")) if not a.only or j["id"] in a.only.split(",")]
-    m = mesen.Mesen(os.path.join(a.out, "home"))
-    try:
-        m.load(os.path.abspath(a.rom))
-        log = Log(m, a.rom, os.path.join(a.out, "commands.txt"))
-        for j in todo:
-            jobs.run_job(m, j)
-        log.end()
-    finally:
-        m.close()
-    count = log.read()
+    if a.play:
+        play(a.rom, todo[0], os.path.join(a.out, a.play))
+        return 0
+
+    def one(numbered):                          # one emulator in a process: a second job in the same one leaves the log empty
+        k, j = numbered
+        name = "worker%d" % (k % WORKERS)
+        with locks[k % WORKERS]:
+            subprocess.run([sys.executable, os.path.abspath(__file__), "--rom", a.rom, "--assets", a.assets, "--jobs", a.jobs, "--only", j["id"], "--out", a.out, "--play", name], check=True)
+            return read(os.path.join(a.out, name, "commands.txt"))
+    locks = [threading.Lock() for _i in range(WORKERS)]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        count = sum(pool.map(one, enumerate(todo)), collections.Counter())
     strange = sorted(set(count) - set(known))
     run = sorted((at, n) for n, at in script.places.items() if n.startswith("effect_"))
     seen = {next(n for s, n in reversed(run) if s <= at - first) for at in count if at in known}

@@ -31,6 +31,7 @@ def parts(build):
     yield "script-handlers", [py, "tools/formats/script/handlers.py"]
     yield "animation-handlers", [py, "tools/formats/animation/handlers.py"]
     yield "effect-handlers", [py, "tools/formats/effects/handlers.py"]
+    yield "effect-docs", [py, "tools/formats/effects/cli.py", "docs", "--check"]
     yield "animation-docs", [py, "tools/formats/animation/cli.py", "docs", "--check"]
     yield "script-docs", [py, "tools/formats/script/docs.py", "--check"]
     yield "script-files", [py, "tools/formats/script/cli.py", "manifest", "--check"]
