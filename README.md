@@ -1,7 +1,7 @@
 # Secret of Evermore (SNES, USA): disassembly
 
 A disassembly of *Secret of Evermore* for the Super NES, North American release, as ca65 assembly source. Assembled and
-linked from your own copy of the ROM it gives a file that is byte-identical to that ROM. Work in progress: see
+linked from your own copy of the ROM it gives a file that is byte-identical to that ROM. What is known and proved:
 [Where it stands](#where-it-stands).
 
 - **You need your own ROM.** This repository contains no ROM and no game data. What is not code is extracted from your ROM
@@ -67,5 +67,11 @@ To change the game, copy `assets/`, edit the copy and build it with `--mod --ass
 | Descriptions | each of the 1,732 routines and entries has a header: what it does, what goes in and out, what it changes. A script compares the headers with the code | `python tools/headers.py` |
 | Names | 5,410 labels, among them every routine, and 3,292 event scripts with their flags and variables. What has no name is mostly the start of an animation, an entry inside a table or a cut in packed data: [names.md](docs/names.md) | `python tools/lint.py` |
 | Moved ROM | with 1,347,328 bytes elsewhere, and with 893,952 bytes in another order, the game does the same as the original in every frame: every map that has content, 98 kinds of enemies, 20 bosses, weapons, formulas, menus and flights (382 jobs), and a tour of the menus. What other distances change is timing: [survey.md](docs/survey.md) | [docs/emulator-runs.md](docs/emulator-runs.md) |
+
+Not done or not proved:
+
+- The jobs run about 86 % of the code. The rest, mostly rare cases, was read but never played.
+- A build that changes the low bytes of addresses (`rotate`, `shuffle=1` without `keep`) has another timing; five jobs that differ there were not looked into.
+- Some flag bits have no name, because their meaning is not certain.
 
 The event scripts have names (`db/script/`), and [pages about the story](docs/story/README.md) tell what they do.
