@@ -4,3 +4,7 @@
 CC:D9C4  typed  ScriptErrorNoObject
 CC:DE67  typed  ScriptUnusedSetMapObject
 CC:F21E  table  data_CCF21E
+C4:3E3A  raw  AnimStarts
+C7:0000  codec  AnimScriptsC7
+C8:0000  codec  AnimScriptsC8
+C9:0000  codec  AnimScriptsC9

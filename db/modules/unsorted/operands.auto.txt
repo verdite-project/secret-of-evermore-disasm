@@ -388,8 +388,8 @@ D1:AF76 .loword(data_D1AFBD)  # ptr24 low word to D1:AF76, used by [$0022]
 D1:AF7B ^data_D1AFBD  # ptr24 bank byte of the pointer at D1:AF76
 D1:CB79 .loword(data_D1CB8A)  # ptr24 low word to D1:CB79, used by [$0022]
 D1:CB7E ^data_D1CB8A  # ptr24 bank byte of the pointer at D1:CB79
-D1:CB9A .loword(data_C8059E)  # ptr24 low word to D1:CB9A, used by [$002E]
-D1:CB9F ^data_C8059E  # ptr24 bank byte of the pointer at D1:CB9A
+D1:CB9A .loword(AnimScriptsC8+1438)  # ptr24 low word to D1:CB9A, used by [$002E]
+D1:CB9F ^(AnimScriptsC8+1438)  # ptr24 bank byte of the pointer at D1:CB9A
 D1:CD7E .loword(data_D1CE2C)  # ptr24 low word to D1:CD7E, used by [$0026]
 D1:CD83 ^data_D1CE2C  # ptr24 bank byte of the pointer at D1:CD7E
 D1:CDAA .loword(data_C460AD)  # ptr24 low word to D1:CDAA, used by [$0022]

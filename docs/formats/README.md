@@ -6,6 +6,7 @@ the bytes of the ROM. The build uses the files; without a change it gives the or
 | Codec | Files in `assets/` | Page |
 |---|---|---|
 | `script` | event scripts as text, one file for each map | [script.md](script.md), language: [../script.md](../script.md) |
+| `animation` | animation scripts of everything on the map as text, one file for each bank | [animation.md](animation.md) |
 
 ```
 python tools/formats/<codec>/cli.py extract     ROM -> assets/<codec>/
