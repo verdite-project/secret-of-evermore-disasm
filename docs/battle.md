@@ -4,9 +4,9 @@ From the press of the button to the number on the screen. Names are those of the
 Who fights and why he does so is in [actors.md](actors.md), formulas are in [alchemy.md](alchemy.md), the tables with all numbers in
 [formats/stats.md](formats/stats.md).
 
-- [Figures](#figures)
+- [Stats](#stats)
 - [Charge](#charge)
-- [One blow](#one-blow)
+- [One attack](#one-attack)
 - [Formulas](#formulas)
 - [What a hit does](#what-a-hit-does)
 - [Missiles](#missiles)
@@ -15,15 +15,15 @@ Who fights and why he does so is in [actors.md](actors.md), formulas are in [alc
 - [Status bar and numbers](#status-bar-and-numbers)
 - [What the runs show](#what-the-runs-show)
 
-## Figures
+## Stats
 
 Each object on the map has a kind (`ObjectKind`, table `ObjectKindList` CE:B55A) with hit points, attack, defence, magic defence, evade and hit rate.
-Monsters of one kind have the same record. Both players have theirs in work RAM, `boyKind` 7E:0A26 and `dogKind` 7E:0A70. `Stats_ComputeBoy` (CF:8398) and
+Enemies of one kind have the same record. Both players have theirs in work RAM, `boyKind` 7E:0A26 and `dogKind` 7E:0A70. `Stats_ComputeBoy` (CF:8398) and
 `Stats_ComputeDog` (CF:857D) compute them anew after a level, a change of equipment, a charm, and when an effect begins or ends:
 
 | Figure | Boy | Dog |
 |---|---|---|
-| attack | level + weapon, a sword a quarter of its attack more; bazooka: attack of the shell | level; 80 more in the shape $C |
+| attack | level + weapon, a sword a quarter of its attack more; bazooka: attack of the shot | level; 80 more in the shape $C |
 | defence | level + armour, helmet, arm guards; with a charm a 16th of the armour more | level + collar; 250 more in the shape $C |
 | the others | level | level |
 | from effects | `Player::attackBonus`, `defenseBonus`, `evadeBonus`, `hitRateBonus`, `magicDefenseBonus` are added | the same |
@@ -33,11 +33,11 @@ highest charge.
 
 ## Charge
 
-`Object::charge` is the strength of the next blow, $400 = 100 %. It rises in each frame by `chargeSpeed` of the kind (`Object_Think`, CF:CC1E) up to $400.
-A blow takes it down to 0. After a hit, and while the running attack is on, it does not rise.
+`Object::charge` is the strength of the next attack, $400 = 100 %. It rises in each frame by `chargeSpeed` of the kind (`Object_Think`, CF:CC1E) up to $400.
+An attack takes it down to 0. After a hit, and while the running attack is on, it does not rise.
 
-The controlled player goes on when the attack button stays down after a blow (`OBJ2_CHARGING`): above $400 the charge rises up to `maxCharge`, level of the weapon times $400.
-Letting go starts the charged blow. The partner charges by himself up to the level that is set for him in the menu (`ChargeLevels`, CF:DDB3).
+The controlled player goes on when the attack button stays down after an attack (`OBJ2_CHARGING`): above $400 the charge rises up to `maxCharge`, level of the weapon times $400.
+Letting go starts the charged attack. The partner charges by himself up to the level that is set for him in the menu (`ChargeLevels`, CF:DDB3).
 
 | Charge | Animation of the attack | Share of the attack |
 |---|---|---|
@@ -49,12 +49,12 @@ Letting go starts the charged blow. The partner charges by himself up to the lev
 
 The formula Energize lets the charge rise by $3C a frame. Running halves the charge at the start and then takes 4 in each frame.
 
-## One blow
+## One attack
 
 1. **The button.** `Player_ControlBoy` (CF:CD88) finds `attackButton` pressed. When somebody to talk to stands before him, or a block with something to look at, that comes
    first. Else it starts the attack animation for the charge.
 2. **The animation.** `Anim_Run` plays the script of the weapon ([formats/animation.md](formats/animation.md)). `state` sets `Object::flags4`,
-   for example `OBJ4_NO_REACTION`: a hit does not stop this blow. At the picture in which the weapon is out the command `hit` calls `Attack_Hit` (CF:B5F2) with a box: its middle from
+   for example `OBJ4_NO_REACTION`: a hit does not stop this attack. At the picture in which the weapon is out the command `hit` calls `Attack_Hit` (CF:B5F2) with a box: its middle from
    the place of the attacker, width, height, and height above the ground.
 3. **Who is met.** `Attack_Hit` goes through all active objects. One is in the box when its body, less its radius, is nearer than half the size in x and y, not more
    than 40 pixels below or 29 above, and on the same level or on a stair. Left out are the own side, the dead, those that this attacker hit in the last
@@ -74,14 +74,14 @@ The formula Energize lets the charge rise by $3C a frame. Running halves the cha
 The hit rate is 29 less for a kind with trait 2 against the player who is not controlled, and 10 less against the players when they have the charm for it (`CHARM2_DODGE`).
 A miss sets `OBJ2_MISSED`; the victim plays its dodge animation, or a word shows it (`Object_Dodge`).
 
-**Damage of a blow** (`Damage_FromAttacker`, `Damage_Spread`):
+**Damage of an attack** (`Damage_FromAttacker`, `Damage_Spread`):
 
     n      = attack * share by the charge - defence / 4           at least 1
     damage = (n + random 0..n) * 3 / 4                            from 3/4 n to 3/2 n
 
 **Damage of a formula** (effect command at D1:9C86), with the power P of the cast ([alchemy.md](alchemy.md#power)):
 
-    monster: P * (64 - magic defence) / 64
+    enemy: P * (64 - magic defence) / 64
     player:  P - magic defence                                    each at least 1 and at most 999
 
 **`Damage_Add`** then: nothing for `OBJ_INVULNERABLE`, Aura, Barrier, revival and `OBJ3_UNTOUCHABLE`; Force Field takes the whole hit and is used up; Shield halves it; at
@@ -115,7 +115,7 @@ its own animation, place and speed in 1/16 pixel, and three routines from `Missi
 |---|---|
 | straight, until its time is over | `Missile_StepStraight` |
 | straight with a height; ends at the ground | `Missile_StepFalling` |
-| around the thrower, 128 x 64 pixels, 256 frames | `Missile_StepCircle` |
+| in a flat circle that begins at the thrower, up to 128 x 64 pixels from its middle, 256 frames | `Missile_StepCircle` |
 | to where the player is now | starts $16, $18 |
 | a box around it, at once | `Missile_HitAtOnce` |
 
@@ -124,7 +124,7 @@ his charge at the moment of the throw.
 
 ## After the hit
 
-- **Anger** (`Damage_MakeAngry`, CF:C17F): the victim takes the attacker as its foe; when a monster is hit both players take it as theirs, and all active monsters of its kind go for the attacker.
+- **Anger** (`Damage_MakeAngry`, CF:C17F): the victim takes the attacker as its foe; when an enemy is hit both players take it as theirs, and all active enemies of its kind go for the attacker.
 - **Running attack** (`Object_TouchAttack`, CF:B52C): an animation with `OBJ4_RUN_ATTACK` hits whatever its object touches, when the charge is $400 or more.
 - **Protection**: `OBJ3_JUST_HIT` lasts as long as the hit animation; the same attacker cannot hit again for 20 frames.
 - **Healing** (`Object_Heal`, CF:C0A5) takes back damage that still waits, then adds hit points up to the highest value.
@@ -134,13 +134,13 @@ his charge at the moment of the throw.
 With no hit points left the hit animation runs and after it `deathAnim`, or `death2Anim` with a chance of `otherDeathChance` / 128. Its command `dying`:
 
 - a player with the effect of Revive comes back with 60 hit points and cannot be hit for 240 frames;
-- for a monster `Stats_GiveExperience` (CF:827A) gives its whole experience to each player who is there (the dog only while it lives), one level at most for each death;
-  `Stats_GiveMoney` (CF:8689) puts its money into the purse of the present age;
+- for an enemy `Stats_GiveExperience` (CF:827A) gives its whole experience to each player who is there (the dog only while it lives), one level at most for each death;
+  `Stats_GiveMoney` (CF:8689) puts its money into the purse of the present era;
 - its script runs when it waits for that (`scriptFlags` $0200).
 
 The boy without hit points ends the game (7E:143C). The dog lies down and follows slowly until it is healed.
 
-**A new level** (`Stats_LevelUpBoy`, `Stats_LevelUpDog`): 99 at most, new figures, full hit points.
+**A new level** (`Stats_LevelUpBoy`, `Stats_LevelUpDog`): 99 at most, new stats, full hit points.
 
 **Weapons and the bite** learn by kills: the weapon in his hand gets 4 points while its level is below 2 and then 2, the bite 2; 256 make a level, 3 is the highest
 (`Stats_CountWeaponKill` CF:973E, `Stats_CountBiteKill` CF:97C0; `weaponLevels` 7E:0ADE, a word for each weapon with the level in the upper byte). The bazooka does not learn.

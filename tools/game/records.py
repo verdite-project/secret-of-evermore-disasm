@@ -39,7 +39,7 @@ TABLES = [
     ("ingredients: names", 0x045FF3, 22, 2, {0: TEXT}, "8D:BF71"),
     ("kinds of actors: name, two palettes, animations", 0x0EB678, 142, 0x4A,
      dict([(0, "far text"), (9, PAL), (0xB, PAL)] + [(o, ANIM) for o in range(0x32, 0x4A, 2)]), "8C-91, by +60 of the actor"),
-    ("projectiles: picture (the palettes at +2 are in db/seeds.txt)", 0x10D9A6, 21, 24, {0: ANIM}, "90:DC5A, by address: from the list at D0:D986 or from animation command 76"),
+    ("missiles: picture (the palettes at +2 are in db/seeds.txt)", 0x10D9A6, 21, 24, {0: ANIM}, "90:DC5A, by address: from the list at D0:D986 or from animation command 76"),
     ("a palette for each ailment and buff", 0x10C98B, 16, 2, {0: PAL}, "90:CB02 to 90:CB62"),
     ("the dog's shapes by number, from 1 on", 0x0F945F, 6, 2, {0: DOG}, "8F:9477"),
     ("the dog's shapes: two pictures, palette, animations", 0x0F936D, 6, 40,

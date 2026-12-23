@@ -15,7 +15,7 @@ E0:8000  +$4D23  {build}/assets/maps/maps_e0.bin  note=maps
 E0:CD23  +$32AD  {build}/assets/maps/maps_e0_2.bin  note=maps
 E1:8000  +$4650  {build}/assets/maps/maps_e1.bin  note=maps
 E1:C650  +$3846  {build}/assets/maps/maps_e1_2.bin  note=maps
-E1:FE96  +$FE  {build}/assets/maps/name_offsets.bin  note=where each name starts, no reader
+E1:FE96  +$FE  {build}/assets/maps/name_offsets.bin  label=MapNameOffsets  note=where each name starts, no reader
 E2:8000  +$40A8  {build}/assets/maps/maps_e2.bin  note=maps
 E2:C0A8  +$3DF4  {build}/assets/maps/maps_e2_2.bin  note=maps
 E3:8000  +$3C84  {build}/assets/maps/maps_e3.bin  note=maps
@@ -36,7 +36,7 @@ EA:8000  +$3D2C  {build}/assets/maps/maps_ea.bin  note=maps
 EA:BD2C  +$425C  {build}/assets/maps/maps_ea_2.bin  note=maps
 EB:8000  +$3D82  {build}/assets/maps/maps_eb.bin  note=maps
 EB:BD82  +$4050  {build}/assets/maps/maps_eb_2.bin  note=maps
-EC:8000  +$8E1  {build}/assets/maps/names.bin  note=names of the maps, no reader
+EC:8000  +$8E1  {build}/assets/maps/names.bin  label=MapNames  note=names of the maps, no reader
 EC:88E1  +$384C  {build}/assets/maps/maps_ec.bin  note=maps
 EC:C12D  +$3E93  {build}/assets/maps/maps_ec_2.bin  note=maps
 ED:8000  +$2B68  {build}/assets/maps/maps_ed.bin  note=maps

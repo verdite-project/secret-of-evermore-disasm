@@ -17,5 +17,5 @@
 7E:0B13 2 dogBarClick
 7E:0B4D 2 boyFullTimer          note=frames that 100 % still stays there
 7E:0B4F 2 dogFullTimer
-7E:006E 2 lowHealthTimer        in=CF:8710-CF:9210 note=low byte: frames to the next sound, high byte: sounds made
-7E:0070 2 lowHealthPoints       in=CF:8710-CF:9210 note=hit points of the boy for which the sounds were made
+7E:006E 2 lowHitPointsTimer        in=CF:8710-CF:9210 note=low byte: frames to the next sound, high byte: sounds made
+7E:0070 2 lowHitPointsShown       in=CF:8710-CF:9210 note=hit points of the boy for which the sounds were made

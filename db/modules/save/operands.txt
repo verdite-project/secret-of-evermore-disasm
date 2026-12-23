@@ -1,6 +1,8 @@
 # 24 bits of address in two stores of 16, the second one byte further on
+CD:B67E ExperienceStart+1
 CD:DFBB .loword(data_CA0165)
 CD:DFC0 .loword((data_CA0165) >> 8)
+CD:DFF1 SlotDogPictures+1
 CD:E02F .loword(data_D035F9)
 CD:E034 .loword((data_D035F9) >> 8)
 CD:E042 .loword(data_D03600)

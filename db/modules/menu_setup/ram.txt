@@ -1,5 +1,5 @@
 # RAM of this module. Format: docs/database.md of the toolkit.
-7E:0B09 2 boyDistance          note=how near he goes at monsters when the player leads the dog: 0 never, 1-6 = CF:D821
+7E:0B09 2 boyDistance          note=how near he goes at enemies when the player leads the dog: 0 never, 1-6 = CF:D821
 7E:0B0B 2 boyChargeGoal        note=2 * charge level (0-3) he waits for before he attacks
 7E:0B0D 2 dogDistance          note=as boyDistance
 7E:0B0F 2 dogChargeGoal        note=as boyChargeGoal

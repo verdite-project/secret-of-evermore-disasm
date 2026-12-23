@@ -41,14 +41,15 @@ D1:B7FA head before the same effect begins again. Keeps Y, 7E:0002. Clobbers A, 
 D1:B815 head End the old one, then Status_Put in the place 0, 1, 2, 3.
 D1:B83F head The effect 7E:0002 into place 0 (1, 2, 3) of Y, time and value 0, the mark of the newest one away from the
 D1:B83F head others, the colours of a player; back to the caller of Status_Give with C = 1.
-D1:B9A7 head C = 0: takes the effect X from the object Y; C = 1: all bad ones. 16-bit A and index, any DB. Out: C = 1:
-D1:B9A7 head something was taken away. Its end routine does not run, so OBJ3_CONFOUNDED, OBJ3_CONFUSED and OBJ3_STOPPED stay
-D1:B9A7 head set. Clobbers A, X, 7E:0002, 7E:0012, 7E:0016.
+D1:B9A7 head C = 0: takes the effect X from the object Y; C = 1: all bad ones. 16-bit A and index, any DB. Out:
+D1:B9A7 head C = 1: something was taken away. Its end routine does not run, so OBJ3_CONFOUNDED, OBJ3_CONFUSED
+D1:B9A7 head and OBJ3_STOPPED stay set. Clobbers A, X, 7E:0002, 7E:0012, 7E:0016, sourcePtr, vramArg.
 D1:BB01 head A player's colours no longer flash for the effect X. Keeps X, Y, 7E:0012.
-D1:BB27 head For the object Y, with the end routine of each, without messages. 16-bit A and index, DB = $7E. Clobbers A, X.
+D1:BB27 head For the object Y, with the end routine of each, without messages. 16-bit A and index, DB = $7E.
+D1:BB27 head Clobbers A, X, 7E:0012, 7E:0016, sourcePtr, vramArg.
 D1:BB72 head The effect A of Y. Meant for each of the four places, but always with the time and value words of the first.
-D1:BB95 head Once a frame, for all active objects; only when 7E:0FB2 says that there are effects. 16-bit A and index, any DB.
-D1:BB95 head Clobbers A, X, Y.
+D1:BB95 head Once a frame, for all active objects; only when 7E:0FB2 says that there are effects. 16-bit A and
+D1:BB95 head index, any DB. Clobbers A, X, Y, 7E:0002-0006, 7E:0012, 7E:0016-001A, sourcePtr, vramArg.
 D1:BBB7 head The four places of Y.
 D1:BC28 head In: A = effect with bit 15.
 D1:BC32 head The picture comes back from the top down: each frame the light reaches 16 lines further, over strips of 16 lines

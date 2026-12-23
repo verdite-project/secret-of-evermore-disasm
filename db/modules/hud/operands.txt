@@ -1,4 +1,8 @@
 # Meaning of operands. Format: docs/database.md of the toolkit.
+CF:882A CHARM_BOY_AWAY
+CF:88D8 CHARM_DOG_AWAY
+CF:89B7 CHARM_BOY_AWAY
+CF:89E9 CHARM_DOG_AWAY
 CF:8A7A .loword(boy)
 CF:8B2A .loword(boy)
 CF:8B78 .loword(boy)
@@ -9,8 +13,13 @@ CF:8E21 .loword(boy)
 CF:8E3D $7E0000+Object::charge
 CF:90C7 .loword(boy)
 CF:9144 .loword(boy)
+CF:914D CHARM_BOY_AWAY
+CF:9157 CHARM_DOG_AWAY
+CF:916E $7E0000+Player::statusBox
+CF:91A4 $7E0000+Object::hitPoints
 CF:91DB $7E0000+Object::kind
 D0:D76D $7E0000+Object::xPos
 D0:D776 $7E0000+Object::yPos
+D0:D871 .loword(HitNumberScript+16)
 D0:D8BA .loword(HitNumberMissScript-4)
 D0:D8DB .loword(HitNumberScript-4)

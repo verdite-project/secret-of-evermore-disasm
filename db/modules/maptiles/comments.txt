@@ -1,7 +1,8 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-D0:A0B2 head Notes where each group of animated tiles begins, sets all to their first picture and loads these pictures behind
-D0:A0B2 head the fixed tiles. In: vramArg = place, screen off, 16-bit A and index, DB any. Clobbers A, X, Y, sourcePtr,
-D0:A0B2 head 7E:0014, 7F:A000 and what follows.
+D0:A0B2 head Notes where each group of animated tiles begins, sets all to their first picture and loads these
+D0:A0B2 head pictures behind the fixed tiles. In: vramArg = place, screen off, 16-bit A and index, DB any.
+D0:A0B2 head Clobbers A, X, Y, 7E:0002-000D, 7E:0010-0014, 7E:0030, sourcePtr, vramArg, 7F:A000 and what
+D0:A0B2 head follows.
 D0:A141 head Loads the present picture of each again. In: 16-bit A and index. Clobbers A, X, Y, sourcePtr, vramArg, 7E:0012.
 D0:A1B4 head Counts the frames of all pictures and gives the next ones to vramQueue, at most 10 in a frame; the others follow
 D0:A1B4 head in the next frame. Every picture costs 12 of uploadBudget. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002,
@@ -15,10 +16,10 @@ D0:A320 head All moving parts of the map to state 0 and at rest; empties the til
 D0:A320 head registers. Out: 16-bit A and index. Clobbers A, X.
 D0:A36D head Sends the moving part X to the state A (bits 0-7, at most its last one). With bit 15 of A or the screen off it
 D0:A36D head changes at once and the routine waits for frames as long as the tile queue needs; else MapObjects_Step does it.
-D0:A36D head In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012 and what MapObject_BeginStamp and
+D0:A36D head In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012 and what MapObject_StartStamp and
 D0:A36D head MapObject_DrawStamp do.
 D0:A41C head A frame of all moving parts: counts their waits, and if no stamp is in work, begins the next one of a part whose
-D0:A41C head time is over. In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y and what MapObject_BeginStamp does.
+D0:A41C head time is over. In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y and what MapObject_StartStamp does.
 D0:A4A6 head Goes on with the stamp in work: changes the cells and queues the words of those that the screen shows, as long
 D0:A4A6 head as tileQueueRoom lasts. Out: carry clear = finished. In: 16-bit A and index, DB with low RAM. Clobbers A, X, Y,
 D0:A4A6 head 7E:0012, 7E:0014.

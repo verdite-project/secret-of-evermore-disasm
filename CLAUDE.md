@@ -34,7 +34,8 @@ use at most 4 worker processes each.
 ## Names
 
 `Subsystem_VerbNoun` for routines, `PascalCase` for data and structs, `lowerCamelCase` for RAM and fields, `UPPER_SNAKE` for constants,
-`@lowerCase` for local labels, the standard names for hardware registers.
+`@lowerCase` for local labels, the standard names for hardware registers. Which word stands for which thing, and what a header says:
+`docs/names.md`.
 
 ## How it is made
 

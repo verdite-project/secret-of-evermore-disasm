@@ -206,7 +206,7 @@ A script has a number when it stands in the script table: 1,917 scripts of areas
 
 ## Objects
 
-An object is a person, a monster, a chest: 30 records, `Object` in `db/global/structs.txt`. `spawn_tile kind, flags, x, y` makes one, `on_talk
+An object is a person, an enemy, a chest: 30 records, `Object` in `db/global/structs.txt`. `spawn_tile kind, flags, x, y` makes one, `on_talk
 lastSpawned, script` gives it a script. An object that a script holds has bit $20 of its flags set:
 
 | | |
@@ -262,7 +262,7 @@ state; a number that is too large means the last one, so 99 or 127 is "open". Th
 
 ## Things that are found
 
-Chests, gifts and the loot of monsters go through the scripts `Gift_...` and `Loot_...` in `common.txt`. Before the call: `giftItem`, and `giftExtra` for
+Chests, gifts and the loot of enemies go through the scripts `Gift_...` and `Loot_...` in `common.txt`. Before the call: `giftItem`, and `giftExtra` for
 more than one piece or `giftAmount` for money. After it `giftTaken` tells whether there was room.
 
 | `giftItem` | Counter |

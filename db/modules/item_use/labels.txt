@@ -1,7 +1,7 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
 CE:8654 routine Bead_UseTwoWaves
 CE:86D8 routine Bead_Use
-CE:871F routine Bead_Use2
+CE:871F routine Bead_UseCopy
 CE:8766 routine Formula_UseOnFoes
 CE:87C0 routine Formula_UseOnFriends
 CE:881A routine Formula_UseLikeLevitate

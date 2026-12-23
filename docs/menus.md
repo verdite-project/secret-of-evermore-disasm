@@ -22,7 +22,7 @@ choice of a saved one. Each screen has two routines:
 
 1. The screen is dark. `Menu_SetUpPpu` (CC:B743) sets mode 4, the stone background and the colours and stops the messages.
 2. `..._Open` draws the boxes (`Menu_DrawBox` CC:B647 writes their frames into textMap), opens windows of text over them and prints.
-3. `..._Run` brightens the screen and is the loop: `Menu_NextFrame` (CC:B63B), read the pad, change something, draw the sprites. It comes back when the
+3. `..._Run` brightens the screen and is the loop: `Menu_WaitFrame` (CC:B63B), read the pad, change something, draw the sprites. It comes back when the
    player leaves. Y and Start leave nearly everywhere.
 
 A screen has up to eight windows, `messageWindow` 7E:034D and `window1`-`window7` ($2C bytes each, record `Window` in `db/global/structs.txt`), and
@@ -70,7 +70,7 @@ What the one of the two does who is not led by the player:
 
 | RAM | | |
 |---|---|---|
-| 7E:0B09 | boyDistance | 0-6: how near he goes to a monster; 0 = he does not attack |
+| 7E:0B09 | boyDistance | 0-6: how near he goes to an enemy; 0 = he does not attack |
 | 7E:0B0B | boyChargeGoal | 2 * level (0-3): he waits until his weapon is charged to this level; at most the level of the weapon in his hand |
 | 7E:0B0D, 7E:0B0F | dogDistance, dogChargeGoal | the same for the dog; the limit is the level of its attack |
 

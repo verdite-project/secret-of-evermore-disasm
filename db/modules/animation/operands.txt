@@ -1,8 +1,10 @@
 # Meaning of operands. Format: docs/database.md of the toolkit.
 D0:8258 $8E0000+ObjectKind::walkAnim
+D0:8274 CHARM2_RUN
 D0:8286 $8E0000+ObjectKind::runAnim
 D0:8293 $8E0000+ObjectKind::standAnim
 D0:82A0 $8E0000+ObjectKind::dodge2Anim
+D0:82AD CHARM2_RUN
 D0:82F8 $8E0000+ObjectKind::attackAnim3
 D0:8307 $8E0000+ObjectKind::attackAnim2
 D0:830D $8E0000+ObjectKind::attackAnim1

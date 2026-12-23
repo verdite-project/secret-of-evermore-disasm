@@ -12,7 +12,12 @@
 7E:0B79 2 portraitFlags        note=1/2 left/right portrait stands, 4/$10 comes in, 8/$20 leaves, $40 status bar comes back, $80 goes down
 7E:0B7B 2 portraitLeftY
 7E:0B7D 2 portraitRightY
-7E:0B63 2 colorBarTop          in=CC:B29E-CC:B55B
+7E:0B63 2 softScrollTop        in=CC:B29E-CC:B55B  note=first line of the window on the screen
+7E:0B65 2 softScrollSeam       in=CC:B29E-CC:B55B  note=line where the text begins again
+7E:0B67 2 softScrollBottom     in=CC:B29E-CC:B55B  note=line behind the window
+7E:0B69 2 softScrollOffset1    in=CC:B29E-CC:B55B  note=BG3 offset above the seam
+7E:0B6B 2 softScrollOffset2    in=CC:B29E-CC:B55B  note=and below it
+7E:0B6D 2 softScrollSpeed      in=CC:B29E-CC:B55B  note=lines a step
 7E:3BBF 2 nextMessageBuffer    note=offset in messageBuffers
 7F:C800 $800 textMap           note=BG3 map, copied to VRAM $0800
 7F:D71E $100 frameBuffer       note=map words of a window frame

@@ -1,6 +1,7 @@
 # Register contexts. Format: docs/database.md of the toolkit.
 # DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
 CE:869A-CE:86A1 Y=EffectSlot
+CE:86A1-CE:86C7 X=EffectSlot
 CE:86AF-CE:86C4 Y=EffectSlot
 CE:87AF-CE:87B3 X=Object
 CE:87EE-CE:87F2 Y=Player
@@ -8,20 +9,25 @@ CE:8809-CE:880D X=Object
 CE:8863-CE:8867 X=Object
 CE:88BC-CE:88C0 X=Object
 CE:88CE-CE:88D5 Y=EffectSlot
+CE:88D5-CE:88FB X=EffectSlot
 CE:88E3-CE:88F8 Y=EffectSlot
 CE:8954-CE:8958 X=Object
 CE:8966-CE:896D Y=EffectSlot
+CE:896D-CE:8993 X=EffectSlot
 CE:897B-CE:8990 Y=EffectSlot
 CE:89EC-CE:89F0 X=Object
 CE:89FE-CE:8A05 Y=EffectSlot
+CE:8A05-CE:8A2B X=EffectSlot
 CE:8A13-CE:8A28 Y=EffectSlot
 CE:8A69-CE:8A6D Y=Object
 CE:8A83-CE:8A87 X=Object
 CE:8AD9-CE:8ADD X=Object
 CE:8AEB-CE:8AF7 Y=EffectSlot
+CE:8AF7-CE:8B1B X=EffectSlot
 CE:8B03-CE:8B2A Y=EffectSlot
 CE:8B7F-CE:8B83 X=Object
 CE:8B91-CE:8B9D Y=EffectSlot
+CE:8B9D-CE:8BC1 X=EffectSlot
 CE:8BA9-CE:8BD0 Y=EffectSlot
 CE:8C21-CE:8C25 X=Object
 CE:8C5E-CE:8C62 X=Object

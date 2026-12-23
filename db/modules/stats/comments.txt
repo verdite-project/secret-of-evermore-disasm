@@ -3,39 +3,44 @@ CC:8BCD head Three bytes $FF in front of the tables, read by nothing.
 CC:8BD0 head Entry n: experience at which level n ends.
 CC:8E25 head These twelve tables have a word for each level from 0 to 110; the levels above 99 are for charms, which take the
 CC:8E25 head value of a higher level.
-CF:803C head Makes the two players: kinds in RAM, level 1, all weapons at level 1, no equipment, both in the active list.
-CF:803C head Object_Init does the rest. 16-bit A and index, any DB. Clobbers A, X, Y.
-CF:81C9 head Animations, palette, reach and highest charge of the boy for the weapon X (= boyWeapon) go to boyKind. The
-CF:81C9 head bazooka takes them by its shell. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
-CF:827A head The experience of the dead currentObject goes to both players: to the boy if he is there, to the dog if it is
-CF:827A head there and lives. A level at most for each death. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
-CF:82FD head Two texts for a test of these figures, read by nothing.
-CF:8310 head Next level of the boy (99 at most): figures, full hit points, experience for the next one, message. 16-bit A and
-CF:8310 head index, DB = $7E. Clobbers A, X, Y.
-CF:8398 head Computes the figures in boyKind from his level (LevelTables), formulas that last (Player::attackBonus...),
+CF:803C head Makes the two players: kinds in RAM, level 1, all weapons at level 1, no equipment, both in the
+CF:803C head active list. Object_Init does the rest. 16-bit A and index, any DB. Clobbers A, X, Y,
+CF:803C head 7E:0002-0008, 7E:000E, 7E:0012-0014, 7E:0044-0048, 7E:004C-0056, sourcePtr, vramArg.
+CF:81C9 head Animations, palette, reach and highest charge of the boy for the weapon X (= boyWeapon) go to
+CF:81C9 head boyKind. The bazooka takes them by its shot. boyChargeGoal is lowered to the level of the weapon.
+CF:81C9 head 16-bit A and index, DB = $7E. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
+CF:827A head The experience of the dead currentObject goes to both players: to the boy if he is there, to the
+CF:827A head dog if it is there and lives. A level at most for each death. 16-bit A and index, DB = $7E.
+CF:827A head Clobbers A, X, Y, 7E:0002-000A, 7E:000E, 7E:0012-0014, textPtr, sourcePtr, vramArg.
+CF:82FD head Two texts for a test of these stats, read by nothing.
+CF:8310 head Next level of the boy (99 at most): stats, full hit points, experience for the next one,
+CF:8310 head message. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-000A, 7E:000E, 7E:0012-0014,
+CF:8310 head textPtr, sourcePtr, vramArg.
+CF:8398 head Computes the stats in boyKind from his level (BoyHitPointsByLevel ...), formulas that last (Player::attackBonus...),
 CF:8398 head charms, weapon and armour. 16-bit A and index, any DB. Clobbers A, X, 7E:0012.
 CF:8398 head 
 CF:8398 head Each charm takes the value of a higher level, 5 more, only the magic defence of the boy 7 more
 CF:8398 head (docs/formats/stats.md). A sword (WeaponKinds 0) adds a quarter of its attack once more. The bazooka has the
-CF:8398 head attack of its shell, his own attack + 18 goes to bazookaPower. CHARM_ARMOR adds a 16th to the armour.
+CF:8398 head attack of its shot, his own attack + 18 goes to bazookaPower. CHARM_ARMOR adds a 16th to the armour.
 CF:84F5 head Stats_LevelUpBoy for the dog.
 CF:857D head The same for the dog: level, bonuses, charms, collar. In the shape $C it has 80 more attack and 250 more
 CF:857D head defence.
-CF:8689 head The money of the dead currentObject goes into the purse in use (moneyPurse); from 500 on with a message. 16-bit
-CF:8689 head A and index, DB = $7E. Clobbers A, X, Y.
+CF:8689 head The money of the dead currentObject goes into the purse in use (moneyPurse); from 500 on with a
+CF:8689 head message. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002-000A, textPtr, sourcePtr.
 CF:8704 head Names of the four currencies in bank $C4, 3 bytes each.
-CF:9210 head Does what scripts have asked for: a charm given (charmGiven) or taken (charmTaken), a weapon (weaponWanted;
-CF:9210 head negative: all weapons are taken away). Then, when weapon or noWeapon changed, the looks of the boy. 16-bit A and
-CF:9210 head index, DB = $7E. Clobbers A, X, Y.
-CF:936D head Six records of 40 bytes (DogShape): the dog of each age.
-CF:945D head Their addresses by dogShape; 0 for number 0.
-CF:946B head If a script has asked for another shape (storyEraWanted): animations, pictures, palette and figures of the dog.
-CF:946B head 16-bit A and index, DB = $7E. Clobbers A, X, Y.
+CF:9210 head Does what scripts have asked for: a charm given (charmGiven) or taken (charmTaken), a weapon
+CF:9210 head (weaponWanted; negative: all weapons are taken away). Then, when weapon or noWeapon changed, the
+CF:9210 head looks of the boy. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:000E, 7E:0012-0014,
+CF:9210 head sourcePtr, vramArg.
+CF:936D head Six records of 40 bytes (DogShape): the dog of each era.
+CF:945D head Their addresses by storyEra; 0 for number 0.
+CF:946B head If a script has asked for another shape (storyEraWanted): animations, pictures, palette and
+CF:946B head stats of the dog. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012, sourcePtr, vramArg.
 CF:9535 head The palette of the controlled player during the charge: a mix with black every 16 frames below 100 %; white with
 CF:9535 head a sound when chargeFlash runs, which a new level of the charge starts. 16-bit A and index, any DB. Clobbers A,
 CF:9535 head X, Y and the scratch of Cgram_Copy.
 CF:9720 head 15 colours.
-CF:973E head A kill with the boy's weapon: 4 points below level 2, then 2; 256 make a level, 3 is the highest. A new level
-CF:973E head raises the highest charge and gives a message. The bazooka gets none. 16-bit A and index, DB = $7E. Clobbers A,
-CF:973E head X, Y, 7E:0012.
+CF:973E head A kill with the boy's weapon: 4 points below level 2, then 2; 256 make a level, 3 is the highest.
+CF:973E head A new level raises the highest charge and gives a message. The bazooka gets none. 16-bit A and
+CF:973E head index, DB = $7E. Clobbers A, X, Y, 7E:0012, textPtr, sourcePtr.
 CF:97C0 head The same for the dog: 2 points.

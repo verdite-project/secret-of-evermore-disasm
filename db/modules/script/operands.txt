@@ -1,2 +1,5 @@
 # Meaning of operands. Format: docs/database.md of the toolkit.
+CC:CEDF $7E0000+Task::self
+CC:CFF4 $7E0000+ScriptTask::events
+CC:CFF8 $7E0000+ScriptTask::events
 CC:E8A6 .loword(Palettes-$20)

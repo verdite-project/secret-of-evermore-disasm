@@ -1,4 +1,4 @@
-# Persons, monsters, the dog
+# Persons, enemies, the dog
 
 How the things on a map live: from the record to the picture, who decides what they do, how they walk, how the player moves the boy or the dog and what the other
 one does meanwhile. The record and its flags are in [engine.md](engine.md#objects), fights in [battle.md](battle.md). `python tools/show.py <name>` prints a routine with its header.
@@ -32,7 +32,7 @@ Before a change of the map everything but the players is freed.
 
 1. attribute of its block and its level; fall when `zPos` is above the ground;
 2. `Object_TakeDamage`, if there is any ([battle.md](battle.md#after-the-hit));
-3. `Object_Think` (CF:CC1E): the charge rises, then the program of the kind decides. Not while `OBJ_SINGLE_ANIM` is set: a blow or a hit comes to its end first;
+3. `Object_Think` (CF:CC1E): the charge rises, then the program of the kind decides. Not while `OBJ_SINGLE_ANIM` is set: an attack or a hit comes to its end first;
 4. `Anim_Run`: one round of the animation script. Its commands walk, hit, throw, make sounds. They carry the object by `stepLimit` in `direction`: the program sets
    both, the animation says when a foot moves.
 
@@ -55,7 +55,7 @@ a step to the side goes up or down too, drifting ground carries everything along
 `Walk_Move` (CF:AE46) asks `Walk_Test` (CF:AF48) for the new place, in this order: the edge of the map, level and walls of the block, other objects. When it is not free, the object slides along the obstacle: at right angles
 for a straight step, along one axis for a slanting one. `OBJ2_SLID` or `OBJ2_BLOCKED` says so to the program.
 
-**Other objects** (`Object_FindContact`, CF:B46D). Players are stopped by all active objects but players; everything else is stopped by the two players only, so monsters
+**Other objects** (`Object_FindContact`, CF:B46D). Players are stopped by all active objects but players; everything else is stopped by the two players only, so enemies
 walk through each other. Two touch when the distances in x and twice in y are below the sum of their radii, their heights within 35 pixels, and their levels equal
 or one of them on a stair. Two that overlap already do not stop each other. The contact also delivers a running attack.
 
@@ -63,7 +63,7 @@ or one of them on a stair. Two that overlap already do not stop each other. The 
 
 ## Finding a way
 
-Six records `pathSearches` (7E:3BC9): one for the partner, the others for monsters and for walks of scripts. A route is a list of at most 16 corners in blocks.
+Six records `pathSearches` (7E:3BC9): one for the partner, the others for enemies and for walks of scripts. A route is a list of at most 16 corners in blocks.
 
 `Path_UseSpareTime` (CF:9817) uses what is left of each frame, record after record, until the next frame begins. Of three pieces of work two straighten a route and one searches on:
 
@@ -98,14 +98,14 @@ The one who is not controlled runs `Boy_Think` (CF:D05E) or `Dog_Think` (CF:D0A8
 
 1. **Follow** (`Partner_Follow`, CF:D1BF), by the length of the route to the controlled one in blocks; a step up or down counts as two. Longer than 10: runs; 8 or more: walks; it goes on
    until 3 are left. From 6 on it walks through walls. With `partnerNear` the four numbers are 4, 3, 1 and 3.
-2. **A foe** (`Partner_ChooseFoe`, CF:D787): first the monster that the player has chosen (`companionTarget`), then the one it is after, the last one that hit it, the one next to the
+2. **A foe** (`Partner_ChooseFoe`, CF:D787): first the enemy that the player has chosen (`partnerTarget`), then the one it is after, the last one that hit it, the one next to the
    controlled one. All but the first must be nearer than the player has set in the menu: `boyDistance` or `dogDistance`, 0 (never) to 6, in pixels 50, 70, ... 150 (`DistanceRanges`).
 3. **Attack**: it keeps away until its charge has the level that the player has set (`boyChargeGoal`, `dogChargeGoal`), then goes to the foe and strikes when it is in reach.
 
 ## The dog
 
 - **Shape.** `storyEra` 7E:2363, 2 to $C, for the six shapes. A script asks for another one in `storyEraWanted`; `Stats_ApplyDogShape` (CF:946B) takes animations, pictures and palette from `DogShapes`. Only one of them
-  (number $C) changes its figures.
+  (number $C) changes its stats.
 - **Sniffing.** `Dog_FindSpot` (CF:DCD0) looks at one block in each frame, chosen at random up to 8 blocks from the dog. A block with number 2 in bits 8-11 of its attribute, or 0 there and bit 15, is a place where something lies
   ([scene.md](scene.md#attributes-of-a-block)). With L or R held the dog goes there (`Dog_Sniff`, CF:D018); without a foe it does so by itself. When it stands on the block the script of that area gives the thing to the player.
 - **No task** (`Dog_Idle`, CF:D13E): it sits for 60 to 315 frames, goes somewhere, rests, sits again.
@@ -130,10 +130,10 @@ The one who is not controlled runs `Boy_Think` (CF:D05E) or `Dog_Think` (CF:D0A8
 | $16 | `grid_walker` | 1 | walks straight and turns at every 16th pixel by chance |
 | $18 | `hunter` | 1 | always after the controlled player |
 
-An enemy gets at its foe by touch or blow in reach (`Fighter_InReach`, CF:D9D1): on the same level, the longer way below `attackRange`, the shorter one below half the radius of the foe + 5.
+An enemy gets at its foe by touch or attack in reach (`Fighter_InReach`, CF:D9D1): on the same level, the longer way below `attackRange`, the shorter one below half the radius of the foe + 5.
 Turrets attack with a chance of `attackChance` / 256 whenever their charge is full.
 
-A monster under one of the upper four bits of `flags3` runs `Confused_Think` (CF:D2DA) instead: slowed, stopped, or it staggers about and strikes at random.
+An enemy under one of the upper four bits of `flags3` runs `Confused_Think` (CF:D2DA) instead: slowed, stopped, or it staggers about and strikes at random.
 
 Counts: `python tools/formats/stats/cli.py extract`, then `grep -c program=enemy assets/stats/kinds.txt`.
 

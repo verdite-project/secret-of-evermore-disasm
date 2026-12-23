@@ -51,7 +51,7 @@
 7E:0B49 2 aimingColors         note=not 0: colours were changed for aiming
 # --- buttons
 7E:3ABE $100 buttonHistory     note=ring of the words of padHeld; the newest one stands first
-7E:3BBE 2 buttonHistoryHead
+7E:3BBE 1 buttonHistoryHead
 # --- scratch
 7E:0002 2 exprValue            in=CC:EA43-CC:F041 note=value of the expression so far
 7E:0004 2 exprSign             in=CC:EA43-CC:F041 note=$FFFF = a negative exprValue counts as negative, 0 = as large

@@ -1,1 +1,3 @@
 D1:9B99 $0004      # the next entry: a step, no address
+D1:9DC3 CHARM2_HEALING
+D1:ACC9 StatusKinds+StatusKind::colorState

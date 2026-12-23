@@ -160,7 +160,8 @@ CC:D988 routine Script_CloseMessage
 CC:D991 entry Script_CloseTextWindow
 CC:D99E routine Script_Notify
 CC:D9B3 local queue
-CC:D9C4 routine ScriptErrorNoObject
+CC:D9C4 routine Script_ErrorNoObject
+CC:D9D5 data TextNoObject
 CC:D9FD routine Script_Print
 CC:DA0A routine Script_PrintMessage
 CC:DA15 entry Script_PrintText
@@ -234,7 +235,7 @@ CC:DDFF routine Script_SetMapObjectIf
 CC:DE27 local isClear
 CC:DE2E routine Script_SetMapObjectUnless
 CC:DE5D local isSet
-CC:DE67 routine ScriptUnusedSetMapObject
+CC:DE67 routine Script_UnusedSetMapObject
 CC:DE77 routine Script_AddMapObject
 CC:DE8F routine Script_OpenDialogue
 CC:DE95 routine Script_CloseDialogue

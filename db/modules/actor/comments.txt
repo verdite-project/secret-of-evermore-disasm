@@ -3,14 +3,17 @@ CE:B55A head Addresses of the records in ObjectKinds in bank $8E, a word for eac
 CE:B55A head its place here.
 CE:B678 head 142 records of $4A bytes (ObjectKind). The first two are the boy and the dog; their copies in RAM (boyKind,
 CE:B678 head dogKind) are used.
+CE:DF84 head Only an rtl, called by the debug menu (Ring_DebugShowPath) with 7E:0008 = 0. The code that showed
+CE:DF84 head a path is no longer in the game.
 CF:AFAE head One frame of everything on the map: pending equipment and shape of the dog, generators, idle objects near the
 CF:AFAE head screen, then for each active object gravity, damage, program (Object_Think) and animation (Anim_Run), at the end
 CF:AFAE head the missiles and the step trigger under the controlled object. An object with OBJ_FROZEN gets only its cell,
 CF:AFAE head gravity and the attacker's timer. 16-bit A and index; any DB. Clobbers everything but DB.
 CF:B090 head The next value of stepPhase, indexed by the present one: 0, 3, 1, 2, 0.
-CF:B094 head Makes an object. In: X and 7E:0002 = kind record in bank $8E, xArg, yArg = place, 7E:0008 = flags to add; 16-bit
-CF:B094 head A and index, any DB. The cells newFoe, newTerritory, newHomeX, newHomeY change the first values and are set
-CF:B094 head back. Out: X = currentObject = the object. Clobbers A, Y. Stops with BRK when all 30 records are used.
+CF:B094 head Makes an object. In: X and 7E:0002 = kind record in bank $8E, xArg, yArg = place, 7E:0008 = flags
+CF:B094 head to add; 16-bit A and index, any DB. The cells newFoe, newTerritory, newHomeX, newHomeY change the
+CF:B094 head first values and are set back. Out: X = currentObject = the object. Clobbers A, Y, 7E:0002-0008,
+CF:B094 head 7E:0012, 7E:0044, 7E:004C-0056, sourcePtr, vramArg. Stops with BRK when all 30 records are used.
 CF:B0A4 head Object_Create for a record that is already in the idle list: fills currentObject and activates it when it is
 CF:B0A4 head near the screen. Same arguments, DB = $7E.
 CF:B1AC head New game: no object, no missile, number, generator, walk or trigger; all records of `objects` and `pathSearches`
@@ -24,30 +27,34 @@ CF:B29B head it goes to, both minus $5E, so that the head looks like Object::nex
 CF:B29B head not in the list. Clobbers A, X, Y.
 CF:B2BE head Takes a record from the free list into the idle list, flags = OBJ_IDLE. Out: X = Y = currentObject = the record;
 CF:B2BE head BRK when none is free. 16-bit A and index, DB = $7E. Clobbers A.
-CF:B2DE head Takes currentObject (also in Y) off the map: wakes a script that waits for its animation, ends its scripted
-CF:B2DE head walk. While script tasks refer to it (scriptRefs) it stays in the idle list as OBJ_DEAD, without hit points.
-CF:B2DE head 16-bit A and index, any DB. Clobbers A, X, Y.
+CF:B2DE head Takes currentObject (also in Y) off the map: wakes a script that waits for its animation, ends its
+CF:B2DE head scripted walk. While script tasks refer to it (scriptRefs) it stays in the idle list without hit
+CF:B2DE head points, as OBJ_DEAD if it was active; one that is idle already keeps its flags. 16-bit A and
+CF:B2DE head index, any DB. Clobbers A, X, Y.
 CF:B31E head Puts currentObject into the free list without asking for references. 16-bit A and index, any DB. Clobbers A, X,
 CF:B31E head Y.
-CF:B38E head Before a change of the map: both players stand still for the script (Player_ResetState), all other objects are
-CF:B38E head freed, no numbers, generators and missiles. 16-bit A and index, any DB. Clobbers A, X, Y.
+CF:B38E head Before a change of the map: both players stand still for the script (Player_ResetState), all other
+CF:B38E head objects are freed, no numbers, generators and missiles. 16-bit A and index, any DB. Clobbers A, X,
+CF:B38E head Y, 7E:004C.
 CF:B3D4 head In: Y = player, X = his standing animation; 16-bit A and index, DB = $7E. Starts it, sets OBJ_SCRIPTED, clears
 CF:B3D4 head foe, target, attacker, damage, height, script and the waiting task, gives his walks back. The charge and what
 CF:B3D4 head formulas did stay. Clobbers A, X.
-CF:B434 head Puts both players at xArg, yArg on the level the ground has there, standing. 16-bit A and index, any DB.
-CF:B434 head Clobbers A, X, Y.
+CF:B434 head Puts both players at xArg, yArg on the level the ground has there, standing. 16-bit A and index,
+CF:B434 head any DB. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CF:B458 head The same for the player in Y with levelArg. DB = $7E.
-CF:B46D head Would currentObject touch another one at xArg, yArg on level levelArg? Players look at all active objects but
-CF:B46D head players, everything else at the two players only. 16-bit A and index, DB = $7E. Out: C = 0 when one is in the
-CF:B46D head way; then a running attack has hit (Object_TouchAttack). An object without radius touches nothing. Clobbers A,
-CF:B46D head X, Y, 7E:0016, 7E:0018.
+CF:B46D head Would currentObject touch another one at xArg, yArg on level levelArg? Players look at all active
+CF:B46D head objects but players, everything else at the two players only. 16-bit A and index, DB = $7E. Out: C
+CF:B46D head = 0 when one is in the way; then a running attack has hit (Object_TouchAttack). An object without
+CF:B46D head radius touches nothing. Clobbers A, X, Y, 7E:0002-0004, 7E:000A-000D, 7E:0010-0012, 7E:0016-0018,
+CF:B46D head 7E:004C, 7E:005D-005E, textPtr, sourcePtr.
 CF:B4AB head Object_FindContact for the object in Y. In: 7E:0016 = radius of currentObject, zPos of it on the stack above the
 CF:B4AB head return address. The distances in x and in 2 * y have to be below the sum of both radii, the heights within 35
 CF:B4AB head pixels ($230), the levels equal or one of them a stair. Two objects that overlap already do not stop each other.
 CF:B4AB head When it is in the way the return address and zPos are dropped and Object_FindContact ends with C = 0.
-CF:B52C head Two objects X and Y touch: each one in the running attack (OBJ4_RUN_ATTACK, 2) with a charge of $400 or more
-CF:B52C head hits the other with the attackType of its kind, if that can be hit and takes no damage already; its charge is 0
-CF:B52C head then. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
+CF:B52C head Two objects X and Y touch: each one in the running attack (OBJ4_RUN_ATTACK, 2) with a charge of
+CF:B52C head $400 or more hits the other with the attackType of its kind, if that can be hit and takes no
+CF:B52C head damage already; its charge is 0 then. 16-bit A and index, DB = $7E. Clobbers A, X, Y,
+CF:B52C head 7E:0002-0004, 7E:000A-000D, 7E:0010-0012, 7E:0016-0018, 7E:004C, 7E:005D-005E, textPtr, sourcePtr.
 CF:C40F head Moves currentObject between the active and the idle list. Active ones go when activeObjects has reached
 CF:C40F head activeLimit and they are 48 pixels or more outside the screen, except OBJ_KEEP_ACTIVE, OBJ_SCRIPTED, dead ones
 CF:C40F head and those on a scripted walk; those of a generator go back to it. Idle ones come while there is room, up to 16
@@ -58,8 +65,9 @@ CF:C514 head currentObject goes from the active to the idle list; its parts and 
 CF:C514 head and flags4 cleared. 16-bit A and index, DB = $7E. Clobbers A, X; Y = currentObject.
 CF:C554 head Clears the $82 bytes at X. 16-bit A and index, DB = $7E.
 CF:C618 head Drawing of an object by Object::drawKind.
-CF:C61E head Writes the DrawRequests of all active objects and draws the two faces of the status bar when it is shown. 16-bit
-CF:C61E head A and index, any DB. Clobbers A, X, Y.
+CF:C61E head Writes the DrawRequest of all active objects and draws the two faces of the status bar when it is
+CF:C61E head shown. 16-bit A and index, any DB. Clobbers A, X, Y, 7E:0002-0008, 7E:0012-0018, 7E:0042, 7E:004C,
+CF:C61E head sourcePtr.
 CF:C6C5 head drawKind 0: a request for the shadow and one for the picture zPos / 16 pixels higher. Higher than drawOverHeight
 CF:C6C5 head it gets the highest priority. In: currentObject.
 CF:C75A head drawKind 2: only finds out whether it is on the screen.
@@ -72,7 +80,7 @@ CF:C824 head In: Y = object; 16-bit A and index, DB = $7E. Out: 7E:0002, 7E:0004
 CF:C824 head bodyX, y - zPos / 16 + bodyHeight. Clobbers A.
 CF:C84C head The same without bodyX and bodyHeight.
 CF:C86C head Writes a DrawRequest for each part of the list at X. In: 7E:0002, 7E:0004, 7E:0006, 7E:0008 from
-CF:C86C head Object_GetScreenPos; 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0042.
+CF:C86C head Object_GetScreenPos; 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012-0014, 7E:0042.
 CF:C8DE head Command `part_goal`: reads 6 bytes at animCursor: offset of a Part in the list X, its depth, frames for x and y,
 CF:C8DE head goal x and y. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012.
 CF:C905 head Moves all parts of the list X one frame toward their goals. A part starts and stops softly: the tables

@@ -10,7 +10,7 @@ C3:2DB4  +$2A4C  {build}/assets/gfx/bgtiles_c3_2db4.bin  note=background tiles
 C3:5800  +$2800  {build}/assets/gfx/bgtiles_c3_5800.bin  note=background tiles
 # In three pieces: D0:817B and CF:9775 read pointers from C4:0000,x and C4:0002,x with an address in X. A range that ends before a
 # whole pointer keeps reloc.py from taking the font for a table of them.
-C4:1904  +$20  {build}/assets/gfx/window_unused_colors.bin  note=16 colours, no reader
+C4:1904  +$20  {build}/assets/gfx/window_unused_colors.bin  label=WindowUnusedColors  note=16 colours, no reader
 C4:1924  +$80  {build}/assets/gfx/window_fills.bin  label=WindowFills  note=8 tiles that fill windows
 C4:19A4  +$10  {build}/assets/gfx/window_fill_default.bin  label=WindowFillDefault  note=the ninth, set at the start
 C4:19B4  +$70  {build}/assets/gfx/window_frame_0.bin  label=WindowFrame0  note=corners and edges of a window, 7 tiles

@@ -21,7 +21,7 @@ The columns give what an editor needs: every table with its length and the layou
 | EC:0000 | 4854 | 3: address, bank and flag | sprite pictures 16 x 16 ([packing.md](formats/packing.md#sprite-pictures)). Ends at EC:38E2 |
 | D8:0000 | 6265 | 3: the same | sprite pictures 8 x 8. Ends at D8:496B |
 | D0:A7EB | | 32: 2 bytes not read, then the colours 1-15 | sprite palettes; code and kind records give the address in bank $90 |
-| CE:B55A | 143 | 2: address in bank $8E | kinds of persons, monsters and things; index = number of the kind * 2 in the scripts. The first two are the copies of the players' records in RAM, the last is empty |
+| CE:B55A | 143 | 2: address in bank $8E | kinds of persons, enemies and things; index = number of the kind * 2 in the scripts. The first two are the copies of the players' records in RAM, the last is empty |
 | CE:B678 | 142 | $4A: ObjectKind ([engine.md](engine.md#kinds)) | the kinds; boy and dog first. Ends at CE:DF84, no gaps |
 | D2:8019 | 127 | 5: a word, script (3 bytes) | the script that runs when a map is entered; index mapNumber. The word is 0 to 4 (1 for 82 maps, 0 for 29, 2 for 11, 3 for 2, 4 for 3); nothing reads it, and it goes with nothing in the record of the map |
 | D2:8000 | | 3: script | the other scripts: the trigger records hold offsets into this table, to which the word at D2:8000 is added (`Task_Start`) |
@@ -103,7 +103,7 @@ BG mode 1 with 16 x 16 tiles for BG1 and BG2 (`Screen_SetUpMap`). When the map s
 | 4-5 | height level |
 | 6 | stairs: joins levels. Solid only for an object of the same level as bits 4-5, by the shape |
 | 7 | never set in the 75,203 blocks of the 127 maps, and nothing tests it |
-| 8-11 | one number: 1 a blow that touches it stops there with a sound (`Attack_HitsWall`); 2 the dog can find something here (`Dog_FindSpot`); 3 keeps out all but the players, 5 the dog, 7 the players; 4 the sprites keep the priority of their parts; 8 they are not drawn; 9 no attack with the button of an action trigger |
+| 8-11 | one number: 1 an attack that touches it stops there with a sound (`Attack_HitsWall`); 2 the dog can find something here (`Dog_FindSpot`); 3 keeps out all but the players, 5 the dog, 7 the players; 4 the sprites keep the priority of their parts; 8 they are not drawn; 9 no attack with the button of an action trigger |
 | 12 | sprites are in front of all layers |
 | 13 | the ground moves who walks here; bits 0-3 are then not a solid part but a row of the table `WalkShapes` (`Walk_ByGround`): 1 and 2 stairs that lead up to the right or to the left, 8 to $F the ground carries in one of the 8 directions. One can come from such a block to every level; it is never solid on its own level nor on the one next to it (its shape comes from the table D0:9E73, which is all zero). 1,320 blocks in 44 maps have it |
 | 14 | the step triggers are tried here; without it the last trigger is forgotten |

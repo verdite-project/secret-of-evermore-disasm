@@ -511,3 +511,9 @@ unit CE:8144-CE:8654
 unit CD:E00B-CD:E020
 # the backgrounds of a window: the choice steps by 16 bytes from the first to the last (WindowScreen_Loop)
 unit C4:1924-C4:19B4
+
+# Tables whose parts are found by counting: the effects that last (8 bytes for each number), the scripts of the numbers for hits (4 bytes further
+# for each step)
+unit D1:AE31-D1:AED1
+unit D0:D65B-D0:D67F
+unit D0:D67F-D0:D68D

@@ -34,7 +34,7 @@ Formulas from the ingredient to the effect, the powers of the helpers, things to
 
 **Effect slots** (`EffectSlot`): 8 at 7E:3364 with $40 bytes, 8 at 7E:3564 with $76 bytes for effects with a large object. A slot has caster (+$28), power (+$2A) and up to eight targets (+$2E, 0 ends them). An
 **effect script** in bank $91 (list D1:80A6) draws, waits, sounds, and at its time deals the damage, heals, or gives a lasting effect to each target. Everything works like this: formulas,
-helpers, items and the casts of monsters differ in who fills the slot.
+helpers, items and the casts of enemies differ in who fills the slot.
 
 ## Power
 
@@ -43,7 +43,7 @@ helpers, items and the casts of monsters differ in who fills the slot.
 | Cast by | q | Power |
 |---|---|---|
 | the boy | `FormulaLevelPowers`(level) * P / (t + 1) | q / 2 + random 0..q / 2 |
-| a script or a monster (`Power_OfScript`, D1:AD17) | 2.5 * P / (t + 1) | 3/4 q + random 0..q / 4 |
+| a script or an enemy (`Power_OfScript`, D1:AD17) | 2.5 * P / (t + 1) | 3/4 q + random 0..q / 4 |
 | a helper (`Power_OfBead`, D1:AD6F) | 2 * P / (t + 1) | q / 2 + random 0..q / 2 |
 
 `FormulaLevelPowers` by level 0-9: 2, 4, 7, 11, 15, 20, 26, 32, 39, 46. So a formula at the highest level does 23 times what it did at first.
@@ -72,7 +72,7 @@ active list, behind the last one all of them when that is allowed. B takes, Y go
 
 ## Lasting effects
 
-Boy, dog and monsters have four places for them (`Object::statuses`): number, time, value. `Status_Give` (D1:B632) puts an effect into the place that has the same one already, else into a free one, else over a good effect that is not the newest.
+Boy, dog and enemies have four places for them (`Object::statuses`): number, time, value. `Status_Give` (D1:B632) puts an effect into the place that has the same one already, else into a free one, else over a good effect that is not the newest.
 A bad one is never pushed out: with four of them nothing more can be given. `Status_StepAll` (D1:BB95) runs the routine of each once a frame, `StatusKinds` (D1:AE31) has them.
 
 | Effect | Frames | What it does |
@@ -85,7 +85,7 @@ A bad one is never pushed out: with four of them nothing more can be given. `Sta
 | Aura | 1800 | no damage |
 | Force Field | until a hit, then 60 | takes that hit |
 | Shield | 3600 | half the damage |
-| Reflect | 3600 | a formula of a monster goes back to it |
+| Reflect | 3600 | a formula of an enemy goes back to it |
 | Regrowth | 3600 | a hit point every 60 - 6 * level frames |
 | Revive | 7200 | once back to life with 60 hit points, then 240 frames safe |
 | Stop | 480 | frozen, grey |
@@ -97,7 +97,7 @@ A bad one is never pushed out: with four of them nothing more can be given. `Sta
 | Poison | 1800 | every 480 frames about a 16th of the highest hit points |
 | Plague | no end | every 240 frames the power + 0-15 |
 
-The times are constants in the code (`db/modules/buff/`). `Player::colorStates` lets the player glow in the colour of each.
+The times are constants in the code (`db/modules/status/`). `Player::colorStates` lets the player glow in the colour of each.
 
 Cure, Miracle Cure and the item Essence remove all bad ones (`Status_End`, D1:B9A7) by clearing the places, without the end routine. A plain healing does not. Two faults of the game come from this machine:
 
@@ -121,7 +121,7 @@ other player. The game stands still meanwhile; `ringOwner` 7E:143A tells who has
 | boy | actions, formulas, weapons, items |
 | dog | actions |
 | equipment | armour, helmets, arm guards of the boy, collars of the dog; the dog has a menu with the collars alone |
-| shells, helpers, powers of a helper | one ring |
+| shots, helpers, powers of a helper | one ring |
 | shops | one ring with prices; the first B marks, the second buys or sells |
 
 Each kind of ring (`RING_*`) has a list in work RAM (`RingLists` CE:9920), a routine that fills it when the menu opens (`Ring_FillFormulas` and others), one that serves it (`RingRoutines` CE:9944), and flags. A list (`RingList`) has length, chosen
@@ -136,7 +136,7 @@ A list of tests (number of the map, backgrounds on and off, the flying machine, 
 
 ## What the runs show
 
-A state with both players on a map, one formula in the ring or cast at both by a monster:
+A state with both players on a map, one formula in the ring or cast at both by an enemy:
 
 | Claim | Seen |
 |---|---|

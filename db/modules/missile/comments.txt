@@ -2,14 +2,15 @@
 D0:D967 head In: Y = missile; 16-bit A and index, DB = $7E.
 D0:D985 head Entry 0: stops the machine; no kind uses it.
 D0:D986 head Addresses of the first 16 of MissileKinds, for scripts.
-D0:DB9E head A DrawRequest for each missile on the screen. 16-bit A and index, any DB. Clobbers A, X, Y.
+D0:DB9E head A DrawRequest for each missile on the screen. 16-bit A and index, any DB. Clobbers A, X, Y,
+D0:DB9E head 7E:0012-0014.
 D0:DC21 head No missiles. 16-bit A and index, DB = $7E. Clobbers A, X.
-D0:DC35 head Takes the next record for a missile of currentObject. In: 7E:0006 = MissileKind (bank $90), xArg, yArg (pixels),
-D0:DC35 head 7E:004A = height in 1/16 pixel; 16-bit A and index, DB = $7E. Out: Y = record: power (Attack_GetPower of the
-D0:DC35 head thrower when the kind has 0), attackType, animation by his direction, palette. The positions are still in
-D0:DC35 head pixels. Clobbers A, X.
-D0:DCA4 head currentObject throws a missile: Missile_Allocate and startThrow of the kind. Same arguments. Clobbers A, X, Y,
-D0:DCA4 head 7E:0002, 7E:0004.
+D0:DC35 head Takes the next record for a missile of currentObject. In: 7E:0006 = MissileKind (bank $90), xArg,
+D0:DC35 head yArg (pixels), 7E:004A = height in 1/16 pixel; 16-bit A and index, DB = $7E. Out: Y = record:
+D0:DC35 head power (Attack_GetPower of the thrower when the kind has 0), attackType, animation by his
+D0:DC35 head direction, palette. The positions are still in pixels. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
+D0:DCA4 head currentObject throws a missile: Missile_Allocate and startThrow of the kind. Same arguments.
+D0:DCA4 head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 D0:DCC0 head For scripts: a missile of currentObject toward a place: 7E:0002, 7E:0004 = goal in pixels, 7E:0008 = speed or
 D0:DCC0 head time for startAtGoal; shotPower replaces the power. The rest as above.
 D0:DCE7 head Entry $A: flies to the goal 7E:0002, 7E:0004 with Missile_GetSpeed; step = Missile_StepFalling with zSpeed =
@@ -26,7 +27,8 @@ D0:DE5E head currentObject.
 D0:DE80 head Entry $1A: Missile_StepStraight, but it hits on the level of the thrower only.
 D0:DE88 head Entry $12: animation, flight, and a hit in a box of 16 x 16 pixels, until the time is over.
 D0:DE9C head Entry $E: the same with a height: zSpeed falls by 1 each frame; it is gone when it comes to the ground.
-D0:DEF7 head Entry 6: flies in a flat circle (128 x 64 pixels) that begins at the thrower, 256 frames.
+D0:DEF7 head Entry 6: flies for 256 frames in a flat circle, up to 128 pixels in x and 64 in y from its middle.
+D0:DEF7 head The middle lies away from the thrower, the way begins at him.
 D0:DF44 head Entry $10: 2 of 512 parts of the circle each frame.
 D0:DFA9 head Entry $14: draws a lightning from it to its goal (Lightning_Draw); it hits nothing.
 D0:DFDF head In: 7E:0002, 7E:0004 = way in pixels, A = speed 4-1023; 16-bit A and index, DB = $7E. Out: 7E:0002, 7E:0004 = 16

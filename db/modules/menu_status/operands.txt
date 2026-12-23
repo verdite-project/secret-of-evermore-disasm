@@ -1,4 +1,27 @@
 # Operands. Format: docs/database.md of the toolkit.
+CD:91C7 RingEntrySword1+RingEntry::picture
+CD:91E8 RingEntrySword2+RingEntry::picture
+CD:9209 RingEntrySword3+RingEntry::picture
+CD:922A RingEntrySword4+RingEntry::picture
+CD:92DB $7E0000
+CD:9448 $7E0000
+CD:94BF RingEntryAxe1+RingEntry::picture
+CD:94E0 RingEntryAxe2+RingEntry::picture
+CD:9501 RingEntryAxe3+RingEntry::picture
+CD:9522 RingEntryAxe4+RingEntry::picture
+CD:95D3 $7E0000
+CD:9738 $7E0000
+CD:97AA RingEntrySpear1+RingEntry::picture
+CD:97CB RingEntrySpear2+RingEntry::picture
+CD:97EC RingEntrySpear3+RingEntry::picture
+CD:980D RingEntrySpear4+RingEntry::picture
+CD:98BE $7E0000
+CD:9A24 $7E0000
+CD:A3E8 $7E0000+Object::hitPoints
+CD:A401 $7E0000
+CD:A40A $7E0000+Object::kind
+CD:A432 $7E0000+Object::kind
+CD:A45C $7E0000+Object::kind
 CD:A7DC $C4001E    # field of the weapon record, X = its address
 CD:8C55 TEXT_RIGHT
 CD:8CC5 TEXT_RIGHT
@@ -22,6 +45,11 @@ CD:A96D PAD_R
 CD:A997 PAD_Y | PAD_START
 CD:ABEC TEXT_RIGHT
 CD:AC88 TEXT_RIGHT
+CD:AC93 $7E0000+Object::hitPoints
+CD:ACAC $7E0000
+CD:ACB5 $7E0000+Object::kind
+CD:ACDD $7E0000+Object::kind
+CD:AD07 $7E0000+Object::kind
 CD:AD7C TEXT_RIGHT
 CD:AE38 TEXT_RIGHT
 CD:AE42 TEXT_RIGHT
