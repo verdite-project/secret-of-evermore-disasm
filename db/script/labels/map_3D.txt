@@ -1,0 +1,51 @@
+# Names of the scripts in map_3D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Where two pipes cross: on the way into the tunnel the other pipe is drawn over the players, on the way over it not.
+D4:A9DC  Pipes_GoUnder1
+D4:A9E0  Pipes_GoOver1
+D4:A9E4  Pipes_GoUnder2
+D4:A9E8  Pipes_GoOver2
+D4:A9EC  Pipes_GoUnder3
+D4:A9F0  Pipes_GoOver3
+D4:A9F4  Pipes_GoUnder4
+D4:A9F8  Pipes_GoOver4
+D4:A9FC  Pipes_GoUnder5
+D4:AA00  Pipes_GoOver5
+D4:AA04  Pipes_GoUnder6
+D4:AA08  Pipes_GoOver6
+D4:AA0C  Pipes_GoUnder7
+D4:AA10  Pipes_GoOver7
+D4:AA14  Pipes_GoUnder8
+D4:AA18  Pipes_GoOver8
+D4:AA1C  Pipes_GoUnder9
+D4:AA20  Pipes_GoOver9
+
+; Ten holes, each reached by several pipes. pipeHole keeps the number: the cave below looks different for each.
+D4:AA24  Pipes_DropInHole1FromLeft
+D4:AA3F  Pipes_DropInHole1FromRight
+D4:AA5B  Pipes_DropInHole1FromAbove
+D4:AA76  Pipes_DropInHole1FromBelow
+D4:AA92  Pipes_DropInHole2FromRight
+D4:AAAE  Pipes_DropInHole2FromAbove
+D4:AAC9  Pipes_DropInHole2FromBelow
+D4:AAE5  Pipes_DropInHole3FromAbove
+D4:AB00  Pipes_DropInHole3FromLeft
+D4:AB1A  Pipes_DropInHole4FromAbove
+D4:AB35  Pipes_DropInHole4FromLeft
+D4:AB50  Pipes_DropInHole4FromRight
+
+; the room with the switch
+D4:AB6C  Pipes_DropInHole5
+
+; the room with the gate of the core
+D4:AB83  Pipes_DropInHole6FromAbove
+D4:AB9A  Pipes_DropInHole6FromBelow
+D4:ABB2  Pipes_DropInHole7
+D4:ABCE  Pipes_DropInHole8
+D4:ABE9  Pipes_DropInHole9FromAbove
+D4:AC04  Pipes_DropInHole9FromLeft
+D4:AC1F  Pipes_DropInHole10FromRight
+D4:AC3B  Pipes_DropInHole10FromAbove
+D4:AC56  Pipes_Drop
+D4:ACE5  Pipes_Enter

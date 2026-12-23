@@ -43,6 +43,7 @@ make check                                     # everything that has to stay tru
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
 | [docs/formats/](docs/formats/README.md) | the data formats: packings, pictures, maps, frames, sound, scripts, animations, effects of formulas |
 | [docs/battle.md](docs/battle.md), [docs/actors.md](docs/actors.md), [docs/alchemy.md](docs/alchemy.md) | fights, players and enemies, formulas |
+| [docs/story/](docs/story/README.md) | the story as the scripts tell it: maps, people, events, flags |
 | [docs/menus.md](docs/menus.md) | windows, texts on the screen, menus, saving, shops |
 | [docs/survey.md](docs/survey.md) | what lies in each bank |
 
@@ -59,4 +60,4 @@ callers, or every use of a RAM address.
 | Names | 5,337 labels, in the engine, maps, effects, the fights, the script interpreter, the menus and the sound | `python tools/lint.py` |
 | Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus | `tools/build.py --shift rotate=256`, `tools/emu/compare.py` |
 
-The maps, common scripts, variables and items of the event scripts have names (`db/script/`); most scripts of the single maps and the pages about the story are not done yet.
+The maps, common scripts, variables and items of the event scripts have names (`db/script/`); the scripts of Prehistoria too, with pages about its story. Antiqua, Gothica and Omnitopia are not done yet.

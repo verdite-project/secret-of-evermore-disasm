@@ -1,0 +1,4 @@
+# Names of the scripts in map_6A.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:E7E1  Waterfall_FallToCrustacia
+D4:E8A6  Waterfall_Enter

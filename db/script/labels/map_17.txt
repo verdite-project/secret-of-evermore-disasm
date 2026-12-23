@@ -1,0 +1,23 @@
+# Names of the scripts in map_17.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D3:C44C  InnerShell_GoToThraxxLair
+D3:C456  InnerShell_GoToShell
+D3:C460  InnerShell_GoToBugmuck1
+D3:C46C  InnerShell_GoToBugmuck2
+D3:C478  InnerShell_GoToBugmuck3
+D3:C484  InnerShell_GoToBugmuck4
+D3:C490  InnerShell_GoToBugmuck5
+D3:C49C  InnerShell_GoToBugmuck6
+D3:C4A8  InnerShell_FindWater1
+D3:C4C2  InnerShell_FindWater2
+D3:C4DC  InnerShell_FindWater3
+D3:C4F6  InnerShell_FindClay1
+D3:C510  InnerShell_FindClay2
+D3:C52A  InnerShell_FindClay3
+D3:C544  InnerShell_FindRoot1
+D3:C55E  InnerShell_FindRoot2
+D3:C578  InnerShell_FindRoot3
+D3:C592  InnerShell_FindOil1
+D3:C5AC  InnerShell_FindOil2
+D3:C5C6  InnerShell_FindOil3
+D3:C5E0  InnerShell_Enter

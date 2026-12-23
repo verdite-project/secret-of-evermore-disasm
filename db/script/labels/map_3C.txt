@@ -1,0 +1,56 @@
+# Names of the scripts in map_3C.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:9B99  LavaCaves_GoToNorthJungle1
+D4:9BA3  LavaCaves_GoToLava1
+D4:9BAB  LavaCaves_GoToLava2
+
+; The eleven caves of this map are numbered by entrance; each has its own part of the map.
+D4:9BB3  LavaCaves_GoToCave2From1
+D4:9BBF  LavaCaves_GoToCave1From2
+D4:9BCB  LavaCaves_GoToCave3From2
+D4:9BD7  LavaCaves_GoToCave2From3
+D4:9BE3  LavaCaves_GoToCave4From3
+D4:9BEF  LavaCaves_GoToCave3From4
+D4:9BFB  LavaCaves_GoToCave5From3
+D4:9C07  LavaCaves_GoToCave3From5
+D4:9C13  LavaCaves_GoToCave6From5
+D4:9C1F  LavaCaves_GoToCave5From6
+D4:9C2B  LavaCaves_GoToCave7From6
+D4:9C37  LavaCaves_GoToCave6From7
+D4:9C43  LavaCaves_GoToCave11From6
+D4:9C4F  LavaCaves_GoToCave6From11
+D4:9C5B  LavaCaves_GoToCave9From11
+D4:9C67  LavaCaves_GoToCave11From9
+
+; Calls a Viper Commander to the path outside.
+D4:9C73  LavaCaves_GoToLava3
+D4:9C7F  LavaCaves_GoToNorthJungle2
+
+; Teaches Speed.
+D4:9C89  LavaCaves_TalkToHiddenAlchemist
+D4:9CEE  LavaCaves_TalkToArmorSeller
+D4:9D0D  LavaCaves_OpenAshChest1
+D4:9D2B  LavaCaves_OpenWaxChest1
+D4:9D49  LavaCaves_OpenWaterChest1
+D4:9D67  LavaCaves_OpenCallBeadChest
+D4:9D85  LavaCaves_OpenAshChest2
+D4:9DA3  LavaCaves_OpenAshChest3
+D4:9DC1  LavaCaves_OpenWaxChest2
+D4:9DDF  LavaCaves_OpenWaterChest2
+D4:9DFD  LavaCaves_OpenWaxChest3
+D4:9E17  LavaCaves_OpenWaxChest4
+D4:9E35  LavaCaves_FindWater1
+D4:9E4F  LavaCaves_FindWater2
+D4:9E69  LavaCaves_FindClay
+D4:9E83  LavaCaves_FindRoot1
+D4:9E9D  LavaCaves_FindRoot2
+D4:9EB7  LavaCaves_FindRoot3
+D4:9ED1  LavaCaves_FindRoot4
+D4:9EEB  LavaCaves_FindOil1
+D4:9F05  LavaCaves_FindOil2
+D4:9F1F  LavaCaves_FindOil3
+D4:9F39  LavaCaves_FindAsh
+D4:9F53  LavaCaves_FindWax1
+D4:9F6D  LavaCaves_FindWax2
+D4:9F87  LavaCaves_FindWax3
+D4:9FA1  LavaCaves_Enter

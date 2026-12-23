@@ -1,0 +1,23 @@
+# Names of the scripts in map_66.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:86F5  SwampPath_OpenWaterChest1
+D4:870F  SwampPath_OpenWaterChest2
+
+; Lily pads open where the players reach the water.
+D4:8729  SwampPath_OpenPads
+D4:8748  SwampPath_StepOnPad
+D4:8769  SwampPath_FindWater1
+D4:8783  SwampPath_FindWater2
+D4:879D  SwampPath_FindWater3
+D4:87B7  SwampPath_FindWater4
+D4:87D1  SwampPath_FindRoot1
+D4:87EB  SwampPath_FindRoot2
+D4:8805  SwampPath_FindRoot3
+D4:881F  SwampPath_FindOil1
+D4:8839  SwampPath_FindOil2
+D4:8853  SwampPath_FindWax1
+D4:886D  SwampPath_FindWax2
+D4:8887  SwampPath_GoToSwamp
+D4:888F  SwampPath_GoToSlope
+D4:8899  SwampPath_GoToLanding
+D4:88A7  SwampPath_Enter
