@@ -23,8 +23,10 @@ The columns give what an editor needs: every table with its length and the layou
 | D0:A7EB | | 32: 15 colours from colour 1 on, 2 bytes not read | sprite palettes; code and kind records give the address in bank $90 |
 | CE:B55A | 143 | 2: address in bank $8E | kinds of persons, monsters and things; index = number of the kind * 2 in the scripts. The first two are the copies of the players' records in RAM, the last is empty |
 | CE:B678 | 142 | $4A: ObjectKind ([engine.md](engine.md#kinds)) | the kinds; boy and dog first. Ends at CE:DF84, no gaps |
-| D2:801B | 127 | 5: script (24 bits), 2 more bytes | the script that runs when a map is entered; index mapNumber |
-| D2:8000 | | 3: script | the other scripts of the maps: the trigger records hold offsets into this table. The word at D2:8000 is added to them |
+| D2:801B | 127 | 5: script (3 bytes), 2 bytes not read by the loader | the script that runs when a map is entered; index mapNumber |
+| D2:8000 | | 3: script | the other scripts: the trigger records hold offsets into this table, to which the word at D2:8000 is added (`Task_Start`) |
+
+A script address in these two tables is packed: bits 0-14 address without bit 15, the bits from 15 on the bank - $92 (CC:CF18).
 
 Descriptors of animations have 4 bytes in bank C4: address of the animation script (24 bits) and a flag byte. The scripts name the sprite frames in the banks CA-D3.
 Both layouts: [engine.md](engine.md#pictures).

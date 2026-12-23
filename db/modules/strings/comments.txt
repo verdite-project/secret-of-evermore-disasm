@@ -6,8 +6,7 @@ C0:B173 head Looks for one four-letter word, in upper or lower case, in the text
 C0:B173 head bit 5 of 7E:22E9 when it is there. In: 16-bit index. Out: 16-bit A. Clobbers A, Y.
 C0:B1D8 head Text of the 32-bit number 7E:0002 with eight hexadecimal digits at X. Nothing calls it.
 C0:B21F head Decimal text of a 32-bit number, a comma at each thousand. In: 7E:0002-0005 = number, textPtr = target, 16-bit A
-C0:B21F head and index. Out: Y = length, X = address of the end of the text; it ends with 0, except the text of the number 0,
-C0:B21F head which is only its digit. Clobbers A, 7E:0006-000B.
+C0:B21F head and index. Out: Y = length, X = address of the 0 that ends the text. Clobbers A, 7E:0006-000B.
 C0:B283 head Decimal digits, two a byte, of the 32-bit number 7E:0002-0005 into 7E:0006-000B (lowest first): adds the decimal
 C0:B283 head value of each bit that is set. In: 16-bit A and index. Clobbers A, X.
 C0:B2DA head Digits 9-12 of 2^31 to 2^16, words; rows for the lower bits are missing because they are 0.

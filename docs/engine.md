@@ -198,7 +198,7 @@ Sprite palettes: slots 6 and 7 belong to the players, the others are given out b
 
 ## Text windows
 
-BG3 holds up to eight windows (`Window`, from 7E:034D on). `Window_Open`, `Window_ShowRows` (unrolls it, two rows a frame) and `Window_Close` make them, the text printer CC:9E03 draws letters of
+BG3 holds up to eight windows (`Window`, from 7E:034D on). `Window_Open`, `Window_ShowRows` (unrolls it, a row a frame) and `Window_Close` make them, the text printer CC:9E03 draws letters of
 varying width into tile pictures in bank $7F. `Message_Add` queues texts for the window at the top, which `Message_Step` shows one after the other. Texts are found
 by number with `Text_Find` and are packed (`Text_Unpack`).
 
