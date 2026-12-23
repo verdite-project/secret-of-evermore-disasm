@@ -60,7 +60,7 @@ Shortest ways, the step out of the maze included; L left, R right, U up, D down:
 | Place | What |
 |---|---|
 | 95, west | an alchemist teaches **One Up** (`Forest_TalkToAlchemist`) |
-| 155, east | the Oglin, if the players let it go (`$22E0.0`). It gives the Thug's Cloak, else the Wizard's Coin, else 1,000 Gold, once (`oglinGaveThanks`) |
+| 155, east | the Oglin, if the players let it go (`oglinLeftWell`). It gives the Thug's Cloak, else the Wizard's Coin, else 1,000 Gold, once (`oglinGaveThanks`) |
 | 15, 20, 42, 46, 64, 66, 106, 124, 153, 176 | signs (`Forest_ReadSign`) |
 | 12, 18, 47, 52, 61, 75, 78, 92, 101, 107, 131, 136, 152, 175, 188 | things to find (`Forest_Find`) |
 

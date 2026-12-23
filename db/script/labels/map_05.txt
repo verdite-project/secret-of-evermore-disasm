@@ -1,0 +1,40 @@
+# Names of the scripts in map_05.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D6:BDB8  AntiquaForest_FindEthanol1
+D6:BDD6  AntiquaForest_FindEthanol2
+D6:BDF4  AntiquaForest_FindRoot1
+D6:BE12  AntiquaForest_FindRoot2
+D6:BE30  AntiquaForest_FindRoot3
+D6:BE4A  AntiquaForest_FindRoot4
+D6:BE68  AntiquaForest_FindLimestone1
+D6:BE86  AntiquaForest_FindLimestone2
+D6:BEA4  AntiquaForest_FindWax1
+D6:BEC2  AntiquaForest_FindWax2
+D6:BEE0  AntiquaForest_FindWater
+D6:BEFE  AntiquaForest_FindVinegar1
+D6:BF1C  AntiquaForest_FindVinegar2
+D6:BF3A  AntiquaForest_FindBone
+D6:BF58  AntiquaForest_GoToRiverCrossing
+D6:BF62  AntiquaForest_GoToPyramidOutside
+D6:BF6A  AntiquaForest_GoToCamp
+D6:BF74  AntiquaForest_GoToHallsOutside
+
+; Down to HORACES_CAMP.
+D6:BF7C  AntiquaForest_FallIntoPit
+
+; The second one brings 100 Jewels and gives the way free.
+D6:C012  AntiquaForest_DefeatRogue
+D6:C09B  AntiquaForest_BreakSouthRocks
+D6:C0D7  AntiquaForest_BreakNorthRocks
+
+; Once both Diamond Eyes are won: he takes them, and two rogues hold the players back.
+D6:C113  AntiquaForest_MeetFalseHorace
+D6:C2B7  AntiquaForest_RevealPath
+D6:C2C8  AntiquaForest_OpenWaterChest1
+D6:C2E6  AntiquaForest_OpenWaterChest2
+D6:C304  AntiquaForest_OpenLimestoneChest
+D6:C322  AntiquaForest_OpenWaxChest
+
+; A picture of the end sequence.
+D6:C340  AntiquaForest_LetMonstersVanish
+D6:C3FB  AntiquaForest_Enter

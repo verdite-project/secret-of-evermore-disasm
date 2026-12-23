@@ -1,0 +1,20 @@
+# Names of the scripts in map_6C.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; The one in thrownOne, out of the bucket in an arc.
+DA:B3FB  Well_ThrowOut
+DA:B44E  Well_PullUpBucket
+DA:B4A3  Well_BoyStepsAside
+
+; The boy comes up first, the dog after him as a poodle. The owner saves the game.
+DA:B4C3  Well_Arrive
+
+; He saves the game.
+DA:B880  Well_TalkToOwner
+DA:B8AE  Well_LowerBucket
+
+; At the 24th turn an Oglin jumps out, once in the game. It then stands in DARK_FOREST.
+DA:B907  Well_TurnCrank
+DA:BA70  Well_PullUntilStopped
+DA:BAB5  Well_GoToTowerPath
+DA:BABD  Well_Enter

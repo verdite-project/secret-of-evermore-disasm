@@ -1,0 +1,77 @@
+# Names of the scripts in map_57.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:9B4D  Hideout_GoToSmallCave
+D5:9BC6  Hideout_OpenHoneyChest
+D5:9BE0  Hideout_OpenEssenceChest
+D5:9BFA  Hideout_OpenPixieDustChest
+D5:9C14  Hideout_OpenEthanolChest
+D5:9C32  Hideout_OpenWingsChest
+D5:9C4C  Hideout_OpenCallBeadChest
+D5:9C66  Hideout_OpenBiscuitChest
+
+; The gate opens when boy and dog stand on plates 1 and 2 and the rock lies on plate 3.
+D5:9C80  Hideout_PressPlate1
+D5:9CEB  Hideout_PressPlate2
+D5:9D56  Hideout_PressPlate3
+
+; SELECT: the one who stands on a plate stays there.
+D5:9D66  Hideout_ChangePlayer
+
+; Levitate moves the rock of Tiny to plate 3. It lies there only after the return to the earlier worlds has begun.
+D5:9D98  Hideout_LiftRock
+D5:9DE0  Hideout_OpenGate
+D5:9E45  Hideout_OpenWindowRight
+D5:9E4D  Hideout_OpenWindowLeft
+D5:9E55  Hideout_MeetTiny
+
+; Two Oglins for each of the four places, one after the other; a dead one is replaced.
+D5:9EFC  Hideout_LetTinyThrow
+D5:A173  Hideout_ThrowOglinLeft
+D5:A22C  Hideout_ThrowOglinRight
+D5:A2E1  Hideout_DefeatOglin1
+D5:A2EA  Hideout_DefeatOglin2
+D5:A2F3  Hideout_DefeatOglin3
+D5:A2FC  Hideout_DefeatOglin4
+D5:A305  Hideout_DefeatOglin5
+D5:A30E  Hideout_DefeatOglin6
+D5:A317  Hideout_DefeatOglin7
+D5:A320  Hideout_DefeatOglin8
+
+; He gives the two Diamond Eyes back.
+D5:A329  Hideout_CatchTiny
+
+; Any axe breaks the three walls.
+D5:A417  Hideout_BreakWall1
+D5:A43B  Hideout_BreakWall2
+D5:A45F  Hideout_BreakWall3
+
+; Only the Knight Basher or the Atom Smasher.
+D5:A483  Hideout_BreakRubble
+
+; Six stones in three pairs, there and back: 1 and 4, 2 and 5, 3 and 6.
+D5:A4A7  Hideout_UseWarp1
+D5:A4CA  Hideout_UseWarp2
+D5:A4ED  Hideout_UseWarp3
+D5:A510  Hideout_UseWarp4
+D5:A533  Hideout_UseWarp5
+D5:A556  Hideout_UseWarp6
+
+; The first of the eight stones around Tiny. The right way is 1, 4, 7, 2: then 2 leads to him. Any stone that does not belong to it starts the count anew.
+D5:A579  Hideout_UseTinyWarp1
+D5:A5B1  Hideout_UseTinyWarp2
+D5:A610  Hideout_UseTinyWarp3
+D5:A643  Hideout_UseTinyWarp4
+D5:A67B  Hideout_UseTinyWarp5
+D5:A6AE  Hideout_UseTinyWarp6
+D5:A6E1  Hideout_UseTinyWarp7
+
+; Beside Tiny: back to the entrance.
+D5:A719  Hideout_UseTinyWarp8
+D5:A740  Hideout_MoveThroughWarp
+D5:A75C  Hideout_ComeOutOfWarp
+D5:A7C2  Hideout_SinkIntoWarp
+D5:A855  Hideout_CommentTinyGone
+D5:A874  Hideout_CommentRock
+D5:A899  Hideout_LetTinyLeave
+D5:A8A4  Hideout_UseWarp
+D5:A8C3  Hideout_Enter

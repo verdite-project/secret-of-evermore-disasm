@@ -1,0 +1,40 @@
+# Names of the scripts in map_7B.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D8:BE3A  LowerTown_PrintMaybeLater
+
+; 15 Gold each. The stalls do not ask whether somebody stands behind them.
+D8:BE3E  LowerTown_BuyBeads
+
+; 12 Gold a jar. Tests the room for beads instead of spice: with 99 beads nobody can buy spice, and spice can go over 99.
+D8:BF1A  LowerTown_BuySpice
+
+; An Amulet of Annihilation for the ticket to the exhibition; after the return to the earlier worlds has begun, Thunderballs for 10 Gold.
+D8:BFF3  LowerTown_BuyTicketOrShells
+
+; For a Golden Jackal and a Jeweled Scarab.
+D8:C11F  LowerTown_TradeOracleBone
+
+; For 8 bottles of perfume and 6 beads.
+D8:C197  LowerTown_TradeThugsCloak
+D8:C215  LowerTown_ExchangeMoney
+
+; Two jars of spice a bottle.
+D8:C251  LowerTown_BuyPerfume
+D8:C327  LowerTown_GoToIvorTowerDungeon
+D8:C385  LowerTown_GoToUpperTown
+D8:C38D  LowerTown_GoToIvorTowerBazaar
+D8:C395  LowerTown_GoToTowerPath
+D8:C39F  LowerTown_GoToHouse1
+D8:C3B5  LowerTown_GoToHouse2
+D8:C3CB  LowerTown_GoToHouse3
+D8:C3E1  LowerTown_GoToHouse4
+D8:C3F7  LowerTown_Enter
+
+; From here on the people of GOTHICA_TOWN_UPPER. Opens the gate to IVOR_TOWER_HALL once the pig race is won.
+D8:C5F3  UpperTown_TalkToGuard
+D8:C660  UpperTown_TalkToMan1
+D8:C69A  UpperTown_TalkToViking
+D8:C6DD  UpperTown_TalkToMan2
+D8:C701  UpperTown_TalkToMan3
+D8:C719  UpperTown_TalkToGirl
+D8:C749  UpperTown_TalkToBoy

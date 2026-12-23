@@ -1,0 +1,14 @@
+# Names of the scripts in map_2A.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:A3CD  HallsMegataur_GoToHallsMain
+
+; Gives a Diamond Eye.
+D7:A3D5  HallsMegataur_DefeatMegataur
+
+; One time in four it stamps, else it casts Barrier, Call Up or Explosion.
+D7:A44B  HallsMegataur_Attack
+D7:A51C  HallsMegataur_JumpIn
+D7:A699  HallsMegataur_JumpAway
+D7:A7C1  HallsMegataur_RoamAndAttack
+D7:A7DE  HallsMegataur_Fight
+D7:A7F3  HallsMegataur_Enter

@@ -1,0 +1,489 @@
+# The Halls of Collosia, the forest, the pyramid, the camp of Horace and the river under the earth: what the scripts of maps 05, 06, 23, 24, 28-2D, 2F, 4B, 55-58, 64, 6B and 6D remember.
+
+# --- HALLS_OUTSIDE
+$22B8.1   hallsOutsideBrimstone1Found
+$22B8.2   hallsOutsideBrimstone2Found
+$22B8.3   hallsOutsideBrimstone3Found
+$22B8.4   hallsOutsideBrimstone4Found
+$22B8.5   hallsOutsideLimestone1Found
+$22B8.6   hallsOutsideLimestone2Found
+$22B8.7   hallsOutsideLimestone3Found
+$22B9.0   hallsOutsideBone1Found
+$22B9.1   hallsOutsideBone2Found
+$22B9.2   hallsOutsideBone3Found
+$22B9.3   hallsOutsideEthanol1Found
+$22B9.4   hallsOutsideEthanol2Found
+$22B9.5   hallsOutsideEthanol3Found
+$22B9.6   hallsOutsideAsh1Found
+$22B9.7   hallsOutsideAsh2Found
+$22BA.0   hallsOutsideAsh3Found
+
+# --- HALLS_MAIN
+$2283.3   hallsMainNectarTaken
+$2283.4   hallsMainVinegarTaken
+
+# --- HALLS_LOWER
+$2284.0   hallsLowerHoneyTaken
+
+# --- HALLS_DARK_SMALL
+$2283.5   hallsSmallWingsTaken
+$2283.6   hallsSmallNectarTaken
+$2283.7   hallsSmallBrimstoneTaken
+
+# --- HALLS_DARK_MAZE
+$2285.1   hallsDarkPixieDustTaken
+$2285.2   hallsDarkCallBeadTaken
+$2285.3   hallsDarkBrimstoneTaken
+$2285.4   hallsDarkAshTaken
+
+# --- HALLS_MAZE
+$2274.2   hallsMazeWax1Taken
+$2274.3   hallsMazeAshTaken
+$2274.4   hallsMazeBrimstoneTaken
+$2274.5   hallsMazeWax2Taken
+
+# --- ANTIQUA_FOREST
+$22D1.4   antiquaForestEthanol1Found
+$22D1.5   antiquaForestEthanol2Found
+$22D1.6   antiquaForestRoot1Found
+$22D1.7   antiquaForestRoot2Found
+$22D2.0   antiquaForestRoot3Found
+$22D2.1   antiquaForestRoot4Found
+$22D2.2   antiquaForestLimestone1Found
+$22D2.3   antiquaForestLimestone2Found
+$22D2.4   antiquaForestWax1Found
+$22D2.5   antiquaForestWax2Found
+$22D2.6   antiquaForestWaterFound
+$22D2.7   antiquaForestVinegar1Found
+$22D3.0   antiquaForestVinegar2Found
+$22D3.1   antiquaForestBoneFound
+$2272.2   antiquaForestWater1Taken
+$2272.3   antiquaForestWater2Taken
+$2272.4   antiquaForestLimestoneTaken
+$2272.5   antiquaForestWaxTaken
+
+# --- PYRAMID_OUTSIDE
+$22C3.4   pyramidOutsideWax1Found
+$22C3.5   pyramidOutsideWax2Found
+$22C3.6   pyramidOutsideWax3Found
+$22C3.7   pyramidOutsideWax4Found
+$22C4.0   pyramidOutsideAsh1Found
+$22C4.1   pyramidOutsideAsh2Found
+$22C4.2   pyramidOutsideBone1Found
+$22C4.3   pyramidOutsideBone2Found
+$22C4.4   pyramidOutsideBone3Found
+$22C4.5   pyramidOutsideBrimstone1Found
+$22C4.6   pyramidOutsideBrimstone2Found
+$22C4.7   pyramidOutsideBrimstone3Found
+$22C5.0   pyramidOutsideBrimstone4Found
+$22C5.1   pyramidOutsideWaterFound
+$22C5.2   pyramidOutsideLimestone1Found
+$22C5.3   pyramidOutsideLimestone2Found
+$22C5.4   pyramidOutsideRoot1Found
+$22C5.5   pyramidOutsideRoot2Found
+$22C5.6   pyramidOutsideRoot3Found
+$22C5.7   pyramidOutsideVinegarFound
+
+# --- HORACES_CAMP
+$22BA.1   campOilFound
+$22BA.2   campClay1Found
+$22BA.3   campClay2Found
+$22BA.4   campCrystalFound
+$22BA.5   campEthanolFound
+$22BA.6   campRoot1Found
+$22BA.7   campRoot2Found
+$22BB.0   campRoot3Found
+$22BB.1   campLimestone1Found
+$22BB.2   campLimestone2Found
+$22BB.3   campWaxFound
+$22BB.4   campWater1Found
+$22BB.5   campWater2Found
+$22BB.6   campVinegarFound
+$22BB.7   campAshFound
+$22BC.0   campBone1Found
+$22BC.1   campBone2Found
+$22BC.2   campBone3Found
+$22BC.3   campBrimstone1Found
+$22BC.4   campBrimstone2Found
+
+# --- PYRAMID_1
+$227C.5   pyramid1WingsTaken
+$227C.6   pyramid1CallBead1Taken
+$227C.7   pyramid1NectarTaken
+$227D.0   pyramid1PixieDustTaken
+$227D.1   pyramid1BoneTaken
+$227D.2   pyramid1WaxTaken
+$227D.3   pyramid1Biscuit1Taken
+$227D.4   pyramid1PetalTaken
+$227D.5   pyramid1Biscuit2Taken
+$227D.6   pyramid1VinegarTaken
+$227D.7   pyramid1LimestoneTaken
+$227E.0   pyramid1HoneyTaken
+$227E.1   pyramid1AshTaken
+$227E.2   pyramid1RootTaken
+$227E.3   pyramid1EssenceTaken
+$227E.4   pyramid1CallBead2Taken
+$227E.6   pyramid1DryIceTaken
+
+# --- PYRAMID_2
+$227E.7   pyramid2Petal1Taken
+$227F.0   pyramid2WaterTaken
+$227F.1   pyramid2Essence1Taken
+$227F.2   pyramid2Limestone1Taken
+$227F.3   pyramid2Nectar1Taken
+$227F.4   pyramid2DryIceTaken
+$227F.5   pyramid2EthanolTaken
+$227F.6   pyramid2WingsTaken
+$227F.7   pyramid2GreaseTaken
+$2280.0   pyramid2GunpowderTaken
+$2280.1   pyramid2ClayTaken
+$2280.2   pyramid2MeteoriteTaken
+$2280.3   pyramid2AcornTaken
+$2280.4   pyramid2Essence2Taken
+$2280.5   pyramid2BiscuitTaken
+$2280.6   pyramid2FeatherTaken
+$2280.7   pyramid2Nectar2Taken
+$2281.0   pyramid2HoneyTaken
+$2281.1   pyramid2IronTaken
+$2281.2   pyramid2Petal2Taken
+$2281.3   pyramid2CallBeadTaken
+$2281.4   pyramid2MushroomTaken
+$2281.5   pyramid2Limestone2Taken
+
+# --- OGLIN_HIDEOUT
+$2281.6   hideoutHoneyTaken
+$2281.7   hideoutEssenceTaken
+$2282.0   hideoutPixieDustTaken
+$2282.1   hideoutEthanolTaken
+$2282.2   hideoutWingsTaken
+$2282.3   hideoutCallBeadTaken
+$2282.4   hideoutBiscuitTaken
+
+# --- OGLIN_CAVE
+$2287.6   oglinCaveCallBeadTaken
+$22BC.5   oglinCaveOil1Found
+$22BC.6   oglinCaveOil2Found
+$22BC.7   oglinCaveOil3Found
+$22BD.0   oglinCaveClay1Found
+$22BD.1   oglinCaveClay2Found
+$22BD.2   oglinCaveClay3Found
+$22BD.3   oglinCaveClay4Found
+$22BD.4   oglinCaveCrystal1Found
+$22BD.5   oglinCaveCrystal2Found
+$22BD.6   oglinCaveEthanol1Found
+$22BD.7   oglinCaveEthanol2Found
+$22BE.0   oglinCaveEthanol3Found
+$22BE.1   oglinCaveRootFound
+$22BE.2   oglinCaveLimestone1Found
+$22BE.3   oglinCaveLimestone2Found
+$22BE.4   oglinCaveLimestone3Found
+$22BE.5   oglinCaveLimestone4Found
+$22BE.6   oglinCaveWax1Found
+$22BE.7   oglinCaveWax2Found
+$22BF.0   oglinCaveWater1Found
+$22BF.1   oglinCaveWater2Found
+$22BF.2   oglinCaveWater3Found
+$22BF.3   oglinCaveWater4Found
+$22BF.4   oglinCaveVinegar1Found
+$22BF.5   oglinCaveVinegar2Found
+$22BF.6   oglinCaveAshFound
+$22BF.7   oglinCaveBone1Found
+$22C0.0   oglinCaveBone2Found
+$22C0.1   oglinCaveBone3Found
+$22C0.2   oglinCaveBrimstone1Found
+$22C0.3   oglinCaveBrimstone2Found
+
+# --- the course of the story in the forest, the camp, the Halls and the pyramid
+$22D9.0   metHorace
+$22D8.7   megataurBeaten          # one of the two Diamond Eyes
+$22D8.6   rimsalaBeaten           # the other one
+$22D9.5   metFalseHorace          # he took both
+$22E3.5   tinyBeaten              # he gave the Diamond Eyes back
+$22DB.6   hasHoracesAura          # for the Call Beads
+$22DB.7   hasHoracesRegenerate
+$22F4.0   fellIntoOglinCave
+$2272.0   forestSouthRocksBroken
+$2272.1   forestNorthRocksBroken
+$2473 s16 roguesBeaten
+
+# --- the Halls of Collosia
+$228A.4   hallsDarkDoorOpen       # the four side doors of HALLS_MAIN
+$228A.5   hallsPillarsDoorOpen
+$228A.6   hallsSmallDoorOpen
+$228A.7   hallsMazeDoorOpen
+$22F3.7   arriveInPitRoom         # HALLS_MAIN starts in the small room under its pit: after a fall, or on foot from HALLS_LOWER
+$22F3.6   hallsSmallGateMoved     # only for the sound; never cleared
+$22E7.2   hallsSpearSwitchShown
+$22E7.3   hallsTimedBridgeShown
+$24E7 s16 hallsBridgeDelay        # frames until the bridge goes back
+$22E9.6   miniTaurBeaten
+
+# --- the pyramid. Boy and dog go in one by one and are two players on different maps until reunitedInPyramid
+$2357 u8  boyPyramidPart          # where he is: 0 in front of it, 1 PYRAMID_1, 2 PYRAMID_2
+$2358 u8  dogPyramidPart
+$22E5.1   boyPlaceKept            # he comes back to the place where he was left
+$22E5.2   dogPlaceKept
+$22E0.1   pyramidGateOpen
+$22E4.3   boyHoldsGate            # he stands on the plate in front of the gate
+$22E4.4   dogHoldsGate
+$22E4.2   dogShutInPyramid
+$22E3.6   reunitedInPyramid
+$22E3.7   steepWayRefused
+$22E0.2   pyramidLeftPlateDown    # the two at the top
+$22E0.3   pyramidRightPlateDown
+$22E4.5   dogOnLeftPlate
+$22E4.6   dogOnRightPlate
+$22E4.7   boyOnLeftPlate
+$22E5.0   boyOnRightPlate
+$22E4.1   cameDownFromRimsala
+$22E0.4   pyramidGate1Open        # each as long as somebody stands on its plate
+$22E0.6   pyramidGate2Open
+$22E0.5   pyramidGate3Open
+$22E0.7   pyramidGate4Open
+$22E1.0   pyramidStones1Sunk
+$22E1.1   pyramidStones2Sunk
+$22E1.2   pyramidStones3Sunk
+$22E1.3   pyramidStones4Sunk
+$22E1.4   pyramidStones5Sunk
+$22E1.5   pyramidStones6Sunk
+$22E1.6   pyramidStones7Sunk
+$22E1.7   pyramidWall1Broken
+$22E2.0   pyramidWall2Broken
+$22E2.1   pyramidWall3Broken
+$22E2.2   pyramidWall4Broken      # the dog is free
+$22E2.3   pyramidWall5Broken
+$22E2.4   pyramidSecretWallOpen
+$22E2.5   pyramidThinWallBroken
+$22E4.0   axeGuardsCalled
+$22E2.6   axeGuardsBeaten
+$227E.5   pyramidRegenerateTaken
+
+# --- the hideout of Tiny
+$22E3.0   hideoutRockOnPlate
+$22E2.7   hideoutGateOpen
+$22E3.1   hideoutWall1Broken
+$22E3.2   hideoutWall2Broken
+$22E3.3   hideoutWall3Broken
+$22E3.4   hideoutRubbleBroken
+$22F2.4   commentedTinyGone
+$22F2.5   commentedTinysRock
+
+[map_05]
+$2834.0   pathShown
+$2835 s16 falseHorace
+$2837 s16 rogue1
+$2839 s16 rogue2
+$283B s16 pathMark                # the Revealer looks for it
+
+[map_06]
+$2834.0   pathShown
+$2835 s16 pathMark
+
+[map_2F]
+$2834.0   askedToStay
+$2835 s16 innkeeper
+$2837 s16 horace
+$2839 s16 brightness
+
+[map_29]
+$2834.0   pitDoorOpen
+$2834.1   cameraStaysOnPit
+$2834.2   spearSwitchHit
+$2835 s16 rightPathMark
+$2837 s16 womanPathMark           # beside the woman; it shows the right path too
+$2839 s16 fallCount
+$283B s16 woman
+
+[map_28]
+$2834.0   landingDoorOpen
+$2834.1   slimeRoomExitOpen
+$2834.2   southDoorOpen
+$2834.3   floor1Stepped
+$2834.4   floor2Stepped
+$2834.5   floor3Stepped
+$2834.6   floor4Stepped
+$2834.7   floor5Stepped
+$2835.0   floor6Stepped
+$2835.1   floor7Stepped
+$2835.2   floor8Stepped
+$2835.3   floor9Stepped
+$2835.4   floor10Stepped
+$2835.5   floor11Stepped
+$2835.6   floor12Stepped
+$2835.7   floor13Stepped
+$2836.0   floor14Stepped
+$2836.1   floor15Stepped
+$2836.2   floor1Broken
+$2836.3   floor2Broken
+$2836.4   floor3Broken
+$2836.5   floor4Broken
+$2836.6   floor5Broken
+$2836.7   floor6Broken
+$2837.0   floor7Broken
+$2837.1   floor8Broken
+$2837.2   floor9Broken
+$2837.3   floor10Broken
+$2837.4   floor11Broken
+$2837.5   floor12Broken
+$2837.6   floor13Broken
+$2837.7   floor14Broken
+$2838.0   floor15Broken
+$2838.1   fallingThroughFloor
+$2838.2   onFloor
+$2838.4   cameraCentred
+$2839 s16 slimesBeaten
+$284C s16 brightness
+
+[map_23]
+$2834.0   plate1First
+$2834.1   otherPlateFirst
+$2834.2   plate1Down
+$2834.3   plate2Down
+$2834.4   plate3Down
+$2834.5   gate1Shut
+$2834.6   gate2Shut
+$2834.7   gate3Shut
+
+[map_24]
+$2834.0   timedBridgeOut
+$2834.1   fallLeadsToPassage      # not to the main hall
+$2834.2   cameraCentred
+$2834.3   timedBridgeIn
+$2834.4   passageCommented
+$2834.5   fallOver
+$2834.6   longBridgeIn
+
+[map_2C]
+$2835 s16 miniTaur
+$2839 s16 stompPrevented
+
+[map_2D]
+$2834.0   cameraCentred
+$2834.1   bridgeOut
+$2834.2   fallOver
+$2834.3   spearSwitchHit
+$2834.4   spearSwitchShown
+$2835 s16 brother
+
+[map_2A]
+$2834 s16 megataur
+$2465 s16 jumpFromX
+$2467 s16 jumpFromY
+$24E9 s16 jumpToX
+$24EB s16 jumpToY
+
+[map_55]
+$2834.0   cobra8Awake
+$2834.1   cobra1Awake
+$2834.2   cobra2Awake
+$2834.3   cobra3Awake
+$2834.4   cobra4Awake
+$2834.5   cobra5Awake
+$2834.6   cobra6Awake
+$2834.7   cobra7Awake
+$2836 s16 dogJumpY
+$2838 s16 axeGuard1
+$283A s16 axeGuard2
+$283C s16 oldMan
+
+[map_58]
+$2834.0   statue1Awake
+$2834.1   statue2Awake
+$2834.2   statue3Awake
+$2834.3   statue4Awake
+$2834.4   statue5Awake
+$2834.5   statue6Awake
+$2834.6   doorOpen
+$2834.7   fightRuns
+$2835 s16 secondsFixed            # since it last roamed
+$2837 s16 secondsAsleep           # since the statues were last woken
+$2839 s16 rimsalaShell
+$283B s16 rimsala
+$283D s16 statue1
+$283F s16 statue2
+$2841 s16 statue3
+$2843 s16 statue4
+$2845 s16 statue5
+$2847 s16 statue6
+$2849 s16 statuesAsleep
+$284B s16 secondsToRoam           # 3, and 3 more for each statue asleep
+
+[map_57]
+$2834.0   tinyLeaves              # he waits for the players to warp away
+$2835 s16 warpAlone1              # always 0: the partner comes along
+$2837 s16 warpAlone2
+$2839 s16 plate1Down
+$283B s16 plate2Down
+$283D s16 plate3Down              # nothing sets it
+$283F s16 playerStepX             # away from the stone after a warp
+$2841 s16 playerStepY
+$2843 s16 partnerStepX
+$2845 s16 partnerStepY
+$2847 s16 warpCloud
+$2849 s16 rock
+$284D s16 whoOnPlate1
+$284F s16 whoOnPlate2
+$2851 s16 rightStones
+$2853 s16 tiny
+$2855 s16 oglin1
+$2857 s16 oglin2
+$2859 s16 oglin3
+$285B s16 oglin4
+$285D s16 oglin5
+$285F s16 oglin6
+$2861 s16 oglin7
+$2863 s16 oglin8
+$2865 s16 keptCameraX
+$2867 s16 keptCameraY
+$2869 s16 tinyPlace               # 1 to 4, 5 caught
+$23F9 s16 warpFromX
+$23FB s16 warpFromY
+$23FD s16 warpToX
+$23FF s16 warpToY
+
+[map_4B]
+$2834 s16 playerStepX             # away from the stone after a warp
+$2836 s16 playerStepY
+$2838 s16 partnerStepX
+$283A s16 partnerStepY
+$283C s16 warpCloud
+$23F1 s16 roomMinX                # the box of the camera in the room behind the stone
+$23F3 s16 roomMinY
+$23F5 s16 roomMaxX
+$23F7 s16 roomMaxY
+$23F9 s16 warpFromX
+$23FB s16 warpFromY
+$23FD s16 warpToX
+$23FF s16 warpToY
+
+[map_64]
+$2835 s16 explosionCount          # both only for WELL_BOTTOM
+$2837 s16 explosionPlace
+
+[map_6D]
+$2834.0   aquagothBeaten
+$2835 s16 explosionCount
+$2837 s16 explosionPlace
+$283B s16 aquagoth
+$283D s16 tentacle1
+$283F s16 tentacle2
+$2841 s16 tentacle3
+$2843 s16 tentacle4
+$2845 s16 hitsShown               # the water stands still as long as Aquagoth twitches
+$2847 s16 prop1
+$2849 s16 prop2
+$284B s16 prop3
+$284D s16 prop4
+$284F s16 prop5
+$2851 s16 checkedProp
+$2853 s16 propCount
+$2855 s16 driftBorderX            # behind it a prop in the north is gone
+$2857 s16 driftBorderXSouth
+$2859 s16 driftBorderY
+$285B s16 tentacleMinX
+$285D s16 tentacleMinY
+$285F s16 tentacleMaxX
+$2861 s16 tentacleMaxY
+$2863 s16 oglinCount
+$2867 s16 oglin
+$286B u16 explosionHeardAt        # frames

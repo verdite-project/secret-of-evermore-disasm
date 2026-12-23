@@ -60,4 +60,4 @@ callers, or every use of a RAM address.
 | Names | 5,337 labels, in the engine, maps, effects, the fights, the script interpreter, the menus and the sound | `python tools/lint.py` |
 | Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus; the same with 1,076,480 bytes in another order. What other distances change is timing: [survey.md](docs/survey.md) | `tools/build.py --shift rotate=256` or `shuffle=1,keep=256`, `tools/emu/compare.py` |
 
-The event scripts have names (`db/script/`), and [pages about the story](docs/story/README.md) tell what they do. The Halls of Collosia, the pyramid and the towns of Gothica are not done yet.
+The event scripts have names (`db/script/`), and [pages about the story](docs/story/README.md) tell what they do.

@@ -1,0 +1,15 @@
+# Names of the scripts in map_2C.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:9B89  HallsPillars_GoToHallsMain
+
+; Opens the way out, and that from HALLS_MAIN to HALLS_DARK_SMALL. It does not ask whether the Mini-Taur is dead.
+D7:9B9D  HallsPillars_PressDoorSwitch
+D7:9BAF  HallsPillars_ShowSwitch
+
+; Runs as long as it lives. A hit in the half second before the stomp prevents it.
+D7:9BB7  HallsPillars_LetMiniTaurStomp
+
+; One second in which nobody can move, then 50 damage to each of the two.
+D7:9C28  HallsPillars_Stomp
+D7:9C62  HallsPillars_HitMiniTaur
+D7:9CEC  HallsPillars_Enter

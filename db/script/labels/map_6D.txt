@@ -1,0 +1,27 @@
+# Names of the scripts in map_6D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:E024  WellBottom_ExplodeQuietly
+D7:E039  WellBottom_SoundExplosion
+D7:E060  WellBottom_Explode
+
+; The prop in checkedProp, once it has drifted out in the south or east.
+D7:E083  WellBottom_RemoveDriftedProp
+D7:E0DA  WellBottom_WatchProps
+
+; At most three pieces drift over the water at a time.
+D7:E150  WellBottom_LetPropDrift
+D7:E22E  WellBottom_Kill
+D7:E24A  WellBottom_DefeatOglin
+
+; With less than 1000 health it sometimes calls an Oglin through the door. Its death: 5000 Jewels, Honey, and the bucket of the well comes down.
+D7:E25E  WellBottom_HitAquagoth
+D7:E62F  WellBottom_SoundWinch
+D7:E699  WellBottom_ClickWinch
+D7:E6A0  WellBottom_MoveWater
+
+; The place where small tentacles come up goes round Aquagoth, one of eight fields after the other.
+D7:E6C9  WellBottom_MoveTentacleArea
+
+; Four of these run at a time.
+D7:E7DD  WellBottom_ShowSmallTentacles
+D7:E836  WellBottom_Enter

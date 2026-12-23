@@ -1,0 +1,17 @@
+# Names of the scripts in map_23.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:8E8C  HallsSmall_OpenWingsChest
+D7:8EA6  HallsSmall_OpenNectarChest
+D7:8EC0  HallsSmall_OpenBrimstoneChest
+D7:8EDE  HallsSmall_GoToHallsMain
+D7:8EEC  HallsSmall_GoToHallsLower
+
+; All three gates are open at first, and a plate lies in front of each. Pressed: gate 2 opens, 1 and 3 shut. A plate works once for each visit.
+D7:8EFA  HallsSmall_PressPlate1
+
+; Gate 1 opens, 2 and 3 shut.
+D7:8F64  HallsSmall_PressPlate2
+
+; The way to HALLS_LOWER is behind gate 3. It opens only in the order 1, 2, 3; in any other all three gates shut. After 1 and 3 it stays shut because plate 1 forgets to note that it shut gate 3.
+D7:8FC1  HallsSmall_PressPlate3
+D7:9064  HallsSmall_Enter

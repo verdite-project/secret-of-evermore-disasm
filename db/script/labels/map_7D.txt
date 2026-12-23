@@ -1,0 +1,81 @@
+# Names of the scripts in map_7D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Every chest stands in both towns: atEbonKeep says which of two contents and two flags belong to it.
+D8:CB89  Houses_OpenInnChest
+D8:CBCB  Houses_OpenHouse9Chest1
+D8:CC0B  Houses_OpenHouse9Chest2
+D8:CC48  Houses_OpenHouse9Chest3
+D8:CC8A  Houses_OpenHouse8Chest1
+D8:CCCC  Houses_OpenHouse8Chest2
+D8:CD0A  Houses_OpenHouse8Chest3
+
+; The room upstairs serves the houses 6, 7 and 8.
+D8:CD4B  Houses_OpenUpstairsChest1
+D8:CE2C  Houses_OpenUpstairsChest2
+
+; One room serves the houses 1 to 4 of the lower town.
+D8:CF0C  Houses_OpenLowerTownChest1
+
+; House 4 in the town of Ebon Keep uses the flag of Ivor Tower: only one of the two chests gives anything.
+D8:D038  Houses_OpenLowerTownChest2
+D8:D15A  Houses_OpenHouse8Chest4
+D8:D194  Houses_OpenHouse6And7Chest
+D8:D22C  Houses_OpenHoneyChest
+D8:D24A  Houses_OpenWater
+
+; He teaches Lance.
+D8:D26C  Houses_MeetLance
+D8:D377  Houses_TalkToLance
+D8:D396  Houses_TalkToManInHouse2
+D8:D3BA  Houses_TalkToManInHouse3
+D8:D3DE  Houses_TalkToManInHouse4
+D8:D40C  Houses_TalkToVikingInHouse3
+D8:D430  Houses_TalkToVikingInHouse6
+D8:D454  Houses_TalkToLancesWife
+D8:D46C  Houses_TalkToVikingInHouse2
+D8:D490  Houses_TalkToVikingInHouse8
+D8:D4B5  Houses_TalkToManInHouse1
+
+; A man who believes he is the king.
+D8:D4D6  Houses_TalkToFalseKing
+D8:D509  Houses_TalkToGrandmaInHouse1
+D8:D537  Houses_TalkToGrandmaInHouse4
+D8:D578  Houses_TalkToFalseKingsWife
+D8:D59C  Houses_TalkToGirlInHouse6
+D8:D5E8  Houses_TalkToGirlInHouse8
+D8:D60F  Houses_TalkToGirlInHouse4
+D8:D636  Houses_TalkToLancesBrother
+D8:D64E  Houses_TalkToBoyUpstairsInHouse8
+D8:D666  Houses_TalkToBoyInHouse8
+D8:D68A  Houses_TalkToShopkeeper
+
+; 40 Gold a night; saves the game.
+D8:D7E3  Houses_SleepInIvorTower
+
+; 50 Gold a night; saves the game. Only for those who have met Cecil, who runs this inn too.
+D8:D922  Houses_SleepInEbonKeep
+D8:DA73  Houses_TalkToCecil
+
+; Three questions about his adventures; the answer decides which goods he shows this once.
+D8:DAA0  Houses_MeetCecil
+D8:DB47  Houses_SeeCecilsGoods
+D8:DC2C  Houses_ShopAtCecils
+
+; For a customer who bought a Defender Collar, a Dragon's Claw, a Shining Armor or a Knight's Helm.
+D8:DC9D  Houses_GetBazooka
+D8:DCE4  Houses_LeaveLowerTownHouse
+D8:DD2A  Houses_LeaveInn
+D8:DD3E  Houses_LeaveShop
+D8:DD52  Houses_LeaveHouse6Or7
+D8:DD7A  Houses_LeaveHouse8
+D8:DD8A  Houses_GoUpstairs
+
+; In the house of Lance he comes up first, unless both chests are empty already.
+D8:DD96  Houses_GoDownstairs
+D8:DDEC  Houses_LeaveHouse8ByBackDoor
+D8:DDF8  Houses_LeaveHouse9
+
+; Teaches Regrowth, sells ingredients. Only in the town of Ebon Keep.
+D8:DE00  Houses_TalkToAlchemist
+D8:DE70  Houses_Enter
