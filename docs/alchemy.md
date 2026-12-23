@@ -114,7 +114,7 @@ The seven things to use stand in `ItemTargets`, `ItemEffects` and `ItemPowers`; 
 ## The ring
 
 `Ring_Run` (CE:A0B3) shows a **menu**: a list of rings, of which one is open. Down and up open the next and the previous one, left and right turn the ring, B chooses, Y goes back, X changes to the ring of the
-other player. The game stands still meanwhile; `ringOwner` 7E:143A tells who has opened it.
+other player. The game stands still meanwhile; `ringOwner` 7E:05A7 is the player it goes around, and `secondCameraObject` 7E:143A, the same as long as the ring is open, keeps that player in the picture.
 
 | Menu | Rings |
 |---|---|

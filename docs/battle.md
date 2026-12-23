@@ -54,7 +54,7 @@ The formula Energize lets the charge rise by $3C a frame. Running halves the cha
 1. **The button.** `Player_ControlBoy` (CF:CD88) finds `attackButton` pressed. When somebody to talk to stands before him, or a block with something to look at, that comes
    first. Else it starts the attack animation for the charge.
 2. **The animation.** `Anim_Run` plays the script of the weapon ([formats/animation.md](formats/animation.md)). `state` sets `Object::flags4`,
-   for example `OBJ4_NO_REACTION`: a hit does not stop this attack. At the picture in which the weapon is out the command `hit` calls `Attack_Hit` (CF:B5F2) with a box: its middle from
+   for example `OBJ4_NO_REACTION`: a hit does not stop this attack. At the picture in which the weapon is out the command `hit` calls `Attack_Hit` (CF:B5E6) with a box: its middle from
    the place of the attacker, width, height, and height above the ground.
 3. **Who is met.** `Attack_Hit` goes through all active objects. One is in the box when its body, less its radius, is nearer than half the size in x and y, not more
    than 40 pixels below or 29 above, and on the same level or on a stair. Left out are the own side, the dead, those that this attacker hit in the last

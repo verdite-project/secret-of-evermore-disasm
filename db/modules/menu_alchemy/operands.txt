@@ -1,7 +1,9 @@
+CD:BDB5 .loword(menuPictures)
 CD:BDCA $0010      # a step, no address
 CD:BA42 TEXT_COLOR3
 CD:BC51 TEXT_COLOR3
 CD:BC8E TEXT_COLOR3
+CD:BDE9 .loword(menuPictures)
 CD:BE0F FormulaIconPlaces+1
 CD:BE64 IngredientPictures+1
 CD:BE9F IngredientPictures+1

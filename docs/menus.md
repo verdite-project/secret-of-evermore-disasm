@@ -54,7 +54,7 @@ one more for the page of a saved game. Cursors are sprites that `..._Run` draws 
 3. Draw: the finished line, letter by letter with `Text_PutChar` (CC:A3AF), into the pixels of the window in 7F and from there to VRAM; pauses and waiting
    happen here.
 
-Each step has its own table of routines for the codes from $80 on (CC:9EFA, CC:9F8F, CC:A1CB; `Text_PutChar` CC:A3C7). A script's text is
+Each step has its own table of routines for the codes from $80 on (CC:9EFA, CC:9F8F, CC:A1CB; `TextPutCodes` CC:A3C7, read by `Text_PutChar`). A script's text is
 found by `Text_Find` (CC:CCF5), which unpacks it to textBuffer; messages of `notify` go to one of eight small buffers (CC:CD33) and wait in a queue that
 CC:C436 shows one after the other.
 

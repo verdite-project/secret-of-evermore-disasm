@@ -16,4 +16,6 @@ D0:854C .loword(dog)
 D0:8567 $8E0000+ObjectKind::otherDeathChance
 D0:8587 $8E0000+ObjectKind::death2Anim
 D0:858D $8E0000+ObjectKind::deathAnim
+D0:8889 PartList::parts+Part::xPlace+1
+D0:889A PartList::parts+Part::yPlace+1
 D0:8C67 .loword(boy)
