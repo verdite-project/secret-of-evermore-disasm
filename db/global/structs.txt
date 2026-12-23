@@ -35,6 +35,7 @@ struct Object size=$8E
   $64 2 stepLimit      # pixels it wants to go in this frame at most; low byte 0 = stands
   $66 2 scriptId       # script started when the player talks to it, touches or kills it; negative = none
   $68 2 scriptFlags    # when scriptId runs: $0040 talk, $0200 death, ...
+  $71 3 portrait       # large portrait for a talk (sprite frame, 24-bit address)
   $74 1 palette        # palette bits it should have now
   $75 1 ownPalette     # and the ones to go back to
   $76 2 damage         # taken since the last frame, subtracted from hitPoints by the object pass
@@ -108,11 +109,13 @@ end
 struct Window size=$2C
   $00 2 penX           # text pen inside the window, pixels
   $02 2 penY
-  $04 2 letterGap      # pixels between letters
-  $06 2 lineGap        # pixels between lines
+  $04 2 blankWidth     # width of a blank, pixels (letterGap is added)
+  $06 2 letterGap      # pixels between letters
+  $08 2 lineGap        # pixels between lines
   $0A 2 marginX        # left margin of the text, pixels
   $0C 2 marginY
   $0E 2 textWidth      # width of the text, pixels
+  $10 2 textDepth      # texts inserted into the text at present
   $12 2 textFlags      # state of the text printer
   $14 2 row            # upper left corner on the BG3 map
   $16 2 column
@@ -120,6 +123,7 @@ struct Window size=$2C
   $1A 2 vramAddr       # their word address in VRAM
   $1C 2 columns        # size inside the frame, tiles
   $1E 2 rows
+  $20 2 pixelHeight    # rows * 8
   $26 2 fill           # address in bank $C4 of the tile that fills the window
   $28 2 paletteBits    # added to the map words
   $2A 2 state          # 1 = without a frame, 2 = open
