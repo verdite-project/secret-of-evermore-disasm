@@ -49,7 +49,7 @@ GROUPS = dict(damage=0, heal=2, none=0xFFFF)
 
 W, S, B, HEX = Int(), Int(signed=True), Int(1), Int(hexa=2)
 ANIM = Place(0xC4, 0xC43E3A - 0xC40000, 4, 1752)
-PALETTE = Place(0xD0, 0xA7EB, 32, 270)
+PALETTE = Place(0xD0, 0xA7EB, 32, 269)
 TEXT, FAR = Place(0xC4), Place(0xC4, size=3)
 
 

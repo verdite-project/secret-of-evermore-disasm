@@ -5,7 +5,7 @@
 names    a name in `backticks` stands somewhere in db/ or in the sources of tools/. In the pages of docs/story/ it has to be a script, a
          flag, a variable, a constant or a map of db/script/. `Pipes_GoUnder...` is the beginning of a name, `camp...Found` its two ends,
          `_OpenChest` the end of one.
-files    a path in backticks, or behind `python` in a block, exists. Files that a build makes are looked for in assets/; NN and the like
+files    a path in backticks (not the picture of a frame, f001900.png), or behind `python` in a block, exists. Files that a build makes are looked for in assets/; NN and the like
          stand for any number.
 links    the file of a link exists, and the heading that it names.
 texts    no seven words in a row are those of a text of the game, here and in the comments of db/script/. Needs the files of assets/;
@@ -47,7 +47,8 @@ def tracked():
 
 def made_files():
     """The files that the codecs wrote, and the generated sources of the last build."""
-    return [f.relative_to(ROOT).as_posix() for top in ("assets", "build") for f in (ROOT / top).glob("**/*" if top == "assets" else "*/src/**/*.s")]
+    return [f.relative_to(ROOT).as_posix() for top in ("assets", "build") for f in (ROOT / top).glob("**/*" if top == "assets" else "*/src/**/*")
+            if f.suffix != ".sfc"]
 
 
 def script_names():
@@ -79,7 +80,7 @@ class Names:
         self.names, self.text = names, "\n" + "\n".join(sorted(names)) + "\n"
 
     def has(self, word):
-        if word in self.names or word in EXAMPLES:
+        if word in self.names or word in EXAMPLES or re.fullmatch(r"BANK_[0-9A-F]{2}", word):
             return True
         if "..." in word:
             parts = [re.sub("NN+", r"\\d+", p) for p in word.split("...")]
@@ -120,7 +121,7 @@ def path_of_game(name):
 
 def file_exists(name, files):
     name = name.rstrip("/")
-    if name in ELSEWHERE or name in EXAMPLES or name.startswith("build") or name.endswith(".sfc") or name + "/" in MADE or "<" in name:
+    if name in ELSEWHERE or name in EXAMPLES or name.startswith("build") or name.endswith(".sfc") or re.fullmatch(r"f\d{6}\.png", name) or name + "/" in MADE or "<" in name:
         return True
     pattern = re.sub("NN+", r"\\w+", re.escape(name).replace(r"\*", "[^/]*"))
     return bool(re.search(r"(?m)(?:^|/)%s(?:/|$)" % pattern, files)) or (path_of_game(name) and not (ROOT / "assets/maps").is_dir())

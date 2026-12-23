@@ -325,6 +325,8 @@ Pointers inside the data go with it when other code or data moves; the codec's h
 
 ## Check of a longer song
 
+`python tools/formats/sound/editproof.py` does all of this and compares the notes. Step by step:
+
     python tools/formats/sound/selftest.py longer build/sound/modtree
     python tools/build.py --build-dir build/sound-mod --mod --assets build/sound/modtree
     python tools/formats/sound/portlog.py baserom.sfc inputs/power_on.inp --notes 0
