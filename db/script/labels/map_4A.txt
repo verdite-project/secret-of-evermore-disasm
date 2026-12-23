@@ -1,0 +1,93 @@
+# Names of the scripts in map_4A.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Gives the eight parts of the wall a state. The two at the ends have one state more from the 13th on.
+DB:9FE4  Arena_SetWall
+DB:A01B  Arena_PortalStirs
+
+; Brings a foe from the portal to one of five places; it flickers between the two.
+DB:A077  Arena_BeamIn
+DB:A14B  Arena_FindNothing
+
+; A beaten foe stays lying until the cleaning robot fetches it.
+DB:A155  Arena_LeaveRemains
+DB:A170  Arena_EatRemains
+DB:A1E8  Arena_SendDeathSpider
+
+; Between two fights. For each cleaning robot that the players destroyed a Death Spider comes first, three at the most.
+DB:A1FC  Arena_SendCleaningRobot
+
+; Two arcs that go up or down a figure like a ring of light.
+DB:A26F  Arena_RingRises
+DB:A2B9  Arena_RingSinks
+
+; Makes the Bad Boy next to the boy and the Dark Toaster next to the dog, and waits for the end of the fight.
+DB:A301  Arena_CopyPlayer
+
+; Goes with FightMagmar: the wall changes in six steps.
+DB:A45E  Arena_WallWears
+DB:A48B  Arena_ColumnExplodes
+DB:A547  Arena_HitMagmar
+
+; Below 5,000 health. Arcs run into it and numbers of 100 come up, a hundred times, but they are only shown: its health stays. The first hit ends it.
+DB:A56B  Arena_MagmarDrawsPower
+DB:A63F  Arena_FightMagmar
+DB:A74D  Arena_DefeatCarltronsRobot
+
+; Two rows of explosions, to the left and to the right.
+DB:A768  Arena_RobotShootsAround
+DB:A828  Arena_RobotShootsDown
+DB:A8DF  Arena_FightCarltronsRobot
+
+; Three times two raptors, three Eyes of Rimsala, the Bad Boy, the Dark Toaster, Magmar and Carltron's robot. Starts when all eight switches are on.
+DB:A971  Arena_FightAll
+
+; The switches stand in the holes that the beaten fans and speakers leave. Only the boy can flip them.
+DB:ABE4  Arena_FlipSwitch
+DB:AC1C  Arena_FlipSwitch1
+DB:AC24  Arena_FlipSwitch2
+DB:AC2C  Arena_FlipSwitch3
+DB:AC34  Arena_FlipSwitch4
+DB:AC3C  Arena_FlipSwitch5
+DB:AC44  Arena_FlipSwitch6
+DB:AC4D  Arena_FlipSwitch7
+DB:AC56  Arena_FlipSwitch8
+DB:AC5F  Arena_PushPlayers
+
+; Who comes near the wall is pushed back: by the fans 2 dots a frame for 240 frames, by the speakers 4 dots for 90 frames. As long as one of the four fans or of the four speakers is left.
+DB:ACA0  Arena_FansBlow
+DB:ACCD  Arena_SpeakersBlast
+
+; Two explosions at one place: one of the boy with power 2,000, which hits the foes, one of the bomb with 200. A hit alone only stops the bomb.
+DB:ACF7  Arena_BombExplodes
+
+; Out of a pipe at the left or right, at the height of the player. It bounces, slides and explodes by itself after a while.
+DB:AD42  Arena_ThrowBomb
+DB:AEF6  Arena_DefeatFanOrSpeaker
+
+; Three bombs, a pause, until all switches are on.
+DB:AF4B  Arena_FightFansAndSpeakers
+
+; After the last fight. The professor pulls the plug; the look at Evermore begins in map QUICKSAND_FIELD.
+DB:B0B3  Arena_CarltronIsSwitchedOff
+
+; After the look at Evermore. The scripts behind it are its sentences and quakes.
+DB:B4F0  Arena_EvermoreFallsApart
+DB:B715  Arena_BoyIsAmazed
+DB:B720  Arena_BoyLeaves
+DB:B75E  Arena_BoyAgrees
+DB:B77F  Arena_ProfessorExplains1
+DB:B793  Arena_ProfessorExplains2
+DB:B79E  Arena_ProfessorExplains3
+DB:B7AF  Arena_Quake
+DB:B7C0  Arena_QuakeStrong
+DB:B7DB  Arena_ProfessorReadsScreens
+DB:B852  Arena_ProfessorSendsBoy
+DB:B86A  Arena_ProfessorCalculates
+
+; To and fro, the given number of times.
+DB:B8C5  Arena_ProfessorPaces
+DB:B928  Arena_DogFallsIn
+
+; Entering gives the Jaguar Ring.
+DB:B945  Arena_Enter

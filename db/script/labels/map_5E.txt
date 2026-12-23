@@ -1,0 +1,20 @@
+# Names of the scripts in map_5E.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D9:EF0C  KeepEntrance_GoToGate
+D9:EF1A  KeepEntrance_GoToStore
+D9:EF22  KeepEntrance_GoToDarkLeft
+D9:EF2A  KeepEntrance_GoToDarkRight
+D9:EF32  KeepEntrance_GoToHall
+
+; Shuts the way and starts the fight.
+D9:EF3A  KeepEntrance_MeetVerminator
+
+; Every 256 to 511 frames one of four formulas: on the boy, on the dog or on both.
+D9:EFCE  KeepEntrance_VerminatorCasts
+
+; Gives the Bazooka with 10 Thunderballs. Who has it already gets the Shining Armor, who has that too gets 5,000 Gold.
+DA:8000  KeepEntrance_DefeatVerminator
+
+; One cloud of the exploding boss. Only a loop that nothing reaches starts it: Boss_Explode took its place.
+DA:80F8  KeepEntrance_ShowExplosion
+DA:81A0  KeepEntrance_Enter

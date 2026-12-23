@@ -1,0 +1,34 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+D1:BDC4 head Rain: 64 drops at places by chance, wind to the right. Takes the 16 words of sprite pictures at VRAM $67F0. In:
+D1:BDC4 head 16-bit A and index. Clobbers A, X, Y, vramArg, 7E:0030.
+D1:BE05 head A frame of the rain. Half of the drops at a time: they move and are put into the list of sprites; the other half
+D1:BE05 head is not seen in this frame. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002, sourcePtr, vramArg.
+D1:BE42 head Moves the y of 32 drops by 12 lines and by the way of the camera. In: DB $7E.
+D1:BF56 head Moves their x by the wind and by the camera. Every 20 passes the wind goes one step to rainWindGoal; there it
+D1:BF56 head stays for a while, then the goal is 3 or 7 by chance.
+D1:C0BA head Writes 32 sprites with the tile $7F into oamBuffer, as long as there is room; nothing with the screen off. In:
+D1:C0BA head 16-bit A and index. Clobbers A, X, Y, 7E:0002.
+D1:C11F head Loads the drop with the slant that fits the wind, if it is another one.
+D1:C15B head One drop a frame gets a new place by chance, so that the drops do not run in a pattern.
+D1:C179 head Lines that move sideways like a flag: speed 3, density 0, which grows and falls. In: 16-bit A. Clobbers A.
+D1:C18C head A frame: a scroll value x for each line of BG1 and BG2 from the sine table, by HDMA channels 3 and 4. In: 16-bit
+D1:C18C head A and index. Clobbers A, X, Y, 7E:0002-0007.
+D1:C2AD head The same with the lines moved up and down. Clobbers A.
+D1:C2C0 head A frame: scroll values y by HDMA channels 5 (BG1) and 6 (BG2); a layer that is freeLayer is left alone. In and
+D1:C2C0 head out as WavesX_Step.
+D1:C410 head A frame of the fade that waveFade names. Nothing calls it, nor WaveFade_RunIn and WaveFade_RunOut.
+D1:C44A head Brightness up while the picture stops to wave; waits until it is done.
+D1:C45C head In: 16-bit A. Clobbers A.
+D1:C47E head The brightness changes every third frame. In: 16-bit A and index, DB $80. Clobbers A, X, Y, 7E:0002-0007.
+D1:C4C4 head Brightness down while the picture begins to wave.
+D1:C52E head Four tiles of 32 bytes, from upright to slanted.
+D1:C73F head A circle of light in the dark, or of dark in the light, that opens or closes; the scripts order it by
+D1:C73F head lightState. In: any widths. Out: 16-bit A and index. Clobbers A, X, Y, 7E:000A.
+D1:C7F5 head Clears both tables, draws the first circle and starts HDMA channel 5: window 1 of each line. In: carry set = it
+D1:C7F5 head opens; lightCenterX, lightCenterY2 (in lines here), lightRadius and the speed; 16-bit A and index. Clobbers A,
+D1:C7F5 head X, Y, 7E:000A.
+D1:C899 head Draws the circle with lightRadius into the table that is not shown, shows that one, and moves the radius by the
+D1:C899 head speed. When it is all open ($FF) or closed (below 2), the window is taken away: at once with lightState 0, else
+D1:C899 head after lightState has counted down. In: any widths. Out: 16-bit A and index. Clobbers A, X, Y, 7E:000A.
+D1:CB3E head Command 70: the circle closes around player 1 with the lasting effect TELEPORT.
+D1:CB6A head Command 35: goes on only if engineEventScripts+8 names a script; else a message, and the effect ends.

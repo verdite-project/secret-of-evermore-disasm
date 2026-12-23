@@ -1,0 +1,10 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
+D1:CCE1-D1:CCE4 Y=EffectSlot
+D1:CD41-D1:CD44 Y=EffectSlot
+D1:CEE9-D1:CEF4 X=Object
+D1:CEF4-D1:CEF7 X=Object Y=Object
+D1:CEF7-D1:CEFC Y=Object
+D1:CEFE-D1:CF09 X=Object
+D1:CF09-D1:CF0C X=Object Y=Object
+D1:CF0C-D1:CF11 Y=Object

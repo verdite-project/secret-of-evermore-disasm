@@ -1,0 +1,17 @@
+# Constants of this module. Format: docs/database.md of the toolkit. <NAME> <value> [group]
+# --- targetFlags: who can be chosen as a target
+TARGET_ALL_NOW     $0001 TARGET    # all of them are chosen at the moment
+TARGET_ALL_TOO     $0002 TARGET    # the player can choose all of them
+TARGET_FAR         $0004 TARGET    # also objects outside the screen
+TARGET_FRIENDS     $0008 TARGET
+TARGET_FOES        $0010 TARGET
+TARGET_THINGS      $0020 TARGET    # things that do not fight, if their kind has the trait 4
+TARGET_FROZEN_TOO  $0040 TARGET    # also objects with OBJ_FROZEN
+TARGET_DEAD_TOO    $0080 TARGET    # also those without hit points
+TARGET_CHANGED     $0100 TARGET    # the name has to be written anew
+TARGET_ALL         $0200 TARGET    # all, no choice
+TARGET_DOG         $0400 TARGET    # the dog only
+TARGET_BOY         $0800 TARGET
+TARGET_DEAD        $1000 TARGET    # only those without hit points
+TARGET_THREE       $2000 TARGET    # of all of them the three nearest to the boy
+TARGET_TRAIT_8     $4000 TARGET    # only kinds with the trait 8

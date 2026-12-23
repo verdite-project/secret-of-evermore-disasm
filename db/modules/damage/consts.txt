@@ -1,0 +1,17 @@
+# Constants of this module. Format: docs/database.md of the toolkit. <NAME> <value> [group]
+# --- ObjectKind::attackType, MissileKind::attackType: offsets in AttackTypes
+ATTACK_PLAIN           $0000 ATTACK
+ATTACK_MISSILE         $0002 ATTACK
+ATTACK_MISSILE_THROUGH $0004 ATTACK
+ATTACK_NO_DEFENSE      $0006 ATTACK
+ATTACK_BOY             $0008 ATTACK
+ATTACK_DOG             $000A ATTACK
+ATTACK_GRAB            $000C ATTACK
+ATTACK_QUIET_CHARM     $000E ATTACK    # nothing with CHARM_SAFE
+ATTACK_QUIET           $0010 ATTACK    # no hit animation
+ATTACK_MAYBE_POISON    $0012 ATTACK
+ATTACK_POISON_CHARM    $0014 ATTACK
+ATTACK_MAYBE_PLAGUE    $0016 ATTACK
+ATTACK_POISON          $0018 ATTACK
+ATTACK_SURE            $001A ATTACK    # a missile that always hits
+ATTACK_PLAGUE_CONFUSE  $001C ATTACK

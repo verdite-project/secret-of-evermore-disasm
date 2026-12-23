@@ -1,0 +1,18 @@
+# Names of the scripts in map_10.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; Both ways are shut until the figures of the windows are beaten.
+D9:8000  GlassHall_GoToWorkshop
+D9:8010  GlassHall_GoToThroneRoom
+D9:8020  GlassHall_DefeatWindowFoe
+
+; A window for a text at the bottom, 7 or 5 rows high.
+D9:8037  GlassHall_OpenWindow7
+D9:803F  GlassHall_OpenWindow5
+
+; The five windows break one after the other, 1100 frames apart or as soon as a foe is dead. Six foes, because the middle window holds two.
+D9:8047  GlassHall_FightWindows
+
+; Background of the names after the title.
+D9:824D  GlassHall_TitleCredits
+D9:8321  GlassHall_Enter

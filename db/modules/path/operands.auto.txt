@@ -1,7 +1,7 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-CF:985B .loword(loc_CF9821-1)  # retaddr pushed for RTS/RTL, $9820+1 is a labelled instruction
-CF:A640 .loword(data_CFA6BA)  # xptr X holds the address, used as the index of CF:A664
-CF:A648 .loword(data_CFA6A8)  # xptr X holds the address, used as the index of CF:A664
-CF:A650 .loword(data_CFA6EE)  # xptr X holds the address, used as the index of CF:A664
-CF:A658 .loword(data_CFA6CC)  # xptr X holds the address, used as the index of CF:A664
+CF:985B .loword(Path_NextPiece-1)  # retaddr pushed for RTS/RTL, $9820+1 is a labelled instruction
+CF:A640 .loword(WallLeftTurns)  # xptr X holds the address, used as the index of CF:A664
+CF:A648 .loword(WallRightTurns)  # xptr X holds the address, used as the index of CF:A664
+CF:A650 .loword(WallStartTurnsLeft)  # xptr X holds the address, used as the index of CF:A664
+CF:A658 .loword(WallStartTurnsRight)  # xptr X holds the address, used as the index of CF:A664

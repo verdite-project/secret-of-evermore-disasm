@@ -1,0 +1,130 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+CE:DF85 head Out: X = free record of homings, carry set = none (X is then behind them; nobody looks). In: 16-bit A and index,
+CE:DF85 head DB with low RAM. Clobbers A.
+CE:DF9F head Takes the record X and sets its output to A. In: 16-bit A, DB $7E. The caller sets the factors.
+CE:DFB2 head One step of a controller with three parts: the output changes by the error, by the sum of the errors and by its
+CE:DFB2 head change, each with a factor / 256. In: X = Homing with `value` and `goal` set, 16-bit A and index, DB $7E. Out:
+CE:DFB2 head Homing::output. lastError is never written, so that the third part adds to the first. Clobbers A.
+D1:8000 head Routines of the 83 commands of an effect script, by command * 2 (docs/formats/effects.md).
+D1:80A6 head The 53 effect scripts, by number * 2: 0 to 33 of formulas (which one: C4:5DDF), 34 to 49 of the powers of
+D1:80A6 head helpers (C4:5F57), 50 to 52 of items (C4:5A92). Monsters take theirs from the same list (C4:5F97).
+D1:973E head Starts an effect: the script number X / 2 in the slot Y. Caster, power and targets are filled in by the caller.
+D1:973E head In: 16-bit A and index. Clobbers A.
+D1:9750 head Runs one command. In: X = its address (EffectSlot::script), Y = slot, currentObject = caster, DB $7E, 16-bit A
+D1:9750 head and index. Out: carry set = the next command follows in the same frame. The routine of a command moves
+D1:9750 head EffectSlot::script on by itself; one that has not finished leaves it and is called again in the next frame. All
+D1:9750 head of them may clobber A, X, the scratch cells 7E:0002-005F, 7E:006C; Y comes back.
+D1:9759 head Out: Y = a free slot of the eight short ones, 0 = none. In: 16-bit A and index. Clobbers A.
+D1:9777 head The same for the eight long ones, which can fly to a target.
+D1:9795 head Frees all 16 slots. In: 16-bit A and index. Clobbers A, X.
+D1:97BD head Starts the animation X (address in bank C4, $FFFF = goes on with the present one) in the slot Y without a
+D1:97BD head picture and with palette 0; targetCursor to the first target. In: 16-bit A and index, DB $7E. Clobbers A, X.
+D1:97E5 head Out: carry set = the flying thing Y is within 8 pixels in x and 16 in y of the target. In: Y = long slot, DB
+D1:97E5 head $7E, 16-bit A and index. Clobbers A, X.
+D1:9823 head One step of the way to the target: Homing_Step turns `drift` toward 0, so that heading = targetAngle + drift
+D1:9823 head swings in to the target. In: Y = long slot, DB $7E, 16-bit A and index. Clobbers A, X, 7E:0002-0006,
+D1:9823 head 7E:0012-0015.
+D1:988F head Next target for a thing that flies; carry set = there is none. Nothing calls it.
+D1:98CF head The same without a new course. Out: X = target. Nothing calls it.
+D1:98E2 head Gives back the record at EffectSlot homing. In: Y = long slot, DB $7E, 16-bit A and index. Clobbers A, X.
+D1:98EE head A frame of all effects: each used slot runs commands until one says that the turn is over. In: 16-bit A and
+D1:98EE head index. Clobbers A, X, Y, currentObject, the scratch cells 7E:0002-006C.
+D1:9932 head Out: A = heading of the flying thing Y as one of eight directions: 0 right, 2 down, 4 left, 6 up. In: 16-bit A,
+D1:9932 head DB $7E.
+D1:998C head Command 61: a message at the bottom. In and out of all EffectCommand routines: Effect_RunCommand.
+D1:99A8 head Command 62: the messages stay (Message_Hold).
+D1:99B8 head Command 63.
+D1:99C8 head Command 64.
+D1:99D8 head Command 26: waits until the animation of the caster has cleared bit $0100 of Object::flags4.
+D1:99EC head Command 27: a sound effect; the parameter is an offset in Sound_ScriptEffects.
+D1:9A0F head Command 4: an animation flies from the caster to the first target. Only for long slots.
+D1:9A94 head Command 2: the same with a first direction by chance.
+D1:9B27 head Command 3: after so many frames EffectCommand_Fly goes on at another place.
+D1:9B42 head Command 1: starts an animation from the beginning and ends the turn.
+D1:9B58 head Command 18: ends the effect of a thing that flew.
+D1:9B5C head Command 17: the slot is free.
+D1:9B62 head Command 46: runs the animation until it is at the target or the time is over. The animation commands `fly` and
+D1:9B62 head `fly_facing` make the steps.
+D1:9B8B head Command 0: goes over to another animation; the palette stays.
+D1:9BAA head Command 16: draws the picture of the slot over every target, for `frames` frames or until the animation has
+D1:9BAA head ended.
+D1:9C1A head Command 31: a word into a field of the slot.
+D1:9C3E head Command 41: a target with REFLECT is replaced by the caster; with two such targets only one stays. Not if the
+D1:9C3E head boy casts.
+D1:9C86 head Command 15: damage for all targets: a player takes power - magicDefense, others power * 4 * (64 - magicDefense)
+D1:9C86 head / 256, each 1 to 999 (a power up to $3FFF counts right). power becomes the sum.
+D1:9D0C head Command 28: the caster gets back what power holds, at most 999.
+D1:9D2A head Command 21: runs the animation without drawing it until it has ended.
+D1:9D4C head Command 81: starts the script of engineEventScripts+8 for the first target and ends the turn.
+D1:9D63 head Command 74: the dog gets back what `amount` holds.
+D1:9D7A head Command 82.
+D1:9D91 head Command 38: clears slowed, stopped, confounded and confused in all targets.
+D1:9DAF head Command 69: heals all targets by power, a quarter more with bit 3 of 7E:2262, at most 999 each. power becomes
+D1:9DAF head the sum.
+D1:9DFA head Command 37: goes on at another place if the level of a formula is outside of two limits.
+D1:9E48 head Command 22: all targets stand still.
+D1:9E66 head Command 36: switches OBJ3_UNTOUCHABLE of all targets.
+D1:9E8C head Command 24.
+D1:9EA2 head Command 23.
+D1:9EC0 head Command 25.
+D1:9ED6 head Command 19: takes the first target off the list and goes to another place; without a second one goes on here.
+D1:9F07 head Command 39: puts the second target aside, so that the commands for all targets work on the first one.
+D1:9F1D head Command 40: brings it back.
+D1:9F33 head Command 14: MapFade_Start.
+D1:9F69 head A command that would set the wait; it is not in the table.
+D1:9F7D head Command 20: waits `wait` + 1 frames; at once over while the screen is dark.
+D1:9F9B head Command 50: an earthquake with its size and time.
+D1:9FC0 head Command 51.
+D1:9FCF head Command 72: starts the script of engineEventScripts+4 for the first target, if there is one.
+D1:9FE9 head Command 56.
+D1:9FF9 head Command 49: rain for `wait` frames.
+D1:A01B head Command 54.
+D1:A02C head Command 55: the lines of the picture move sideways for `time2` frames.
+D1:A048 head Command 59: if the boy casts, his ring menu does not open (bit 0 of ringResult).
+D1:A060 head Command 60.
+D1:A078 head Command 52.
+D1:A089 head Command 53: the lines move up and down for `wait` frames.
+D1:A0A5 head Commands 57 and 58: no HDMA any more.
+D1:A0B2 head Command 6: sets the values for the commands 42 to 45 and begins the animation.
+D1:A0FD head Command 42: a screw of `copies` pictures grows out of the target; every copy stands a bit lower, nearer and
+D1:A0FD head turned back. At 256 pixels with a sound on to the next target.
+D1:A1EA head Command 43: the same backwards around the caster, until the height is below 0.
+D1:A2AF head Command 44: like 42 with a second screw opposite.
+D1:A3F0 head Command 45.
+D1:A50F head Command 80: the animation above the boy; from its 19th step on 95 times a flash from there to every target.
+D1:A5BF head Command 8: clears the work cells of the slot from `wait` on.
+D1:A5E2 head Command 71: clears them, the first target to the ground, notes the map.
+D1:A60C head Command 79: the targets get back their lastDamage, at most to the full.
+D1:A64D head Command 73: the first target rises, hangs swinging in the air and comes down again; the picture is drawn at its
+D1:A64D head feet. Ends at once on another map. When the time in the air is over it writes the stage to 7E:001E instead of
+D1:A64D head the slot, which has no effect: the way down begins all the same, because the time stays over.
+D1:A74D head Command 75: boy and dog get back all hit points, the dog only if it is not down. Ends the effect.
+D1:A76B head Command 76: the first target gets back all hit points.
+D1:A786 head Command 66: one call bead more, a message; ends the effect.
+D1:A7B2 head Command 77: starts the script of engineEventScripts+2 for the first target, if there are both.
+D1:A7CD head Command 78: the picture falls from the upper left onto all targets, for `fallFrames` frames.
+D1:A841 head Command 65: animation and message for the boy.
+D1:A879 head Command 7: sets a swarm: how long, how many, and 26 values for the angles; waits while another one runs.
+D1:A8B5 head Command 48: draws it around the first target or the middle of the screen until its time is over.
+D1:A924 head Draws swarmCount pictures; the place of each is a sum of eight sines in x and in y whose angles go on from
+D1:A924 head picture to picture, and all of them from frame to frame. In: sourcePtr = picture, 16-bit A and index. Clobbers
+D1:A924 head A, X, Y, 7E:0002-0006.
+D1:AB11 head Command 67: notes the place of the caster for command 68.
+D1:AB40 head Command 68: 81 frames in which the picture goes in an arc from there to every target. In the middle of the way
+D1:AB40 head the next command follows for one time each, at the end for good.
+D1:AC58 head Command 33: the palettes of the players among the targets do not flash any more, neither from states nor from
+D1:AC58 head the charge.
+D1:AC84 head Command 34: makes colorStates of both players anew from their lasting effects.
+D1:ACBD head In: Y = player + 6 * n. Adds the colour bit of the lasting effect n to 7E:0016. Out: Y + 6. Clobbers A, X.
+D1:ACD8 head Command 30: takes the bad lasting effects from all targets; the parameter is not used.
+D1:ACDF head Command 29: gives all targets the lasting effect STATUS_*.
+D1:C5AE head Command 12: colour cycle in the palette of the slot.
+D1:C5D6 head Command 9: palette of the slot, in slot 2 of the sprite palettes.
+D1:C5EE head Command 10: the same, and all targets show it too; with a player as target it takes the place of his own
+D1:C5EE head palette.
+D1:C636 head Command 32: the slot takes the palette that the first target shows.
+D1:C64A head Command 13: ends both colour cycles of the palette of the slot.
+D1:C65B head Command 11: the targets show their own palettes again. Ends the turn.
+D1:C676 head Command 5: sets the values for command 47.
+D1:C69B head Command 47: the picture comes to all targets from outside, 20 pixels a frame, again and again from another
+D1:C69B head angle, each time with a sound, until the angle is beyond a half turn.

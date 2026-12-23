@@ -1,0 +1,56 @@
+# Structs of this module. Format: docs/database.md of the toolkit.
+
+# One weapon in the boy's hand, bank $C4 (Weapons); the three shells of the bazooka have one each. The animations are descriptors in
+# bank $C4 and go to boyKind.
+struct Weapon size=$24
+  $00 2 attack         # added to that of his level
+  $02 2 name           # text, bank $C4
+  $04 2 palette        # bank $90
+  $06 2 attackRange
+  $08 2 standAnim
+  $0A 2 walkAnim
+  $0C 2 runAnim
+  $0E 2 attackAnim     # by charge, as in ObjectKind
+  $10 2 attackAnim1
+  $12 2 attackAnim2
+  $14 2 attackAnim3
+  $16 2 dodgeAnim
+  $18 2 hitAnim
+  $1A 2 idleAnim       # when nothing is pressed for a while
+  $1C 2 idleAnim2
+  $1E 2 ringEntry      # 2 * number of its entry in the ring
+  $20 2 unused         # 0
+  $22 2 unused2        # 0
+end
+
+# Armour, helmet, gloves or collar, bank $C4 (Armors).
+struct Armor size=$A
+  $00 2 defense
+  $02 2 defense2       # the same number again
+  $04 2 name           # text, bank $C4
+  $06 2 text           # second line, always the empty text
+  $08 2 ringEntry      # 2 * number of its entry in the ring
+end
+
+# The dog of one age, bank $CF (DogShapes); goes to dogKind.
+struct DogShape size=$28
+  $00 3 facePicture    # for the flying machine and other views, address of a picture
+  $03 3 face           # Object::face
+  $06 2 palette        # bank $90
+  $08 2 attackRange
+  $0A 2 standAnim      # animation descriptors in bank $C4
+  $0C 2 walkAnim
+  $0E 2 runAnim
+  $10 2 dodgeAnim
+  $12 2 hitAnim
+  $14 2 attackAnim     # by charge, as in ObjectKind
+  $16 2 attackAnim1
+  $18 2 attackAnim2
+  $1A 2 attackAnim3
+  $1C 2 sniffAnim
+  $1E 2 lookAnim
+  $20 2 downAnim       # no hit points
+  $22 2 sitAnim
+  $24 2 restAnim
+  $26 2 unusedAnim     # goes to a cell that nothing reads
+end

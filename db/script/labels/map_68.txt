@@ -1,0 +1,39 @@
+# Names of the scripts in map_68.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D4:EBA6  Crustacia_GoToInn
+D4:EBB4  Crustacia_GoToShop
+D4:EBC2  Crustacia_GoToArmorShop
+D4:EBD0  Crustacia_GoToTavern
+D4:EBDF  Crustacia_GoToCave
+
+; A dog that waits at a ladder comes along.
+D4:EBED  Crustacia_GoToPlateau
+
+; A dog that waits at a ladder comes along.
+D4:EC05  Crustacia_GoToRiverCrossing
+D4:EC1D  Crustacia_PickUpDog
+
+; The boy says it once. Behind the end stands a loop that nothing reaches.
+D4:EC35  Crustacia_TellDogToStay
+
+; The dog cannot climb: it waits at the foot of the ladder until the boy is back.
+D4:EC40  Crustacia_ClimbLeftLadder
+D4:ECDB  Crustacia_ClimbRightLadder
+
+; The way the boy looks decides whether the lift goes up or down behind his back.
+D4:ED77  Crustacia_ClimbLowerRightLadder
+D4:EE31  Crustacia_ClimbShipLadder
+D4:EECE  Crustacia_PutLiftUp
+D4:EF0A  Crustacia_PutLiftDown
+D4:EF46  Crustacia_RideLiftUp
+D4:EFE8  Crustacia_RideLiftDown
+D5:8000  Crustacia_MoveLift
+D5:80B4  Crustacia_TalkToRogue
+D5:8116  Crustacia_TalkToManOnShip
+D5:8172  Crustacia_TalkToTreasureHunter
+D5:81A7  Crustacia_TalkToMan
+
+; The first arrival: the boy is alone, the dog has landed somewhere else.
+D5:81D5  Crustacia_WakeOnBeach
+D5:83F3  Crustacia_DriftAshore
+D5:8443  Crustacia_Enter

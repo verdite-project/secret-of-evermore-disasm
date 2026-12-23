@@ -1,0 +1,24 @@
+# Names of the scripts in map_0D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; On each floor of the stairs two flights cross. These four scripts stand at the right landings: when the player goes left, the partner is called to the same flight and the map object shows this flight in front of the other.
+D8:E349  KeepHall_GoDownLowerStairs
+D8:E38E  KeepHall_GoUpLowerStairs
+D8:E3D3  KeepHall_GoDownUpperStairs
+D8:E418  KeepHall_GoUpUpperStairs
+
+; The first visit: Tinker stops the two and takes them along to Camellia.
+D8:E45D  KeepHall_MeetTinker
+
+; Second half of the scene, on the stairs. The three walk at the same time, each with its own script.
+D8:E63A  KeepHall_FollowTinker
+D8:E6A9  KeepHall_TinkerClimbs
+D8:E736  KeepHall_BoyClimbs
+D8:E783  KeepHall_DogClimbs
+D8:E7D0  KeepHall_GoToThroneRoom
+D8:E7E7  KeepHall_GoToDiningRoom
+D8:E7F3  KeepHall_GoToEntrance
+
+; The gap in the left wall leads to the dungeon.
+D8:E7FF  KeepHall_GoToDungeon
+D8:E80F  KeepHall_Enter

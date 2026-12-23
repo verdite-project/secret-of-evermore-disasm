@@ -1,0 +1,6 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+D1:BE54-D1:BF53 X=RainHalf
+D1:BFB3-D1:C0B7 X=RainHalf
+D1:C0D8-D1:C0E2 Y=RainHalf
+D1:CB60-D1:CB68 Y=EffectSlot
+D1:CB6F-D1:CB77 Y=EffectSlot

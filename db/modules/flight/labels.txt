@@ -114,3 +114,5 @@ C0:F6D3 data HeightValues
 C0:F753 data GroundScales
 C0:F893 data ShiftDivisors
 C0:F933 data GroundShifts
+C0:C5C6 routine FlightTop_UseOtherButtons
+C0:C6D1 routine FlightTop_UnusedReturn

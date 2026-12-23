@@ -1,0 +1,120 @@
+# Names of the scripts in map_48.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; With the Energy Core, or after its use, a piece of tunnel closes the gap between the stations A2 and A3.
+DA:D3DF  Tunnels_Enter
+
+; The ship of the Tinker hits the tunnels, a cleaning robot looks at it, both fall through the ground into the junkyard.
+DA:D434  Tunnels_ShipCrashesIn
+
+; By tunnelDoor. The stations are numbered to and fro, A1 to A4, B4 to B1, C1 to C4, D4 to D1, as the signs on them say; 17 is the tube from the junkyard. B1, C3 and D2 have no door and lead to A1.
+DA:D5C8  Tunnels_ComeOutOfDoor
+DA:D7E8  Tunnels_LiftComesUp
+
+; Fifteen bots sit in the joints of the tunnels and block them. A beaten one stays beaten and its joint is open.
+DA:D899  Tunnels_PlaceSphereBots
+DA:DE11  Tunnels_DefeatSphereBot1
+DA:DE40  Tunnels_DefeatSphereBot2
+DA:DE6F  Tunnels_DefeatSphereBot3
+DA:DE9E  Tunnels_DefeatSphereBot4
+DA:DECC  Tunnels_DefeatSphereBot5
+DA:DEFB  Tunnels_DefeatSphereBot6
+DA:DF2A  Tunnels_DefeatSphereBot7
+DA:DF59  Tunnels_DefeatSphereBot8
+DA:DF88  Tunnels_DefeatSphereBot9
+DA:DFB7  Tunnels_DefeatSphereBot10
+DA:DFE6  Tunnels_DefeatSphereBot11
+DA:E015  Tunnels_DefeatSphereBot12
+DA:E044  Tunnels_DefeatSphereBot13
+DA:E073  Tunnels_DefeatSphereBot14
+DA:E0A2  Tunnels_DefeatSphereBot15
+
+; The doors between station and tunnel, by station and side. They open when somebody comes near.
+DA:E0D1  Tunnels_OpenA1South
+DA:E0F7  Tunnels_OpenA2South
+DA:E11D  Tunnels_OpenA3South
+DA:E143  Tunnels_OpenA4South
+DA:E16A  Tunnels_OpenB3South
+DA:E190  Tunnels_OpenB2South
+DA:E1B6  Tunnels_OpenB1South
+DA:E1DC  Tunnels_OpenC1South
+DA:E203  Tunnels_OpenC3South
+DA:E229  Tunnels_OpenC4South
+
+; Down with the lift of a station. A dog that is outside comes in first.
+DA:E24F  Tunnels_EnterDoor
+
+; Puts a dog that is out of the picture at its edge.
+DA:E357  Tunnels_FetchDog
+
+; Through the hatch of a station to the outside of the tunnels. Only there the sphere bots can be fought.
+DA:E40D  Tunnels_DogGoesOut
+DA:E477  Tunnels_DogComesIn
+DA:E4F6  Tunnels_ShieldBots
+DA:E59C  Tunnels_ExposeBots
+
+; The hatch of each station from outside.
+DA:E642  Tunnels_DogInA1
+DA:E666  Tunnels_DogInA2
+DA:E68A  Tunnels_DogInA3
+DA:E6AE  Tunnels_DogInA4
+DA:E6D2  Tunnels_DogInB4
+DA:E6F6  Tunnels_DogInB3
+DA:E71A  Tunnels_DogInB2
+DA:E73E  Tunnels_DogInB1
+DA:E762  Tunnels_DogInC1
+DA:E786  Tunnels_DogInC2
+DA:E7AA  Tunnels_DogInC3
+DA:E7CE  Tunnels_DogInC4
+DA:E7F2  Tunnels_DogInD4
+DA:E816  Tunnels_DogInD3
+DA:E83A  Tunnels_DogInD2
+DA:E85E  Tunnels_DogInD1
+
+; The same hatches from inside. Nothing happens for the boy.
+DA:E882  Tunnels_DogOutA1
+DA:E8B3  Tunnels_DogOutA2
+DA:E8E4  Tunnels_DogOutA3
+DA:E915  Tunnels_DogOutA4
+DA:E946  Tunnels_DogOutB4
+DA:E977  Tunnels_DogOutB3
+DA:E9A8  Tunnels_DogOutB2
+DA:E9D9  Tunnels_DogOutB1
+DA:EA0A  Tunnels_DogOutC1
+DA:EA3B  Tunnels_DogOutC2
+DA:EA6C  Tunnels_DogOutC3
+DA:EA9D  Tunnels_DogOutC4
+DA:EACE  Tunnels_DogOutD4
+DA:EAFF  Tunnels_DogOutD3
+DA:EB30  Tunnels_DogOutD2
+DA:EB61  Tunnels_DogOutD1
+DA:EB98  Tunnels_OpenB2North
+DA:EBBE  Tunnels_OpenB1North
+DA:EBE4  Tunnels_OpenC1North
+DA:EC0A  Tunnels_OpenC2North
+DA:EC31  Tunnels_OpenC4North
+DA:EC57  Tunnels_OpenD4North
+DA:EC7D  Tunnels_OpenD3North
+DA:ECA3  Tunnels_OpenD2North
+
+; The lifts, one for each door of a station.
+DA:ECCA  Tunnels_GoToGreenhouseB3
+DA:ECFB  Tunnels_GoToGreenhouseA3
+DA:ED2C  Tunnels_GoToControlRoom
+DA:ED5D  Tunnels_GoToAlarmRoomC4
+DA:ED8E  Tunnels_GoToAlarmRoomB4
+DA:EDBF  Tunnels_GoToStorage
+DA:EDF0  Tunnels_GoToZoo
+DA:EE21  Tunnels_GoToPromenadeA2
+DA:EE52  Tunnels_GoToPromenadeB2
+DA:EE83  Tunnels_GoToLab
+DA:EEB4  Tunnels_GoToClimateControlC1
+DA:EEE5  Tunnels_GoToClimateControlC2
+DA:EF16  Tunnels_GoToClimateControlD1
+
+; The station in the middle, which only the tube from the junkyard reaches.
+DA:EF47  Tunnels_GoToArena
+DA:EF78  Tunnels_Shake
+
+; In a straight line from one place to the next in the given number of frames, with the camera behind it.
+DA:EF88  Tunnels_FlyShip

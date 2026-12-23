@@ -1,1 +1,3 @@
 C0:AF02 a division by zero gives index $FFFF and the original reads a stray byte at 81:8B24; a moved ROM reads another stray byte
+C0:84BD the pushed return address of the NMI hook (Nmi_Return-1) is a stack value, not a read of the ROM
+C0:84C8 the return through it, see C0:84BD

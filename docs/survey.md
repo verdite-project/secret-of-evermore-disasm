@@ -17,11 +17,10 @@ The trace starts at the interrupt vectors and follows calls and branches. What i
 |---|---|---|
 | `db/seeds.txt` | hand | the vectors, tables of code addresses with the reason for their length, routines nothing calls, single constants that are addresses |
 | `db/modules/anim_data/trace.txt` | `tools/game/anim.py` | the addresses inside the animation programs |
-| `db/modules/effect/trace.txt` | `tools/game/effects.py` | the addresses inside the effect scripts |
 | `db/modules/item_data/trace.txt` | `tools/game/records.py` | the addresses in the records of weapons, items, formulas, kinds of actors, projectiles and the entries of the rings |
 | `db/modules/gfx/trace.txt`, `db/modules/maps/trace.txt` | hand | the lists of tiles and maps, one line for each |
 
-The three tools have `--check`. Each looks at every address it writes: whether it is an entry of the animation directory, a palette on its grid of 32 bytes, the start of a text, a picture. The two that follow byte code also check that the programs use up all
+The two tools have `--check`. Each looks at every address it writes: whether it is an entry of the animation directory, a palette on its grid of 32 bytes, the start of a text, a picture. The one that follows byte code also checks that the programs use up all
 bytes between their first and their last one, so a wrong length of a command does not go unseen. After one of them: `python tools/dis/trace.py`, then `python tools/dis/reloc.py`.
 
 Code is only in the upper halves of C0 and CC to D1. It is all tier 1: reached from a vector, a call, a declared table or a seed with its reason.
@@ -41,7 +40,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | C2:8000 | - | - | - | - | - | - | - | - | - | - | - | 32768 |
 | C3:0000 | - | 21003 | - | - | - | - | - | - | - | 11234 | - | 531 |
 | C3:8000 | - | - | - | - | - | - | - | - | - | - | - | 32768 |
-| C4:0000 | - | 1402 | - | - | - | - | - | - | - | 6608 | 8996 | 15762 |
+| C4:0000 | - | 1402 | - | - | - | - | - | - | - | 6000 | 8996 | 16370 |
 | C4:8000 | - | - | - | - | - | - | - | - | - | - | - | 32768 |
 | C5:0000 | - | 2113 | - | - | - | - | - | - | - | - | - | 30655 |
 | C5:8000 | - | - | - | - | - | - | - | - | - | - | - | 32768 |
@@ -129,7 +128,7 @@ Some whole routines are called by nothing and their address stands nowhere in th
 | EE:8000 | - | 32685 | - | - | - | - | - | - | - | - | - | 83 |
 | EF:0000 | - | 26257 | - | - | - | - | - | - | - | - | - | 6511 |
 | EF:8000 | - | 32651 | - | - | - | - | - | - | - | - | - | 117 |
-| all | 130357 | 607778 | 502986 | 142818 | 213901 | 52526 | 5678 | 561033 | 20288 | 110632 | 88380 | 709351 |
+| all | 130357 | 607778 | 502986 | 142818 | 213901 | 52526 | 5678 | 561033 | 20288 | 110024 | 88380 | 709959 |
 
 "rest" is mainly sound (C1 to CB, upper halves), the scripts (D2 to DB, upper halves), and in C0 to C6 the tables that are described below. In the banks of tiles it is a byte or a few between two packed tiles, which nothing reads.
 
@@ -195,7 +194,7 @@ A map number, a tile number or a text number is no address and stays as it is wh
 | Language | Commands | Table | Programs | Tool |
 |---|---|---|---|---|
 | animations | 101 | D0:8000 (90:80EC, 90:80FC) | C7 to C9 | `tools/game/anim.py` |
-| effect scripts | 83 | D1:8000 (91:9755) | D1:8110-973D | `tools/game/effects.py` |
+| effect scripts | 83 | D1:8000 (91:9755) | D1:8110-973D | `tools/formats/effects/` |
 
 An animation command is a byte; bit 7 says that it is the last one of its frame. An effect command is a word, number * 2. Two entries of the first table, 101 and 102, lead to a routine that was never finished and to the table itself; no program uses them.
 One effect script, D1:8DC2-8E21, is started by nothing.
@@ -231,6 +230,22 @@ The routine keeps D in Y (`TDC / TAY` ... `TYA / TCD`), which `reloc.py` does no
 The developers' names of the maps (EC:8000), a leftover (EF:66DD), some pictures of actors between the ones that programs name, one entry of D8:0000 without a tile, a list of four pictures at CD:E077 whose values the code also has as constants.
 No list, constant or program leads to them. The survey counts the pictures by their form; they start where the one in front ends.
 
-## What does not move yet
+## Moving
 
-`python tools/build.py --shift rotate` moves the pieces of `db/modules.txt`, except those marked `fixed`: the first font, the header, and everything whose addresses are not in the database yet, the scripts (D2 to DB, upper halves). The word `fixed` goes as soon as those addresses are typed. The packed texts are `fixed` too: their directory counts from C0:0000, and the [codec](formats/text.md) writes both.
+`python tools/build.py --build-dir build/sh1 --shift shuffle=1` puts the blocks of each bank in another order; `shuffle=1,labels` cuts at every name in untyped data as well. What stays in its place is marked `fixed` in `db/modules.txt`: the first font, the header, sound data, some scripts, and the packed texts, whose directory counts from C0:0000 (the [codec](formats/text.md) writes both).
+
+**What must stay in one piece** has a `unit` line with its reason in `db/seeds.txt`:
+
+- tables whose columns have names of their own: the values by level (CC:8BCD to CC:988D), the tile numbers of the horizon (C0:EA93), the offsets of the sky (E0:E293), the wave of the splash screen (C0:B531), the sine with the cosine 64 words further on (C0:88A3), the entries of the rings (CE:8144), three bytes per picture at CD:E00B;
+- the nine backgrounds of a window (C4:1924): the choice steps from one to the next by 16;
+- transfers that run over the next name: C5:0000 ($2000 bytes), C5:6BBB ($800), the colours of the splash screen (C6:0000, 512 bytes of which 256 are colours), the frames of the windows (C4:19B4, $A0 bytes sent of $70);
+- a palette of which the colours behind the first are sent on their own (D0:AD0B, D0:C24B).
+
+**What differs without being a fault.** Three pointers are stepped byte by byte, `inc lo / bne / inc hi`, so the time depends on where the low byte wraps: `$06` in the unpackers (8C:C3CE, 8C:CA26), `$5D` in the animation programs (90:80F7) and `$82` in the scripts (8C:EA55). When packed pictures, animation programs or scripts move by an odd distance, an interrupt falls into another instruction, the wait for the sound processor (8C:8214) takes another number of rounds, and from there on some frames are drawn earlier or later. Two kinds of build were compared for it, on `inputs/power_on.inp`, `inputs/explore.inp` (20,000 frames each) and `inputs/menus.inp` (12,200):
+
+- `rotate=256` and `shuffle=1,keep=256` keep every low byte. Picture, sound and transfers are those of the original.
+- `shuffle=1,labels` over the banks 80, 81 and 8C to 91, with the packed pictures in them marked `fixed` for the test: code and tables move by any distance, and nothing differs either.
+
+The first kind moves about three quarters of the data bytes these inputs read; for the rest (parts of CB, CD, E6, E8, EA, EC to EE and others) no cuts a multiple of 256 apart exist. There the evidence is `audit.py --moved`, which finds no read that reaches another byte.
+
+A saved game holds addresses in C4 ([menus](menus.md)); one made by the original goes with a ROM in which C4 stays.

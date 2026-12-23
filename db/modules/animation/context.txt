@@ -1,0 +1,21 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+D0:80CE-D0:8150 Y=Object
+D0:80D3-D0:80D6 X=Object
+D0:80FF-D0:8115 X=Object
+D0:8150-D0:81BD Y=Object
+D0:81BD-D0:824B X=Object
+D0:81F0-D0:824B Y=DrawRequest
+D0:824B-D0:835A Y=Object
+D0:835A-D0:8E5E Y=Object
+D0:8456-D0:8482 X=Object
+D0:8498-D0:84A4 X=Object
+D0:8741-D0:8770 X=Object
+D0:86CE-D0:86D1 X=Object
+D0:86DF-D0:86E2 X=Object
+D0:8C10-D0:8C20 X=Object
+D0:8C35-D0:8C42 X=Object
+D0:8984-D0:8A13 Y=LongEffectSlot
+D0:89DD-D0:89E8 X=LongEffectSlot
+D0:8C75-D0:8C7E Y=EffectSlot
+D0:8D79-D0:8E09 Y=Gauge
+D0:8516-D0:852F Y=EffectSlot

@@ -1,0 +1,85 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+CE:B55A head Addresses of the records in ObjectKinds in bank $8E, a word for each of the 143 kinds; scripts name a kind by
+CE:B55A head its place here.
+CE:B678 head 142 records of $4A bytes (ObjectKind). The first two are the boy and the dog; their copies in RAM (boyKind,
+CE:B678 head dogKind) are used.
+CF:AFAE head One frame of everything on the map: pending equipment and shape of the dog, generators, idle objects near the
+CF:AFAE head screen, then for each active object gravity, damage, program (Object_Think) and animation (Anim_Run), at the end
+CF:AFAE head the missiles and the step trigger under the controlled object. An object with OBJ_FROZEN gets only its cell,
+CF:AFAE head gravity and the attacker's timer. 16-bit A and index; any DB. Clobbers everything but DB.
+CF:B090 head The next value of stepPhase, indexed by the present one: 0, 3, 1, 2, 0.
+CF:B094 head Makes an object. In: X and 7E:0002 = kind record in bank $8E, xArg, yArg = place, 7E:0008 = flags to add; 16-bit
+CF:B094 head A and index, any DB. The cells newFoe, newTerritory, newHomeX, newHomeY change the first values and are set
+CF:B094 head back. Out: X = currentObject = the object. Clobbers A, Y. Stops with BRK when all 30 records are used.
+CF:B0A4 head Object_Create for a record that is already in the idle list: fills currentObject and activates it when it is
+CF:B0A4 head near the screen. Same arguments, DB = $7E.
+CF:B1AC head New game: no object, no missile, number, generator, walk or trigger; all records of `objects` and `pathSearches`
+CF:B1AC head in their free lists. 16-bit A and index, any DB. Clobbers A, X, Y.
+CF:B229 head New map: the active list is dog, boy; everything else is free. The first of the pathSearches stays the dog's.
+CF:B229 head 16-bit A and index, any DB. Clobbers A, X, Y.
+CF:B28D head idleTimer = $4B0 to $CAF frames, at random, until the boy plays with his weapon. 16-bit A and index, DB = $7E.
+CF:B28D head Clobbers A.
+CF:B29B head Moves currentObject from one list to another. In: X = address of the head it is in and Y = address of the head
+CF:B29B head it goes to, both minus $5E, so that the head looks like Object::next; 16-bit A and index, DB = $7E. BRK if it is
+CF:B29B head not in the list. Clobbers A, X, Y.
+CF:B2BE head Takes a record from the free list into the idle list, flags = OBJ_IDLE. Out: X = Y = currentObject = the record;
+CF:B2BE head BRK when none is free. 16-bit A and index, DB = $7E. Clobbers A.
+CF:B2DE head Takes currentObject (also in Y) off the map: wakes a script that waits for its animation, ends its scripted
+CF:B2DE head walk. While script tasks refer to it (scriptRefs) it stays in the idle list as OBJ_DEAD, without hit points.
+CF:B2DE head 16-bit A and index, any DB. Clobbers A, X, Y.
+CF:B31E head Puts currentObject into the free list without asking for references. 16-bit A and index, any DB. Clobbers A, X,
+CF:B31E head Y.
+CF:B38E head Before a change of the map: both players stand still for the script (Player_ResetState), all other objects are
+CF:B38E head freed, no numbers, generators and missiles. 16-bit A and index, any DB. Clobbers A, X, Y.
+CF:B3D4 head In: Y = player, X = his standing animation; 16-bit A and index, DB = $7E. Starts it, sets OBJ_SCRIPTED, clears
+CF:B3D4 head foe, target, attacker, damage, height, script and the waiting task, gives his walks back. The charge and what
+CF:B3D4 head formulas did stay. Clobbers A, X.
+CF:B434 head Puts both players at xArg, yArg on the level the ground has there, standing. 16-bit A and index, any DB.
+CF:B434 head Clobbers A, X, Y.
+CF:B458 head The same for the player in Y with levelArg. DB = $7E.
+CF:B46D head Would currentObject touch another one at xArg, yArg on level levelArg? Players look at all active objects but
+CF:B46D head players, everything else at the two players only. 16-bit A and index, DB = $7E. Out: C = 0 when one is in the
+CF:B46D head way; then a running attack has hit (Object_TouchAttack). An object without radius touches nothing. Clobbers A,
+CF:B46D head X, Y, 7E:0016, 7E:0018.
+CF:B4AB head Object_FindContact for the object in Y. In: 7E:0016 = radius of currentObject, zPos of it on the stack above the
+CF:B4AB head return address. The distances in x and in 2 * y have to be below the sum of both radii, the heights within 35
+CF:B4AB head pixels ($230), the levels equal or one of them a stair. Two objects that overlap already do not stop each other.
+CF:B4AB head When it is in the way the return address and zPos are dropped and Object_FindContact ends with C = 0.
+CF:B52C head Two objects X and Y touch: each one in the running attack (OBJ4_RUN_ATTACK, 2) with a charge of $400 or more
+CF:B52C head hits the other with the attackType of its kind, if that can be hit and takes no damage already; its charge is 0
+CF:B52C head then. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
+CF:C40F head Moves currentObject between the active and the idle list. Active ones go when activeObjects has reached
+CF:C40F head activeLimit and they are 48 pixels or more outside the screen, except OBJ_KEEP_ACTIVE, OBJ_SCRIPTED, dead ones
+CF:C40F head and those on a scripted walk; those of a generator go back to it. Idle ones come while there is room, up to 16
+CF:C40F head pixels outside the screen; the ones that a script leads always. An idle one without hit points and references is
+CF:C40F head freed. An object with parts (traits 1) needs a free partLists record. 16-bit A and index, DB = $7E. Clobbers A,
+CF:C40F head X, Y.
+CF:C514 head currentObject goes from the active to the idle list; its parts and its path are given back, height, behaviour
+CF:C514 head and flags4 cleared. 16-bit A and index, DB = $7E. Clobbers A, X; Y = currentObject.
+CF:C554 head Clears the $82 bytes at X. 16-bit A and index, DB = $7E.
+CF:C618 head Drawing of an object by Object::drawKind.
+CF:C61E head Writes the DrawRequests of all active objects and draws the two faces of the status bar when it is shown. 16-bit
+CF:C61E head A and index, any DB. Clobbers A, X, Y.
+CF:C6C5 head drawKind 0: a request for the shadow and one for the picture zPos / 16 pixels higher. Higher than drawOverHeight
+CF:C6C5 head it gets the highest priority. In: currentObject.
+CF:C75A head drawKind 2: only finds out whether it is on the screen.
+CF:C761 head drawKind 4: Parts_Draw for its partList.
+CF:C773 head In: Y = object; 16-bit A and index, DB = $7E. Out: 7E:0002, 7E:0004 = x, y on the screen, 7E:0006 = bits and
+CF:C773 head mask for DrawRequest::attr: priority from its level and the attribute of the block, its palette, 7E:0008 =
+CF:C773 head Object::onScreen = depth, 0 and Z = 1 when it is too far outside or the block hides everything (number 8 in bits
+CF:C773 head 8-11 of the attribute). Clobbers A, X, 7E:0012.
+CF:C824 head In: Y = object; 16-bit A and index, DB = $7E. Out: 7E:0002, 7E:0004 = place of its body on the screen: x +
+CF:C824 head bodyX, y - zPos / 16 + bodyHeight. Clobbers A.
+CF:C84C head The same without bodyX and bodyHeight.
+CF:C86C head Writes a DrawRequest for each part of the list at X. In: 7E:0002, 7E:0004, 7E:0006, 7E:0008 from
+CF:C86C head Object_GetScreenPos; 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0042.
+CF:C8DE head Command `part_goal`: reads 6 bytes at animCursor: offset of a Part in the list X, its depth, frames for x and y,
+CF:C8DE head goal x and y. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012.
+CF:C905 head Moves all parts of the list X one frame toward their goals. A part starts and stops softly: the tables
+CF:C905 head PartGoalShare and PartSpeedShare give, by the frames left, how much of the way and of the last step the next
+CF:C905 head step has. 16-bit A and index, DB = $7E, D = 0; uses the multiplier of the PPU with D = $2100. Clobbers A, X, Y,
+CF:C905 head 7E:0016, 7E:0042.
+CF:CA02 head Command `parts`: number of parts for the list X, then pairs of (how many, picture) from animCursor. 16-bit A and
+CF:CA02 head index, DB = $7E. Clobbers A, X, Y, 7E:0016-001C.
+CF:CA50 head With n frames left: how much of the last step the next one has, 1/32768.
+CF:CB18 head With n frames left: how much of the way that is left the next step adds, 1/32768.

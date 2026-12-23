@@ -19,16 +19,23 @@ python tools/game/mapscripts.py calls Shop_Talk       # who uses a script
 | [beginning.md](beginning.md) | `TITLE`, `PODUNK_1965`, `MANSION_1965`, `PODUNK_1995`, `MANSION_1995`, `PROFESSORS_LAB`, `SOUTH_JUNGLE`, `RAPTOR_CLEARING` | title, the experiment, the way into Evermore, the first fight |
 | [prehistoria.md](prehistoria.md) | `FIRE_EYES_VILLAGE`, `FIRE_EYES_HUTS`, `QUICKSAND_FIELD`, `BUGMUCK`, `THRAXX_LAIR` and those around them | the village of Fire Eyes, the desert, the dead bug, Thraxx |
 | [volcano.md](volcano.md) | `NORTH_JUNGLE`, `MAMMOTH_GRAVEYARD`, `VOLCANO_...`, `SWAMP`, `BLIMPS_HUT`, `WATERFALL` and those around them | the way to the volcano, Blimp, Magmar; what is different after the eruption; the farewell |
+| [crustacia.md](crustacia.md) | `CRUSTACIA`, `CRUSTACIA_INTERIORS`, `ANTIQUA_PLATEAU`, `BLIMPS_CAVE`, `RIVER_CROSSING`, `ANTIQUA_LANDING` | the arrival in Antiqua, Blimp again, the broken bridge |
+| [desert.md](desert.md) | `DESERT_OF_DOOM` | the desert that repeats itself, its oases and the boat |
+| [nobilia.md](nobilia.md) | `NOBILIA_...`, `COLOSSEUM`, `COLOSSEUM_GATE`, `COLOSSEUM_CELLS` | the dog before the ruler, the meeting, Vigor, the ceremony and Aegis |
+| [market.md](market.md) | `NOBILIA_MARKET` | who trades what for what |
+| [ebon_keep.md](ebon_keep.md) | `EBON_KEEP_...`, `TINKERS_WORKSHOP`, `IVOR_TOWER_LANDING` | Verminator, Camellia, the fight with the windows, the Tinker and his ship, the sewer |
+| [omnitopia.md](omnitopia.md) | `OMNITOPIA_...`, `PROFESSORS_LAB` | the station, its codes and finds, the last fights |
+| [ending.md](ending.md) | `OMNITOPIA_ARENA`, the landing places, `PROFESSORS_LAB`, `PODUNK_1995`, `MANSION_1995` | Evermore breaks up, the way home, the names |
 
 ## The order
 
 1. **1965.** A film is running in Podunk while an experiment goes wrong in the mansion of the Professor.
 2. **1995.** The boy comes out of the same cinema, follows his dog into the ruin, and both land in the lab of Omnitopia.
 3. **Prehistoria.** They fall into the jungle, free Strong Heart from Thraxx, and make the volcano hot again. It throws them into the river.
-4. **Antiqua.** The river ends in Crustacia.
-5. **Gothica.** From here a flying machine leads back to the earlier worlds, for the parts that the way into space needs.
-6. **Omnitopia.** The Professor, and the last fight.
-7. **The end.** Evermore breaks up (`evermoreBreaksUp`). The two take everybody home, go home themselves, and the names run (`creditsRun`).
+4. **Antiqua.** The river ends in Crustacia. The boy is alone; his dog has come down in Nobilia and is taken for the Sacred Dog. He crosses the desert, the dog picks him to fight Vigor, and the two fetch the Diamond Eyes from west of the river. The ruler, a double of Horace, puts them into the statue. Aegis is beaten, and the core of the statue opens a tunnel.
+5. **Gothica.** First Ebon Keep, then Ivor Tower. When the imposter is beaten, the first flying machine leads back to the earlier worlds, for the three parts that the ship of the Tinker needs.
+6. **Omnitopia.** The ship crashes there. The Professor gives the second machine, it goes back to Gothica for the Energy Core under the chessboard, then to the arena and the last fights.
+7. **The end.** Evermore breaks up (`evermoreBreaksUp`). The two fetch Fire Eyes, Horace and Camellia in this order, go home themselves, and the names run (`creditsRun`).
 
 ## The worlds and their maps
 

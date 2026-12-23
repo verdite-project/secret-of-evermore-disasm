@@ -1,0 +1,16 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:1592 2 swarmCount
+7E:1594 2 swarmX note=middle on the screen
+7E:1596 2 swarmY
+7E:1598 2 swarmShiftX note=all angles in half degrees of 256: second sine of each pair in x is this far ahead
+7E:159A 2 swarmShiftY
+7E:159C 8 swarmAnglesX note=four words
+7E:15A4 8 swarmAnglesY
+7E:15AC $10 swarmSpeeds note=added to the eight angles for each frame
+7E:15BC $10 swarmSteps note=and from picture to picture
+7E:15CC 2 swarmTime note=frames left, 0 = no swarm
+7E:15CE 2 swarmLeft
+7E:15D4 2 hiddenTarget note=target that EffectCommand_HideSecond put aside, 0 = none
+7E:3294 $D0 homings of=Homing note=8 records
+7E:3364 $200 effectSlots of=EffectSlot note=8 records
+7E:3564 $3B0 longEffectSlots of=LongEffectSlot note=8 records

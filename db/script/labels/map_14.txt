@@ -1,0 +1,32 @@
+# Names of the scripts in map_14.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+
+; He shows the workshop, floor by floor, and ends at the telescope. The view is a scene in map IVOR_TOWER_BALCONY.
+D9:835B  Workshop_MeetTinker
+
+; Sends the two back to Ivor Tower, sells ingredients, offers to save.
+D9:86C4  Workshop_AfterTelescope
+
+; The Explosion formula, and after the meeting with the professor the Nitro formula at the same place.
+D9:878A  Workshop_FindFormula
+D9:8814  Workshop_FindSlowBurn
+
+; The Knight Basher, and after the meeting with the professor the Atom Smasher. Who comes late does not get the first one any more.
+D9:8867  Workshop_FindWeapon
+
+; The three parts of the ship: Gauge, Wheel, Diamond Eyes. The result is in partCount.
+D9:88DE  Workshop_CountPartsCarried
+D9:8910  Workshop_CountPartsGiven
+D9:8942  Workshop_CountParts
+D9:8956  Workshop_GiveParts
+
+; All three are there: Tinker finishes the ship, the scene goes on in map IVOR_TOWER_LANDING.
+D9:89A4  Workshop_BringLastParts
+D9:8B39  Workshop_PrintMissingParts
+
+; Ingredients and saving stand at the end of every talk. The two branches for the list of ingredients give the same list.
+D9:8B88  Workshop_TalkToTinker
+D9:8C35  Workshop_ShowShip
+D9:8C53  Workshop_GoToLanding
+D9:8C5B  Workshop_GoToGlassHall
+D9:8C65  Workshop_Enter

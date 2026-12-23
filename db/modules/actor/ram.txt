@@ -1,0 +1,11 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:1070 2 activeObjects         note=length of the list firstObject
+7E:1076 2 activeLimit           note=how many objects may be active at a time
+7E:0EBC 2 activateCursor        note=idle object whose place is looked at next
+7E:0F36 2 stepPhase             note=counts the passes: some things are done in every second or fourth only
+7E:23DD 2 newTerritory          note=script variables for the next object that Object_Create makes: territory, home and foe
+7E:23DF 2 newHomeX
+7E:23E1 2 newHomeY
+7E:2533 2 newFoe
+7E:23C5 2 drawOverHeight        note=script variable: the pictures of the objects are drawn as if this much higher
+7E:58AF $514 partLists          of=PartList note=10 lists of the pieces of pictures that fly apart

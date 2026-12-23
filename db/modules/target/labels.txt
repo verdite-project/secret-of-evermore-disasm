@@ -1,0 +1,19 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+CC:8658 routine Target_CanChoose
+CC:8719 routine Target_ThisOrFirst
+CC:8735 routine Target_Next
+CC:8741 entry Target_First
+CC:8746 entry Target_SearchNext
+CC:8762 routine Target_Previous
+CC:879B routine Target_ChooseAll
+CC:888F routine Target_DrawCursors
+CC:88CC routine Target_Choose
+CC:89DF routine Target_ShowName
+CC:8A1C data TargetAllText
+CC:8A25 routine Target_ShowStats
+CC:8B7A data TargetHitPointsText
+CC:8B7F data TargetAttackText
+CC:8B88 data TargetDefenseText
+CC:8B91 data TargetHitRateText
+CC:8B99 data TargetEvadeText
+CC:8BA3 data TargetAllStatsText
