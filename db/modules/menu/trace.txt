@@ -1,0 +1,2 @@
+# Seeds and address constants of this module. Format: docs/database.md of the toolkit.
+ptrfield CC:BC00 ptr16 bank=C4 stride=2 count=13     # names of the trade goods

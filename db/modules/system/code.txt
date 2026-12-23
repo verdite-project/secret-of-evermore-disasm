@@ -8,60 +8,19 @@
 #   (minus1: of the byte before it)
 code C0:8020-C0:8507 m8 x8 t1
 code C0:8507-C0:8523 m16 x16 t1
+code C0:8523-C0:8552 m16 x16 t2
 code C0:8552-C0:85ED m16 x16 t1
 immptr C0:857F C0:858B
+code C0:85ED-C0:85FA m16 x16 t2
 code C0:85FA-C0:8627 m16 x16 t1
 code C0:8627-C0:8686 m8 x16 t1
 code C0:8686-C0:86E3 m8 x16 t1
 code C0:86E3-C0:8757 m8 x16 t1
-code C0:8838-C0:88A3 m16 x16 t1
+code C0:8757-C0:8838 m16 x16 t2
+code C0:8838-C0:885E m16 x16 t1
+code C0:885E-C0:8860 m16 x16 t1
+code C0:8860-C0:88A3 m16 x16 t1
 code C0:8B66-C0:8BA0 m16 x16 t1
+code C0:8BA0-C0:8BB1 m16 x16 t2
 code C0:8BB1-C0:8CAD m16 x16 t1
 code C0:8CB5-C0:8DB2 m16 x16 t1
-code C0:8DB5-C0:9032 m16 x16 t1
-code C0:9033-C0:90F6 m16 x16 t1
-code C0:90F6-C0:919B m16 x8 t1
-code C0:919B-C0:919E m8 x8 t1
-code C0:919E-C0:91B4 m16 x16 t1
-code C0:91B4-C0:91FD m16 x16 t1
-code C0:91FD-C0:927A m8 x8 t1
-code C0:927A-C0:9293 m16 x16 t1
-code C0:9293-C0:92EB m16 x16 t1
-code C0:92EB-C0:92FA m16 x8 t1
-code C0:92FA-C0:936C m8 x8 t1
-code C0:936C-C0:936F m8 x8 t1
-code C0:936F-C0:9385 m16 x16 t1
-code C0:9385-C0:93C1 m16 x16 t1
-code C0:93C1-C0:9416 m8 x8 t1
-code C0:9416-C0:9419 m8 x8 t1
-code C0:9419-C0:942F m16 x16 t1
-code C0:942F-C0:9479 m16 x16 t1
-code C0:95F9-C0:96FE m16 x16 t1
-code C0:96FE-C0:A4B5 m8 x8 t1
-code C0:A4B5-C0:A87F m8 x8 t1
-code C0:ACF5-C0:AD54 m16 x16 t1
-code C0:AD62-C0:ADC1 m16 x16 t1
-code C0:ADC1-C0:B1D8 m16 x16 t1
-code C0:B21F-C0:B2DA m16 x16 t1
-code C0:B37A-C0:B51A m16 x16 t1
-code C0:B523-C0:B531 m16 x16 t1
-code C0:B5B1-C0:B72C m16 x16 t1
-code C0:BC00-C0:BC1D m16 x16 t1
-code C0:BC7A-C0:BF0E m16 x16 t1
-code C0:BF1A-C0:C6D1 m16 x16 t1
-code C0:C6D2-C0:C707 m16 x16 t1
-code C0:C713-C0:CAAD m16 x16 t1
-code C0:CBD1-C0:D1FF m16 x16 t1
-code C0:D22D-C0:D524 m16 x16 t1
-code C0:D524-C0:D537 m8 x16 t1
-code C0:D537-C0:DE4D m16 x16 t1
-code C0:DE96-C0:DEB3 m16 x16 t1
-code C0:DEB3-C0:DEBE m8 x16 t1
-code C0:DEBE-C0:DF51 m8 x16 t1
-immptr C0:DF45 C0:DF51
-code C0:DF51-C0:DFB4 m8 x16 t1
-immptr C0:DF9A C0:DFB4
-code C0:DFB4-C0:E057 m8 x16 t1
-immptr C0:DFF7 C0:DF51
-code C0:E057-C0:E061 m8 x16 t1
-code C0:E0D9-C0:E127 m16 x16 t1

@@ -77,7 +77,7 @@ struct DrawRequest size=$F
   $04 2 depth          # y used for the order; larger = in front
   $06 2 xPos           # on the screen
   $08 2 yPos
-  $0A 2 attr           # added to the attributes of each sprite
+  $0A 2 attr           # low byte: added to the attributes of each part, high byte: mask for the part's own ones
   $0C 3 frame          # address of the sprite frame
 end
 

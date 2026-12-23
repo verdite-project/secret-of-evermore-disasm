@@ -1,0 +1,13 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C0:B394 routine Intro_Play
+C0:B3B0 routine Splash_SetUpPpu
+C0:B406 routine Splash_LoadGraphics
+C0:B506 routine Splash_WaitFrame
+C0:B51A routine Splash_WaitFramesOnly
+C0:B523 routine Splash_WaitFrames
+C0:B531 data SplashWobbleBg1
+C0:B551 data SplashWobbleBg2
+C0:B5B1 routine Splash_ShowSkippable
+C0:B5B6 routine Splash_Show
+C0:B72B routine Splash_Empty
+C0:B72C data BuildDate

@@ -1,0 +1,10 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0108 2 irqDot               note=HTIMEL for the timer interrupt
+7E:010A 2 irqLine              note=VTIMEL
+7E:0122 3 windowRegisters      note=W12SEL, W34SEL, WOBJSEL, written by the NMI
+7E:0343 2 padRepeatTimer       note=frames until the held button counts again
+7E:0345 2 padRepeatMask        note=button that repeats
+7E:0347 2 padRepeatFirst       note=frames before the first repeat
+7E:0349 2 padRepeatNext        note=frames between repeats
+7E:2210 $24 boyName            note=text, ends with 0
+7E:2234 $24 dogName            note=text, ends with 0

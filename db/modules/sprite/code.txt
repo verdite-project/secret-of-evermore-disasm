@@ -1,0 +1,29 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code C0:8DB5-C0:9032 m16 x16 t1
+code C0:9033-C0:90F6 m16 x16 t1
+code C0:90F6-C0:919B m16 x8 t1
+code C0:919B-C0:919E m8 x8 t1
+code C0:919E-C0:91B4 m16 x16 t1
+code C0:91B4-C0:91FD m16 x16 t1
+code C0:91FD-C0:927A m8 x8 t1
+code C0:927A-C0:9293 m16 x16 t1
+code C0:9293-C0:92EB m16 x16 t1
+code C0:92EB-C0:92FA m16 x8 t1
+code C0:92FA-C0:936C m8 x8 t1
+code C0:936C-C0:936F m8 x8 t1
+code C0:936F-C0:9385 m16 x16 t1
+code C0:9385-C0:93C1 m16 x16 t1
+code C0:93C1-C0:9416 m8 x8 t1
+code C0:9416-C0:9419 m8 x8 t1
+code C0:9419-C0:942F m16 x16 t1
+code C0:942F-C0:9479 m16 x16 t1
+code C0:95F9-C0:96FE m16 x16 t1
+code C0:96FE-C0:A4B5 m8 x8 t1
+code C0:A4B5-C0:A87F m8 x8 t1

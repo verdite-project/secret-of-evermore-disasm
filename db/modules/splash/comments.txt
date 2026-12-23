@@ -1,0 +1,19 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C0:B394 head Resets the game and plays the map of the intro (number at D2:8006) until its script ends it. In: 16-bit A and
+C0:B394 head index.
+C0:B3B0 head PPU registers of the splash screen: mode 1, 16 x 16 tiles, BG2 on the sub screen is added. Out: 16-bit A and
+C0:B3B0 head index. Clobbers A.
+C0:B406 head Unpacks the tiles and maps from bank C6 by way of 7F:0000 and loads them and the colours. Screen off. In: 16-bit
+C0:B406 head A and index, DB = $80. Clobbers A, X, Y.
+C0:B506 head Frame_Wait; sets splashSkipped when a button of splashSkipMask was pressed. In: 16-bit A and index. Clobbers A,
+C0:B506 head X, Y.
+C0:B51A head Waits 7E:0012 frames. Nothing calls it.
+C0:B523 head Waits 7E:0012 frames or until the screen is skipped. In: 16-bit A and index. Clobbers A, X, Y.
+C0:B531 head Offsets of BG1 while the letters come together: 16 pairs of words, one for each frame, of which only the first
+C0:B531 head (x) is used.
+C0:B551 head The same for BG2: the table of BG1 eight entries further on.
+C0:B5B1 head Splash_Show that any button except the direction pad ends. In: 16-bit A and index. Clobbers A, X, Y.
+C0:B5B6 head Splash screen before the game: pictures, moves both layers together, lets colour 2 grow and fade, fades out. On
+C0:B5B6 head the stack of the common part: splashSkipMask. In: 16-bit A and index. Leaves the NMI off. Clobbers A, X, Y.
+C0:B72B head Does nothing; called behind both ways of showing the splash screen.
+C0:B72C head Text with the date and time of the build; nothing reads it.

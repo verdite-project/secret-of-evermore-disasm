@@ -1,0 +1,6 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C0:8E9E .loword(data_C08DB2)  # ptr24 low word to C0:8E9E, used by [$4312]
+C0:8EA4 ^data_C08DB2  # ptr24 bank byte of the pointer at C0:8E9E
+C0:8EE4 .loword(data_C08DB3)  # ptr24 low word to C0:8EE4, used by [$4312]
+C0:8EEA ^data_C08DB3  # ptr24 bank byte of the pointer at C0:8EE4
