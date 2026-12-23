@@ -1,3 +1,0 @@
-# RAM of this module. Format: docs/database.md of the toolkit.
-7E:3364 $200 effectSlots        of=EffectSlot note=8 records
-7E:3564 $3B0 longEffectSlots    note=8 records of $76 bytes that begin like an EffectSlot

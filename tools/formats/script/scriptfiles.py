@@ -9,6 +9,7 @@ import re
 import sys
 
 import scriptlang as L
+import scriptnames as N
 import scriptrom as S
 
 TABLES = "tables"
@@ -42,7 +43,7 @@ def goto_number(at, target):
 # --------------------------------------------------------------------------------------------------------------------
 # ROM -> text
 
-HEADING = """; %s
+HEADING = """; %s%s
 ; Commands: docs/script-commands.md. Everything behind a semicolon is a comment.
 """
 
@@ -59,14 +60,20 @@ def texts(rom):
     return [t if len(t) <= SHOWN else t[:SHOWN] + " ..." for t in out]
 
 
+EVENTS = ((0x40, "talk"), (0x100, "hit"), (0x200, "death"), (0x400, "at once"))
+
+
 class Extractor:
-    def __init__(self, rom, names):
+    """labels: of read_labels(); None: those of db/script/labels/."""
+
+    def __init__(self, rom, names, labels=None):
         self.rom, self.names, self.texts = S.Rom(rom), names, texts(rom)
         self.walked = S.walk(self.rom)
         self.ranges = S.ranges()
-        self.table = S.table_names(self.rom)
         self.labels = collections.defaultdict(list)           # address -> names
-        for v, name in S.entries(self.rom):
+        self.automatic, self.notes = {}, collections.defaultdict(list)
+        for v, name in S.entries(self.rom, True):
+            self.automatic[v] = name
             self.labels[v].append(name)
         self.exact = collections.Counter()
         count = collections.Counter()
@@ -83,6 +90,55 @@ class Extractor:
                 else:
                     count[r, "L"] += 1
                     self.labels[v].append("L%d" % count[r, "L"])
+        self.old = {v: names[0] for v, names in self.labels.items()}
+        self.give_names(N.read_labels() if labels is None else labels)
+        self.find_notes()
+        self.table = [self.labels[v][0] for v in self.rom.table]
+
+    def give_names(self, labels):
+        """The names of db/script/labels/ instead of the automatic ones."""
+        self.comments, files = {}, {re.sub(r"_part\d+$", "", r.name) for r in self.ranges} - {TABLES}
+        for file, found in labels.items():
+            for at, label in found.items():
+                v, where = S.linear(at), "%s: %s " % (label.where, label.name)
+                r = S.find(self.ranges, v)
+                if file not in files:
+                    raise FileError("%s: there is no script file %s" % (label.where, file))
+                if r is None or re.sub(r"_part\d+$", "", r.name) != file:
+                    raise FileError(where + "stands in %s" % (r.name if r else "no script file"))
+                if v not in self.labels:
+                    raise FileError(where + "is given to a place that nothing starts, calls or jumps to")
+                self.labels[v] = [label.name]
+                self.comments[v] = label.comment
+
+    def find_notes(self):
+        """What the tables and scripts say about the start of a script: where its area is, whose script it is."""
+        for m in range(S.MAPS):
+            for index, name, kind, x0, x1, y0, y1 in S.places(self.rom, m):
+                self.notes[self.rom.table[index]].append("%s: %s x %d-%d, y %d-%d" % (name, {"step": "stepped on", "look": "button at"}[kind], x0, x1, y0, y1))
+        for v, name in self.automatic.items():
+            if not self.notes[v] and self.labels[v][0] != name:
+                self.notes[v].append(name)
+        told = collections.defaultdict(list)
+        for r in self.ranges:
+            made, last = {}, None
+            for c in self.listed.get(r.start, ()):
+                spec, a = L.SPECS[c.number], c.args
+                if spec.name in ("spawn_tile", "spawn"):
+                    last = self.names.constants.show("kind", a[0]) or "kind %d" % a[0]
+                    if spec.name == "spawn_tile":
+                        last += " at %d, %d" % tuple(a[-2:])
+                elif spec.name == "set" and a[1] == ("val", "lastSpawned"):
+                    made[a[0]] = last
+                elif spec.name in ("on_talk", "on_event") and not S.nothing(c):
+                    who = last if a[0] == ("val", "lastSpawned") else made.get(a[0])
+                    index = S.table_index("script", a[-1][2], self.rom)
+                    what = "talk" if spec.name == "on_talk" else " | ".join(w for b, w in EVENTS if a[1] & b)
+                    if who and what and index is not None:
+                        told[self.rom.table[index]].append("%s: %s" % (what, who))
+        for v, found in told.items():
+            found = list(dict.fromkeys(found))
+            self.notes[v] += found[:3] + (["and %d more" % (len(found) - 3)] if len(found) > 3 else [])
 
     def listing(self, r):
         out, p = [], r.start
@@ -96,23 +152,27 @@ class Extractor:
 
     def tables(self):
         h, d = self.rom.header, self.rom
-        back = {n: v for v, names in self.labels.items() for n in names}
-        out = [HEADING % "The tables of the event scripts: docs/formats/script.md",
+        name = lambda v: self.labels[v][0]                                                              # noqa: E731
+        old = lambda v: "  " + self.automatic[v] if name(v) != self.automatic[v] else ""                 # noqa: E731
+        maps = getattr(self.names, "maps", {})
+        out = [HEADING % ("The tables of the event scripts: docs/formats/script.md", ""),
                "start_map     $%02X" % d.word(2), "unknown_04    $%04X" % d.word(4), "demo_map      $%02X" % d.word(6),
-               "start_script  startup",
+               "start_script  " + name(h.startup),
                "unknown_0F    " + " ".join("$%02X" % x for x in d.data[15:h.maps]), "",
                "; map number, unknown word, script that runs when the map is entered"]
-        assert back["startup"] == h.startup
         for m, v in enumerate(d.map_scripts):
-            out.append("map $%02X  %d  %s" % (m, d.word(h.maps + 5 * m), "map_%02X_enter" % m if v else "none"))
+            line = "map $%02X  %d  %s" % (m, d.word(h.maps + 5 * m), name(v) if v else "none")
+            out.append("%-44s ; %s" % (line, maps[m].name) if m in maps else line)
         out += ["", "; the scripts of the areas of all maps; an area names its script by the place in this list: a new one goes to the end"]
-        out += ["area    %-20s ; $%03X" % (n, i) for i, n in enumerate(self.table[:d.split])]
+        out += ["area    %-20s ; $%03X%s" % (name(v), i, old(v)) for i, v in enumerate(d.table[:d.split])]
         out += ["", "; the scripts with a number"]
-        out += ["script  %s" % n for n in self.table[d.split:]]
+        out += ["script  %-20s ; $%03X" % (name(v), i) if old(v) else "script  " + name(v) for i, v in enumerate(d.table[d.split:])]
         return "\n".join(out) + "\n"
 
     def script(self, r):
-        rom, names, out, placed = self.rom, self.names, [HEADING % r.name], set()
+        rom, names, placed = self.rom, self.names.of(r.name), set()
+        m = getattr(names, "maps", {}).get(int(r.name[4:6], 16)) if re.match(r"map_[0-9A-F]{2}", r.name) else None
+        out = [HEADING % (r.name, ": %s%s" % (m.name, " (%s)" % m.comment if m.comment else "") if m else "")]
         reached, before = True, True
 
         def label(kind, v):
@@ -128,19 +188,21 @@ class Extractor:
             if reached and not now:
                 out.append("    ; not reached:")
             reached = now
+            if any(not re.fullmatch(r"L\d+", n) for n in mine):
+                out += ["; " + t for t in self.comments.get(c.at, []) + self.notes.get(c.at, [])]
             out += ["%s:" % n for n in mine]
             placed.add(c.at)
             said = [self.texts[v] for p, v in zip(L.SPECS[c.number].params, c.args) if p.type == "text" and v < len(self.texts)]
-            out.append("    " + self.text(c, label, placed, r) + "".join("    ; " + t for t in said))
+            out.append("    " + self.text(c, label, placed, r, names) + "".join("    ; " + t for t in said))
             before = L.ends(c)
         return "\n".join(out) + "\n"
 
-    def text(self, c, label, placed, r):
+    def text(self, c, label, placed, r, names):
         spec = L.SPECS[c.number]
         if S.nothing(c):
             label = lambda kind, v: str(v)                                                              # noqa: E731
-        t = L.show(c, self.names, label)
-        number, args, kind = L.parse(t, self.names)
+        t = L.show(c, names, label)
+        number, args, kind = L.parse(t, names)
         if kind in ("call", "start", "goto"):
             to = c.args[-1]
             here = to[2] - r.start if to[1] not in ("num8", "num16") and to[2] in placed else None
@@ -154,8 +216,8 @@ class Extractor:
                 number = call_number(len(args) > 1, at, here, index, self.rom.split)
         if number != c.number:
             self.exact[spec.name + "#%02X" % c.number] += 1
-            t = L.show(c, self.names, label, True)
-            number, args, kind = L.parse(t, self.names)
+            t = L.show(c, names, label, True)
+            number, args, kind = L.parse(t, names)
         code, places = L.encode(number, args)
         old = self.rom.data[c.at:c.next]
         hole = {i for pos, k, _n in places for i in range(pos, pos + L.TARGETS[k])}
@@ -181,7 +243,8 @@ class Extractor:
 
 
 def extract(rom, names=None):
-    e = Extractor(rom, L.Names(S.NAMES) if names is None else names)
+    """({file: text}, the Extractor). names: None for those of db/script/, L.Names() for cells and numbers as they are."""
+    e = Extractor(rom, N.load() if names is None else names)
     return e.files(), e
 
 
@@ -288,7 +351,7 @@ class Tree:
 
     def __init__(self, directory, names=None, ranges=None):
         self.ranges = ranges or S.ranges()
-        names = names or L.Names(S.NAMES)
+        names = names or N.load()
         self.sources, path = {}, lambda r: os.path.join(directory, r.name + ".txt")
         tables = next(r for r in self.ranges if r.name == TABLES)
         self.tables = Tables(path(tables))
@@ -297,7 +360,7 @@ class Tree:
         for r in self.ranges:
             if r.name == TABLES:
                 continue
-            s = self.sources[r.name] = Source(r.name, path(r), names, self.tables)
+            s = self.sources[r.name] = Source(r.name, path(r), names.of(r.name), self.tables)
             for name, at in s.labels.items():
                 if not re.fullmatch(r"L\d+", name):
                     if name in self.where:

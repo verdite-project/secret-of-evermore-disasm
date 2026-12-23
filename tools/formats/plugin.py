@@ -40,7 +40,7 @@ def hook(codec, name, default=None):
 
 class GameCodecs(registry.Codecs):
     names = CODEC_NAMES
-    sources = ("tools/formats", "db/assets", "tools/snesdis/codec", "tools/snesdis/spc700", "db/script/names.txt")
+    sources = ("tools/formats", "db/assets", "tools/snesdis/codec", "tools/snesdis/spc700", "db/script")
     labels_command = "python tools/formats/<codec>/cli.py labels"
     whole = tuple(c for c in CODEC_NAMES if hook(c, "whole", False))
 

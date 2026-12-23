@@ -1,0 +1,3 @@
+# Effect scripts; docs/formats/effects.md describes the codec.
+!build {python} tools/formats/effects/cli.py build --build-dir {build}
+D1:8110  +$162E  {build}/assets/effects/scripts.bin  label=EffectScripts

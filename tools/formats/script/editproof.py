@@ -3,9 +3,10 @@
     python tools/formats/script/editproof.py [--build-dir build/script-edit]
 
 The edits, in a copy of assets/ below the build directory:
-  - common.txt: every command that nothing reaches is taken out, and the first script with a number gets five commands more. So every script of the
+  - common.txt: every command that nothing reaches is taken out, and the first script gets five commands more. So every script of the
     bank stands at another address, and the tables, calls and jumps to them have to follow.
   - map_31.txt, the script of the first map: calls a new script with a loop that counts in work RAM (7E:%04X), and prints another text.
+  - the script that runs when map $31 is entered gets another name, in all files.
 Both games play inputs/power_on.inp. Shown must be: the count in the changed game and not in the original; the same pictures before the changed text and
 another picture with it; at the end the same map; no command outside the scripts.
 """
@@ -66,8 +67,14 @@ def main():
     shutil.rmtree(tree, ignore_errors=True)
     shutil.copytree(os.path.join(ROOT, "assets"), tree)
     edit(os.path.join(tree, "script", "common.txt"), (r"    ; not reached:\n    (end|goto \w+)\n", "", 0),
-         (r"(?m)^(script_\w+:\n)", r"\1    nop\n    nop\n    nop\n    nop\n    nop\n", 1))
+         (r"(?m)^(\w+:\n)", r"\1    nop\n    nop\n    nop\n    nop\n    nop\n", 1))
     edit(os.path.join(tree, "script", "map_31.txt"), (r"    print (\d+)(?: *;.*)?\n", lambda m: "    call count_up(%d)\n    print %d\n" % (STEP, int(m[1]) + 1), 1), (r"\Z", NEW, 1))
+    sys.path.insert(0, HERE)
+    import scriptrom
+    with open(os.path.join(ROOT, "baserom.sfc"), "rb") as f:
+        name = scriptrom.names_now(scriptrom.Rom(f.read()))["map_31_enter"]
+    for file in ("tables.txt", "map_31.txt"):
+        edit(os.path.join(tree, "script", file), (r"\b%s\b" % name, "Proof_Renamed", 0))
     report = run("tools/build.py", "--build-dir", a.build_dir, "--mod", "--assets", tree)
     print("\n".join(x for x in report.splitlines() if x.startswith(("  D", "MOD BUILD", "changed", "unchanged"))))
     rom = [p for p in os.listdir(out) if p.endswith(".sfc")][0]

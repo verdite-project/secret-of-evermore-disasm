@@ -15,9 +15,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(ROOT, "tools", "formats", "effects")]
 import anim                                                                             # noqa: E402
-import effects                                                                          # noqa: E402
+import effectfiles                                                                      # noqa: E402
 import records                                                                          # noqa: E402
 
 BG, BG_N = 0x2E0000, 6688               # background tiles: 24 bits each
@@ -28,7 +28,7 @@ TEXTS, TEXTS_N = 0x11D000, 3002         # 15 bits of address, the bank from C0, 
 PALETTES = ((0x1CC322, 365), (0x10A7EB, 269))      # 16 colours each: of the maps (90:D065), of the actors and menus (90:CFB8)
 DIGRAMS, LETTERS = 0x11F32E, 0x11F3AE   # what the packed texts use
 STRINGS = 0x0460AD, 0x04781D            # the texts of menus, items and formulas: each ends with a 0 (or where the tiles start)
-MORE = ((0x11F32E, 0xB5A), (effects.SCRIPTS - 0xA6, 0x110), (0x0E8000, 0x144), (0x10D986, 32))   # the dictionary; lists of addresses
+MORE = ((0x11F32E, 0xB5A), (0x118000, 0x110), (0x0E8000, 0x144), (0x10D986, 32))   # the dictionary; lists of addresses
 KINDS = ("code", "bg tile", "sprite 16", "sprite 8", "actor picture", "animation", "effect script", "map", "palette", "text", "list")
 # how many bytes of the second stream each command of a packed background tile takes, and how many words it makes (8C:CC40)
 OPS = ((0, 1), (0, 1), (0, 1), (0, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (0, 1), (0, 2), (0, 3), (0, None), (1, 1), (1, 1), (1, 1))
@@ -163,7 +163,7 @@ class Rom:
             out.append((a, n * stride, "list"))
         out += [(a, n * size, "list") for _, a, n, size, _, _ in records.TABLES if a not in {t[0] for t in anim.TABLES}]
         out += [(a, n, "list") for a, n in MORE]
-        out += [(a, effects.LONG.get(c, (2,))[0], "effect script") for a, c in effects.walk(self.b)[0].items()]
+        out += [(c.at & 0x3FFFFF, c.next - c.at, "effect script") for c in effectfiles.listing(self.b, effectfiles.Walk(self.b))]
         a = STRINGS[0]
         while a < STRINGS[1]:
             e = min(self.b.index(0, a) + 1, STRINGS[1])

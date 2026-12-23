@@ -12,7 +12,7 @@ MANY = r"(\d+|s16\[\$285B\](?: \* (\d+))?)"         # a number, or as many as th
 CHANGE = re.compile(r"%s = %s ([+-]) %s$" % (CELL, CELL, MANY))
 COUNT = re.compile(r"u8\[\$(23[0-9A-F]{2})\] = u8\[\$(23[0-9A-F]{2})\] ([+-]) %s$" % MANY)
 CHARM = re.compile(r"s16\[\$243D\] = (\d+)$")     # 2 * place in the list of charms, for the sign over the player
-MONEY = re.compile(r"(take|give)_money (?:purse|\d+), %s$" % MANY)
+MONEY = re.compile(r"(take|give)_money (?:u8\[\$2348\]|\d+), %s$" % MANY)
 LISTS = {"2457": "goods", "2459": "ingredients"}  # variables with the number of the list a shop has
 IS_LIST = re.compile(r"unless \((!?)s16\[\$(2457|2459)\](?: == (\d+))?\) goto")
 SET_LIST = re.compile(r"s16\[\$(2457|2459)\] = (\d+)$")
@@ -28,7 +28,8 @@ def scripts(rom):
     """(name of a script, [its commands as text]) for every script and routine"""
     sys.path.append(os.path.join(T.TOOLS, "formats", "script"))
     import scriptfiles
-    files, _extractor = scriptfiles.extract(rom)
+    import scriptlang
+    files, _extractor = scriptfiles.extract(rom, scriptlang.Names())
     for name, text in files.items():
         if name == "tables.txt":
             continue

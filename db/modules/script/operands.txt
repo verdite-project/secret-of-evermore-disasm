@@ -1,0 +1,2 @@
+# Meaning of operands. Format: docs/database.md of the toolkit.
+CC:E8A6 .loword(Palettes-$20)

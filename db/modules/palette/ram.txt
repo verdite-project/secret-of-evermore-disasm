@@ -1,0 +1,32 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:088A $20 boyColors note=palette of the boy while ColorState_StepAll changes it
+7E:08AA $20 dogColors
+7E:0F8A 2 mapPaletteSetShown note=mapPaletteSet whose colours are loaded
+7E:1278 $10 paletteSlots note=for each sprite palette the address in bank $90, 0 = free
+7E:1288 6 temporaryPalettes note=the same for Palette_GetTemporary
+7E:1372 $20 colorCycleFirst note=two for each of the 16 palettes: number of the first colour
+7E:1392 $20 colorCycleRest note=colours behind the point where the row is cut
+7E:13B2 $20 colorCycleShift note=colours in front of it
+7E:13D2 $20 colorCycleSpeed note=frames for a step, below 0 = the other way round, 0 = free
+7E:13F2 $20 colorCycleWait note=frames left
+7E:1432 2 reservedPalettes note=bits 0-7: slots that Palette_FreeUnused leaves alone
+7E:1502 2 colorFades note=bits 0-2: which of the three places of ColorFade_Start are used
+7E:1504 2 colorFadeWait
+7E:1506 2 colorFadeRed
+7E:1508 2 colorFadeGreen
+7E:150A 2 colorFadeBlue
+7E:150C 2 mapFadeOn note=bit 0
+7E:150E 2 mapFadeShare note=0-$100
+7E:1510 2 mapFadeGoal
+7E:1512 2 mapFadeStep
+7E:2437 2 mapPaletteSet note=script variable: number in the list of the map's palettes where the seven begin
+7E:6187 $200 cgramCopy note=colours without cycles and fades
+7E:64ED 6 colorFadeColors note=three places
+7E:64F3 6 colorFadeParts
+7E:64F9 6 colorFadeSteps
+7E:64FF 6 colorFadeCounts
+7E:6505 $C0 colorFadeRows
+7E:65C5 6 colorFadeFirst
+7E:65CB 6 colorFadeSources
+7E:65D1 $20 mapFadeColors note=4 bytes for each palette: address of the colours to which it fades
+7E:65F1 $100 mapFadeRows note=mixed palettes

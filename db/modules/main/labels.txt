@@ -1,0 +1,23 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+CE:E08B routine Screen_SetUpMap
+CE:E0E5 routine Screen_StartStatusBarIrq
+CE:E0FA routine StatusBar_ScrollIrq
+CE:E120 entry Main_GameOverReset
+CE:E124 routine Main_GameOver
+CE:E1BF local fadeMap
+CE:E228 local mapIsBlack
+CE:E300 local fadeIn
+CE:E3A5 local textDone
+CE:E3E9 data TextHisDog
+CE:E3F1 data GameOverText
+CE:E41C data GameOverTextEnd
+CE:E41E routine Main_RunFrame
+CE:E4BB routine Main_RunShortFrame
+CE:E4E2 routine Main_PlayMap
+CE:E508 local nextFrame
+CE:E527 local askDogRing
+CE:E543 local runFrame
+CE:E56A routine Screen_FadeOut
+CE:E592 routine Screen_FadeOutMusic
+CE:E5DD routine Screen_FadeIn
+CE:E5FC routine Screen_StepFade

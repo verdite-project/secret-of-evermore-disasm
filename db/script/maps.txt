@@ -1,0 +1,133 @@
+# The maps: number, name (in the scripts MAP_<name>), region of the story, and behind # what is there.
+#
+# Shown by: the pictures (assets/maps/map_XX/view.png), who stands there and what is said (python tools/game/mapscripts.py who|text <map>),
+# the names of places in script_04F, where the exits lead (... exits), and the list of names at EC:8000 (assets/maps/names.txt): it has an entry
+# for each of the 127 maps, and the number of the entry is the number of the map. `mapscripts.py maps` prints it at the end of the line.
+# Regions: home (Podunk and the mansion), prehistoria, antiqua, gothica, omnitopia, none.
+$00 OMNITOPIA_ALARM_ROOM       omnitopia    # guarded corridor with a barrier at both ends, between control room and tunnels
+$01 BLIMPS_HUT                 prehistoria  # hut in the swamp; Salabog fights in front of it
+$02 MANSION_1965               home         # the mansion in black and white, the day of the experiment
+$03 MANSION_1995               home         # the same mansion thirty years later, a ruin; the end of the game comes back here
+$04 ANTIQUA_LANDING            antiqua      # paved clearing by the sea where the flying machine lands
+$05 ANTIQUA_FOREST             antiqua      # wood between river, pyramid, camp and Halls; the false Horace
+$06 PYRAMID_OUTSIDE            antiqua      # the pyramid and its moat
+$07 RIVER_CROSSING             antiqua      # the broken bridge and the rope over the river
+$08 NOBILIA_SQUARE             antiqua      # the square with the statue of the Sacred Dog
+$09 NOBILIA_SQUARE_FIGHT       antiqua      # the same square during the ceremony, with Aegis
+$0A NOBILIA_MARKET             antiqua      # the market of the traders
+$0B NOBILIA_PALACE_COURT       antiqua      # the two pools in front of the palace
+$0C NOBILIA_INTERIORS          antiqua      # inn and shop
+$0D EBON_KEEP_HALL             gothica      # stairs and hall
+$0E EBON_KEEP_DINING_ROOM      gothica      # ruined dining room
+$0F EBON_KEEP_ROOMS            gothica      # corridor with six rooms; Naris
+$10 EBON_KEEP_GLASS_HALL       gothica      # hall with five stained windows that come alive
+$11 EBON_KEEP_THRONE_ROOM      gothica      # throne room of Queen Camellia
+$12 EBON_KEEP_SEWER            gothica      # sewer under Ebon Keep
+$13 EBON_KEEP_SEWER_EXIT       gothica      # where the sewer opens at the edge of the forest
+$14 TINKERS_WORKSHOP           gothica      # workshop of Tinker Tinderbox
+$15 TEST_GROUND                none         # never entered: no script, one row of tiles
+$16 BUG_SHELL_1                prehistoria  # inside the shell of the dead giant bug
+$17 BUG_SHELL_2                prehistoria  # behind it, on the way to Thraxx
+$18 THRAXX_LAIR                prehistoria  # Thraxx; later in the game Coleoptera
+$19 CHESSBOARD                 gothica      # the board in the hedge maze; FootKnight
+$1A CHESSBOARD_INSIDE          gothica      # stairs under the board, the Energy Core
+$1B DESERT_OF_DOOM             antiqua      # the long walk through the sand
+$1C COLOSSEUM_GATE             antiqua      # square in front of the colosseum
+$1D COLOSSEUM                  antiqua      # the fight with Vigor
+$1E COLOSSEUM_CELLS            antiqua      # rooms where the fighters wait
+$1F DARK_FOREST_BRIDGE         gothica      # bridge where the Shape Lifters wait
+$20 DARK_FOREST_CLEARING       gothica      # Timberdrake
+$21 DARK_FOREST_ENTRY          gothica      # the way in beside the waterfall
+$22 DARK_FOREST                gothica      # the maze, made of a few pieces of path
+$23 HALLS_DARK_SMALL           antiqua      # Halls of Collosia: dark rooms, only from HALLS_MAIN
+$24 HALLS_DARK_MAZE            antiqua      # Halls of Collosia: dark maze
+$25 FIRE_EYES_VILLAGE          prehistoria  # village of Fire Eyes
+$26 VILLAGE_HIDDEN_CLEARING    prehistoria  # clearing in the thicket west of the village
+$27 MAMMOTH_GRAVEYARD          prehistoria  # graveyard with pits; the first Vipers
+$28 HALLS_LOWER                antiqua      # Halls of Collosia: lower floor
+$29 HALLS_MAIN                 antiqua      # Halls of Collosia: main hall
+$2A HALLS_MEGATAUR             antiqua      # Halls of Collosia: Megataur
+$2B HALLS_OUTSIDE              antiqua      # stairs in front of the Halls
+$2C HALLS_PILLARS              antiqua      # Halls of Collosia: four pillars and the Mini-Taur
+$2D HALLS_MAZE                 antiqua      # Halls of Collosia: pits and the brother of Madronius
+$2E BLIMPS_CAVE                antiqua      # cave where Blimp lives in Antiqua
+$2F HORACES_CAMP               antiqua      # excavation of Horace Highwater
+$30 CRUSTACIA_INTERIORS        antiqua      # caves and the inn of the pirates
+$31 PODUNK_1965                home         # the street in black and white, first map of the game
+$32 PODUNK_1995                home         # the street with the cinema
+$33 STRONG_HEARTS_CLEARING     prehistoria  # in front of the hut of Strong Heart
+$34 STRONG_HEARTS_HUT          prehistoria  # his hut
+$35 PREHISTORIA_CAVES          prehistoria  # five caves of alchemists and others, entered from four maps
+$36 JUNGLE_LANDING             prehistoria  # clearing near the village where the flying machine lands
+$37 GOMIS_TOWER                gothica      # tower of junk; Sterling
+$38 SOUTH_JUNGLE               prehistoria  # where the capsule comes down
+$39 IVOR_TOWER_LANDING         gothica      # courtyard where the flying machine lands, with the tower of the Tinker
+$3A NOBILIA_LANDING            antiqua      # closed square of Nobilia where the flying machine lands
+$3B VOLCANO_PATH               prehistoria  # paths over the lava
+$3C VOLCANO_PATH_CAVES         prehistoria  # the caves between them
+$3D VOLCANO_PIPES              prehistoria  # pipes to walk through
+$3E VOLCANO_PIPE_CAVES         prehistoria  # caves at the ends of the pipes
+$3F VOLCANO_CORE               prehistoria  # the machine in the volcano; Magmar
+$40 LITTLE_SWAMP               gothica      # footbridges between sewer exit and the tower of Gomi
+$41 NORTH_JUNGLE               prehistoria  # jungle north of the village
+$42 OMNITOPIA_CLIMATE_CONTROL  omnitopia    # heating
+$43 OMNITOPIA_CONTROL_ROOM     omnitopia    # access codes
+$44 OMNITOPIA_GREENHOUSE       omnitopia    # the greenhouse and the deadly flower
+$45 OMNITOPIA_HALL             omnitopia    # dark hall with the two faces
+$46 PROFESSORS_LAB             omnitopia    # laboratory of Ruffleberg: the beginning, and the way to the end
+$47 OMNITOPIA_STORAGE          omnitopia    # storage
+$48 OMNITOPIA_TUNNELS          omnitopia    # tunnels on stilts that join all parts
+$49 OMNITOPIA_JUNKYARD         omnitopia    # junkyard, where the ship of the Tinker arrives
+$4A OMNITOPIA_ARENA            omnitopia    # the last fights
+$4B OGLIN_CAVE                 antiqua      # river under the earth between Antiqua and Gothica
+$4C NOBILIA_PALACE_GATE        antiqua      # gate with two guards
+$4D NOBILIA_PALACE             antiqua      # hall of the ruler
+$4E IVOR_TOWER_BAZAAR          gothica      # long alley with the market and the pig race
+$4F ANTIQUA_PLATEAU            antiqua      # cliffs over the sea between Crustacia, desert and the cave of Blimp
+$50 CRATER_FLIGHT              prehistoria  # sky, while Blimp's machine throws the two into the crater
+$51 FIRE_EYES_HUTS             prehistoria  # the nine huts of the village from inside
+$52 VOLCANO_CRATER             prehistoria  # edge of the crater
+$53 WATERFALL_RIVER            prehistoria  # river that carries the two away after the volcano
+$54 OMNITOPIA_PROMENADE        omnitopia    # shops and the healing beam
+$55 PYRAMID_1                  antiqua      # Great Pyramid, first part
+$56 PYRAMID_2                  antiqua      # Great Pyramid, second part
+$57 OGLIN_HIDEOUT              antiqua      # Tiny and his Oglins, under the pyramid
+$58 PYRAMID_RIMSALA            antiqua      # hall of statues; Rimsala
+$59 QUICKSAND_FIELD            prehistoria  # desert with whirls of sand
+$5A QUICKSAND_LEDGE            prehistoria  # ledge at the river; the alchemist who gives Levitate
+$5B QUICKSAND_PATH             prehistoria  # from the jungle to the desert
+$5C RAPTOR_CLEARING            prehistoria  # the first fight, with raptors
+$5D EBON_KEEP_GATE             gothica      # court in front of Ebon Keep
+$5E EBON_KEEP_ENTRANCE         gothica      # Verminator
+$5F EBON_KEEP_DARK             gothica      # dark side passages
+$60 EBON_KEEP_STORE            gothica      # room with chests behind them
+$61 TITLE                      none         # picture behind the title, shown while nobody starts the game
+$62 SIDE_SHOW                  gothica      # wagons of Perceval Plank's exhibition
+$63 SIDE_SHOW_INTERIOR         gothica      # the exhibition from inside
+$64 SMALL_OGLIN_CAVE           antiqua      # cave at the moat of the pyramid
+$65 SWAMP                      prehistoria  # swamp with catapults of palms
+$66 SWAMP_PATH                 prehistoria  # edge of the swamp; Frippos
+$67 BUGMUCK                    prehistoria  # tar in which the giant bug lies
+$68 CRUSTACIA                  antiqua      # the ship of the pirates between the cliffs
+$69 VOLCANO_SLOPE              prehistoria  # maze of caves at the foot of the volcano
+$6A WATERFALL                  prehistoria  # the fall that ends in Crustacia
+$6B WATERFALL_CAVE_ENTRANCE    antiqua      # behind Horace's camp, down to the Oglin cave
+$6C GOTHICA_WELL               gothica      # well above Aquagoth, first place of Gothica
+$6D WELL_BOTTOM                antiqua      # Aquagoth
+$6E IVOR_TOWER_HALL            gothica      # stairs and hall
+$6F IVOR_TOWER_DINING_ROOM     gothica      # dinner with the Queen
+$70 IVOR_TOWER_BALCONY         gothica      # balcony where the Queen and Eronio talk
+$71 IVOR_TOWER_ROOMS           gothica      # three floors of corridors and rooms, for the dog alone
+$72 IVOR_TOWER_WINGS           gothica      # two more corridors
+$73 IVOR_TOWER_VENTS           gothica      # shafts between the rooms
+$74 IVOR_TOWER_DUNGEON         gothica      # dungeon
+$75 IVOR_TOWER_DUNGEON_STAIRS  gothica      # stairs to it
+$76 IVOR_TOWER_PATH            gothica      # path from the well to the town
+$77 IVOR_TOWER_THEATER         gothica      # puppet show; Mungola
+$78 IVOR_TOWER_THRONE_ROOM     gothica      # throne room
+$79 IVOR_TOWER_SEWER           gothica      # sewer
+$7A IVOR_TOWER_SEWER_EXIT      gothica      # ledge where it opens
+$7B GOTHICA_TOWN_LOWER         gothica      # lower town of Ivor Tower and, in another state, of Ebon Keep
+$7C GOTHICA_TOWN_UPPER         gothica      # upper town, the same
+$7D GOTHICA_HOUSES             gothica      # houses of both towns from inside
+$7E OMNITOPIA_ZOO              omnitopia    # cages with creatures of the other worlds

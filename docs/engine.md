@@ -1,7 +1,7 @@
 # The engine
 
 From the reset to one frame of the game, and the records that all parts share. Names are those of the database; `python tools/show.py <name>` prints a routine with
-its header, callers and callees. Code named here by its address only has no name yet.
+its header, callers and callees. How the map moves and changes its look: [world.md](world.md).
 
 - [Machine](#machine)
 - [From reset to the game](#from-reset-to-the-game)
@@ -30,37 +30,37 @@ A saved game keeps parts of 7E:2258-2532 ([menus.md](menus.md#a-saved-game)); 7E
 1. `Vector_Reset`, `Reset_Start`: registers, all RAM and VRAM cleared, `randomState` stirred, sound program uploaded, splash screens (`Splash_Show`).
    `System_SoftReset` comes here too, without the upload.
 2. `Main_Start`: reads settings from save RAM, `Main_PlayIntro` runs `Intro_Play`: the intro is a map with a script like all others.
-3. Start screens: choice of a saved game (CD:CD5E) or `NameEntry_Run`.
+3. Start screens: choice of a saved game (`LoadScreen_Run`) or `NameEntry_Run`.
 4. `Game_ResetState` starts the first script task (`Task_StartFirst`).
-5. CE:E4E2 loads the map `mapNumber` (D0:8E90, [scene.md](scene.md#loading-and-changing)), starts its script (CC:CE99) and loops over frames. It comes back when bits 3-5
-   of 7E:22EA are all set: Start sets bit 5 while bit 3 is set, which skips the intro. Game over is CE:E124.
+5. `Main_PlayMap` loads the map `mapNumber` (`Map_Load`, [scene.md](scene.md#loading-and-changing)), starts its script (`Task_StartMapScript`) and loops over frames. It comes back when bits 3-5
+   of `stateFlags22EA` are all set: Start sets bit 5 while bit 3 is set, which skips the intro. Game over is `Main_GameOver` ([world.md](world.md#game-over)).
 
 A change of the map is a script command: it fades out, loads the next map inside the loop and goes on.
 
 ## One frame
 
-CE:E41E is one frame of the game. Text, menus and fades that make the game wait call it themselves, so frames nest inside a script command.
-CE:E4BB is a shorter one, in which only camera, objects' pictures and portraits go on.
+`Main_RunFrame` is one frame of the game. Text, menus and fades that make the game wait call it themselves, so frames nest inside a script command.
+`Main_RunShortFrame` is a shorter one, in which only camera, objects' pictures and portraits go on.
 
 | Step | Routine | What |
 |---|---|---|
-| 1 | CC:F121 | history of the pad, compared with fixed sequences of buttons (table CC:F216) |
-| 2 | CE:E124 | if 7E:143C holds a player: game over |
-| 3 | CC:CFFD | script tasks, in the order of `taskList` |
-| 4 | CF:AFAE | objects: damage, behaviour, animation ([Objects](#objects)); then the step trigger under the controlled object |
-| 5 | CF:9535 | attack gauge of the players |
-| 6 | CE:E5FC | `screenBrightness` one step towards `brightnessGoal` |
-| 7 | CC:8619 | volume of a sound fade |
-| 8 | CF:89A3 | status bars |
+| 1 | `Buttons_CheckSequences` | history of the pad, compared with fixed sequences of buttons (table CC:F216); then `frameClock` counts |
+| 2 | `Main_GameOver` | if `fallenPlayer` holds the boy |
+| 3 | `Task_RunAll`, `LightCircle_Step` | script tasks, in the order of `taskList`; circle of light ([world.md](world.md#weather-light-waves-earthquake)) |
+| 4 | `Object_StepAll` | objects: damage, behaviour, animation ([Objects](#objects)); then the step trigger under the controlled object |
+| 5 | `Status_StepAll`, `Stats_FlashCharge` | effects that last; attack gauge of the players |
+| 6 | `Screen_StepFade` | `screenBrightness` one step towards `brightnessGoal` |
+| 7 | `Sound_StepFade` | volume of a sound fade |
+| 8 | `StatusBar_Step` | status bars |
 | 9 | `Portrait_Draw` | faces of a talk |
-| 10 | D0:9839 | colour cycles, moving parts, animated tiles, cut blocks, earthquake; camera; scroll mode; new columns and rows of the map |
-| 11 | CF:C61E | a DrawRequest for each object |
-| 12 | D1:98EE, D0:DB9E, D0:D7DD | effects, missiles, numbers of damage |
+| 10 | `Map_StepFrame` | colours of the map, moving parts, animated tiles, cut blocks, earthquake, rain; camera; scroll mode; new columns and rows of the map. Then a step of the money sign (7E:0DEB) if it is shown |
+| 11 | `Object_DrawAll` | a DrawRequest for each object |
+| 12 | `Effect_StepAll`, `Missile_DrawAll`, `HitNumber_StepAll` | effects, missiles, numbers of damage |
 | 13 | `Message_Step` | message window at the bottom |
-| 14 | `Sprite_DrawRequests`, `Sprite_FinishList` | sprites in the order of depth, end of the list |
-| 15 | CF:9817 | the rest of the time until the NMI goes to long calculations of the behaviours (six records from 7E:3C12, in slices); then `Sprite_RecycleSlots` |
+| 14 | `Sprite_DrawRequests`, `Quake_StepTime`, `Sprite_FinishList` | sprites in the order of depth; time of the earthquake; end of the list |
+| 15 | `Path_UseSpareTime` | the rest of the time until the NMI goes to long calculations of the behaviours (six records from 7E:3C12, in slices); then `Sprite_RecycleSlots` |
 
-Steps 3 to 5 are left out while 7E:143C is $FFFF. The ring menus are not in this list: CE:E4E2 looks at bits 1 and 2 of 7E:05A9 between two frames and
+Steps 3 to 5 are left out while `fallenPlayer` is $FFFF. The ring menus are not in this list: `Main_PlayMap` looks at bits 1 and 2 of `ringResult` between two frames and
 runs the menu of the boy or the dog, which has a loop of its own.
 
 A frame that takes longer than 1/60 second simply shows later. `Sprite_FinishList` sets `spritesReady` only when the list is complete, so the NMI never shows half of it.
@@ -71,7 +71,7 @@ A frame that takes longer than 1/60 second simply shows later. `Sprite_FinishLis
 `nmiHook`. `vramLock` and `cgramLock` keep it off the PPU while a map is loaded. `nextNmiHook` becomes the hook at the end of the NMI in which it is found.
 
 **IRQ** (`Vector_Irq`) calls `irqHook` at the line and dot that `Irq_SetHandler` was given. A handler sets the next one itself. Three users: the coloured
-bar behind the chosen line of a window (`Window_ColorIrq1` to `8`, one after the other), the striped scroll modes of maps (D0:9C3B), the horizon of the
+bar behind the chosen line of a window (`Window_ColorIrq1` to `8`, one after the other), the striped scroll modes of maps (`ScrollStripes_Irq`), the horizon of the
 flying machine (`Flight_SkyIrq`, `Flight_GroundIrq`).
 
 **Pads**: `padHeld` is what is down. A bit in `padPressed` stays until somebody takes it with `Pad_UsePresses` or the button goes up.
@@ -80,9 +80,9 @@ flying machine (`Flight_SkyIrq`, `Flight_GroundIrq`).
 
 | Queue | Entries | Filled by | With the screen off |
 |---|---|---|---|
-| `vramQueue` | 64 VramJob | `Vram_Copy`, `Vram_CopyMode` | copied at once |
+| `vramQueue` | 64 VramJob | `Vram_Copy`, `Vram_CopyMode`; new rows and columns of a map, animated tiles | copied at once |
 | `cgramQueue` | 32 CgramJob | `Cgram_Copy` | copied at once |
-| `tileQueueWords`, `tileQueueAddrs` | 64 words | map scrolling, moving parts, cut blocks | |
+| `tileQueueWords`, `tileQueueAddrs` | 64 words | single cells: moving parts, cut blocks | |
 | `smallUploads`, `bigUploads` | sprite pictures of this frame | `Sprite_LoadSmallPicture`, `Sprite_LoadBigPicture` | |
 
 No queue tests whether it is full. The source of a job must stay until the NMI. `uploadBudget` limits the sprite pictures of a frame; a part of a
@@ -96,9 +96,9 @@ sprite whose picture does not fit any more is missing for that frame.
 - `level` is not a height in pixels but the storey ($00 the highest, $10, $20, $30). The blocks carry it too, and an object meets walls of its own storey only
   ([attributes](scene.md#attributes-of-a-block)).
 - Directions are 0 up, 2 up-right, 4 right .. $E up-left (`Math_Direction8`).
-- **Camera** (D0:9E93): `cameraX`, `cameraY` follow the `controlledObject` when it leaves an inner window (7E:240F, 2411, 2413, 2415: distances to the edges) and stay inside
-  the limits 7E:23E9-23EF, which a script can narrow. A second object (`secondCameraObject`) is kept in view as well. A script can lead it to a place:
-  target 7E:242B and 7E:242D ($FFFF = none), speed 7E:242F in 1/16 pixel.
+- **Camera** (`Camera_Step`): `cameraX`, `cameraY` follow the `controlledObject` when it leaves an inner window (`cameraMarginLeft` to `cameraMarginBottom`: distances to the edges) and stay inside
+  the limits `scrollMinX` to `scrollMaxY`, which a script can narrow. A second object (`secondCameraObject`) is kept in view as well. A script can lead it to a place:
+  target `cameraGoalX`, `cameraGoalY` ($FFFF = none), speed `cameraSpeed` in 1/16 pixel. More: [world.md](world.md#camera).
 - `screenX = cameraX + shakeX`: the earthquake moves the picture, not the camera. Everything that is drawn subtracts `screenX`, `screenY`.
 
 ## Objects
@@ -108,15 +108,15 @@ The `Player` records follow the array, so a comparison of the address with `boy`
 
 | List | Head | Holds |
 |---|---|---|
-| active | `firstObject` | objects that act. Off the screen by more than 48 pixels they go to the idle list, if 7E:1070 (how many act) has reached 7E:1076 |
-| idle | `firstIdleObject` | objects of the map that do not act; they come back when they are on the screen (CF:C40F) |
+| active | `firstObject` | objects that act. Off the screen by more than 48 pixels they go to the idle list, if `activeObjects` has reached `activeLimit` |
+| idle | `firstIdleObject` | objects of the map that do not act; they come back when they are on the screen (`Object_Activate`) |
 | free | `firstFreeObject` | |
 
-`Object::next` links all three. CF:B2BE takes a free record (a `brk` stops the machine when there is none), CF:B094 makes an object of a kind at `xArg`, `yArg`, CF:B2DE removes it. A
+`Object::next` links all three. `Object_Allocate` takes a free record (a `brk` stops the machine when there is none), `Object_Create` makes an object of a kind at `xArg`, `yArg`, `Object_Remove` takes it away. A
 script may still hold its address: `scriptRefs` counts the tasks, and as long as it is not 0 the record is only marked as dead.
 
-The pass CF:AFAE goes over the active list. For each object: attributes of the cell, fall (`zPos`, `zSpeed`), the damage that others have added (`damage`), then the program of
-its kind (CF:CC1E, table CF:CBE0) unless an animation holds it, then one step of the animation (D0:80D2).
+`Object_StepAll` goes over the active list. For each object: attributes of the cell, fall (`zPos`, `zSpeed`), the damage that others have added (`damage`), then the program of
+its kind (`Object_Think`, table `ObjectPrograms`) unless an animation holds it, then one step of the animation (`Anim_Run`).
 
 ### Flags
 
@@ -129,7 +129,7 @@ its kind (CF:CC1E, table CF:CBE0) unless an animation holds it, then one step of
 | $0004 | side: attacks meet objects of the other side only |
 | $0008 | dead, but a script still refers to it |
 | $0020 | a script leads it: the program stands still |
-| $0040 | an animation runs that must come to its end first (D0:811B) |
+| $0040 | an animation runs that must come to its end first (`Anim_StartHeld`) |
 | $0080, $0400, $0800 | walls: $0800 none at all, $0400 only the edge of the map |
 | $0100, $0200 | in the active list; in the idle list |
 | $1000 | left out by the pass |
@@ -148,13 +148,13 @@ its kind (CF:CC1E, table CF:CBE0) unless an animation holds it, then one step of
 | $2000 | half the damage |
 | $4000, $8000 | the shadow, the picture is not drawn |
 
-Damage from CF:C0D3 (A = amount, Y = object) only adds up here; the pass of the object takes it, so the order of the objects does not matter.
+Damage from `Damage_Add` (A = amount, Y = object) only adds up here; the pass of the object takes it, so the order of the objects does not matter.
 
 ### Kinds
 
 `Object::kind` is the address of an `ObjectKind` record in bank $8E ([scene.md](scene.md#tables)): name, program, flags, palettes, size, fight values and animations. The records of the players
-are copied to RAM (7E:0A26, 7E:0A70), where level and equipment change them: the same code reads `>$8E00xx,x` in both cases, as low RAM is visible in bank $8E.
-The attack value counts by the gauge `charge`: a quarter below $200, half below $400, once to $800, twice to $C00, then four times (CF:C02B).
+are copied to RAM (`boyKind`, `dogKind`), where level and equipment change them: the same code reads `>$8E00xx,x` in both cases, as low RAM is visible in bank $8E.
+The attack value counts by the gauge `charge`: a quarter below $200, half below $400, once to $800, twice to $C00, then four times (`Attack_GetPower`).
 
 ### Scripts
 
@@ -164,7 +164,7 @@ script of an object (`scriptId`) with the reason in `scriptFlags`. Tasks start f
 ## Pictures
 
 **Animation.** An animation descriptor in bank $C4 has 4 bytes: address of the animation script (24 bits) and a flag byte: $40 = the first of 4 descriptors, for up, right, down
-and left; $80 = the first of 8, for each direction. D0:8124 starts an animation unless it is running already, D0:817B in any case.
+and left; $80 = the first of 8, for each direction. `Anim_StartForDirection` takes the one for the direction of an object and starts it unless it is running already, `Anim_Start` starts one in any case.
 The script is a row of bytes; a command is a number of 7 bits, and bit 7 marks the last one of this step (table D0:8000):
 
 | Command | Meaning |
@@ -185,7 +185,7 @@ the tables D8:0000 and EC:0000 ([packing.md](formats/packing.md#sprite-pictures)
 
 ## Sprites on the screen
 
-1. CF:C61E writes a `DrawRequest` for the picture and one for the shadow of each object; `Sprite_InsertRequest` puts it into a list by `depth` (y, with
+1. `Object_DrawAll` writes a `DrawRequest` for the picture and one for the shadow of each object; `Sprite_InsertRequest` puts it into a list by `depth` (y, with
    the storey added; larger = in front). 17 marks divide the list into classes of 64 lines, so that the search is short.
 2. `Sprite_DrawRequests` goes from the front to the back, as the first sprites in OAM lie on top, and calls `Sprite_DrawFrame`.
 3. Each part looks its picture up in the slots of VRAM $6000. If it is in none, it takes the slot that has been unused for the longest time, unpacks the picture
@@ -194,18 +194,18 @@ the tables D8:0000 and EC:0000 ([packing.md](formats/packing.md#sprite-pictures)
 
 `Sprite_ReserveSlots` takes slots away when a menu needs their VRAM.
 
-Sprite palettes: slots 6 and 7 belong to the players, the others are given out by address (D0:CD80): 7E:1278 holds which palette is in which slot.
+Sprite palettes: slots 6 and 7 belong to the players, the others are given out by address (`Palette_GetSlot`): `paletteSlots` holds which palette is in which slot ([world.md](world.md#sprite-palettes)).
 
 ## Text windows
 
-BG3 holds up to eight windows (`Window`, from 7E:034D on). `Window_Open`, `Window_ShowRows` (unrolls it, a row a frame) and `Window_Close` make them, the text printer CC:9E03 draws letters of
+BG3 holds up to eight windows (`Window`, from 7E:034D on). `Window_Open`, `Window_ShowRows` (unrolls it, a row a frame) and `Window_Close` make them, the text printer `Text_Print` draws letters of
 varying width into tile pictures in bank $7F. `Message_Add` queues texts for the window at the bottom, which `Message_Step` shows one after the other. Texts are found
 by number with `Text_Find` and are packed (`Text_Unpack`).
 
 ## The flying machine
 
 `Flight_Run` replaces the loop of the game: Mode 7 seen from the top (`FlightTop_Run`) or towards the horizon (`FlightHorizon_Run`), with own scrolling, sprites and fades. It ends over one of the
-`LandingPlaces` with the number of a map.
+`LandingPlaces` with the number of a map: [flight.md](flight.md).
 
 ## Where things are
 
@@ -222,5 +222,13 @@ by number with `Text_Find` and are packed (`Text_Unpack`).
 | CC:AB10-B5F1, C436-C88B, CCF5-CE29 | window | windows, messages, portraits, texts by number |
 | CC:B5F2-C435 | menu | name entry, trade goods and charms |
 | CC:CE2A-CE98 | tasks | start of tasks |
+| CC:988D-9DAE, D0:8E80-9378 | mapload | unpacking, loading of a map |
+| CE:E08B-E631 | main | loop of the game, one frame, fades, game over |
+| D0:8000-8E7F, C7-C9 | animation | commands of the animation scripts; the scripts |
+| D0:9379-A0B1 | scroll | places on the map, camera, layers |
+| D0:A0B2-A7EA | maptiles | animated tiles, moving parts, cut blocks |
+| D0:A7EB-D61C | palette | palettes, colour cycles, fades |
+| CE:DF85-E08A, D1:8000-AD16, D1:C5AE-C73E | effect | effects of formulas |
+| D1:BDC4-C5AD, D1:C73F-CB99 | weather | rain, waves, circle of light |
 
 `db/modules.txt` has the exact cuts and the other modules.
