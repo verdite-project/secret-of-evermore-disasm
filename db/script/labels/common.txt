@@ -112,7 +112,7 @@ D2:A482  Gift_OpenChest
 ; as Gift_OpenChest, with giftStateTaken and giftStateLeft for the look of the thing
 D2:A4B3  Gift_OpenThing
 
-; What a beaten monster leaves: one of lootItem1 to 3, by lootChance1 to 3.
+; What a beaten enemy leaves: one of lootItem1 to 3, by lootChance1 to 3.
 D2:A4E1  Loot_Choose
 
 ; The remains are used up afterwards.
@@ -230,7 +230,7 @@ D2:D4E3  Escape_ToTunnelsAtClimateControl
 D2:D4EF  Enemy_Kill
 D2:D501  Enemy_KillAndWait
 
-; Of who is given, else of self: 1 health, so that it stays, no more hits, and the last picture of the dying animation is held.
+; Of who is given, else of self: 1 hit point, so that it stays, no more hits, and the last picture of the dying animation is held.
 D2:D519  Boss_PlayDying
 
 ; Never ends. Slime is ground that carries who stands on it (bits 13 and 3 of the attribute). Hurts from the second look in a row on.
@@ -311,7 +311,7 @@ D2:DE49  Game_Start
 ; boy, dog and a third one together
 D2:DE5A  Group_WalkBy
 
-; for maps with monsters
+; for maps with enemies
 D2:DE75  Map_ArriveWithLoot
 
 ; into a room of Omnitopia: the two sink from above

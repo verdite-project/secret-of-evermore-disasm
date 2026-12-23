@@ -1,6 +1,6 @@
 # Frames of the animations
 
-A **frame** is a picture put together from sprite pictures: a person in one position, a monster, an icon of a menu, a portrait. Which frames follow one another, and for how long, is in the
+A **frame** is a picture put together from sprite pictures: a person in one position, an enemy, an icon of a menu, a portrait. Which frames follow one another, and for how long, is in the
 [animation scripts](animation.md); the single pictures are in [graphics.md](graphics.md).
 
 ```

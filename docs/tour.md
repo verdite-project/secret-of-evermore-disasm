@@ -31,7 +31,7 @@ This command makes a changed game, `build/x-mod/evermore.sfc`, from the copy. It
 
     python tools/build.py --build-dir build/x-mod --mod --assets build/edit
 
-Walks 3 to 6 begin with a new copy. The game takes its random numbers from everything that has happened since the start, so with an older change still in it the monsters would go other ways than
+Walks 3 to 6 begin with a new copy. The game takes its random numbers from everything that has happened since the start, so with an older change still in it the enemies would go other ways than
 the text says. For your own work the changes may stay together.
 
 You can play that file in any emulator. The walks use the emulator of the project, because it plays the same buttons each time and saves pictures (only Windows;
@@ -112,13 +112,13 @@ whether the script has ended the map.
 |---|---|---|
 | `Buttons_CheckSequences` | `system/` | looks for secret orders of buttons |
 | `Task_RunAll` | `script/scheduler.s` | lets each running script go on until it waits: walk 5 |
-| `Object_StepAll` | `actor/actor_list.s` | moves each person, monster and thing: walk 4 |
-| `Screen_StepFade`, `StatusBar_Step` | | brightness; the bars with the health |
+| `Object_StepAll` | `actor/actor_list.s` | moves each person, enemy and thing: walk 4 |
+| `Screen_StepFade`, `StatusBar_Step` | | brightness; the bars with the hit points |
 | `Map_StepFrame` | `map/` | camera, new edges of the map, moving parts, colours |
 | `Object_DrawAll` | `actor/` | writes the pictures of all objects to the list of sprites |
 | `Effect_StepAll`, `Missile_DrawAll`, `HitNumber_StepAll`, `Message_Step` | | formulas, thrown things, the numbers of a hit, short messages |
 | `Sprite_FinishList` | `sprite/` | the list is ready: sets `spritesReady` |
-| `Path_UseSpareTime` | `actor/path.s` | waits for the end of the frame. While it waits, it looks for the ways of the monsters |
+| `Path_UseSpareTime` | `actor/path.s` | waits for the end of the frame. While it waits, it looks for the ways of the enemies |
 
 This code only writes to RAM. The picture itself may be changed only in the **vertical blank**, the short time in which the television draws nothing. The hardware then interrupts the program and
 calls `Vector_Nmi` (`system/boot.s`). It copies what the frame has prepared: sprites and their pictures, scroll positions, the queues of colours (`cgramQueue`) and of video data
@@ -181,7 +181,7 @@ edge, in row 23. A piece that is copied in all six layers keeps its walls. More:
 
 `SwampPath_Enter` in `assets/script/map_66.txt` puts frogs of the kind `KIND_FRIPPO` on the path to the swamp. In `inputs/tour_path.inp` one of them comes to the boy, who strikes at it.
 
-Each thing on the map is a record `Object` in RAM. Its fields are in `include/structs.inc`. What all frogs have in common (health, attack, speed, animations) is a record `ObjectKind` in the ROM; `Object::kind` points to it.
+Each thing on the map is a record `Object` in RAM. Its fields are in `include/structs.inc`. What all frogs have in common (hit points, attack, speed, animations) is a record `ObjectKind` in the ROM; `Object::kind` points to it.
 
 **It walks:**
 
@@ -220,7 +220,7 @@ The program only **decides**; the animation **moves**. A frog hops because its w
     python tools/build.py --build-dir build/x-mod --mod --assets build/edit
     python tools/emu/run.py --rom build/x-mod/evermore.sfc --inputs inputs/tour_path.inp --sram build/path.srm --name frog --shot-every 20
 
-**What you see:** at frame 1940 the number over the frog is 16. In the original it is 2. With `--watch 7E4163:2` the run also writes the health of this frog for each frame, to
+**What you see:** at frame 1940 the number over the frog is 16. In the original it is 2. With `--watch 7E4163:2` the run also writes the hit points of this frog for each frame, to
 `build/emu/runs/frog/watch.tsv`.
 
 ## 5. One script
@@ -268,7 +268,7 @@ At the end of `inputs/tour_path.inp` the boy opens the ring (Y), chooses the rin
 | `Formula_Cast` | `item/alchemy.s` | works out the power, gives progress to the formula, takes the ingredients |
 | `Effect_Start` | `effect/` | starts the script of the effect; its text is in `assets/effects/scripts.txt` |
 | `Effect_StepAll` | `effect/slots.s` | from now on in each frame: the ball flies, the flash, the sound |
-| `EffectCommand_Damage` | `effect/slots.s` | the command for the damage in that script. For a monster: power * (64 - magic defence) / 64. Then `Damage_Add`, and all goes on as in walk 4 |
+| `EffectCommand_Damage` | `effect/slots.s` | the command for the damage in that script. For an enemy: power * (64 - magic defence) / 64. Then `Damage_Add`, and all goes on as in walk 4 |
 
 The formula in `Formula_Cast`, in other words:
 

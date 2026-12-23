@@ -37,7 +37,7 @@ D3:CB12  Thraxx_Attack
 ; In turns: Laser, Atlas, four shots that take 70 points.
 D3:CB65  Thraxx_AttackAsColeoptera
 
-; Three blows on the closed chest open it for a while; after four times it opens and closes by itself.
+; Three hits on the closed chest open it for a while; after four times it opens and closes by itself.
 D3:CCAA  Thraxx_HitChest
 D3:CD45  Thraxx_StartFight
 D3:CE25  Thraxx_FallApart

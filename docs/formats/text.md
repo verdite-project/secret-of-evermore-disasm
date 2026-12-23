@@ -15,7 +15,7 @@ The codec in `tools/formats/text/` turns them into text files and back.
 |---|---|---|
 | `texts_0000.txt` ... `texts_3000.txt` | texts of the event scripts by number, 250 in a file | lower halves of C0, C1, C2; C3:0000-2DB3; directory D1:D000 |
 | `words.txt` | the dictionary of the packing | D1:F32E-FE87 |
-| `menu.txt` | names of weapons, items, formulas, persons and monsters, and their explanations | C4:60AE-781C |
+| `menu.txt` | names of weapons, items, formulas, persons and enemies, and their explanations | C4:60AE-781C |
 | `code.txt` | texts that stand between the routines that show them | `tools/formats/text/places.txt` |
 | `font_normal.txt`, `font_small.txt` | the fonts as pictures of `#` and `.` | C4:0000, C4:0C82 |
 

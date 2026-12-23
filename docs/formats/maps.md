@@ -68,7 +68,7 @@ Tile sets: `tiles`, number = 256 * palette + place in the list of the map, anima
 Object layers: `step` and `look`, a rectangle for each trigger, on the grid, with the property `script`. The value is the name of a script in
 `assets/script/tables.txt` (`map_3B_step_01`), or an offset such as `$01B3`. A trigger only works on cells that have the flag.
 
-Exits are step triggers whose script loads another map. **Things that stand on the map** (people, monsters, chests with contents) are no part of the record: the script makes them, with
+Exits are step triggers whose script loads another map. **Things that stand on the map** (people, enemies, chests with contents) are no part of the record: the script makes them, with
 `spawn_tile` and its relatives; `marks.png` shows those that have fixed places. They are edited in `assets/script/`.
 
 ## `states.tmx`

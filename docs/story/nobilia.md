@@ -75,7 +75,7 @@ A night costs 30 jewels. In the shop a spider runs through a wall and shows that
 With both Diamond Eyes (`rimsalaBeaten`, `megataurBeaten`) the market is empty again, and its ways to the square lead to `NOBILIA_SQUARE_FIGHT`. The ruler has the eyes. They fly into the statue (`Ceremony_WatchStatueWake`); it breaks open,
 and **Aegis** begins. The three ways out are blown up in front of the players (`Ceremony_BlockLeftWay`, `Ceremony_BlockRightWay`, `Ceremony_BlockLowerWay`).
 
-`Ceremony_RunAegis` repeats: the statue opens and shows a face, the face acts, the statue closes. How many faces `Ceremony_ChooseFace` can choose from depends on the health of Aegis: three above 1332, two above 792, then one.
+`Ceremony_RunAegis` repeats: the statue opens and shows a face, the face acts, the statue closes. How many faces `Ceremony_ChooseFace` can choose from depends on the hit points of Aegis: three above 1332, two above 792, then one.
 
 | `faceKind` | Its helpers (`Ceremony_SpawnHelpers`, three at most) |
 |---|---|
@@ -102,7 +102,7 @@ In the title the boy and the dog run through the market once (`Market_ShowInTitl
 ## Oddities
 
 - `Meeting_CountMinutes` tests the same number twice. So nobody ever says 13 minutes.
-- Diving in the pool of the palace is finished, with bubbles and loss of health (`PalaceCourt_Dive`, `PalaceCourt_LoseAir`), but `PalaceCourt_Dive` ends at once without `testMode`.
+- Diving in the pool of the palace is finished, with bubbles and loss of hit points (`PalaceCourt_Dive`, `PalaceCourt_LoseAir`), but `PalaceCourt_Dive` ends at once without `testMode`.
 - `cellsArmorTaken`, `cellsBraceletTaken` and `cellsHelmetTaken` are tested and never set: these three chests are shut again each time the map is loaded, and give the next thing of their row (seen in a run that loaded the map five times). The story leads into the cells only once. Four chests of `Cells_Enter` look at the flags of the four others.
 - `PalaceGate_FindCallBead` copies the `giftTaken` of an earlier find into its own flag.
 - `Square_TalkToNobody1` and `Square_TalkToNobody2` belong to no one. Behind the `end` of `Square_HoldMeeting` stands a script that would let somebody walk up and down until `squareWalkerStops`.

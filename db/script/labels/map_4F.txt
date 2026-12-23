@@ -36,5 +36,5 @@ D5:B919  Plateau_MovePartnerRight
 ; The rock that Tiny threw at the colosseum breaks a way open.
 D5:B945  Plateau_LandTinysRock
 D5:BA3F  Plateau_LearnCrush
-D5:BAAA  Plateau_PlaceMonsters
+D5:BAAA  Plateau_PlaceEnemies
 D5:BABF  Plateau_Enter

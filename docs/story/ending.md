@@ -17,7 +17,7 @@ python tools/game/mapscripts.py flags creditsPage       # the pages of names
 | | Map | Script | What |
 |---|---|---|---|
 | 1 | `OMNITOPIA_ARENA` | `Arena_CarltronIsSwitchedOff` | the professor pulls the plug |
-| 2 | `QUICKSAND_FIELD`, `VOLCANO_SLOPE`, `DESERT_OF_DOOM`, `ANTIQUA_FOREST`, `LITTLE_SWAMP` | `Quicksand_WatchMonstersVanish`, `Slope_WatchMonstersVanish` and their like | a look at Evermore: it shakes, and its creatures turn to smoke |
+| 2 | `QUICKSAND_FIELD`, `VOLCANO_SLOPE`, `DESERT_OF_DOOM`, `ANTIQUA_FOREST`, `LITTLE_SWAMP` | `Quicksand_WatchEnemiesVanish`, `Slope_WatchEnemiesVanish` and their like | a look at Evermore: it shakes, and its creatures turn to smoke |
 | 3 | `OMNITOPIA_ARENA` | `Arena_EvermoreFallsApart` | the professor reads the instruments and sends the boy to fetch the others |
 | 4 | `JUNGLE_LANDING`, `FIRE_EYES_VILLAGE` | `JungleLanding_LandForFarewell` | Fire Eyes |
 | 5 | `NOBILIA_LANDING`, `NOBILIA_SQUARE` | | Horace |

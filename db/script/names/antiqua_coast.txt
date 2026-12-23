@@ -173,8 +173,8 @@ $2852 s16 horace
 $2854 s16 madronius
 $2856 s16 craterGuardTalk       # his two texts in turn
 [map_09]
-$2886 s16 placeX                # of the middle of the square, later of the edge the core flies to
-$2888 s16 placeY
+$2886 s16 squareX               # of the middle of the square, later of the edge the core flies to
+$2888 s16 squareY
 $2890 s16 leftEyeStartX         # the beams from the eyes of the statue
 $2892 s16 rightEyeStartX
 $2894 s16 eyesStartY

@@ -88,5 +88,5 @@ D3:EBE8  Slope_SlideThroughCave8
 D3:EC32  Slope_FindAsh2
 
 ; Evermore breaks up.
-D3:EC4C  Slope_WatchMonstersVanish
+D3:EC4C  Slope_WatchEnemiesVanish
 D3:ED19  Slope_Enter

@@ -43,7 +43,7 @@ some cycles more or less, and a map can come one frame earlier or later. In a co
 | `sprites16/NNNN.png`, `sprites8/NNNN.png` | sprite pictures, 128 and 256 in a sheet, 16 in a row |
 | `*/palettes.txt` | the palettes of each sheet, and the pictures without a known one |
 | `palettes/maps.txt` | the 365 palettes at DC:C322, a line each |
-| `palettes/sprites.txt` | the 269 palettes from D0:A7EB on; behind them, at D0:C98B, lies a table of 16 addresses in this list, one for each ailment and buff |
+| `palettes/sprites.txt` | the 269 palettes from D0:A7EB on; behind them, at D0:C98B, lies a table of 16 addresses in this list, one for each kind of status |
 | `windows/` | frames, fillings and colours of the windows, status bar |
 | `name_entry/` | the screen for the names: tiles with 256 colours, map, colours; `box.png` is the frame that menus draw |
 | `flight/` | the flight over the world: `world/` (tiles, colours, map; `view.png` only for looking at), `perspective.csv`, sky, sprites |

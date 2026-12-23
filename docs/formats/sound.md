@@ -97,7 +97,7 @@ memory) and sends `SND_PLAY_SONG` with the number of the song; the driver finds 
 
 | Table | Entries | Read by |
 |---|---|---|
-| `Sound_ScriptEffects` CC:8362 | 112, 10 of them $FFFF (none) | script command $30 (CC:D6A7), animations and actors (CF:B9EB, D0:893F, D0:8975, D1:9A01, D1:A1B0, D1:A3B6, D1:A56D, D1:C6D2; fixed entries CF:8ABB, CF:8CBD, CF:8E4B) |
+| `Sound_ScriptEffects` CC:8362 | 112, 10 of them $FFFF (none) | script command $30 (CC:D6A7), animations and objects (CF:B9EB, D0:893F, D0:8975, D1:9A01, D1:A1B0, D1:A3B6, D1:A56D, D1:C6D2; fixed entries CF:8ABB, CF:8CBD, CF:8E4B) |
 | `Sound_ScriptSongs` CC:8442 | 73, 3 of them $FFFF | script command $33 (CC:D6D6) |
 | `Sound_VolumeByDistance` CC:84D4 | 181 bytes | `Sound_PlaceOwner`; other code has its own way to do it (C0:C44B) |
 
@@ -227,7 +227,7 @@ A length above 256 is written as one number; the bytes are the note and as many 
 
 - songs with a few tracks that hold or repeat one sound and start again: 22, 45 and 53 (3 or 4 tracks, notes of 144 to 2,688 ticks, that is 3 to 54 seconds), 38 (4 tracks of
   three short notes), 63 and 69 (one sound again and again). They are not mixed with music: while they play there is no other song;
-- effects from scripts and actors on top of the song. Song 39 has one track without a note: silence, whose pack only brings effects. Maps play it when only effects are to be heard.
+- effects from scripts and objects on top of the song. Song 39 has one track without a note: silence, whose pack only brings effects. Maps play it when only effects are to be heard.
 
 ## Effects, instruments, envelopes, echo
 

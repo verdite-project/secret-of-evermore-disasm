@@ -25,6 +25,7 @@ MADE = ("assets/", "build/")                     # not tracked; what is in them 
 ELSEWHERE = {"docs/playbook.md": "manuals of the toolkit", "docs/database.md": "", "docs/relocation.md": "", "docs/emulator.md": "",
              "tools/emu/joblists/foes.jsonl": "jobs of the emulator, not in every copy", "tools/emu/joblists/weapons.jsonl": "",
              "tools/emu/joblists/spells.jsonl": ""}
+VERBS = {"SetUp"}                              # of docs/names.md, only a part of names
 EXAMPLES = {"lowerCase", "lang.py", "other.s", "FILE.s",      # stand for something else, or are said not to be used
             "Village_TalkToFireEyes", "metStrongHeart",       # show the form of a name in docs/script.md
             "Menu_NextFrame"}                                 # docs/menus.md: CC:B63B has another name
@@ -80,6 +81,8 @@ class Names:
         self.names, self.text = names, "\n" + "\n".join(sorted(names)) + "\n"
 
     def has(self, word):
+        if word in VERBS or word.endswith("_") and "\n" + word in self.text:            # `AnimCommand_` is a family of names
+            return True
         if word in self.names or word in EXAMPLES or re.fullmatch(r"BANK_[0-9A-F]{2}", word):
             return True
         if "..." in word:

@@ -30,7 +30,7 @@ of the map if need be (`PyramidOutside_ChangePlayer`, `Pyramid1_ChangePlayer`, `
 | in front | the boy steps off while the dog is in the first part: it is shut in. He refuses to walk away without it (`PyramidOutside_RefuseToLeaveDog`) | | `dogShutInPyramid` |
 | first part | `Pyramid1_DogJumpsNorth`: only the dog can jump over the moat behind the gate | dog | |
 | steps outside | too steep for the dog, says the boy, once | | `steepWayRefused` |
-| first part | `Pyramid1_CallAxeGuards`: two Sons of Anhur with 500 health each | no Bronze Axe yet | `axeGuardsCalled` |
+| first part | `Pyramid1_CallAxeGuards`: two Sons of Anhur with 500 hit points each | no Bronze Axe yet | `axeGuardsCalled` |
 | first part | `Pyramid1_GetBronzeAxe` | both guards beaten | `axeGuardsBeaten`, `hasBronzeAxe` |
 | first part | `Pyramid1_BreakWall4` | the Bronze Axe in hand | `reunitedInPyramid` |
 
@@ -52,7 +52,7 @@ An old man in the first part saves the game. A chest there holds **Horace's Rege
 
 At the top are two plates. They work only when the two are together, and the door opens when both are down (`PyramidOutside_OpenTopDoor`).
 
-Six statues stand around Rimsala. A blow puts a statue to sleep (`PyramidRimsala_HitStatue1` to `6`). What this is good for:
+Six statues stand around Rimsala. A hit puts a statue to sleep (`PyramidRimsala_HitStatue1` to `6`). What this is good for:
 
 - Rimsala stays in its place, where it can be hit, for 3 seconds and 3 more for each statue asleep (`secondsToRoam`). Then it leaves its wrapping for ten seconds, goes about and cannot be hit (`PyramidRimsala_LetRimsalaRoam`).
 - Every seven seconds one of the statues casts Atlas, if it is awake (`PyramidRimsala_LetStatueCast`).
@@ -60,7 +60,7 @@ Six statues stand around Rimsala. A blow puts a statue to sleep (`PyramidRimsala
 
 `PyramidRimsala_DefeatRimsala` sets `rimsalaBeaten` and gives a Diamond Eye. The first step outside brings the players from the top down to the gate (`cameDownFromRimsala`). From then on the plate beside the gate does nothing.
 
-Once Aegis is beaten the moat in front of the pyramid is dry, and twelve more monsters are about.
+Once Aegis is beaten the moat in front of the pyramid is dry, and twelve more enemies are about.
 
 ## The hideout
 

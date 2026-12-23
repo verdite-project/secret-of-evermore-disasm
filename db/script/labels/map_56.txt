@@ -38,6 +38,6 @@ D5:9866  Pyramid2_ShowWalls
 D5:986B  Pyramid2_HideBoy
 D5:9883  Pyramid2_HideDog
 D5:989B  Pyramid2_ChangePlayer
-D5:9946  Pyramid2_PlaceMonsters
+D5:9946  Pyramid2_PlaceEnemies
 D5:99DF  Pyramid2_Escape
 D5:9A08  Pyramid2_Enter

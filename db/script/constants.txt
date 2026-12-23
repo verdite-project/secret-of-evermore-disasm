@@ -4,7 +4,7 @@
 #   [group bits]   the numbers are bits: a sum is written A | B
 # The groups map (maps.txt) and song (tools/formats/sound/songs.txt) stand elsewhere.
 
-# Kinds of people, monsters and things: index of the list at CE:B55A. Where two kinds have the same name on the screen, the place is added.
+# Kinds of people, enemies and things: index of the list at CE:B55A. Where two kinds have the same name on the screen, the place is added.
 [kind]
 $00   KIND_BOY
 $01   KIND_DOG
@@ -400,7 +400,7 @@ $0400 EVENT_AT_ONCE
 
 # on_event with one of these instead of an object: something the engine does
 [trigger]
-1     ON_LOOT           # a monster that died leaves something; its remains get this script, with the chance of its kind
+1     ON_LOOT           # an enemy that died leaves something; its remains get this script, with the chance of its kind
 2     ON_REVEAL         # Revealer was cast at a hidden thing
 3     ON_LEVITATE       # Levitate was cast at a stone
 4     ON_SELECT         # Select was pressed: instead of the change between boy and dog

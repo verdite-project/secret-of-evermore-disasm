@@ -1,7 +1,7 @@
 # Names of the scripts in map_6E.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
 # docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
 
-; On each floor two flights cross, as in KEEP_HALL: the partner is called to the same flight and the map object shows it in front of the other.
+; On each level two flights cross, as in KEEP_HALL: the partner is called to the same flight and the map object shows it in front of the other.
 D8:9D36  IvorHall_GoDownLowerStairs
 D8:9D7D  IvorHall_GoUpLowerStairs
 D8:9DC4  IvorHall_GoDownUpperStairs

@@ -1,6 +1,6 @@
 # Animation scripts
 
-Everything that has a picture on the map runs an animation script: people, monsters, thrown things, doors, letters. It is a byte code of its own,
+Everything that has a picture on the map runs an animation script: people, enemies, thrown things, doors, letters. It is a byte code of its own,
 apart from the [event scripts](../script.md), and lies in banks $C7 to $C9. The codec in `tools/formats/animation/` turns it into text and back.
 
     python tools/formats/animation/cli.py extract | build | verify | stats | docs [--check]

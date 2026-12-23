@@ -1,7 +1,7 @@
 # Names of the scripts in map_0D.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
 # docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
 
-; On each floor of the stairs two flights cross. These four scripts stand at the right landings: when the player goes left, the partner is called to the same flight and the map object shows this flight in front of the other.
+; On each level of the stairs two flights cross. These four scripts stand at the right landings: when the player goes left, the partner is called to the same flight and the map object shows this flight in front of the other.
 D8:E349  KeepHall_GoDownLowerStairs
 D8:E38E  KeepHall_GoUpLowerStairs
 D8:E3D3  KeepHall_GoDownUpperStairs

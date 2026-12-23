@@ -31,7 +31,7 @@ D7:A027  HallsMaze_MeetBrother
 ; The dog gets a Spiky Collar.
 D7:A11E  HallsMaze_TalkToBrother
 
-; Gives the Bronze Spear. Only the first one, with a health of 1000, has it.
+; Gives the Bronze Spear. Only the first one, with 1000 hit points, has it.
 D7:A157  HallsMaze_DefeatMadMonk
 D7:A183  HallsMaze_DropPlayer
 D7:A1E5  HallsMaze_DropPartner

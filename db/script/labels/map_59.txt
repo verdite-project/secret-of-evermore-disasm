@@ -108,5 +108,5 @@ D3:ABBA  Quicksand_FindWax3
 D3:ABD4  Quicksand_FindWax4
 
 ; Evermore breaks up.
-D3:ABEE  Quicksand_WatchMonstersVanish
+D3:ABEE  Quicksand_WatchEnemiesVanish
 D3:ACB7  Quicksand_Enter

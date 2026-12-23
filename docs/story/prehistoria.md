@@ -76,7 +76,7 @@ the shell, until one steps away from them (`Bugmuck_CloseLeftSide`, `Bugmuck_Clo
 
 | Part | What it does | Script |
 |---|---|---|
-| chest | hides the heart. Every third blow opens it for two seconds; after four times it moves by itself (`thraxxChestMoves`) | `Thraxx_HitChest`, `_OpenChest`, `_CloseChest` |
+| chest | hides the heart. Every third hit opens it for two seconds; after four times it moves by itself (`thraxxChestMoves`) | `Thraxx_HitChest`, `_OpenChest`, `_CloseChest` |
 | heart | each hit costs an additional number of hit points that grows with the number of hits (`heartHits`), then Thraxx roars and throws the players back | `Thraxx_HitHeart`, `_PushPlayerAway` |
 | claws | the roar and the attacks use only those that are still alive | `Thraxx_DefeatLeftClaw`, `_DefeatRightClaw` |
 | maggots | up to four | `Thraxx_SpawnMaggot` |

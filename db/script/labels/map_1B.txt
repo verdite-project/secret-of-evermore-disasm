@@ -32,14 +32,14 @@ D6:EEAC  Desert_HealPlayers
 D6:EEBE  Desert_RestAtOasis
 D6:EF0D  Desert_HearTourToCity
 D7:8000  Desert_HearTourToCrustacia
-D7:819A  Desert_PlaceMonsters
+D7:819A  Desert_PlaceEnemies
 D7:81F1  Desert_BurstSand
 D7:8205  Desert_ThrowBoyOutOfSand
 
 ; 99 bags of rice and 99 jars of spice.
 D7:823B  Desert_FindHiddenGoods
 
-; A hidden place that costs health; who loses too much of it faints and comes out where the goods are.
+; A hidden place that costs hit points; who loses too much of it faints and comes out where the goods are.
 D7:82D6  Desert_SinkIntoSand
-D7:8503  Desert_WatchMonstersVanish
+D7:8503  Desert_WatchEnemiesVanish
 D7:85C8  Desert_Enter

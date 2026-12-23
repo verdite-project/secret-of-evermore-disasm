@@ -5,7 +5,7 @@ D5:AAEB  PyramidRimsala_GoToPyramidOutside
 ; Gives a Diamond Eye.
 D5:AAF5  PyramidRimsala_DefeatRimsala
 
-; A blow puts a statue to sleep. The more of them sleep, the longer Rimsala stays in its place, where it can be hit.
+; A hit puts a statue to sleep. The more of them sleep, the longer Rimsala stays in its place, where it can be hit.
 D5:AB6D  PyramidRimsala_HitStatue1
 D5:AB94  PyramidRimsala_HitStatue2
 D5:ABBB  PyramidRimsala_HitStatue3

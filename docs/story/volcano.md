@@ -106,7 +106,7 @@ With a flying machine the two come back for parts of the volcano machine (`mungo
 
 ## The end
 
-With `evermoreBreaksUp` the maps have only scenes. In desert and slope the monsters vanish. The machine lands, the two walk to the village,
+With `evermoreBreaksUp` the maps have only scenes. In desert and slope the enemies vanish. The machine lands, the two walk to the village,
 `Village_SayFarewell` lets Fire Eyes take leave of Strong Heart and the villagers, and `JungleLanding_TakeOffWithFireEyes` flies on to Nobilia.
 
 While the names run, `Village_ShowInCredits` shows the village once more: the people come together, and Strong Heart steps out of the hut. `QuicksandPath_ShowInCredits` a villager who walks there with a boy.

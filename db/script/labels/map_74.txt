@@ -1,7 +1,7 @@
 # Names of the scripts in map_74.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
 # docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
 
-; Under Ivor Tower the Iron Bracer lies in the hole, for the boy only. Under Ebon Keep something bites and takes a tenth of the health.
+; Under Ivor Tower the Iron Bracer lies in the hole, for the boy only. Under Ebon Keep something bites and takes a tenth of the hit points.
 D8:A3FC  Dungeon_FindIronBracer
 D8:A454  Dungeon_PrintLocked
 D8:A46A  Dungeon_PrintWontBudge

@@ -678,7 +678,7 @@ $2842 s16 fireEyes
 $2846 s16 magmar
 $2848 s16 magmarShadow
 $284E s16 magmarHits
-$2852 s16 magmarHealth
+$2852 s16 magmarHitPoints
 [map_35]
 $2849 s16 rockExplosion
 $2834.0   boughtSomething
@@ -697,7 +697,7 @@ $2834.3   atlasIsNext
 $2834.4   shotsAreNext
 $283D s16 pushStep              # pixels a frame, up to 6
 $283F s16 heartDamage
-$2841 s16 heartHealth
+$2841 s16 heartHitPoints
 $2865 s16 attackClock
 $2867 s16 chestClock
 $2873 s16 explosion1

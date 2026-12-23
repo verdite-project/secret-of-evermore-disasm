@@ -24,8 +24,8 @@ python tools/game/mapscripts.py who 7D                                          
 
 | | before the return | after it |
 |---|---|---|
-| town of Ivor Tower | people, no fighting | empty, monsters |
-| town of Ebon Keep | empty, monsters | people, no fighting |
+| town of Ivor Tower | people, no fighting | empty, enemies |
+| town of Ebon Keep | empty, enemies | people, no fighting |
 
 So the scripts ask whether both flags are equal. The inn and the shop stay open in the empty towns, and Cecil and the alchemist never leave Ebon Keep. The same people live in both towns, most of them with another text in each. `entrance` holds the number of the house, and one room serves several: that of the houses 1 to 4, that of 6 and 7, and the
 room upstairs of 6, 7 and 8. The map of the upper town leads to `EBON_KEEP_GATE` or to `IVOR_TOWER_HALL` (`UpperTown_GoToKeepOrTower`).

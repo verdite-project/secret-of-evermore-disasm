@@ -61,7 +61,7 @@ thirteenth there is one for the person at the controls (`HallsMain_CommentFall`)
 step on it, and who steps there again falls to the room below; the floor is whole again after that (`HallsLower_ResetFloor`). So it is crossed once, without a stop.
 
 **The maze.** The walls beside the room of the brother are drawn anew with the side from which the players come, so that a passage shows only to those who stand in it (`HallsMaze_LookFromWest` and three others). Madronius' brother teaches
-**Fireball** (`HallsMaze_MeetBrother`) and gives the dog a Spiky Collar. The Mad Monk with 1000 health leaves the **Bronze Spear**. With it a second switch behind a pit answers (`HallsMaze_ThrowSpear`).
+**Fireball** (`HallsMaze_MeetBrother`) and gives the dog a Spiky Collar. The Mad Monk with 1000 hit points leaves the **Bronze Spear**. With it a second switch behind a pit answers (`HallsMaze_ThrowSpear`).
 
 ## Megataur
 

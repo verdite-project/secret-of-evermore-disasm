@@ -37,7 +37,7 @@ A chest holds 3 Call Beads (`oglinCaveCallBeadTaken`), and 31 things lie on the 
 ## Aquagoth
 
 - Four small tentacles are up at a time (`WellBottom_ShowSmallTentacles`). The place where they come up goes round Aquagoth, one of eight fields after the other (`WellBottom_MoveTentacleArea`).
-- With less than 1000 health it answers one hit in eight with an Oglin through the door, one at a time (`oglinCount`).
+- With less than 1000 hit points it answers one hit in eight with an Oglin through the door, one at a time (`oglinCount`).
 - Up to three pieces of wood drift over the water, for the look only (`WellBottom_LetPropDrift`).
 
 It does not come back, because nobody can: the map leads only up.

@@ -161,9 +161,9 @@
 90          fade_to               level:expr                                                                | as $26, to a brightness of 0 to 15
 91          set_brightness        level:expr                                                                | sets the brightness at once
 92          damage                who:object amount:expr                                                    | hurts the object, with number and hit animation; nothing when it is dead or cannot be hurt
-93          damage_quietly        who:object amount:expr                                                    | takes the health away without number and hit animation, also from who cannot be hurt
+93          damage_quietly        who:object amount:expr                                                    | takes hit points away without number and hit animation, also from who cannot be hurt
 94          heal_shown            who:object amount:expr                                                    | as $95, with the amount as a green number over the object
-95          heal                  who:object amount:expr                                                    | gives health, up to the greatest the kind can have, without a number; damage that waits is taken back
+95          heal                  who:object amount:expr                                                    | gives hit points, up to the greatest the kind can have, without a number; damage that waits is taken back
 96          shift_world           columns:expr lines:expr                                                   | moves the camera and all objects by whole screens' halves (512 pixels a step): for corridors without an end
 97          tint_colors           red:expr green:expr blue:expr mix:expr color:expr first:expr count:expr              | a range of colours: mixes each with one colour (mix 0 to $100), then adds to red, green and blue
 98          control_player        who:object                                                                | changes the player when it is not this one already
@@ -186,7 +186,7 @@ A8          sleep                 frames:word                                   
 A9          set_mode              who:object mode:expr:mode                                                 | changes one of the flags of an object. Numbers: docs/script.md
 AA          heal_status                                                                                     | takes the effect of the variable 7E:23C7 from both players; all effects when that is 0
 AB          reset                                                                             ; end turn    | starts the game anew, as after switching on
-AC          cast_by_dog           from:object formula:expr:formula power:expr targets:exprs0                | as $9E; 7E:3BC1 keeps the dog out of the targets when it has no health
+AC          cast_by_dog           from:object formula:expr:formula power:expr targets:exprs0                | as $9E; 7E:3BC1 keeps the dog out of the targets when it has no hit points
 AD          set_place             x:varT.s16 y:varT.s16 px:tile py:tile                                     |
 AE          set_place             x:varL.s16 y:varL.s16 px:tile py:tile                                     |
 AF          call                  args:args script:far                                        ; turn        | the same with arguments
@@ -285,6 +285,6 @@ expr 58      value frames               | counter of the frames, low word
 expr 59      value framesHigh           | the same, high word
 expr 5A      function shopBuy           | the ring menu of the goods around the object: 0, 1, 2
 expr 5B      function shopSell          | the ring menu of what can be sold: 0, 1, 2, 3
-expr 5C      function alive             | 1 when the object has more health than the damage waiting for it, else 0
+expr 5C      function alive             | 1 when the object has more hit points than the damage waiting for it, else 0
 expr 5D-5F   -                          |
 expr 60-6F   literal 16                 |

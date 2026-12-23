@@ -74,7 +74,7 @@ The guard goes when it is free and everything else that was let out is dead. It 
 
 ## Promenade and codes
 
-- `Promenade_UseHealingBeam` costs 100 Credits; saving there is free. Three shops sell weapons, ingredients and things; the dog is turned away. The weapon shop also sells shells for the Bazooka, ten at a time for 300, 600 or 1,000 Credits, as long as the boy has fewer than 90.
+- `Promenade_UseHealingBeam` costs 100 Credits; saving there is free. Three shops sell weapons, ingredients and things; the dog is turned away. The weapon shop also sells shots for the Bazooka, ten at a time for 300, 600 or 1,000 Credits, as long as the boy has fewer than 90.
 - The tunnel between the two halls is a lock: one door shuts before the other opens.
 - The codes are three digits from 1 to 3, chosen once in a game by the map that is entered first (`Promenade_ChooseCodes`, `ControlRoom_ChooseCodes`; `codesChosen`). One of the cleaning robots names the code of the alarm as colours: red 1, blue 2, green 3.
 

@@ -340,7 +340,7 @@ $2849 s16 mephistaX
 $284B s16 mephistaY             # also where Old Nick stops
 $284D s16 oldNickTopY
 $284F s16 showWatchedAt         # frames
-$2851 u16 puppetHealth
+$2851 u16 puppetHitPoints
 [map_78]
 $2834 s16 king
 $2836 s16 queen

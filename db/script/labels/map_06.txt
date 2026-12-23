@@ -60,7 +60,7 @@ D6:CC1E  PyramidOutside_ComeDownFromRimsala
 D6:CCBC  PyramidOutside_ChangePlayer
 
 ; Twelve more once Aegis is beaten and the moat is dry.
-D6:CD69  PyramidOutside_PlaceMonsters
+D6:CD69  PyramidOutside_PlaceEnemies
 
 ; The boy tells the dog that the steps are too steep for it.
 D6:CEA6  PyramidOutside_RefuseSteepWay

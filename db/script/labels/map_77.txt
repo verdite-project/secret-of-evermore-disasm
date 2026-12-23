@@ -12,7 +12,7 @@ DA:8591  Theater_OpenQueensWindow
 ; During the show the spectator complains. In the first part of the fight a puppet jumps at the player; the damage is 0 to 7, because & binds weaker than +.
 DA:8598  Theater_StepOnStageStairs
 
-; The hands above flinch. In the last part of the fight two new puppets come when both are gone, each pair with more health than the one before.
+; The hands above flinch. In the last part of the fight two new puppets come when both are gone, each pair with more hit points than the one before.
 DA:8674  Theater_HitPuppet
 
 ; Her death ends the fight and begins the return to the earlier worlds. The puppets hang still for 0 to 3, because & binds weaker than +.

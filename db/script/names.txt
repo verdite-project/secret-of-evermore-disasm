@@ -58,7 +58,7 @@ $22FB s8  scrollFactorY
 $23C5 s16 frontHeight     # objects higher than this, 1/16 pixel, are drawn in front of everything
 $23C1 s16 flyersInFront   # not 0: objects with OBJ_MAP_EDGE_ONLY are drawn in front of everything, whatever the block says
 $23C9 s16 weatherState    # 1 starts the effect of falling pieces, -1 ends it
-$2433 s16 generatorCount  # for the next object that is a generator: how many monsters it makes. 1 when nothing is set
+$2433 s16 generatorCount  # for the next object that is a generator: how many enemies it makes. 1 when nothing is set
 $2437 s16 mapPaletteSet   # with which of the background palettes of the map header it begins
 $2533 u16 newFoe          # for the next object: whom it follows, as the pets of the children do
 $23DF s16 newHomeX        # for the next object: where it belongs, when that is not where it appears
@@ -90,7 +90,6 @@ $23AB s16 lootAmount3
 $2441 s16 weaponWanted  :weapon # the engine puts it in the hand of the boy; -1 = takes all weapons away
 $2443 s16 storyEraWanted :era   # the engine changes storyEra to it, and with it the dog
 $23BF s16 noAttack        # not 0: the players cannot strike, as in villages. 0 on every new map
-$23C1 s16 flyersInFront   # not 0: what only the edge of the map stops is drawn in front of everything
 $243D s16 charmWanted     # 2 * number of a charm: the engine gives it to the players. -1 = nothing to do
 $2360 u8  weaponKind      # what the boy holds: 0 sword, 2 axe, 4 spear, 6 bazooka
 $235F u8  weaponHeld      :weapon
@@ -179,7 +178,7 @@ $23B5 s16 lightState
 # --- told by several parts of the story
 $22FE s8  friendsFetched     # at the end: how many of Fire Eyes, Horace and Camellia are on board
 $22EC.4   sceneFromOtherMap  # set before a change of the map: the next map goes on with a scene
-$2345 u8  thunderballCount   # ammunition of the Bazooka
+$2345 u8  thunderballCount   # shots of the Bazooka
 $2346 u8  particleBombCount
 $2347 u8  cryoBlastCount
 $2349 u8  shotKind           # what the Bazooka fires: 0 thunderballs, 2 particle bombs, 4 cryo blasts
