@@ -2,3 +2,11 @@
 CF:824C .loword(Palettes-$20)
 CF:9348 .loword(Palettes-$20)
 CF:951A .loword(Palettes-$20)
+# a field of a weapon record: X is its address in bank C4 (0 without a weapon)
+CF:8203 $C40010
+CF:820A $C40012
+CF:8211 $C40014
+CF:8218 $C40016
+CF:821F $C40018
+CF:8226 $C4001A
+CF:822D $C4001C

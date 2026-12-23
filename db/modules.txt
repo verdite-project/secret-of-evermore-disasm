@@ -13,10 +13,11 @@ C0:96FE-C0:A87F  sprite  sprite/pictures.s  run=80
 C0:A87F-C0:B149  math  math/math.s  run=80
 C0:B149-C0:B394  strings  strings/strings.s  run=80
 C0:B394-C0:B74C  splash  splash/splash.s  run=80
-C0:B74C-C0:BC00  tiles  tiles/blocks_c0.s  run=80
+C0:B74C-C0:BC00  gfx  gfx/bgtiles_c0_b74c.s  run=80
 C0:BC00-C0:CE35  flight  flight/control.s  run=80
 C0:CE35-C0:E18F  flight  flight/draw.s  run=80
-C0:E18F-C0:FFB0  flight  flight/tables.s  run=80
+C0:E18F-C0:F973  flight  flight/tables.s  run=80
+C0:F973-C0:FFB0  gfx  gfx/bgtiles_c0_f973.s  run=80
 C0:FFB0-C1:0000  system  system/header.s  fixed  run=00
 C1:0000-C1:8000  unsorted  unsorted/bank_c1_lo.s
 C1:8000-C1:9900  sound  sound/programs.s  run=81
@@ -34,8 +35,7 @@ C4:3C92-C4:599A  anim_data  anim/directory.s
 C4:599A-C4:7A7D  item_data  item/tables.s
 C4:7A7D-C4:8000  gfx  gfx/bgtiles_c4_lo.s
 C4:8000-C5:0000  sound  sound/data_c4.s  fixed  run=84
-C5:0000-C5:1800  unsorted  unsorted/leftover_c5.s
-C5:1800-C5:77BB  flight  flight/graphics.s
+C5:0000-C5:77BB  flight  flight/graphics.s
 C5:77BB-C5:8000  gfx  gfx/bgtiles_c5_lo.s
 C5:8000-C6:0000  sound  sound/data_c5.s  fixed  run=85
 C6:0000-C6:20B3  splash  splash/graphics.s
@@ -56,7 +56,7 @@ CA:8000-CB:0000  sound  sound/data_ca.s  fixed  run=8A
 CB:0000-CB:7FFD  anim_data  anim/pictures_cb.s
 CB:7FFD-CB:8000  gfx  gfx/bgtiles_cb_lo.s
 CB:8000-CB:8EF2  sound  sound/data_cb.s  fixed  run=8B
-CB:8EF2-CC:0000  unsorted  unsorted/bank_cb_hi.s  run=8B
+CB:8EF2-CC:0000  gfx  gfx/bgtiles_cb_hi.s  run=8B
 CC:0000-CC:7FEE  anim_data  anim/pictures_cc.s
 CC:7FEE-CC:8000  gfx  gfx/bgtiles_cc_lo.s
 CC:8000-CC:8658  sound  sound/calls.s  run=8C
@@ -266,6 +266,6 @@ EE:4E60-EE:8000  gfx  gfx/bgtiles_ee_lo.s
 EE:8000-EE:C03C  gfx  gfx/bgtiles_ee_hi.s  run=AE
 EE:C03C-EF:0000  gfx  gfx/bgtiles_ee_hi_2.s  run=AE
 EF:0000-EF:66DD  gfx  gfx/bgtiles_ef_lo.s
-EF:66DD-EF:8000  unsorted  unsorted/leftover_ef.s
+EF:66DD-EF:8000  gfx  gfx/spare_ef.s
 EF:8000-EF:C023  gfx  gfx/bgtiles_ef_hi.s  run=AF
 EF:C023-F0:0000  gfx  gfx/bgtiles_ef_hi_2.s  run=AF

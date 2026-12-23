@@ -1,42 +1,42 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-CC:B799 .loword(data_C42F74)  # ptr24 low word to CC:B799, used by [$0026]
-CC:B79E ^data_C42F74  # ptr24 bank byte of the pointer at CC:B799
-CC:B7AF .loword(data_C41EA4)  # ptr24 low word to CC:B7AF, used by [$0026]
-CC:B7B4 ^data_C41EA4  # ptr24 bank byte of the pointer at CC:B7AF
-CC:B7C2 .loword(data_C41EEC)  # ptr24 low word to CC:B7C2, used by [$0026]
-CC:B7C7 ^data_C41EEC  # ptr24 bank byte of the pointer at CC:B7C2
-CC:B7D8 .loword(data_C41EF4)  # ptr24 low word to CC:B7D8, used by [$0026]
-CC:B7DD ^data_C41EF4  # ptr24 bank byte of the pointer at CC:B7D8
-CC:B7EE .loword(data_C41F74)  # ptr24 low word to CC:B7EE, used by [$0026]
-CC:B7F3 ^data_C41F74  # ptr24 bank byte of the pointer at CC:B7EE
-CC:B804 .loword(data_C42FF4)  # ptr24 low word to CC:B804, used by [$0026]
-CC:B809 ^data_C42FF4  # ptr24 bank byte of the pointer at CC:B804
-CC:B845 .loword(data_D0A8CB)  # ptrimm, seeds.txt:57
+CC:B799 .loword(NameEntryColors)  # ptr24 low word to CC:B799, used by [$0026]
+CC:B79E ^NameEntryColors  # ptr24 bank byte of the pointer at CC:B799
+CC:B7AF .loword(TextColors)  # ptr24 low word to CC:B7AF, used by [$0026]
+CC:B7B4 ^TextColors  # ptr24 bank byte of the pointer at CC:B7AF
+CC:B7C2 .loword(NameEntryTextColors)  # ptr24 low word to CC:B7C2, used by [$0026]
+CC:B7C7 ^NameEntryTextColors  # ptr24 bank byte of the pointer at CC:B7C2
+CC:B7D8 .loword(MenuBoxTiles)  # ptr24 low word to CC:B7D8, used by [$0026]
+CC:B7DD ^MenuBoxTiles  # ptr24 bank byte of the pointer at CC:B7D8
+CC:B7EE .loword(NameEntryTiles)  # ptr24 low word to CC:B7EE, used by [$0026]
+CC:B7F3 ^NameEntryTiles  # ptr24 bank byte of the pointer at CC:B7EE
+CC:B804 .loword(NameEntryMap)  # ptr24 low word to CC:B804, used by [$0026]
+CC:B809 ^NameEntryMap  # ptr24 bank byte of the pointer at CC:B804
+CC:B845 .loword(Palettes+224)  # ptrimm, seeds.txt:57
 CC:B84F .loword(data_C456C6)  # ptrarg X of the call at CC:B855
 CC:B859 .loword(data_C456C2)  # ptrarg X of the call at CC:B85F
-CC:BC4E .loword(data_C41EA4)  # ptr24 low word to CC:BC4E, used by [$0026]
-CC:BC53 ^data_C41EA4  # ptr24 bank byte of the pointer at CC:BC4E
-CC:BCE8 .loword(data_C41924)  # ptrimm, trace.txt:7
-CC:BD1E .loword(data_C41924)  # ptrimm, trace.txt:8
-CC:BD54 .loword(data_C41924)  # ptrimm, trace.txt:9
+CC:BC4E .loword(TextColors)  # ptr24 low word to CC:BC4E, used by [$0026]
+CC:BC53 ^TextColors  # ptr24 bank byte of the pointer at CC:BC4E
+CC:BCE8 .loword(WindowFills)  # ptrimm, trace.txt:7
+CC:BD1E .loword(WindowFills)  # ptrimm, trace.txt:8
+CC:BD54 .loword(WindowFills)  # ptrimm, trace.txt:9
 CC:BD83 .loword(TradeGoodsTitle)  # ptr24 low word to CC:BD83, used by [$0022]
 CC:BD88 ^TradeGoodsTitle  # ptr24 bank byte of the pointer at CC:BD83
-CC:BE34 .loword(data_D0AB0B)  # ptrarg A of the call at CC:BE3A
-CC:BE3E .loword(data_D0A98B)  # ptrarg A of the call at CC:BE44
+CC:BE34 .loword(Palettes+800)  # ptrarg A of the call at CC:BE3A
+CC:BE3E .loword(Palettes+416)  # ptrarg A of the call at CC:BE44
 CC:BE9B .loword(data_CC393E)  # ptr24 low word to CC:BE9B, used by [$0026]
 CC:BEA0 ^data_CC393E  # ptr24 bank byte of the pointer at CC:BE9B
-CC:BF19 .loword(data_C41EA4)  # ptr24 low word to CC:BF19, used by [$0026]
-CC:BF1E ^data_C41EA4  # ptr24 bank byte of the pointer at CC:BF19
-CC:BFD1 .loword(data_C41924)  # ptrimm, trace.txt:10
-CC:C007 .loword(data_C41924)  # ptrimm, trace.txt:11
-CC:C03D .loword(data_C41924)  # ptrimm, trace.txt:12
-CC:C073 .loword(data_C41924)  # ptrimm, trace.txt:13
+CC:BF19 .loword(TextColors)  # ptr24 low word to CC:BF19, used by [$0026]
+CC:BF1E ^TextColors  # ptr24 bank byte of the pointer at CC:BF19
+CC:BFD1 .loword(WindowFills)  # ptrimm, trace.txt:10
+CC:C007 .loword(WindowFills)  # ptrimm, trace.txt:11
+CC:C03D .loword(WindowFills)  # ptrimm, trace.txt:12
+CC:C073 .loword(WindowFills)  # ptrimm, trace.txt:13
 CC:C0BA .loword(CharmsTitle)  # ptr24 low word to CC:C0BA, used by [$0022]
 CC:C0BF ^CharmsTitle  # ptr24 bank byte of the pointer at CC:C0BA
-CC:C178 .loword(data_D0A98B)  # ptrarg A of the call at CC:C17E
-CC:C182 .loword(data_D0AB0B)  # ptrarg A of the call at CC:C188
-CC:C18C .loword(data_D0AA6B)  # ptrarg A of the call at CC:C192
+CC:C178 .loword(Palettes+416)  # ptrarg A of the call at CC:C17E
+CC:C182 .loword(Palettes+800)  # ptrarg A of the call at CC:C188
+CC:C18C .loword(Palettes+640)  # ptrarg A of the call at CC:C192
 CC:C2AA .loword(data_CC38FC)  # ptr24 low word to CC:C2AA, used by [$0026]
 CC:C2AF ^data_CC38FC  # ptr24 bank byte of the pointer at CC:C2AA
 CC:C2C7 .loword(data_CC36B9)  # ptr24 low word to CC:C2C7, used by [$0026]
