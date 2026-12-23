@@ -1,0 +1,6 @@
+# <address> <kind> <name>
+C0:8020 routine Vector_Reset
+C0:823A routine Vector_Nmi
+C0:84EA routine Vector_Irq
+C0:885E routine Vector_Cop
+C0:885F routine Vector_Brk

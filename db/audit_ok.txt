@@ -1,0 +1,1 @@
+C0:AF02 a division by zero gives index $FFFF and the original reads a stray byte at 81:8B24; a moved ROM reads another stray byte

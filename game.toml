@@ -1,0 +1,27 @@
+# What the tools must be told about this cartridge (docs/profile.md of the toolkit).
+[rom]
+name = "evermore"
+title = "Secret of Evermore (USA)"
+file = "baserom.sfc"
+sha1 = "79e7738630fff5699217ef58ecc421bc8fcbcd89"
+size = 0x300000
+map = "hirom"
+canonical = 0xC0
+
+[run]
+# banks in which the same ROM is also seen; FastROM: code normally runs in $80 and up
+mirrors = [0x80, 0x00]
+
+[sram]
+size = 0x2000
+
+[trace]
+# the BRK vector points at STP: in this game BRK and STP are stops, not instructions
+trap = ["BRK", "STP"]
+
+[output]
+expand = 0x400000            # size of an output with room to grow (build.py --move)
+numbers = 2048     # build/ holds the generated source, not git: data without a codec stands in it as numbers
+
+[emulator]
+boot = ["inputs/power_on.inp"]

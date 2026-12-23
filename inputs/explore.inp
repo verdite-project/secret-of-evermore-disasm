@@ -1,0 +1,4 @@
+include power_on.inp
+random 5000 seed=2 profile=buttons
+mash A 1500 10
+random 3000 seed=3 profile=buttons
