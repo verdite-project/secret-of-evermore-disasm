@@ -1,0 +1,4 @@
+# Written by `python tools/formats/tables/cli.py manifest`; docs/formats/tables.md describes the codec.
+!build {python} tools/formats/tables/cli.py build --build-dir {build}
+C4:5B3C  +$10  {build}/assets/tables/item_sell_prices.bin  label=ItemSellPrices
+C4:5B4C  +$50  {build}/assets/tables/equipment_sell_prices.bin  label=EquipmentSellPrices

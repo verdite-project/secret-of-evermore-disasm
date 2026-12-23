@@ -1,9 +1,0 @@
-# Structs of this module. Format: docs/database.md of the toolkit.
-
-# What AnimCommand_Gauge draws: a record that begins like an Object.
-struct Gauge size=$18 include=Object
-  $10 2 value
-  $12 2 full           # value of the whole bar, below $100
-  $14 2 xPos           # on the screen
-  $16 2 yPos
-end

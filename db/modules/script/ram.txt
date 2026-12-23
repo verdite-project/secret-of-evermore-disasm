@@ -31,8 +31,8 @@
 7E:2429 2 stepArea             note=last step-on area the player reached: offset of its script in ScriptTable, negative = none
 # --- shops and money
 7E:0AC6 $C money               note=four purses of 3 bytes
-7E:0B95 $30 shopGoods          note=goods of a shop, a byte each, $FF ends the list
-7E:0BC5 $60 shopPrices         note=a word each
+7E:0B95 $C shopGoods           note=goods of a shop, a byte each, $FF ends the list
+7E:0BC5 $30 shopPrices         note=a word each
 7E:0E6C 2 shopKinds            note=bits 1, 2, 3: goods of the first, second, third kind
 7E:05A7 2 ringOwner            note=object that the ring menu goes around
 7E:05A9 2 ringResult           note=bits $10-$40: how the ring menu was left

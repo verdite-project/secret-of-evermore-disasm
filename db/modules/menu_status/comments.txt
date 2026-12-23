@@ -1,0 +1,43 @@
+# Headers of the module menu_status. Format: docs/database.md of the toolkit.
+CD:896C head Draws the boxes of a page with the levels of four weapons: heading in messageWindow, the weapons in
+CD:896C head window1-window4, the description in window5. Only with the screen off. In: 16-bit A and index, DB = $80.
+CD:896C head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:8C26 head Prints heading, names and levels (level:hundredths) of the swords the boy has (weaponsOwned bits 1-4). In:
+CD:8C26 head 16-bit A and index, DB = $80, windows of WeaponScreen_Open. Clobbers A, X, Y, the scratch cells 7E:0002-005F,
+CD:8C26 head numberText.
+CD:8DFF head As WeaponScreen_PrintSwords for the axes (weaponsOwned bits 5-8).
+CD:8FD6 head As WeaponScreen_PrintSwords for the spears (weaponsOwned bits 9-12).
+CD:91AF head Loop of the page of the swords. The direction pad moves menuCursor (0, 2, 4, 6), the box under it is pressed in;
+CD:91AF head the weapon there is shown with its large picture and its description if the boy has it. R goes over to the axes
+CD:91AF head (AxeScreen_Run), Y or Start leaves. In: page printed, 16-bit A and index, DB = $80. Clobbers A, X, Y, the
+CD:91AF head scratch cells 7E:0002-005F.
+CD:93EF head Row of each box. The three tables behind it: the animation of the large picture, the number of the weapon (2 *
+CD:93EF head 1-4), and for each weapon in the hand the place where the cursor starts.
+CD:9423 head Loads colours and animation of the large picture for the weapon under the cursor; bit 4 of weaponsShown = he
+CD:9423 head does not have it. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, 7E:0002-0005, 7E:0012 and the cells of
+CD:9423 head Palette loading.
+CD:946D head Draws the two signs at the upper edge that name the buttons. In: 16-bit A and index. Clobbers A, X, Y,
+CD:946D head 7E:0002-0006, sourcePtr.
+CD:94A7 head As SwordScreen_Run for the axes; R goes over to the spears.
+CD:9713 head As SwordScreen_LoadPicture; all axes have the same animation.
+CD:9758 head As SwordScreen_DrawSigns.
+CD:9792 head As SwordScreen_Run for the spears; R goes over to the swords.
+CD:99FE head As SwordScreen_LoadPicture; all spears have the same animation.
+CD:9A44 head As SwordScreen_DrawSigns.
+CD:9A7E head Draws the large picture of the weapon under the cursor, if the boy has it. In: 16-bit A and index, DB = $80.
+CD:9A7E head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:9AA1 head Draws the small pictures of the four weapons of the page, by bits 0-3 of weaponsShown. In: 16-bit A and index,
+CD:9AA1 head DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:A0E9 head Draws the boy's page: name, the four purses, hit points, level, experience and how much is missing, names of
+CD:A0E9 head weapon, armour, helmet and arm guard, and the five values of the fight. Only with the screen off. In:
+CD:A0E9 head currentObject = the boy, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F,
+CD:A0E9 head numberText.
+CD:A491 head Stands for the missing experience at level 99.
+CD:A6F6 head Loop of this page: pictures of weapon and armour, five gauges for the values. R goes over to the dog's page, Y
+CD:A6F6 head or Start leaves. Turns the screen on by brightnessGoal only when it comes from the other page. In: 16-bit A and
+CD:A6F6 head index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CD:A9A0 head The dog's page: as BoyStatus_Open with the collar and the level of the attack (dogAttackLevel) in the place of
+CD:A9A0 head the equipment. In: currentObject = the dog, 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells
+CD:A9A0 head 7E:0002-005F, numberText.
+CD:AFDA head Loop of the dog's page, as BoyStatus_Run; R goes over to the boy's page.
+CD:B1B5 head Draws the sign that R turns the page. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.

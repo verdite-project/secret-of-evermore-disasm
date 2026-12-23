@@ -233,7 +233,7 @@ operator that follows.
 | 29 | between the two sides of an operator |  | puts the value on the stack |
 | 2A | `randomWord` |  | a random word |
 | 2B | `random(value)` |  | a random number from 0 to the value - 1 |
-| 2C | `choice(value)` |  | the player chooses one of so many lines of the message window |
+| 2C | `choice(value)` |  | the player chooses one of the marks in the message window; the value is where the hand starts |
 | 2D | `lastSpawned` |  | the object made last; it is kept until `release` or `remove` |
 | 2E | `self` |  | the object of this script |
 | 30-3F | the numbers 0 to 15 | | |

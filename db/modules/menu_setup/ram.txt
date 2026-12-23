@@ -1,0 +1,15 @@
+# RAM of this module. Format: docs/database.md of the toolkit.
+7E:0B09 2 boyDistance          note=how near he goes at monsters when the player leads the dog: 0 never, 1-6 = CF:D821
+7E:0B0B 2 boyChargeGoal        note=2 * charge level (0-3) he waits for before he attacks
+7E:0B0D 2 dogDistance          note=as boyDistance
+7E:0B0F 2 dogChargeGoal        note=as boyChargeGoal
+7E:0B15 2 menuFill             note=background of the menus: address of a tile in bank $C4, 1924-19A4
+7E:0B21 2 controlSetting       note=0 or 2: configuration of the buttons
+7E:0B23 2 runButton            note=its bit in padHeld
+7E:0B25 2 attackButton
+7E:03DB 2 nameCursor           note=LetterGrid::gridCursor of window2
+7E:143E 3 dogPicture           note=small picture of the dog (sprite frame, 24-bit address)
+7E:145D 3 boyPicture           note=the same of the boy
+7E:0D11 2 menuCursor           note=2 * place of the cursor
+7E:0868 $C menuArrowAnim       note=animation of the arrow at the charge levels, laid out as the first bytes of an Object
+7E:0874 2 menuArrowAttr        in=CD:862A-CD:896C

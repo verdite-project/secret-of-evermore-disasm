@@ -1,5 +1,6 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+CD:B4C1 .loword(WindowFillDefault)  # ptrimm, trace.txt:2
 CD:C983 .loword(MenuTextColors)  # ptr24 low word to CD:C983, used by [$0026]
 CD:C988 ^MenuTextColors  # ptr24 bank byte of the pointer at CD:C983
 CD:CA59 .loword(WindowFills)  # ptrimm, trace.txt:63
@@ -7,18 +8,18 @@ CD:CA8F .loword(WindowFills)  # ptrimm, trace.txt:64
 CD:CAC5 .loword(WindowFills)  # ptrimm, trace.txt:65
 CD:CAFB .loword(WindowFills)  # ptrimm, trace.txt:66
 CD:CB31 .loword(WindowFills)  # ptrimm, trace.txt:67
-CD:CBC6 .loword(data_CDCD55)  # ptr24 low word to CD:CBC6, used by [$0022]
-CD:CBCB ^data_CDCD55  # ptr24 bank byte of the pointer at CD:CBC6
-CD:CC12 .loword(data_CDCD4F)  # ptr24 low word to CD:CC12, used by [$0022]
-CD:CC17 ^data_CDCD4F  # ptr24 bank byte of the pointer at CD:CC12
-CD:CC55 .loword(data_CDCD3F)  # ptr24 low word to CD:CC55, used by [$0022]
-CD:CC5A ^data_CDCD3F  # ptr24 bank byte of the pointer at CD:CC55
-CD:CC8E .loword(data_CDCD44)  # ptr24 low word to CD:CC8E, used by [$0022]
-CD:CC93 ^data_CDCD44  # ptr24 bank byte of the pointer at CD:CC8E
-CD:CCE0 .loword(data_CDCD49)  # ptr24 low word to CD:CCE0, used by [$0022]
-CD:CCE5 ^data_CDCD49  # ptr24 bank byte of the pointer at CD:CCE0
-CD:CE25 .loword(data_CDCEB2)  # ptr24 low word to CD:CE25, used by [$0022]
-CD:CE2A ^data_CDCEB2  # ptr24 bank byte of the pointer at CD:CE25
+CD:CBC6 .loword(LoadTexts+22)  # ptr24 low word to CD:CBC6, used by [$0022]
+CD:CBCB ^(LoadTexts+22)  # ptr24 bank byte of the pointer at CD:CBC6
+CD:CC12 .loword(LoadTexts+16)  # ptr24 low word to CD:CC12, used by [$0022]
+CD:CC17 ^(LoadTexts+16)  # ptr24 bank byte of the pointer at CD:CC12
+CD:CC55 .loword(LoadTexts)  # ptr24 low word to CD:CC55, used by [$0022]
+CD:CC5A ^LoadTexts  # ptr24 bank byte of the pointer at CD:CC55
+CD:CC8E .loword(LoadTexts+5)  # ptr24 low word to CD:CC8E, used by [$0022]
+CD:CC93 ^(LoadTexts+5)  # ptr24 bank byte of the pointer at CD:CC8E
+CD:CCE0 .loword(LoadTexts+10)  # ptr24 low word to CD:CCE0, used by [$0022]
+CD:CCE5 ^(LoadTexts+10)  # ptr24 bank byte of the pointer at CD:CCE0
+CD:CE25 .loword(LoadDetailsText)  # ptr24 low word to CD:CE25, used by [$0022]
+CD:CE2A ^LoadDetailsText  # ptr24 bank byte of the pointer at CD:CE25
 CD:CF4A .loword(MenuTextColors)  # ptr24 low word to CD:CF4A, used by [$0026]
 CD:CF4F ^MenuTextColors  # ptr24 bank byte of the pointer at CD:CF4A
 CD:D020 .loword(WindowFills)  # ptrimm, trace.txt:68
@@ -26,19 +27,19 @@ CD:D056 .loword(WindowFills)  # ptrimm, trace.txt:69
 CD:D08C .loword(WindowFills)  # ptrimm, trace.txt:70
 CD:D0C2 .loword(WindowFills)  # ptrimm, trace.txt:71
 CD:D0F8 .loword(WindowFills)  # ptrimm, trace.txt:72
-CD:D16F .loword(data_CDD2F9)  # ptr24 low word to CD:D16F, used by [$0022]
-CD:D174 ^data_CDD2F9  # ptr24 bank byte of the pointer at CD:D16F
-CD:D1B8 .loword(data_CDD2F3)  # ptr24 low word to CD:D1B8, used by [$0022]
-CD:D1BD ^data_CDD2F3  # ptr24 bank byte of the pointer at CD:D1B8
-CD:D1FB .loword(data_CDD2E3)  # ptr24 low word to CD:D1FB, used by [$0022]
-CD:D200 ^data_CDD2E3  # ptr24 bank byte of the pointer at CD:D1FB
-CD:D234 .loword(data_CDD2E8)  # ptr24 low word to CD:D234, used by [$0022]
-CD:D239 ^data_CDD2E8  # ptr24 bank byte of the pointer at CD:D234
-CD:D286 .loword(data_CDD2ED)  # ptr24 low word to CD:D286, used by [$0022]
-CD:D28B ^data_CDD2ED  # ptr24 bank byte of the pointer at CD:D286
+CD:D16F .loword(SaveTexts+22)  # ptr24 low word to CD:D16F, used by [$0022]
+CD:D174 ^(SaveTexts+22)  # ptr24 bank byte of the pointer at CD:D16F
+CD:D1B8 .loword(SaveTexts+16)  # ptr24 low word to CD:D1B8, used by [$0022]
+CD:D1BD ^(SaveTexts+16)  # ptr24 bank byte of the pointer at CD:D1B8
+CD:D1FB .loword(SaveTexts)  # ptr24 low word to CD:D1FB, used by [$0022]
+CD:D200 ^SaveTexts  # ptr24 bank byte of the pointer at CD:D1FB
+CD:D234 .loword(SaveTexts+5)  # ptr24 low word to CD:D234, used by [$0022]
+CD:D239 ^(SaveTexts+5)  # ptr24 bank byte of the pointer at CD:D234
+CD:D286 .loword(SaveTexts+10)  # ptr24 low word to CD:D286, used by [$0022]
+CD:D28B ^(SaveTexts+10)  # ptr24 bank byte of the pointer at CD:D286
 CD:D30F .loword(Palettes+416)  # ptrarg A of the call at CD:D315
-CD:D3D0 .loword(data_CDD460)  # ptr24 low word to CD:D3D0, used by [$0022]
-CD:D3D5 ^data_CDD460  # ptr24 bank byte of the pointer at CD:D3D0
+CD:D3D0 .loword(SaveDetailsText)  # ptr24 low word to CD:D3D0, used by [$0022]
+CD:D3D5 ^SaveDetailsText  # ptr24 bank byte of the pointer at CD:D3D0
 CD:D4B5 .loword(FramesCC+14843)  # ptr24 low word to CD:D4B5, used by [$0026]
 CD:D4BA ^(FramesCC+14843)  # ptr24 bank byte of the pointer at CD:D4B5
 CD:D4D2 .loword(FramesCC+14700)  # ptr24 low word to CD:D4D2, used by [$0026]
@@ -50,16 +51,16 @@ CD:D62B .loword(WindowFills)  # ptrimm, trace.txt:74
 CD:D661 .loword(WindowFills)  # ptrimm, trace.txt:75
 CD:D697 .loword(WindowFills)  # ptrimm, trace.txt:76
 CD:D6CD .loword(WindowFills)  # ptrimm, trace.txt:77
-CD:D744 .loword(data_CDD8CE)  # ptr24 low word to CD:D744, used by [$0022]
-CD:D749 ^data_CDD8CE  # ptr24 bank byte of the pointer at CD:D744
-CD:D78D .loword(data_CDD8C8)  # ptr24 low word to CD:D78D, used by [$0022]
-CD:D792 ^data_CDD8C8  # ptr24 bank byte of the pointer at CD:D78D
-CD:D7D0 .loword(data_CDD8B8)  # ptr24 low word to CD:D7D0, used by [$0022]
-CD:D7D5 ^data_CDD8B8  # ptr24 bank byte of the pointer at CD:D7D0
-CD:D809 .loword(data_CDD8BD)  # ptr24 low word to CD:D809, used by [$0022]
-CD:D80E ^data_CDD8BD  # ptr24 bank byte of the pointer at CD:D809
-CD:D85B .loword(data_CDD8C2)  # ptr24 low word to CD:D85B, used by [$0022]
-CD:D860 ^data_CDD8C2  # ptr24 bank byte of the pointer at CD:D85B
+CD:D744 .loword(SavedTexts+22)  # ptr24 low word to CD:D744, used by [$0022]
+CD:D749 ^(SavedTexts+22)  # ptr24 bank byte of the pointer at CD:D744
+CD:D78D .loword(SavedTexts+16)  # ptr24 low word to CD:D78D, used by [$0022]
+CD:D792 ^(SavedTexts+16)  # ptr24 bank byte of the pointer at CD:D78D
+CD:D7D0 .loword(SavedTexts)  # ptr24 low word to CD:D7D0, used by [$0022]
+CD:D7D5 ^SavedTexts  # ptr24 bank byte of the pointer at CD:D7D0
+CD:D809 .loword(SavedTexts+5)  # ptr24 low word to CD:D809, used by [$0022]
+CD:D80E ^(SavedTexts+5)  # ptr24 bank byte of the pointer at CD:D809
+CD:D85B .loword(SavedTexts+10)  # ptr24 low word to CD:D85B, used by [$0022]
+CD:D860 ^(SavedTexts+10)  # ptr24 bank byte of the pointer at CD:D85B
 CD:D8E5 .loword(Palettes+416)  # ptrarg A of the call at CD:D8EB
 CD:D932 .loword(FramesCC+14741)  # ptr24 low word to CD:D932, used by [$0026]
 CD:D937 ^(FramesCC+14741)  # ptr24 bank byte of the pointer at CD:D932
@@ -74,10 +75,10 @@ CD:DC0B .loword(WindowFills)  # ptrimm, trace.txt:83
 CD:DC41 .loword(WindowFills)  # ptrimm, trace.txt:84
 CD:DC77 .loword(WindowFills)  # ptrimm, trace.txt:85
 CD:DCAD .loword(WindowFills)  # ptrimm, trace.txt:86
-CD:DD24 .loword(data_CDDF00)  # ptr24 low word to CD:DD24, used by [$0022]
-CD:DD29 ^data_CDDF00  # ptr24 bank byte of the pointer at CD:DD24
-CD:DD35 .loword(data_CDDEF3)  # ptrimm, seeds.txt:462
-CD:DD41 .loword(data_CDDEF3)  # ptrimm, seeds.txt:463
+CD:DD24 .loword(SlotDetailsTexts+13)  # ptr24 low word to CD:DD24, used by [$0022]
+CD:DD29 ^(SlotDetailsTexts+13)  # ptr24 bank byte of the pointer at CD:DD24
+CD:DD35 .loword(SlotDetailsTexts)  # ptrimm, seeds.txt:462
+CD:DD41 .loword(SlotDetailsTexts)  # ptrimm, seeds.txt:463
 CD:DF16 .loword(Palettes+640)  # ptrarg A of the call at CD:DF1C
 CD:DF20 .loword(Palettes+736)  # ptrarg A of the call at CD:DF26
 CD:DF2A .loword(Palettes+1312)  # ptrarg A of the call at CD:DF30
