@@ -138,7 +138,7 @@ The names in the script files stand in `db/script/`. Change them there: after th
 |---|---|
 | `names.txt` | variables, flags and fields that all worlds use |
 | `names/things.txt` | what the players own and know: a cell for each ingredient, weapon, charm, formula |
-| `names/<region>.txt` | variables and flags of one part of the story. Behind a line `[map_3B map_3C]` they are valid only in the files of these maps, for the cells from $2834 on that each map uses in its own way |
+| `names/<region>.txt` | variables and flags of one part of the story. Behind a line `[map_3B map_3C]` they are valid only in the files of these maps, for the cells from $2834 on that each map uses in its own way. `map_0A` means its second part as well |
 | `labels/<file>.txt` | scripts: `D4:8123 Village_TalkToFireEyes`; lines with `;` in front of it stand above the script |
 | `maps.txt` | the maps, with the region and what is there; in scripts `MAP_FIRE_EYES_VILLAGE` |
 | `constants.txt` | numbers in the commands that take them: `KIND_`, `ITEM_`, `GOOD_`, `FORMULA_`, `PURSE_`, `SOUND_`, `ERA_`, `WEAPON_`, `ARRIVE_`, `ON_`, `EVENT_`, `OBJ_`, `SET_`, `FACE_`, `PLAY_` |

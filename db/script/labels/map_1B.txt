@@ -1,0 +1,45 @@
+# Names of the scripts in map_1B.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D6:E0A7  Desert_GoToPlateau
+
+; Behind the change of the map stand two loops for the brightness that nothing reaches.
+D6:E0BF  Desert_GoToMarket
+D6:E119  Desert_TalkToAlchemist
+D6:E163  Desert_AskForRide
+D6:E286  Desert_PrintNickname
+D6:E2F3  Desert_PlaceAlchemist
+D6:E30F  Desert_RemoveAlchemist
+
+; The same piece of sand again, one column further.
+D6:E31E  Desert_WrapEast
+D6:E342  Desert_WrapWest
+D6:E366  Desert_WrapNorth
+D6:E3B4  Desert_WrapSouth
+
+; What stands on the sand at desertColumn, desertRow.
+D6:E3FE  Desert_ShowPlace
+D6:E5E5  Desert_MarkCityEnd
+D6:E5EA  Desert_RemoveCityBoat
+D6:E606  Desert_ShowOasis
+D6:E60A  Desert_RemoveOasis
+D6:E625  Desert_PlaceSouthBoat
+D6:E649  Desert_PlaceCityBoat
+D6:E66D  Desert_SailToCity
+D6:E954  Desert_SailToCrustacia
+D6:EC38  Desert_BoardSouthBoat
+D6:ED74  Desert_BoardCityBoat
+D6:EEAC  Desert_HealPlayers
+D6:EEBE  Desert_RestAtOasis
+D6:EF0D  Desert_HearTourToCity
+D7:8000  Desert_HearTourToCrustacia
+D7:819A  Desert_PlaceMonsters
+D7:81F1  Desert_BurstSand
+D7:8205  Desert_ThrowBoyOutOfSand
+
+; 99 bags of rice and 99 jars of spice.
+D7:823B  Desert_FindHiddenGoods
+
+; A hidden place that costs health; who loses too much of it faints and comes out where the goods are.
+D7:82D6  Desert_SinkIntoSand
+D7:8503  Desert_WatchMonstersVanish
+D7:85C8  Desert_Enter

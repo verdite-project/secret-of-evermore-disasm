@@ -1,0 +1,7 @@
+# Names of the scripts in map_04.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:BFDE  AntiquaLanding_GoToPlateau
+D7:BFE8  AntiquaLanding_BoardMachine
+D7:C08D  AntiquaLanding_WalkToMachine
+D7:C0F3  AntiquaLanding_FreePlayers
+D7:C10C  AntiquaLanding_Enter

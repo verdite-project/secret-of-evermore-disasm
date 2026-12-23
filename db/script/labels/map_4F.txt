@@ -1,0 +1,40 @@
+# Names of the scripts in map_4F.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:B3FB  Plateau_OpenCallBeadChest
+D5:B415  Plateau_OpenMoneyChest
+D5:B432  Plateau_FindEthanol1
+D5:B450  Plateau_FindEthanol2
+D5:B46E  Plateau_FindEthanol3
+D5:B48C  Plateau_FindEthanol4
+D5:B4A6  Plateau_FindRoot
+D5:B4C4  Plateau_FindLimestone1
+D5:B4E2  Plateau_FindLimestone2
+D5:B500  Plateau_FindWax1
+D5:B51E  Plateau_FindWax2
+D5:B538  Plateau_FindWax3
+D5:B556  Plateau_FindVinegar
+D5:B574  Plateau_FindBone
+D5:B592  Plateau_FindBrimstone1
+D5:B5B0  Plateau_FindBrimstone2
+D5:B5CE  Plateau_GoToBlimpsCave
+D5:B5DC  Plateau_GoThroughCaveFromBelow
+D5:B649  Plateau_GoThroughCaveFromAbove
+D5:B6B5  Plateau_GoToCrustacia
+D5:B6C3  Plateau_GoToAntiquaLanding
+
+; Behind the change of the map stand two loops for the brightness that nothing reaches.
+D5:B6D1  Plateau_GoToDesert
+
+; Blimp finds the players at the bottom.
+D5:B729  Plateau_FallIntoGap
+D5:B7CB  Plateau_MovePlayerUp
+D5:B80D  Plateau_MovePlayerDown
+D5:B859  Plateau_MovePartnerUp
+D5:B8B4  Plateau_MovePartnerDown
+D5:B919  Plateau_MovePartnerRight
+
+; The rock that Tiny threw at the colosseum breaks a way open.
+D5:B945  Plateau_LandTinysRock
+D5:BA3F  Plateau_LearnCrush
+D5:BAAA  Plateau_PlaceMonsters
+D5:BABF  Plateau_Enter

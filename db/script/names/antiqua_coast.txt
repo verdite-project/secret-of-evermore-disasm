@@ -1,0 +1,380 @@
+# Antiqua's coast, desert, colosseum and Nobilia. docs/story/crustacia.md, desert.md, nobilia.md
+# --- the story, in this order
+$225F.0   blimpMetInAntiqua     # his bridge lies over the gap on the plateau
+$22F3.0   crushLessonDue        # the dog has been before the ruler; now the boy, still at Blimp's, learns Crush on the plateau
+$22EE.6   buyTextsAtLeft        # during the lesson: Shop_BuyIngredients puts its texts in the left window
+$225D.3   meetingDue            # the market closes, everybody goes to the city square: before the fight with Vigor and again for the ceremony with the Diamond Eyes
+$22EF.1   meetingAnnounced      # the boy has said that they must go to the square
+$2513 u16 meetingClockStart     # frames when the players came to the market first
+$2515 u16 meetingMinutes        # 15 to 1, what the people say
+$225F.5   vigorBeaten           # Aegis sets it again
+$22D9.3   aegisBeaten
+# --- on the way
+$234C u8  crustaciaRoom         # 1 inn, 2 shop, 3 armor shop, 4 tavern, 5 cave
+$22DF.1   crustaciaLiftUp
+$22F2.2   crustaciaEntered      # nothing reads it
+$22F2.3   dogToldToStay         # at the first ladder; the boy does not say it again
+$24D3 s16 crustaciaLift
+$24D5 s16 crustaciaLiftRope
+$2260.7   metAmuletDealer
+$22DF.3   metTinyAtRock         # the boy has lifted it with Levitate
+$22DF.4   tinyThrewRock         # it flies to the plateau
+$22DF.5   tinysRockLanded       # the plateau has a new way
+$22DF.2   crossingRopeAtRight
+$24D7 s16 crossingRope          # what the players hang on
+$22D8.5   riverCaveOpen
+$22F2.7   palaceGuardWasRude
+$22C6.0   palaceGateCallBeadFound
+$22CF.4   palaceCourtGoldFound
+$22F2.6   horaceToldAboutTiny
+$244D s16 adviser
+$22EC.6   inNobiliaShop         # NOBILIA_INTERIORS shows the shop, not the inn
+$22ED.5   metNobiliaShopkeeper
+$2447 s16 atlasAmuletPrice
+$22F3.1   squareWalkerStops     # only a script that nothing reaches tests it, nothing sets it
+$2271.0   cellsArmorTaken       # nothing sets these three: the chests can be opened again and again
+$2271.4   cellsBraceletTaken
+$2271.7   cellsHelmetTaken
+# --- the desert
+$22FC s8  desertRow             # 0 at the plateau, 17 at the city
+$22FD s8  desertColumn          # 0 to 7, then 0 again
+$22F3.3   atDesertCityEnd       # the players come from the city or stand in the last row
+$22F3.4   desertRidePaid
+$22D9.6   desertFareKnown
+$22D9.7   heardTourToCity
+$22DA.0   heardTourToCrustacia
+$22E9.5   boatmanInsulted       # nothing sets it; the ride would cost three amulets
+$22E8.3   healedByHiddenGoods
+# --- the market
+$2261.2   centurionCapeTraded
+$2261.3   centurionHelmTraded
+$2261.4   glovesOfRaTraded
+$2263.3   jadeDiskTraded        # each charm only once. The bazaar of Ivor Tower asks for them
+$2263.4   sunStoneTraded
+$2263.5   silverSheathTraded    # for goods; not set when the Sun Stone paid for it
+$2263.6   moxaStickAtTrader     # he gives it back for the Ruby Heart
+$2263.7   moxaStickTraded
+$2369 s16 moxaSwapPrice         # 25 jewels more are asked; it grows by 30 up to 150
+$243F s16 charmToTake           # like charmWanted: 2 * number of a charm, the engine takes it away
+$225D.4   marketJewelsFound
+$225D.5   slowDayComplaintHeard
+$225D.6   amuletDealerGaveUp    # he has gone down to three amulets for one bag of rice
+$228B.1   metSpiceTrader1
+$228B.2   metSpoonTrader
+$228B.3   gourdOffered
+$228B.4   metPotTrader
+$228B.5   metAmuletTrader
+$228B.6   metBeadTrader1        # nothing sets it
+$228B.7   metSpiceTrader3
+$2365 s16 spiceTrader2Visits
+$2389 s16 marketTaunts          # bit 0: goats are allowed, was said. The rest: how often the chickens were taunted too long
+$23B7 s16 marketPerson          # who is sent away now
+$236B s16 philosopherForm       # 0 himself, 1 goat, 2 chicken, 3 basket, 4 he was spared
+$244F s16 philosopherLine
+$2451 s16 philosopherTalks
+$254D u16 philosopherSpokeAt    # frames
+$22EB.7   philosopherSpared
+$22E6.1   philosopherPaid       # 500 jewels, from then on one
+# --- things on the ground and in chests
+$22C0.4   crossingEthanol1Found
+$22C0.5   crossingEthanol2Found
+$22C0.6   crossingVinegarFound
+$22C0.7   crossingLimestone1Found
+$22C1.0   crossingLimestone2Found
+$22C1.1   crossingBrimstone1Found
+$22C1.2   crossingBrimstone2Found
+$22C1.3   crossingWaxFound
+$22C1.4   crossingAshFound
+$22C1.5   crossingRootFound
+$22C1.6   crossingWater1Found
+$22C1.7   crossingWater2Found
+$22CF.5   palaceCourtVinegar1Found
+$22CF.6   palaceCourtVinegar2Found
+$22CF.7   palaceCourtWater1Found
+$22D0.0   palaceCourtWater2Found
+$22D0.1   palaceCourtWater3Found
+$22D0.2   palaceCourtRoot1Found
+$22D0.3   palaceCourtRoot2Found
+$22D0.4   palaceCourtBone1Found
+$22D0.5   palaceCourtBone2Found
+$22D0.6   palaceCourtLimestoneFound
+$22B6.3   colosseumGateWater1Found
+$22B6.4   colosseumGateWater2Found
+$22B6.5   colosseumGateWater3Found
+$22B6.6   colosseumGateOil1Found
+$22B6.7   colosseumGateOil2Found
+$22B7.0   colosseumGateCrystal1Found
+$22B7.1   colosseumGateCrystal2Found
+$22B7.2   colosseumGateClay1Found
+$22B7.3   colosseumGateClay2Found
+$22B7.4   colosseumGateClay3Found
+$22B7.5   colosseumGateVinegar1Found
+$22B7.6   colosseumGateVinegar2Found
+$22B7.7   colosseumGateVinegar3Found
+$22B8.0   colosseumGateAtlasAmuletFound
+$2271.1   cellsPetalTaken
+$2271.2   cellsWax1Taken
+$2271.3   cellsCallBead1Taken
+$2271.5   cellsWax2Taken
+$2271.6   cellsCallBead2Taken
+$2273.3   blimpsCaveWaxTaken
+$2273.4   blimpsCaveAshTaken
+$226B.2   crustaciaRoomsWater1Taken
+$226B.3   crustaciaRoomsClayTaken
+$226B.4   crustaciaRoomsWaxTaken
+$226B.5   crustaciaRoomsWater2Taken
+$226B.6   crustaciaRoomsNectar1Taken
+$226B.7   crustaciaRoomsNectar2Taken
+$22D0.7   palaceGateVinegarFound
+$22D1.0   palaceGateWater1Found
+$22D1.1   palaceGateWater2Found
+$22D1.2   palaceGateLimestone1Found
+$22D1.3   palaceGateLimestone2Found
+$226B.0   plateauCallBeadTaken
+$226B.1   plateauMoneyTaken
+$22B4.5   plateauEthanol1Found
+$22B4.6   plateauEthanol2Found
+$22B4.7   plateauEthanol3Found
+$22B5.0   plateauEthanol4Found
+$22B5.1   plateauRootFound
+$22B5.2   plateauLimestone1Found
+$22B5.3   plateauLimestone2Found
+$22B5.4   plateauWax1Found
+$22B5.5   plateauWax2Found
+$22B5.6   plateauWax3Found
+$22B5.7   plateauVinegarFound
+$22B6.0   plateauBoneFound
+$22B6.1   plateauBrimstone1Found
+$22B6.2   plateauBrimstone2Found
+[map_04 map_3A]
+$2834 s16 machine
+[map_3A]
+$2838 s16 horace
+[map_07]
+$2834.0   ridesAlone            # the partner stands on the other side
+$2834.1   playerAtRight
+$2834.2   partnerAtRight
+$2835 s8  ropeStep
+[map_08]
+$2836 s16 squareBoy1            # those who watch the meeting
+$2838 s16 squareBoy2
+$283C s16 squareGirl
+$283E s16 squareMan1
+$2840 s16 squareMan2
+$2842 s16 squareWoman1
+$2844 s16 squareWoman2
+$2846 s16 squareOldMan1
+$2848 s16 squareOldMan2
+$284A s16 squareOldWoman
+$284C s16 squareAdviser
+$284E s16 tiny
+$2850 s16 brightness
+$2852 s16 horace
+$2854 s16 madronius
+$2856 s16 craterGuardTalk       # his two texts in turn
+[map_09]
+$2836 s16 citizen1
+$2838 s16 citizen2
+$283A s16 citizen3
+$283C s16 citizen4
+$283E s16 citizen5
+$2840 s16 ruler
+$2842 s16 explosion1
+$2844 s16 explosion2
+$2846 s16 explosion3
+$2848 s16 explosion4
+$284A s16 explosion5
+$284C s16 brightness
+$284E s16 horace
+$2850 s16 tiny
+$2852 s16 madronius
+$2854 s16 leftBlast1            # what blocks the three ways
+$2856 s16 leftBlast2
+$2858 s16 rightBlast1
+$285A s16 rightBlast2
+$285C s16 lowerBlast1
+$285E s16 lowerBlast2
+$2860 s16 energyCore
+$2862 s16 aegis
+$2864 s16 aegisFace
+$2866 s16 faceKind              # which of the three faces shoots, and what helpers it calls
+$2868 s16 helpersAlive
+$2870 s16 helper1
+$2872 s16 helper2
+$2874 s16 helper3
+$2876 s16 leftEyeX              # the Diamond Eyes fly into the statue
+$2878 s16 rightEyeX
+$287A s16 eyesY
+$287C s16 leftEyeGoalX
+$287E s16 rightEyeGoalX
+$2880 s16 eyesGoalY
+$2882 s16 rightEye
+$2884 s16 leftEye
+$288A s16 coreX
+$288C s16 coreY
+[map_0A]
+$2834.0   meetingMusicPlays
+$2834.1   goodsPrinted          # Market_ListGoods prints, otherwise it only counts
+$2834.2   goodsListDone
+$2834.3   nothingToAppraise
+$2834.4   moreGoodsOffered
+$2834.5   moreGoodsChosen
+$2834.6   goodsSold
+$2835 s16 marketOldMan1
+$2837 s16 marketOldMan2
+$2839 s16 marketDoubter
+$283B s16 marketOldMan3
+$283D s16 marketOldWoman1
+$283F s16 marketBeliever
+$2841 s16 marketOldWoman2
+$2843 s16 marketWoman1
+$2845 s16 marketWoman2
+$2847 s16 marketWoman3
+$2849 s16 marketMan1
+$284B s16 marketWatchingMan
+$284D s16 marketMan2
+$284F s16 marketMan3
+$2851 s16 marketBoy1
+$2853 s16 marketBoy2
+$2855 s16 marketGirl1
+$2857 s16 marketWatchingGirl
+$2859 s16 marketGirl2
+$285B s16 amountWanted
+$285D s16 potsBefore
+$285F s16 goodsListed           # so far on this page
+$2861 s16 riceLine              # the line of each good in the list of the appraiser; 0 = not in it
+$2863 s16 spiceLine
+$2865 s16 spoonsLine
+$2867 s16 beadsLine
+$2869 s16 perfumeLine
+$286B s16 chickensLine
+$286D s16 chickenTouches
+$286F s16 tapestriesLine
+$2871 s16 goldenJackalsLine
+$2873 s16 potsLine
+$2875 s16 jeweledScarabsLine
+$2877 s16 limestoneTabletsLine
+$2879 s16 amuletsLine
+$287B s16 magicGourdLine
+$287D s16 chocoboEggLine
+$287F s16 armorPolishLine
+$2881 s16 rubyHeartLine
+$2883 s16 jadeDiskLine
+$2885 s16 sunStoneLine
+$2887 s16 moxaStickLine
+$2889 s16 silverSheathLine
+$288B s16 priceOffered
+$288D s16 moreLine              # the line that leads to the next page
+$288F s16 goodsPage
+$2891 s16 goodsTotal
+$2895 s16 philosopherDice
+$2899 s16 chickenKeeperTalks
+$289B s16 colosseumGuardTalks
+$289D u16 marketAnswer
+$289F u16 marketAnswer2
+[map_0B]
+$2834.0   underWater            # the dive works only with testMode
+$2834.1   divingIn
+$2835 s16 caretaker
+$2837 s16 caretakersWife
+$2839 s16 caretakerTalks
+$283B s16 caretakersWifeTalks
+$283D s16 ripple1
+$283F s16 ripple2
+$2841 s16 ripple3
+$2843 s16 poolStep              # 0 outside, 1 edge, 2 and 3 in the water
+$2845 s16 swimLastX
+$2847 s16 swimLastY
+$2849 s16 swimX
+$284B s16 swimY
+$2855 u16 diveNow
+$2857 u16 diveLast
+$2859 u16 diveFrames
+$285B u16 diveHurtsDone         # one point every 8 frames
+$285D u16 diveHurt
+$285F u16 diveNotes             # one every 32 points
+[map_0C]
+$2834 s16 throwSpeed
+$2836 s16 hiddenRogue
+$2838 s16 spider                # it shows the way behind the wall
+$2897 s16 brightness            # nothing reaches it
+[map_1B]
+$2834.2   boatSails
+$2834.3   boatWasUsed
+$2834.4   atSinkingPlace
+$2847 s16 desertBoat
+$2849 s16 desertAlchemist
+$2851 s16 sandBurst
+$283B s16 rideBoyX
+$283D s16 rideDogX
+$283F s16 rideBoatX
+$2841 s16 rideBoyY
+$2843 s16 rideDogY
+$2845 s16 rideBoatY
+[map_1C]
+$2834.0   talkAfterLift
+$2835 s16 gateMan
+$2837 s16 tiny
+$2839 s16 tinysRock
+$2843 s16 gateBoy
+$2845 s16 gateWoman
+$2847 s16 gateGirl
+$2849 u16 liftStart             # frames
+[map_1D]
+$2834.0   shortStart            # Vigor does not look at the player before he runs on the spot
+$2834.1   vigorFightOver
+$2834.2   vigorStepsHeard
+$2835 s16 vigor
+$2837 s16 brightness
+$2839 s16 pillarPiece2X
+$283B s16 pillarPiece2Y
+$283D s16 pillarPiece1GoalY
+$283F s16 pillarPiece2GoalY
+$2841 s16 pillarPiece1
+$2843 s16 pillarPiece2
+$2845 s16 vigorAttack           # 0 none, 1 the crowd throws, 2 strike, 3 strike or crowd
+$2847 s16 vigorDirection        # 12 left, 4 right
+$2849 s16 thrownThing
+$284B s16 vigorMotion           # 0 stands, 1 charges, 2 walks to a side, 3 runs on the spot
+[map_1E]
+$2834 s16 brightness
+$2836 s16 tiny
+[map_2E]
+$2834 s16 brightness
+[map_30]
+$2834 s16 boxer1
+$2836 s16 boxer2
+$283A s16 drinker1
+$283C s16 drinker2
+$2842 s16 barkeeper
+$2844 s16 tinysBrother
+$2846 s16 amuletDealer
+$2848 s16 whispers
+$284A s16 crustaciaShopkeeper
+$284C s16 crustaciaArmorSeller
+$284E s16 crustaciaInnkeeper
+$2852 s16 explorerTalks
+[map_4C]
+$2834 s16 palaceGuardTalks
+[map_4D]
+$2834 s16 ruler
+$2836 s16 brightness
+$2838 s16 dogSlideSpeed
+$283A s16 horace
+$2844 s16 runner
+[map_4F]
+$2835 s16 brightness
+$2839 s16 landingRock
+$2841 s16 gapBottomY
+$2843 s16 gapLedgeRight
+$2845 s16 gapLedgeLeft
+[map_68]
+$2834.1   liftRidesAlone        # the dog is not on it
+$2835 s8  liftStep
+$2836 s8  shoreManTalk          # his two texts in turn
+$2839 s16 brightness
+$283B s16 lookout               # in the crow's nest
+$2841 s16 carltron
+$2843 s16 carltronX
+$2845 s16 carltronY
+[all]

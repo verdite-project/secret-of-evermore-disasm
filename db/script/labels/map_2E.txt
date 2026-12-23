@@ -1,0 +1,16 @@
+# Names of the scripts in map_2E.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:B140  BlimpsCave_OpenWaxChest
+D5:B15A  BlimpsCave_OpenAshChest
+D5:B174  BlimpsCave_GoToAntiquaPlateau
+D5:B17E  BlimpsCave_WakeAfterFall
+
+; Teaches Revive once Vigor is beaten.
+D5:B207  BlimpsCave_TalkToBlimp
+
+; The same talk for players who came in on foot.
+D5:B26F  BlimpsCave_MeetBlimp
+
+; Then the story goes on with the dog, in the court of the palace.
+D5:B2CA  BlimpsCave_HearAboutAntiqua
+D5:B329  BlimpsCave_Enter

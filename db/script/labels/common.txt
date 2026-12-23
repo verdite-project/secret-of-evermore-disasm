@@ -156,6 +156,9 @@ D2:CAC4  Exchange_Talk
 ; Whom the players have spoken to in the village of Fire Eyes: forgotten when they leave it, so that everybody says the first thing again.
 D2:CC2B  Village_ForgetTalks
 
+; How long until the big meeting in Nobilia. The third test has the number of the second, so 13 never comes.
+D2:CC6C  Meeting_CountMinutes
+
 ; What a trader says when the dog leads. Six of them, spread over the traders.
 D2:CD89  Market_RefuseDogByPolicy
 D2:CD90  Market_RefuseDogNoTreats

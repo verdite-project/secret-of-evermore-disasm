@@ -1,0 +1,16 @@
+# Names of the scripts in map_4C.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D5:D545  PalaceGate_FindVinegar
+D5:D563  PalaceGate_FindWater1
+D5:D581  PalaceGate_FindWater2
+D5:D59F  PalaceGate_FindLimestone1
+D5:D5BD  PalaceGate_FindLimestone2
+D5:D5DB  PalaceGate_GoToPalaceCourt
+D5:D5EA  PalaceGate_GoToSquare
+D5:D5F4  PalaceGate_TalkToBystander
+
+; Its flag gets the giftTaken of an earlier find, no result of its own.
+D5:D608  PalaceGate_FindCallBead
+D5:D639  PalaceGate_TalkToLeftGuard
+D5:D6A7  PalaceGate_TalkToRightGuard
+D5:D6FC  PalaceGate_Enter
