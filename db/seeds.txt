@@ -520,3 +520,5 @@ ptrimm CD:DD35 bank=8D
 ptrimm CD:DD41 bank=8D
 # the four tiles of the weather particles: the step of the animation comes from D1:C14B
 ptrimm D1:C133 bank=91
+# palettes by the word +$2E7 of the saved game, 0: none; the pictures of the same number are at CD:E00B
+ptrfield CD:DFAD ptr16 bank=90 stride=2 count=7
