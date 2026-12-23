@@ -106,7 +106,7 @@ such a command in that script. Command $33 sends `SND_STOP_OWNED`, switches the 
 `Sound_PlaySong`. Before that the old song fades: `musicFadeStep` 7E:009B is $F0 (script command, CC:DC74) or $F8 (CE:E1B5), and `Sound_StepFade` sends the volume in
 each frame. At the end it stops all sound.
 
-RAM: `musicVolume` 7E:009A, `soundTag` 7E:009F, `soundPack` 7E:0E4B, `songNumber` 7E:0E4D, `effectNumber` 7E:0E4F, `scriptEffectPitch` 7E:243B (pitch of the next
+RAM: `musicVolume` 7E:009A, `soundTag` 7E:009F, `soundPack` 7E:0E4B, `songNumber` 7E:0E4D, `effectNumber` 7E:0E4F, `soundPitch` 7E:243B (pitch of the next
 effect of a script, sent before it with `SND_NEXT_PITCH`). The others are in `db/modules/sound/ram.txt`.
 
 ## Commands of the main CPU

@@ -1,6 +1,6 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C4:3874 head Addresses, by boyWeapon: nothing, the 13 weapons and behind them two more shells of the bazooka.
-C4:388E head The three shells, by shotKind.
+C4:3874 head Addresses, by boyWeapon: nothing, the 13 weapons and behind them two more shots of the bazooka.
+C4:388E head The three shots, by shotKind.
 C4:3894 head The 40 pieces of armour, by 2 * number (1-12 body, 13-24 head, 25-36 arm, 37-40 collars).
 C4:38E6 head 15 records Weapon.
 C4:3B02 head 40 records Armor.
@@ -26,5 +26,5 @@ C4:5E6B head Factor of the power; 0 = the effect has no power.
 C4:5EB1 head For Bead_GetPower: 0 = damage, 2 = healing, negative = none.
 C4:5EF7 head The 16 powers of the helpers, by 2 * number: TARGET_*, power, group, effect, entry in the ring.
 C4:5F77 head Read by nothing: the lists of the helpers stand in the code.
-C4:5F97 head Effects of the 23 formulas that monsters cast through a script, and their names.
+C4:5F97 head Effects of the 23 formulas that enemies cast through a script, and their names.
 C4:601F head 35 records of 4 bytes: two ingredients, then how many of each.

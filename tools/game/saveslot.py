@@ -124,7 +124,7 @@ def change(path, n, pairs):
 
 REAL = {"place": "Proof", "boyName": "Abcde", "dogName": "Vwxyz", "boyHitPoints": 123, "dogHitPoints": 45, "boyMaxHitPoints": 234, "dogMaxHitPoints": 67,
         "boyExperience": 70000, "dogExperience": 80000, "boyLevel": 17, "dogLevel": 23, "mapNumber": 0x38, "windowStyle": 0, "menuFill": 0,
-        "storyEra": 2, "landingPlace": 0xFFFF, "equipment": bytes(12), "money": bytes.fromhex("393000" "a08601" "e80300" "4b0000"), "moneyPurse": 3,
+        "storyEra": 2, "landingPlace": 0xFFFF, "equipment": bytes(12), "money": bytes.fromhex("393000" "a08601" "e80300" "4b0000"), "purse": 3,
         "setFormulas": b"\xff" * 9}
 INPUTS = """wait 600
 press Start 4 60

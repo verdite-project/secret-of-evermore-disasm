@@ -38,7 +38,7 @@ D1:C76C local restart
 D1:C7A0 local run
 D1:C7A8 local off
 D1:C7C2 local start
-D1:C7F5 routine LightCircle_Begin
+D1:C7F5 routine LightCircle_Start
 D1:C899 routine LightCircle_Draw
 D1:C935 local drawArcs
 D1:C964 local nextPoint

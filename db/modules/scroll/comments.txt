@@ -5,12 +5,13 @@ D0:9379 head layer1Left to layer1Bottom. Clobbers A, X, Y, 7E:0002, 7E:0008-0014
 D0:93AA head The same for BG2.
 D0:93DF head In: 7E:0002 = VRAM address of the layer's map, sourcePtr = offset of its word in a MapBlock, xArg, yArg = first
 D0:93DF head cell.
-D0:94AB head Puts the camera where cameraGoalX, cameraGoalY lead it, or around the controlled object, and draws the map anew.
-D0:94AB head In: 16-bit A and index, screen off. Clobbers A, X, Y and what Map_FillLayer does.
+D0:94AB head Puts the camera where cameraGoalX, cameraGoalY lead it, or around the controlled object, and draws
+D0:94AB head the map anew. In: 16-bit A and index, screen off. Clobbers A, X, Y, 7E:0002-0006, 7E:0016-0018,
+D0:94AB head 7E:0048, 7E:0059-005B, sourcePtr and what Map_FillLayer does.
 D0:94CD head The same with the middle of the screen at X, Y (map pixels), inside of scrollMinX to scrollMaxY.
 D0:9545 head Out: carry set if xArg, yArg is a place inside the map where an object can stand (standMinX to standEndY). In:
 D0:9545 head 16-bit A, DB with low RAM. Clobbers A.
-D0:9561 head Out: carry set if currentObject can stand at xArg, yArg on the storey levelArg: inside the map, and the box of
+D0:9561 head Out: carry set if currentObject can stand at xArg, yArg on the level levelArg: inside the map, and the box of
 D0:9561 head 16 x 10 pixels around its feet meets no solid part (Map_GetSolidShape). In: 16-bit A and index. Clobbers A, X,
 D0:9561 head Y, cellAttrArg, 7E:0056, 7E:0066, 7E:0068.
 D0:9649 head 18 outlines for ShapeLeftEnds and ShapeRightEnds: for each of 22 lines, from 6 above to the bottom of a cell,
@@ -37,10 +38,12 @@ D0:999C head shown; sourcePtr = place of the word in a MapBlock in 7F; vramArg =
 D0:999C head of the layer's map.
 D0:99FB head The same for a column, with the way in x in 7E:000A.
 D0:9A58 head In: A = place in the map in VRAM, Y = value for VMAIN.
-D0:9A81 head Scroll modes (byte 8 of a map, scrollMode): tables ScrollStarts and ScrollSteps. A start routine runs when the
-D0:9A81 head map is loaded, a step in every frame: it makes the scroll values of BG1 and BG2 from screenX, screenY. In:
-D0:9A81 head 16-bit A and index, DB with low RAM and the PPU registers. Clobbers A, X, Y, the scratch cells 7E:0002-0014.
-D0:9A81 head Mode 0: both layers go with the camera.
+D0:9A81 head Scroll modes (byte 8 of a map, scrollMode): tables ScrollStarts and ScrollSteps. A start routine
+D0:9A81 head runs when the map is loaded, a step in every frame: it makes the scroll values of BG1 and BG2 from
+D0:9A81 head screenX, screenY. In: 16-bit A and index, DB with low RAM and the PPU registers. Clobbers A, X, Y,
+D0:9A81 head the scratch cells 7E:0002-0014. Mode 0: both layers go with the camera. The two `stz` to $2417 and
+D0:9A81 head $2419 of this and the next start routines are meant for scrollOriginX and scrollOriginY, but with
+D0:9A81 head this DB they reach no RAM.
 D0:9AAA head Mode 1.
 D0:9ACF head BG2 goes with the camera. BG1 moves against the controlled object, inside the map, and its mosaic changes by
 D0:9ACF head chance: what shows is a reflection.
@@ -61,7 +64,7 @@ D0:9D45 head The same for mode 5, with frameClock added to the position.
 D0:9DC5 head Mode 5: the same three tables, $FFFF ends.
 D0:9DE3 head Nothing calls it: a map with stripes ends by Map_Load, which turns the IRQ off.
 D0:9DE8 head Out: A = shape that is solid for currentObject at levelArg, 0 = nothing, $F = all, flags set by it. In:
-D0:9DE8 head cellAttrArg = attributes of the cell, 16-bit A and index. First bits 8-11 (who is kept out), then the storey:
+D0:9DE8 head cellAttrArg = attributes of the cell, 16-bit A and index. First bits 8-11 (who is kept out), then the level:
 D0:9DE8 head another one is solid altogether, except as docs/scene.md says. Clobbers A, X.
 D0:9E73 head Shape by shape for blocks with bit 13: all 0.
 D0:9E93 head Camera of a frame: goes to cameraGoalX, cameraGoalY or keeps the controlled object and secondCameraObject inside
@@ -69,8 +72,9 @@ D0:9E93 head the inner window, stays between scrollMinX and scrollMaxY, and move
 D0:9E93 head screenX, screenY with the earthquake, and the shown range for the scripts. In: 16-bit A and index. Clobbers A,
 D0:9E93 head X, Y, 7E:0012-0016.
 D0:9FC9 head Moves the camera so that the place A, Y lies in the inner window.
-D0:A001 head Moves the camera and all active objects by whole tile maps, so that the picture stays as it is: for maps that
-D0:A001 head repeat without an end. In: 7E:000E, 7E:0010 = way in x and y, 512 pixels each, 0-127; 16-bit A and index, DB
-D0:A001 head with low RAM. An object that could not stand at its new place stays. Clobbers A, X, Y, xArg, yArg, levelArg and
-D0:A001 head what Map_CanStandAt does.
+D0:A001 head Moves the camera and all active objects by whole tile maps, so that the picture stays as it is:
+D0:A001 head for maps that repeat without an end. In: 7E:000E, 7E:0010 = way in x and y, 512 pixels each,
+D0:A001 head 0-127; 16-bit A and index, DB with low RAM. An object that could not stand at its new place stays.
+D0:A001 head Clobbers A, X, Y, xArg, yArg, levelArg, 7E:0002-0008, 7E:000E-0012, 7E:004C-004E, 7E:0052-0054,
+D0:A001 head 7E:0059-005B and what Map_CanStandAt does.
 D0:A0B1 head Only returns.

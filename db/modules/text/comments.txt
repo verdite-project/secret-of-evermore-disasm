@@ -56,12 +56,12 @@ CC:A30B head The other codes: Text_PutChar does them.
 CC:A30C head Draws a letter. Letter by letter, a frame passes behind every second one (TEXT_SECOND_LETTER).
 CC:A346 head End of a line: moves the pen down. When the next line does not fit, waits for a button (not with the screen
 CC:A346 head off) and clears the window. With TEXT_ENDED it goes back to the caller of Text_Print.
-CC:A3AF head Puts one letter into a window at the pen and moves the pen, or does one code. In: A = letter or code, 0 = nothing,
-CC:A3AF head Y = Window, 16-bit A and index, DB = $80. Out: Y as before. Clobbers A, X, currentWindow, xArg, yArg, 7E:0002-0014,
-CC:A3AF head 7E:0032, 7E:0042, sourcePtr, vramArg. Letters end at $83; the pictures $80 to $83 can be drawn like this, but not
-CC:A3AF head in a text.
+CC:A3AF head Puts one letter into a window at the pen and moves the pen, or does one code. In: A = letter or
+CC:A3AF head code, 0 = nothing, Y = Window, 16-bit A and index, DB = $80. Out: Y as before. Clobbers A, X,
+CC:A3AF head currentWindow, the scratch cells 7E:0002-005F. Letters end at $83; the pictures $80 to $83 can be
+CC:A3AF head drawn like this, but not in a text.
 CC:A3C7 head Index 2 * (code - $80); 0 = no routine, the game would crash.
-CC:A41C head Code $85: waits for a button without a mark. Clobbers A, X, Y.
+CC:A41C head Code $85: waits for a button without a mark. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:A436 head Code $8A: notes a place of the choice (choiceMarks) with the hand that points left, and leaves room for it.
 CC:A472 head Code $8B: the same with the hand that points right. Choice_Run draws the hands.
 CC:A4AE head Code $8E: letters have a shadow.

@@ -8,7 +8,7 @@
 7E:05B1 $64 textLine           note=line that is drawn next, copied from the text; a 0 ends it
 7E:061F 2 choiceCount          note=marks of the choice that were drawn; the cursor goes from one to the next
 7E:0621 2 choiceFlags          note=bit 1: up from the first and down from the last mark leave the choice. Nothing sets it
-7E:0623 $8C choiceMarks        of=ChoiceMark
+7E:0623 $80 choiceMarks        of=ChoiceMark note=32; nothing counts them
 7E:0B6F 2 textPauseTimer       note=frames of the pause in the text that are left
 7E:2000 $10 tabStops           note=x of the tabulators, pixels from the margin, bytes, rising; the last is $FF
 7E:2535 $10 textNumbers        note=numbers that the codes $A1 to $A8 print: code & 7 is the place in this list

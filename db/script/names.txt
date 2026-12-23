@@ -8,13 +8,13 @@
 +$10  flags
 +$12  flags2
 +$14  flags3
-+$18  layer
-+$1A  x
-+$1C  y
++$18  level
++$1A  xPos
++$1C  yPos
 +$22  direction
-+$2A  health
-+$66  script
-+$68  events
++$2A  hitPoints
++$66  scriptId
++$68  scriptFlags
 +$76  damage
 # --- read by the engine
 $2348 u8  purse         :purse           # offset of the purse in use: 0, 3, 6, 9
@@ -48,20 +48,21 @@ $2401 s16 cameraLeft      # what the camera shows, set by the engine
 $2403 s16 cameraRight
 $2405 s16 cameraTop
 $2407 s16 cameraBottom
-$2413 s16 cameraBoxTop    # the camera follows when the player is nearer than this to the upper or lower edge
-$2415 s16 cameraBoxBottom
-$2421 s16 stepX           # where the player was who started a script by a step
-$2423 s16 stepY
-$2425 s16 stepLevel       # height level, 0 = the highest, 3
-$22FA s8  parallaxX       # speed of the far layer
-$22FB s8  parallaxY
+$2413 s16 cameraMarginTop
+$2415 s16 cameraMarginBottom
+$2421 s16 triggerX        # where the player was who started a script by a step, or the one he talks to
+$2423 s16 triggerY
+$2425 s16 triggerLevel    # height level, 0 = the highest, 3
+$22FA s8  scrollFactorX   # speed of the far layer
+$22FB s8  scrollFactorY
 $23C5 s16 frontHeight     # objects higher than this, 1/16 pixel, are drawn in front of everything
-$23C9 s16 particles       # 1 starts the effect of falling pieces, -1 ends it
+$23C1 s16 flyersInFront   # not 0: objects with OBJ_MAP_EDGE_ONLY are drawn in front of everything, whatever the block says
+$23C9 s16 weatherState    # 1 starts the effect of falling pieces, -1 ends it
 $2433 s16 generatorCount  # for the next object that is a generator: how many monsters it makes. 1 when nothing is set
-$2437 s16 paletteSet      # with which of the background palettes of the map header it begins
-$2533 u16 spawnOwner      # for the next object: whom it follows, as the pets of the children do
-$23DF s16 spawnHomeX      # for the next object: where it belongs, when that is not where it appears
-$23E1 s16 spawnHomeY
+$2437 s16 mapPaletteSet   # with which of the background palettes of the map header it begins
+$2533 u16 newFoe          # for the next object: whom it follows, as the pets of the children do
+$23DF s16 newHomeX        # for the next object: where it belongs, when that is not where it appears
+$23E1 s16 newHomeY
 $22EB.0   palettesHeld    # the engine leaves the colours alone, as long as a script makes everything white. 0 on every new map
 $22EA.2   noSavedGame     # then the intro cannot be left with a button
 $22EA.3   skipAllowed     # a button sets skipPressed
@@ -92,8 +93,8 @@ $23BF s16 noAttack        # not 0: the players cannot strike, as in villages. 0 
 $243D s16 charmWanted     # 2 * number of a charm: the engine gives it to the players. -1 = nothing to do
 $2360 u8  weaponKind      # what the boy holds: 0 sword, 2 axe, 4 spear, 6 bazooka
 $235F u8  weaponHeld      :weapon
-$23E5 s16 boyStats        # address of the values of each; +$0F highest number of hit points
-$23E7 s16 dogStats
+$23E5 s16 boyKindAddress        # address of the values of each; +$0F highest number of hit points
+$23E7 s16 dogKindAddress
 $234A u8  callBeadLimit
 $23CD s16 boyPalette      # colours of a cave or cloud instead of their own, 0 = none
 $23CF s16 dogPalette
@@ -104,7 +105,7 @@ $2385 s16 boyLeftX        # where they stood when a scene moved them
 $2387 s16 boyLeftY
 $2381 s16 dogLeftX
 $2383 s16 dogLeftY
-$2445 s16 lastFormula   :formula # the formula learned last: the cursor of the list starts there
+$2445 s16 lastFormulaLearned   :formula # the formula learned last: the cursor of the list starts there
 # --- going from map to map
 $22EB.5   arriving        # the players come from another map; 0 on entering means a start in the middle, as when testing
 $238F s16 arrivalWay    :arrival # how script Map_Arrive brings them in
@@ -169,7 +170,7 @@ $23AD s16 lightX          # circle of light: middle, radius, how fast it grows, 
 $23AF s16 lightY
 $23B1 s16 lightRadius
 $23B3 s16 lightGrowth
-$23B5 s16 lightMode
+$23B5 s16 lightState
 # --- told by several parts of the story
 $22FE s8  friendsFetched     # at the end: how many of Fire Eyes, Horace and Camellia are on board
 $22EC.4   sceneFromOtherMap  # set before a change of the map: the next map goes on with a scene

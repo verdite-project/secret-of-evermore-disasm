@@ -1,6 +1,8 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-CF:9817 head Uses the time until the next frame for the walks: record by record one piece of work from PathPhases, until
-CF:9817 head frameCount changes; then Sprite_RecycleSlots. 16-bit A and index, any DB. Clobbers A, X, Y, currentObject.
+CF:9817 head Uses the time until the next frame for the walks: record by record one piece of work from
+CF:9817 head PathPhases, until frameCount changes; then Sprite_RecycleSlots. 16-bit A and index, any DB.
+CF:9817 head Clobbers A, X, Y, currentObject, 7E:0002-000E, 7E:0012-0013, 7E:0030, 7E:0044, 7E:004E-0056,
+CF:9817 head vramArg.
 CF:9867 head Two pieces of three straighten, one searches.
 CF:9877 head Out: X = A = currentPath = the record of currentObject; if it has none it gets a free one, which starts where it
 CF:9877 head is; N = 1, X negative: none is free. 16-bit A and index, DB = $7E. Clobbers Y.
@@ -30,11 +32,12 @@ CF:9E49 head Deletes the point at offset Y of the route. 16-bit A and index, DB 
 CF:9E77 head Makes room for a point at offset Y of the route. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
 CF:9EA3 head Can one walk straight from stepX, stepY, stepLevel to stepGoalX, stepGoalY, stepGoalLevel? 8-bit A, 16-bit
 CF:9EA3 head index, DB = $7E. Out: C = 1 = yes. Clobbers A, X, Y and the scratch cells.
-CF:9EC3 head One block from stepX, stepY, stepLevel in direction A (word); 16-bit A and index, DB = $7E. Out: C = 1 = done,
-CF:9EC3 head stepX, stepY, stepLevel = new block, 7E:0008 = kind of the passage (PassPointX); C = 0 = a wall or the edge of
-CF:9EC3 head the map. Clobbers A, X, Y.
-CF:9F05 head As many blocks as the upper byte of A in the direction in its lower byte (Path_DirectionOf). 16-bit A and index,
-CF:9F05 head DB = $7E. Out: C = 0 = stopped before, stepX, stepY, stepLevel = last block that was possible. Clobbers A, X, Y.
+CF:9EC3 head One block from stepX, stepY, stepLevel in direction A (word); 16-bit A and index, DB = $7E. Out: C
+CF:9EC3 head = 1 = done, stepX, stepY, stepLevel = new block, 7E:0008 = kind of the passage (PassPointX); C = 0
+CF:9EC3 head = a wall or the edge of the map. Clobbers A, X, Y, 7E:0002-0008, 7E:0044, 7E:0050-0056.
+CF:9F05 head As many blocks as the upper byte of A in the direction in its lower byte (Path_DirectionOf).
+CF:9F05 head 16-bit A and index, DB = $7E. Out: C = 0 = stopped before, stepX, stepY, stepLevel = last block
+CF:9F05 head that was possible. Clobbers A, X, Y, 7E:0002-0008, 7E:0044, 7E:0050-0056.
 CF:9F49 head These eight look at the shapes of the blocks: from which parts of the present block one can leave (LeaveSides),
 CF:9F49 head into which parts of the next one one comes (Enter...). Bits: $01 up in the middle, $02 up right, $04 right, $08
 CF:9F49 head down right, $10 down, $20 down left, $40 left, $80 up left.
@@ -53,17 +56,18 @@ CF:A723 head = record; 16-bit A and index, DB = $7E. Keeps X, Y. Clobbers A.
 CF:A774 head The straightening goes back to the point Y, if it is behind it.
 CF:A78A head Goal of currentPath = place of the object Y. 16-bit A and index, DB = $7E. Clobbers A, X.
 CF:A7AA head Goal of currentPath = xArg, yArg (pixels), levelArg. 16-bit A and index, DB = $7E. Clobbers A, X.
-CF:A7D3 head currentObject has come to another place: the first point of the route of currentPath becomes the block it is on,
-CF:A7D3 head and the next one goes when it is reached. If it is off the route, the search begins anew. At the goal a walk for
-CF:A7D3 head a script is over. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
+CF:A7D3 head currentObject has come to another place: the first point of the route of currentPath becomes the
+CF:A7D3 head block it is on, and the next one goes when it is reached. If it is off the route, the search
+CF:A7D3 head begins anew. At the goal a walk for a script is over. 16-bit A and index, DB = $7E. Clobbers A, X,
+CF:A7D3 head Y, 7E:0002-0008, 7E:0012, 7E:0044, 7E:0050-0056.
 CF:A8E2 head The walk of currentObject for a script is over: gives the record back, wakes the task that waits, clears
 CF:A8E2 head OBJ3_SCRIPT_RUNS. 16-bit A and index, DB = $7E. Out: Y = currentObject. Clobbers A, X.
 CF:A90C head Called by nothing: Level_FromAttr for xArg, yArg.
 CF:A914 head In: A = attribute of a block, levelArg = level of the one who comes; 16-bit A and index. Out: levelArg = level
 CF:A914 head there. A block with bit 13 is a stair ($40 is added), one with bit 6 lies between two levels: he keeps his.
 CF:A914 head Clobbers A.
-CF:A933 head levelArg = level for somebody who is put at xArg, yArg: as Level_FromAttr, but bit 6 does not count. 16-bit A
-CF:A933 head and index, DB = $7E. Clobbers A, X, Y.
+CF:A933 head levelArg = level for somebody who is put at xArg, yArg: as Level_FromAttr, but bit 6 does not
+CF:A933 head count. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0044, 7E:0056.
 CF:A93B head The same with the attribute in A.
 CF:A946 head In: A = attribute, levelArg; 16-bit A and index. Out: C = 1 = the levels fit, levelArg = new level. From a stair
 CF:A946 head one comes to every level. Clobbers A.
@@ -77,14 +81,14 @@ CF:AA05 head In: 7E:0012, 7E:0014 = dx, dy (words); 16-bit A and index. Out: A =
 CF:AA05 head are equal. Clobbers 7E:0016.
 CF:AA51 head In: A = dx in the lower, dy in the upper byte (signed); 8-bit A. Out: A = direction, its upper byte = distance:
 CF:AA51 head |dy|, or |dx| when dy is 0; all 0 when both are.
-CF:AA82 head currentObject walks to xArg, yArg by a path. In: A = bits of the task 7E:007E to clear at the end; 16-bit A and
-CF:AA82 head index, any DB. Clobbers A, X, Y.
+CF:AA82 head currentObject walks to xArg, yArg by a path. In: A = bits of the task 7E:007E to clear at the end;
+CF:AA82 head 16-bit A and index, any DB. Clobbers A, X, Y, 7E:0044, 7E:004E, 7E:0056.
 CF:AAD3 head The same without a search.
 CF:AB0B head In: A = most blocks (byte), currentPath; 16-bit A and index, DB = $7E. Out: C = 0 = longer, A = limit; C = 1: A
 CF:AB0B head = length: for each leg the larger one of |dx| and 2 |dy|; 0 when the route is not usable. Clobbers X, Y,
 CF:AB0B head 7E:0012-0014.
 CF:AB6E head Out: A = direction from Y to xArg, yArg with a turn from WalkNoise. 16-bit A and index, DB = $7E. Clobbers X,
 CF:AB6E head 7E:0012-0016.
-CF:AB92 head currentObject without a path: 1 time of 2 in 32 rounds of its animation a new direction to xArg, yArg, if it is
-CF:AB92 head more than 45 degrees off; else it stands. With OBJ4_ERRATIC it always turns and walks on until something stops
-CF:AB92 head it. 16-bit A and index, DB = $7E. Clobbers A, X, Y.
+CF:AB92 head currentObject without a path: 1 time of 2 in 32 rounds of its animation a new direction to xArg,
+CF:AB92 head yArg, if it is more than 45 degrees off; else it stands. With OBJ4_ERRATIC it always turns and
+CF:AB92 head walks on until something stops it. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012-0016.

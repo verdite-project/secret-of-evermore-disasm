@@ -1,1 +1,2 @@
 # Meaning of operand values. Format: docs/database.md of the toolkit.
+CE:91A2 $7E0000+Object::kind

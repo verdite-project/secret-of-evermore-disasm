@@ -12,6 +12,7 @@ C4:59DC data WeaponKinds
 C4:59F8 data WeaponDescriptions
 C4:5A12 data CharmPictures
 C4:5A4E data TradeGoodPictures
+C4:5A75 data WornMarkPictures
 C4:5A84 data ItemTargets
 C4:5A92 data ItemEffects
 C4:5AA0 data ItemPowers
@@ -25,6 +26,10 @@ C4:5BF5 data FormulaTargets
 C4:5C1F data FormulaTargetsLevitate
 C4:5C3B data FormulaFlagCells
 C4:5C81 data FormulaFlagMasks
+C4:5CC7 data IngredientPictures
+C4:5D09 data FormulaNames
+C4:5D51 data FormulaDescriptions
+C4:5D99 data FormulaIconAnims
 C4:5DDF data FormulaEffects
 C4:5E25 data FormulaSigns
 C4:5E6B data FormulaPowers
@@ -38,3 +43,4 @@ C4:5F97 data SpellEffects
 C4:5FC5 data SpellNames
 C4:5FF3 data IngredientNames
 C4:601F data FormulaIngredients
+C4:60AB data EmptyTexts

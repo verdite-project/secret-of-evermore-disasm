@@ -1,6 +1,6 @@
 # Structs shared by every module. Format: docs/database.md of the toolkit; the design is explained in docs/engine.md.
 
-# Object: one thing on the map (person, monster, chest, the boy, the dog). 30 records of $8E bytes at 7E:3DE5 plus two Players.
+# Object: one thing on the map (person, enemy, chest, the boy, the dog). 30 records of $8E bytes at 7E:3DE5 plus two Players.
 # X or Y = address of the record, DB = $7E (or `long,x` with base 7E:0000). The first $0E bytes are an Anim record.
 # Fields without a name here are used only by single behaviours, or are not understood.
 struct Object size=$8E
@@ -69,9 +69,9 @@ struct ObjectKind size=$4A
   $00 3 name           # text, 24-bit address
   $03 2 program        # number of the behaviour, offset in the table CF:CBE0
   $05 2 flags          # added to Object::flags
-  $07 2 traits         # $0001 takes a record for its parts (Object::partList), $0002-$0010 exceptions for hits and spells
+  $07 2 traits         # $0001 takes a record for its parts (Object::partList), $0002-$0010 exceptions for hits and formulas
   $09 2 paletteA       # sprite palette, address in bank $90; 0 = the common one
-  $0B 2 paletteB       # second palette of a large monster, 0 = none
+  $0B 2 paletteB       # second palette of a large enemy, 0 = none
   $0D 2 radius         # half the size for hits and touching, pixels; 0 = cannot be hit
   $0F 2 maxHitPoints
   $11 2 unread11       # 0-100, goes to the object where nothing reads it

@@ -127,7 +127,7 @@ CF:C1BB-CF:C40F  damage  battle/apply_damage.s  run=8F
 CF:C40F-CF:C61E  actor  actor/activate.s  run=8F
 CF:C61E-CF:CBE0  actor  actor/sprites.s  run=8F
 CF:CBE0-CF:D05E  player  player/control.s  run=8F
-CF:D05E-CF:D2DA  companion  ai/companion.s  run=8F
+CF:D05E-CF:D2DA  partner  ai/partner.s  run=8F
 CF:D2DA-CF:DC34  enemy  ai/enemy.s  run=8F
 CF:DC34-CF:DF4F  enemy  ai/generators.s  run=8F
 CF:DF4F-D0:0000  gfx  gfx/bgtiles_cf_hi.s  run=8F
@@ -145,7 +145,7 @@ D0:A7EB-D0:C9AB  palette  palette/palettes.s  run=90
 D0:C9AB-D0:CBB3  palette  palette/ailments.s  run=90
 D0:CBB3-D0:D61D  palette  palette/slots.s  run=90
 D0:D61D-D0:D967  hud  hud/damage_numbers.s  run=90
-D0:D967-D0:E081  projectile  battle/projectiles.s  run=90
+D0:D967-D0:E081  missile  battle/missiles.s  run=90
 D0:E081-D1:0000  gfx  gfx/bgtiles_d0_hi.s  run=90
 D1:0000-D1:4300  gfx  gfx/sprites8_d1.s
 D1:4300-D1:59AE  gfx  gfx/sprites8_d1_2.s
@@ -153,7 +153,7 @@ D1:59AE-D1:8000  gfx  gfx/bgtiles_d1_lo.s
 D1:8000-D1:973E  effect  effect/scripts.s  run=91
 D1:973E-D1:AD17  effect  effect/slots.s  run=91
 D1:AD17-D1:AE31  power  battle/formula_power.s  run=91
-D1:AE31-D1:BDC4  buff  battle/buffs.s  run=91
+D1:AE31-D1:BDC4  status  battle/statuses.s  run=91
 D1:BDC4-D1:C179  weather  effect/particles.s  run=91
 D1:C179-D1:C5AE  weather  effect/waves.s  run=91
 D1:C5AE-D1:C73F  effect  effect/impact.s  run=91

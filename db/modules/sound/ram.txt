@@ -12,7 +12,7 @@
 7E:0E4F 2 effectNumber
 7E:0E51 2 soundCallDepth     note=Sound_SendCommand runs; nothing reads it
 7E:0E65 2 soundPortsFree     note=0 while a routine uses the ports, else $FFFF since the start; nothing tests it
-7E:243B 2 scriptEffectPitch  note=added to the pitch of the next effect a script plays, 20 for a half tone
+7E:243B 2 soundPitch  note=added to the pitch of the next effect a script plays, 20 for a half tone
 7E:0002 2 placeX             in=CC:8589-CC:8619
 7E:0004 2 placeY             in=CC:8589-CC:8619
 7E:0006 2 placeOwner         in=CC:8589-CC:8619

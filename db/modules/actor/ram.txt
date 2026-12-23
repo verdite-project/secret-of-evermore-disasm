@@ -6,6 +6,7 @@
 7E:23DD 2 newTerritory          note=script variables for the next object that Object_Create makes: territory, home and foe
 7E:23DF 2 newHomeX
 7E:23E1 2 newHomeY
-7E:2533 2 newFoe
-7E:23C5 2 drawOverHeight        note=script variable: the pictures of the objects are drawn as if this much higher
+7E:2533 2 newFoe             note=script variable: Object::foe of the next object that is made, 0 = none
+7E:23C5 2 frontHeight        note=script variable: an object with zPos from this on is drawn in front of everything
+7E:23C1 2 flyersInFront       note=script variable: not 0 = objects with OBJ_MAP_EDGE_ONLY are drawn in front of everything, whatever the block says; 0 on every new map
 7E:58AF $514 partLists          of=PartList note=10 lists of the pieces of pictures that fly apart

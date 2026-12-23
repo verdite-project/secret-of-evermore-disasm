@@ -22,7 +22,7 @@ choice of a saved one. Each screen has two routines:
 
 1. The screen is dark. `Menu_SetUpPpu` (CC:B743) sets mode 4, the stone background and the colours and stops the messages.
 2. `..._Open` draws the boxes (`Menu_DrawBox` CC:B647 writes their frames into textMap), opens windows of text over them and prints.
-3. `..._Run` brightens the screen and is the loop: `Menu_NextFrame` (CC:B63B), read the pad, change something, draw the sprites. It comes back when the
+3. `..._Run` brightens the screen and is the loop: `Menu_WaitFrame` (CC:B63B), read the pad, change something, draw the sprites. It comes back when the
    player leaves. Y and Start leave nearly everywhere.
 
 A screen has up to eight windows, `messageWindow` 7E:034D and `window1`-`window7` ($2C bytes each, record `Window` in `db/global/structs.txt`), and
@@ -54,15 +54,15 @@ one more for the page of a saved game. Cursors are sprites that `..._Run` draws 
 3. Draw: the finished line, letter by letter with `Text_PutChar` (CC:A3AF), into the pixels of the window in 7F and from there to VRAM; pauses and waiting
    happen here.
 
-Each step has its own table of routines for the codes from $80 on (CC:9EFA, CC:9F8F, CC:A1CB; `Text_PutChar` CC:A3C7). A script's text is
+Each step has its own table of routines for the codes from $80 on (CC:9EFA, CC:9F8F, CC:A1CB; `TextPutCodes` CC:A3C7, read by `Text_PutChar`). A script's text is
 found by `Text_Find` (CC:CCF5), which unpacks it to textBuffer; messages of `notify` go to one of eight small buffers (CC:CD33) and wait in a queue that
 CC:C436 shows one after the other.
 
 ## Names
 
 `boyName` 7E:2210 and `dogName` 7E:2234, $24 bytes each. The width in pixels limits a name, not the number of letters: `NameEntry_AddLetter` (CC:B9A7) takes a letter only if it
-fits into the window. `NameScreen_Run` asks again as long as the name has no letter, then compares it with a list of words
-(`Text_FindSwearWord`).
+fits into the window. `NameScreen_Run` asks again as long as the name has no letter, then looks for one four-letter word in it
+(`Text_FindSwearWord`): it sets bit 5 of 7E:22E9.
 
 ## How the two fight
 
@@ -70,7 +70,7 @@ What the one of the two does who is not led by the player:
 
 | RAM | | |
 |---|---|---|
-| 7E:0B09 | boyDistance | 0-6: how near he goes to a monster; 0 = he does not attack |
+| 7E:0B09 | boyDistance | 0-6: how near he goes to an enemy; 0 = he does not attack |
 | 7E:0B0B | boyChargeGoal | 2 * level (0-3): he waits until his weapon is charged to this level; at most the level of the weapon in his hand |
 | 7E:0B0D, 7E:0B0F | dogDistance, dogChargeGoal | the same for the dog; the limit is the level of its attack |
 
@@ -124,7 +124,7 @@ A script fills a list and opens it:
 | 7E:0BA1 | goodsRing | the ring made of it: number of entries, chosen one, then the entries |
 | 7E:0BC5 | shopPrices | price of each, words |
 | 7E:0BF5 | sellPrice | what the shop pays for the chosen thing |
-| 7E:0AC6 | money | four purses of 3 bytes; `moneyPurse` 7E:2348 is the offset of the one in use |
+| 7E:0AC6 | money | four purses of 3 bytes; `purse` 7E:2348 is the offset of the one in use |
 
 - The first B makes the thing blink (its place in the ring goes to 7E:0BF9), the second B on the same thing buys or sells it, Y takes the choice back.
 - B buys one piece of an item or of equipment, at most 6 of each, or five pieces of an ingredient at once, at most 99 (CE:8E39, CE:8F06, CE:8D6C).
@@ -182,7 +182,7 @@ A slot (record `SaveSlot` in `db/modules/save/structs.txt`, which has every fiel
 | $155, $19B | $46 each | 7E:2F52, 2F98 | progress and level of the formulas |
 | $1E1 | $16 | 7E:2FDE | ingredientsUsed |
 | $1F7 | $92 | 7E:2258-22E9 | script variables: flags of the story, weapons and charms owned, formulas known |
-| $289 | $5C | 7E:22FF-235A | ingredients, items ($29F), equipment ($2A7), moneyPurse ($2D2), shotKind ($2D3) |
+| $289 | $5C | 7E:22FF-235A | ingredients, items ($29F), equipment ($2A7), purse ($2D2), shotKind ($2D3) |
 | $2E5 | $2C | 7E:2361-238C | storyEra ($2E7), landingPlace ($301) and other script variables |
 | $311 | $20 | 7E:2513-2532 | trade goods ($315) |
 

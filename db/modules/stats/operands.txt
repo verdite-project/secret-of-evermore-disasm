@@ -12,8 +12,8 @@ CF:813F .loword(dog)
 CF:816B DogExperienceByLevel+$3
 CF:8172 DogHitRateByLevel+$2
 CF:8179 DogEvadeByLevel+$2
-CF:81A3 .loword(data_C800CF)
-CF:81A9 .loword((data_C800CF) >> 8)
+CF:81A3 $00CF
+CF:81A9 $C800
 CF:81AF .loword(data_CC3C8E)
 CF:81B5 .loword((data_CC3C8E) >> 8)
 CF:81E0 $C40000+Weapon::attackRange
@@ -30,8 +30,10 @@ CF:8226 $C40000+Weapon::idleAnim
 CF:822D $C40000+Weapon::idleAnim2
 CF:824C .loword(Palettes-$20)
 CF:8251 $C40000+Weapon::palette
+CF:827D CHARM_BOY_AWAY
 CF:8292 $8E0000+ObjectKind::experience
 CF:829D $8E0000+ObjectKind::experience+2
+CF:82C2 CHARM_DOG_AWAY
 CF:82D4 $8E0000+ObjectKind::experience
 CF:82DF $8E0000+ObjectKind::experience+2
 CF:8336 BoyExperienceByLevel+$1

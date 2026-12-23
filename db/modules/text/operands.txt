@@ -4,6 +4,10 @@ CC:9E1C .loword(~TEXT_ENDED)
 CC:9E2B TEXT_CENTER | TEXT_RIGHT
 CC:9E7F TEXT_BOLD
 CC:9F60 TEXT_NO_WRAP
+CC:A071 .loword(TextPlayer3)
+CC:A076 .loword((TextPlayer3) >> 8)
+CC:A099 .loword(TextPlayer4)
+CC:A09E .loword((TextPlayer4) >> 8)
 CC:A0D8 .loword(~TEXT_RIGHT)
 CC:A0DB TEXT_CENTER
 CC:A0F0 .loword(~(TEXT_CENTER | TEXT_RIGHT))

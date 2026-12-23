@@ -1,0 +1,6 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+C0:B16A-C0:B16D Y=ptr
+C0:B17E-C0:B1B7 Y=ptr
+C0:B1E0-C0:B1F9 Y=ptr
+C0:B1F0-C0:B1F3 X=ptr
+C0:B202-C0:B20C X=ptr

@@ -16,7 +16,7 @@
 7E:002A 3 lzssSource in=CC:98C9-CC:9B64
 7E:00A7 3 animatedTiles note=address of their records in the map
 7E:00AA 3 mapObjectStates note=address of the records of the moving parts, start of the last part of the map
-7E:0879 2 unread0879 note=low byte 0, never read
+7E:0879 1 unread0879 note=set to 0 by Map_Load, never read
 7E:0B51 2 unread0B51 note=offset of the screen registers in the header, never read
 7E:0F48 2 standMinX note=a place where an object can stand is at least this, in pixels: 14 from the sides, 7 from above and below
 7E:0F4A 2 standMinY

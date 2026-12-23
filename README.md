@@ -49,6 +49,7 @@ do: [docs/README.md](docs/README.md). Words: [docs/glossary.md](docs/glossary.md
 | [docs/story/](docs/story/README.md) | the story as the scripts tell it: maps, people, events, flags |
 | [docs/menus.md](docs/menus.md) | windows, texts on the screen, menus, saving, shops |
 | [docs/survey.md](docs/survey.md) | what lies in each bank |
+| [docs/names.md](docs/names.md) | which word stands for which thing in the names, what the comment above a routine says |
 
 The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
 callers, or every use of a RAM address.
@@ -62,7 +63,7 @@ To change the game, copy `assets/`, edit the copy and build it with `--mod --ass
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
 | Data | 491 ranges (2,904,859 of 3,145,728 bytes of the ROM) rebuilt from decoded files: texts, the numbers of the fights, fonts, pictures, palettes, 127 maps, animation frames, event, animation and effect scripts, sound. The rest is source; nothing is copied from the ROM | the same |
 | Code found | 130,362 bytes, sorted into modules | `python tools/dis/trace.py` |
-| Names | 5,337 labels, in the engine, maps, effects, the fights, the script interpreter, the menus and the sound | `python tools/lint.py` |
+| Names | 5,410 labels, among them every routine, and 3,300 event scripts with their flags and variables. What has no name is mostly the start of an animation, an entry inside a table or a cut in packed data: [names.md](docs/names.md) | `python tools/lint.py` |
 | Moved ROM | with 1,511,168 bytes elsewhere the game has the picture, sound and video memory of the original on all three input scripts, one of them a tour of the menus; the same with 1,076,480 bytes in another order. What other distances change is timing: [survey.md](docs/survey.md) | `tools/build.py --shift rotate=256` or `shuffle=1,keep=256`, `tools/emu/compare.py` |
 
 The event scripts have names (`db/script/`), and [pages about the story](docs/story/README.md) tell what they do.

@@ -1,6 +1,13 @@
 # Register contexts. Format: docs/database.md of the toolkit.
+D0:94AB-D0:94B8 D=$0000 DB=$7E
 D0:94C3-D0:94CA Y=Object
+D0:95D7-D0:9624 Y=ptr
+D0:99D7-D0:99DA Y=ptr
+D0:9A39-D0:9A3C Y=ptr
 D0:9ACF-D0:9B1D X=Object
+D0:9CDD-D0:9D1A Y=ptr
+D0:9D87-D0:9DC4 Y=ptr
 D0:9EB5-D0:9ECC X=Object
+D0:A055-D0:A058 D=$0000 DB=$7E
 D0:A05A-D0:A0A4 Y=Object
 D0:A0A9-D0:A0AE X=Object

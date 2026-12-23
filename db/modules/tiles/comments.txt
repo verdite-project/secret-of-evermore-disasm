@@ -1,8 +1,8 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-CC:C88C head Unpacks four tiles of 4 bits a pixel (64 words) straight into VRAM. In: A = number of the block in the table at
-CC:C88C head EE:0000, vramArg = VRAM word address of the upper two tiles, the lower two go $100 further on; 16-bit A and
-CC:C88C head index; screen off, VMAIN = $80, DB = $80. Clobbers A, X, Y, 7E:0002-0014, vramArg. Bit 7 of the first byte tells
-CC:C88C head the two formats apart; docs/formats/packing.md.
+CC:C88C head Unpacks four tiles of 4 bits a pixel (64 words) straight into VRAM. In: A = number of the block in
+CC:C88C head the table at EE:0000, vramArg = VRAM word address of the upper two tiles, the lower two go $100
+CC:C88C head further on; 16-bit A and index; screen off, VMAIN = $80, DB = $80. Clobbers A, X, Y, 7E:0002-0014,
+CC:C88C head 7E:0030, vramArg. Bit 7 of the first byte tells the two formats apart; docs/formats/packing.md.
 CC:CA44 head One of the 16 commands of the second format, reached through TileCommands: writes one word to VRAM and notes it
 CC:CA44 head as the last word (7E:0008); this one $0000. In: 16-bit A and index, DB = bank of the block, Y = next byte of it.
 CC:CA44 head All go on in the loop of Tiles_Unpack.

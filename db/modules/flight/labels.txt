@@ -3,7 +3,7 @@ C0:BC00 routine Flight_Run
 C0:BC7A routine Flight_Init
 C0:BE09 routine Flight_ResetScroll
 C0:BE30 routine Flight_LoadGraphics
-C0:BF0E data MachinePalettes
+C0:BF0E data FallingDogPalettes
 C0:C0B5 routine Flight_UnpackPerspective
 C0:C0D0 routine Flight_LoadWorldMap
 C0:C15B routine Flight_UploadTiles
@@ -28,7 +28,7 @@ C0:C69E routine FlightTop_ChangeView
 C0:C6A9 routine FlightTop_ToHorizonView
 C0:C6BF routine FlightTop_Leave
 C0:C6D2 routine FlightTop_StartAnimations
-C0:C707 data MachineAnimations
+C0:C707 data FallingDogAnimations
 C0:C763 routine FlightHorizon_StartAnimations
 C0:C7BC routine FlightTop_DrawMachine
 C0:C881 routine FlightHorizon_DrawMachine

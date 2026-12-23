@@ -14,14 +14,16 @@ CC:B81D head wraps, B takes the letter, Y deletes, Start or the end mark ends. C
 CC:B81D head 7E:0002-005F.
 CC:B9A7 head Appends letter A to the text if it still fits into the width of the window. In: X = length, Y = window. Out: X =
 CC:B9A7 head new length. Clobbers A, Y, the scratch cells 7E:0002-005F.
-CC:B9D9 head Takes the last letter away and moves the pen back by its width. In: Y = its place in the text, X = window. Out:
-CC:B9D9 head Y as before. Clobbers A, X, 7E:0012, xArg, yArg, 7E:0002, 7E:0006-000D, 7E:0016, 7E:0032, 7E:0042.
-CC:BA1D head Draws the cursor behind the name. In: Y = window. Clobbers A, X, Y, 7E:0002-0006, sourcePtr, 7E:005D-0060.
-CC:BA48 head Draws the cursor on the letter grid. In: X = window of the grid. Clobbers A, X, Y, 7E:0002-0006, sourcePtr,
-CC:BA48 head 7E:005D-0060.
-CC:BAAB head Prints the letters of NameLetters in the grid and works out the cell size. In: Y = window with columns at +$2E
-CC:BAAB head and rows at +$2C, 16-bit A and index. Clobbers A, X, 7E:0012, 7E:0014, xArg, yArg, 7E:0002-000D, 7E:0032,
-CC:BAAB head 7E:0042.
+CC:B9D9 head Takes the last letter away and moves the pen back by its width. In: Y = its place in the text, X =
+CC:B9D9 head window. Out: Y as before. Clobbers A, X, xArg, yArg, 7E:0002, 7E:0006-000E, 7E:0012, 7E:0016,
+CC:B9D9 head 7E:0032, 7E:0042, sourcePtr, vramArg.
+CC:BA1D head Draws the cursor behind the name. In: Y = window. Clobbers A, X, Y, the scratch cells
+CC:BA1D head 7E:0002-005F.
+CC:BA48 head Draws the cursor on the letter grid. In: X = window of the grid. Clobbers A, X, Y, the scratch
+CC:BA48 head cells 7E:0002-005F.
+CC:BAAB head Prints the letters of NameLetters in the grid and works out the cell size. In: Y = window with
+CC:BAAB head columns at +$2E and rows at +$2C, 16-bit A and index. Clobbers A, X, xArg, yArg, 7E:0002-0014,
+CC:BAAB head 7E:0032, 7E:0042, sourcePtr, vramArg.
 CC:BB72 head Mosaic up and down once: the answer to a name without letters. In: 16-bit A and index. Clobbers A, X, Y.
 CC:BBB0 head Address of the byte with the flag of each of the 20 charms and rare items.
 CC:BBD8 head Its bit.
@@ -31,7 +33,7 @@ CC:BC42 head Draws the screen with the trade goods the player has: windows, numb
 CC:BC42 head off. In: 16-bit A and index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:BE28 head Loop of this screen. Y or Start leave it; R goes over to the charms (Charms_Run) if there are any. In: 16-bit A
 CC:BE28 head and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
-CC:BE9B head Draws the sign that R turns the page. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CC:BE9B head Draws the sign that R turns the page. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CC:BEB8 head Draws the pictures of the goods, one line for each kind the player has. In: 16-bit A and index. Clobbers A, X,
 CC:BEB8 head Y, the scratch cells 7E:0002-005F.
 CC:BF01 head Draws the screen with charms and rare items: two columns of names, room for the description. Only with the
@@ -40,7 +42,7 @@ CC:BF01 head Y, the scratch cells 7E:0002-005F.
 CC:C168 head Addresses of the windows for the left and the right column.
 CC:C16C head Loop of this screen. The direction pad moves charmCursor, Y or Start leave, L goes to the trade goods
 CC:C16C head (TradeGoods_Run) if there are any. In: 16-bit A and index. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
-CC:C2AA head Draws the sign that L turns the page. Clobbers A, X, Y, 7E:0002-0006, sourcePtr.
+CC:C2AA head Draws the sign that L turns the page. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 CC:C38B head Prints the description of the item under the cursor, or clears the place when there is none. In: 16-bit A and
 CC:C38B head index, DB = $80. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:C3D0 head Texts in bank C4 of the 20 items.

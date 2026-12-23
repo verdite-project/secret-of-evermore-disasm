@@ -17,7 +17,7 @@ D0:A4AC local noRoom
 D0:A56D local nextCell
 D0:A5B0 local stampDone
 D0:A5BA routine MapObject_FinishStamp
-D0:A5D0 routine MapObject_BeginStamp
+D0:A5D0 routine MapObject_StartStamp
 D0:A650 routine Cut_StepAttack
 D0:A6EF routine Cut_Step
 D0:A739 routine Map_ChangeCell
