@@ -1,0 +1,71 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# DB= goes together with D= here: alone it would make D unknown for the rest of the program (tools/dis/reloc.py).
+CF:D2DA-CF:D2F0 Y=Object
+CF:D2F0-CF:D2F6 X=Object Y=Object
+CF:D2F6-CF:D2F9 Y=Object
+CF:D2F9-CF:D328 X=ObjectKind Y=Object
+CF:D328-CF:D32C Y=Object
+CF:D32C-CF:D32D X=ObjectKind Y=Object
+CF:D32D-CF:D331 Y=Object
+CF:D331-CF:D33E X=ObjectKind Y=Object
+CF:D33E-CF:D345 Y=Object
+CF:D345-CF:D34B X=Object Y=Object
+CF:D34B-CF:D3B1 Y=Object
+CF:D3B1-CF:D3CE X=Player Y=Object
+CF:D3CE-CF:D4BB Y=Object
+CF:D4BB-CF:D4C0 X=ObjectKind Y=Object
+CF:D4C0-CF:D4D9 Y=Object
+CF:D4D9-CF:D4DE X=ObjectKind Y=Object
+CF:D4DE-CF:D6A6 Y=Object
+CF:D6A6-CF:D6BC X=ObjectKind Y=Object
+CF:D6BC-CF:D6C9 X=Player Y=Object
+CF:D6C9-CF:D6CE Y=Object
+CF:D6CE-CF:D6E9 X=Object Y=Object
+CF:D6E9-CF:D720 Y=Object
+CF:D720-CF:D736 X=ObjectKind Y=Object
+CF:D736-CF:D766 X=Player Y=Object
+CF:D766-CF:D79B Y=Object
+CF:D79B-CF:D7C5 X=Object Y=Object
+CF:D7C5-CF:D7D5 Y=Object
+CF:D7D5-CF:D7E4 X=Object Y=Object
+CF:D7E4-CF:D7F2 Y=Object
+CF:D7F2-CF:D7F5 Y=Player
+CF:D7F5-CF:D806 X=Object Y=Player
+CF:D806-CF:D808 X=Object Y=Object
+CF:D808-CF:D80A Y=Object
+CF:D80A-CF:D816 X=Object Y=Object
+CF:D816-CF:D821 Y=Object
+CF:D82F-CF:D868 X=Object Y=Object
+CF:D868-CF:D87C Y=Object
+CF:D87C-CF:D8A6 X=Player Y=Object
+CF:D8A6-CF:D8F2 X=Object Y=Object
+CF:D8F2-CF:D8FC Y=Object
+CF:D8FC-CF:D911 X=Player Y=Object
+CF:D911-CF:D9E7 Y=Object
+CF:D9E7-CF:D9FE X=Object Y=Object
+CF:D9FE-CF:DA0C Y=Object
+CF:DA0C-CF:DA0F X=Object Y=Object
+CF:DA0F-CF:DA1D Y=Object
+CF:DA1D-CF:DA47 X=ObjectKind Y=Object
+CF:DA47-CF:DA86 Y=Object
+CF:DA8E-CF:DA95 Y=Object
+CF:DA95-CF:DA9F X=Object Y=Object
+CF:DA9F-CF:DAF6 Y=Object
+CF:DAFC-CF:DB0C Y=Object
+CF:DBCC-CF:DBDF Y=Object
+CF:DBDF-CF:DBE4 X=ObjectKind Y=Object
+CF:DBE4-CF:DBF5 Y=Object
+CF:DBF5-CF:DBFB X=Object Y=Object
+CF:DBFE-CF:DC21 Y=Object
+CF:DC21-CF:DC2D X=Object Y=Object
+CF:DC2D-CF:DC34 Y=Object
+CF:DCAE-CF:DCB1 X=Object
+CF:DDDE-CF:DE8C X=Generator
+CF:DE8C-CF:DE94 X=Object Y=Object
+CF:DE94-CF:DE98 X=Object
+CF:DEA7-CF:DEAA Y=Generator
+CF:DEB5-CF:DEE1 Y=Generator
+CF:DF35-CF:DF38 X=Generator
+CF:DF41-CF:DF46 Y=Object
+CF:DF46-CF:DF4C X=Generator Y=Object
+CF:DF4C-CF:DF4F Y=Object
