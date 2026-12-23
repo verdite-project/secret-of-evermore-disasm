@@ -1,0 +1,17 @@
+# Written by `python tools/formats/stats/cli.py manifest`; docs/formats/stats.md describes the codec.
+!build {python} tools/formats/stats/cli.py build --build-dir {build}
+C4:3874  +$41E  {build}/assets/stats/equipment.bin  label=WeaponRecordList
+C4:59DC  +$1C  {build}/assets/stats/weapon_classes.bin  label=WeaponClasses
+C4:5A84  +$2A  {build}/assets/stats/items.bin  label=ItemTargets
+C4:5B9C  +$13  {build}/assets/stats/formula_levels.bin  label=FormulaLevelGains
+C4:5BF5  +$46  {build}/assets/stats/formula_targets.bin  label=FormulaTargets
+C4:5DDF  +$118  {build}/assets/stats/formulas.bin  label=FormulaEffects
+C4:5EF7  +$80  {build}/assets/stats/beads.bin  label=BeadTargets
+C4:5F97  +$2E  {build}/assets/stats/spells.bin  label=SpellEffects
+C4:601F  +$8C  {build}/assets/stats/ingredients.bin  label=FormulaIngredients
+CC:8BD0  +$CBD  {build}/assets/stats/levels.bin  label=BoyExperienceByLevel
+CE:B55A  +$2A2A  {build}/assets/stats/kinds.bin  label=ObjectKindList
+CF:936D  +$FE  {build}/assets/stats/dog.bin  label=DogShapes
+CF:BAE3  +$548  {build}/assets/stats/hit_chances.bin  label=HitChances
+CF:DDB3  +$8  {build}/assets/stats/charge.bin  label=ChargeLevels
+D0:D986  +$218  {build}/assets/stats/missiles.bin  label=MissileKindList
