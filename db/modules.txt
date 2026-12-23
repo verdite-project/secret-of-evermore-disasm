@@ -54,18 +54,21 @@ C9:0000-C9:5E3B  animation  animation/data/bank_c9.s
 C9:5E3B-C9:6500  gfx  gfx/bgtiles_c9_lo.s
 C9:6500-C9:8000  gfx  gfx/bgtiles_c9_lo_2.s
 C9:8000-CA:0000  sound  sound/data_c9.s  fixed  run=89
-CA:0000-CA:4100  anim_data  anim/pictures_ca.s
+CA:0000-CA:0001  anim_data  anim/none_ca.s  fixed
+CA:0001-CA:4100  anim_data  anim/pictures_ca.s
 CA:4100-CA:7FE8  anim_data  anim/pictures_ca_2.s
 CA:7FE8-CA:8000  gfx  gfx/bgtiles_ca_lo.s
 CA:8000-CB:0000  sound  sound/data_ca.s  fixed  run=8A
-CB:0000-CB:3F00  anim_data  anim/pictures_cb.s
+CB:0000-CB:0001  anim_data  anim/none_cb.s  fixed
+CB:0001-CB:3F00  anim_data  anim/pictures_cb.s
 CB:3F00-CB:7FFD  anim_data  anim/pictures_cb_2.s
 CB:7FFD-CB:8000  gfx  gfx/bgtiles_cb_lo.s
 CB:8000-CB:8EF2  sound  sound/data_cb.s  fixed  run=8B
 CB:8EF2-CB:B700  gfx  gfx/bgtiles_cb_hi.s  run=8B
 CB:B700-CB:BE00  gfx  gfx/bgtiles_cb_hi_2.s  run=8B
 CB:BE00-CC:0000  gfx  gfx/bgtiles_cb_hi_3.s  run=8B
-CC:0000-CC:4000  anim_data  anim/pictures_cc.s
+CC:0000-CC:0001  anim_data  anim/none_cc.s  fixed
+CC:0001-CC:4000  anim_data  anim/pictures_cc.s
 CC:4000-CC:7FEE  anim_data  anim/pictures_cc_2.s
 CC:7FEE-CC:8000  gfx  gfx/bgtiles_cc_lo.s
 CC:8000-CC:8658  sound  sound/calls.s  run=8C
@@ -86,7 +89,8 @@ CC:D0C3-CC:EA43  script  script/commands.s  run=8C
 CC:EA43-CC:F121  script  script/expressions.s  run=8C
 CC:F121-CC:F220  script  script/buttons.s  run=8C
 CC:F220-CD:0000  gfx  gfx/bgtiles_cc_hi.s  run=8C
-CD:0000-CD:400E  anim_data  anim/pictures_cd.s
+CD:0000-CD:0001  anim_data  anim/none_cd.s  fixed
+CD:0001-CD:400E  anim_data  anim/pictures_cd.s
 CD:400E-CD:8000  anim_data  anim/pictures_cd_2.s
 CD:8000-CD:82F0  menu_setup  menu/name_entry_8000.s  run=8D
 CD:82F0-CD:896C  menu_setup  menu/actions.s  run=8D
@@ -99,7 +103,8 @@ CD:B7D6-CD:BF71  menu_alchemy  menu/alchemy_setup.s  run=8D
 CD:BF71-CD:C905  menu_alchemy  menu/alchemy_lists.s  run=8D
 CD:C905-CD:E0A9  save  save/slot_screens.s  run=8D
 CD:E0A9-CE:0000  gfx  gfx/bgtiles_cd_hi.s  run=8D
-CE:0000-CE:3FED  anim_data  anim/pictures_ce.s
+CE:0000-CE:0001  anim_data  anim/none_ce.s  fixed
+CE:0001-CE:3FED  anim_data  anim/pictures_ce.s
 CE:3FED-CE:7FD7  anim_data  anim/pictures_ce_2.s
 CE:7FD7-CE:8000  gfx  gfx/bgtiles_ce_lo.s
 CE:8000-CE:8654  ring  ring/names.s  run=8E
@@ -112,7 +117,8 @@ CE:B55A-CE:DF85  actor  actor/kinds.s  run=8E
 CE:DF85-CE:E08B  effect  effect/homing.s  run=8E
 CE:E08B-CE:E632  main  main/main_loop.s  run=8E
 CE:E632-CF:0000  gfx  gfx/bgtiles_ce_hi.s  run=8E
-CF:0000-CF:4A00  anim_data  anim/pictures_cf.s
+CF:0000-CF:0001  anim_data  anim/none_cf.s  fixed
+CF:0001-CF:4A00  anim_data  anim/pictures_cf.s
 CF:4A00-CF:7FDB  anim_data  anim/pictures_cf_2.s
 CF:7FDB-CF:8000  gfx  gfx/bgtiles_cf_lo.s
 CF:8000-CF:8710  stats  stats/experience.s  run=8F
@@ -131,7 +137,8 @@ CF:D05E-CF:D2DA  partner  ai/partner.s  run=8F
 CF:D2DA-CF:DC34  enemy  ai/enemy.s  run=8F
 CF:DC34-CF:DF4F  enemy  ai/generators.s  run=8F
 CF:DF4F-D0:0000  gfx  gfx/bgtiles_cf_hi.s  run=8F
-D0:0000-D0:3600  anim_data  anim/pictures_d0.s
+D0:0000-D0:0001  anim_data  anim/none_d0.s  fixed
+D0:0001-D0:3600  anim_data  anim/pictures_d0.s
 D0:3600-D0:440A  anim_data  anim/pictures_d0_2.s
 D0:440A-D0:8000  gfx  gfx/bgtiles_d0_lo.s
 D0:8000-D0:8E80  animation  actor/animation.s  run=90
@@ -457,3 +464,4 @@ EF:7000-EF:8000  maps  maps/spare_ef.s
 EF:8000-EF:C023  gfx  gfx/bgtiles_ef_hi.s  run=AF
 EF:C023-EF:E600  gfx  gfx/bgtiles_ef_hi_2.s  run=AF
 EF:E600-F0:0000  gfx  gfx/bgtiles_ef_hi_3.s  run=AF
+extra system play/trace.txt

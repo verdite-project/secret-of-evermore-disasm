@@ -6,7 +6,7 @@ CE:E19B ^TextHisDog  # ptr24 bank byte of the pointer at CE:E196
 CE:E1CD .loword(Zeros)  # ptr24 low word to CE:E1CD, used by [$0026]
 CE:E1D2 ^(Zeros) | $80  # ptr24 bank byte of the pointer at CE:E1CD
 CE:E27A .loword(WindowFills)  # ptrimm, trace.txt:89
-CE:E2C9 .loword(data_C441BA)  # ptrarg X of the call at CE:E2CC
+CE:E2C9 .loword(AnimBoyGameOver)  # ptrarg X of the call at CE:E2CC
 CE:E2EE .loword(GameOverText)  # ptr24 low word to CE:E2EE, used by [$0022]
 CE:E2F3 ^GameOverText  # ptr24 bank byte of the pointer at CE:E2EE
 CE:E311 .loword(Zeros)  # ptr24 low word to CE:E311, used by [$0026]

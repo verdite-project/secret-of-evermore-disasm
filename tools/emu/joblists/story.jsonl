@@ -1,0 +1,3 @@
+{"id": "story_start", "inputs": "inputs/start.inp", "frames": 13544, "set": "legit", "require": [{"player": true}, {"runs": true}]}
+{"id": "story_hut", "inputs": "inputs/hut.inp", "frames": 20817, "set": "legit", "require": [{"map": "51"}, {"exec": "CD:B1D2"}, {"runs": true}], "state": "build/emu/states/control.mss"}
+{"id": "story_defeat", "state": "build/emu/states/saved.mss", "action": {"poke": {"4EB3": 1, "4F61": 1}, "spawn": [[100, 0, -32], [85, 24, 24], [60, -24, 16]]}, "frames": 3300, "set": "forced", "profile": "again", "require": [{"map": "1B"}, {"exec": "CD:B4FA"}, {"runs": true}]}

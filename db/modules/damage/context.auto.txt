@@ -2,7 +2,11 @@
 # Hand-written context.txt in this directory always wins over these lines.
 # D=frame-$0D: direct page is the routine's stack frame (D = S at routine entry - $0D).
 CF:B5E6-CF:B6AE D=$0000
-CF:B6CC-CF:B856 D=$0000
+CF:B6CC-CF:B7D7 D=$0000
+CF:B7D7-CF:B7DF D=$0000 DB=$7E
+CF:B7DF-CF:B7F3 D=$0000
+CF:B7F3-CF:B7FB D=$0000 DB=$7E
+CF:B7FB-CF:B856 D=$0000
 CF:B85E-CF:B8CF D=$0000
 CF:B8E3-CF:B9E8 D=$0000
 CF:B9E8-CF:B9F6 D=$0000 DB=$8F

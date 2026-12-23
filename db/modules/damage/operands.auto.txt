@@ -1,11 +1,9 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-CF:B7C2 .loword(data_C44982)  # ptrarg X of the call at CF:B7C5
-CF:B81D .loword(data_CFB856)  # ptr24 low word to CF:B81D, used by [$0022]
-CF:B822 ^data_CFB856  # ptr24 bank byte of the pointer at CF:B81D
-CF:B846 .loword(data_CFB856)  # ptr24 low word to CF:B846, used by [$0022]
-CF:B84B ^data_CFB856  # ptr24 bank byte of the pointer at CF:B846
-CF:B888 .loword(data_CFB8CF)  # ptr24 low word to CF:B888, used by [$0022]
-CF:B88D ^data_CFB8CF  # ptr24 bank byte of the pointer at CF:B888
-CF:B8BF .loword(data_CFB8CF+8)  # ptr24 low word to CF:B8BF, used by [$0022]
-CF:B8C4 ^(data_CFB8CF+8)  # ptr24 bank byte of the pointer at CF:B8BF
+CF:B7C2 .loword(AnimGrab)  # ptrarg X of the call at CF:B7C5
+CF:B81D .loword(TextPoisoned)  # ptr24 low word to CF:B81D, used by [$0022]
+CF:B822 ^TextPoisoned  # ptr24 bank byte of the pointer at CF:B81D
+CF:B846 .loword(TextPoisoned)  # ptr24 low word to CF:B846, used by [$0022]
+CF:B84B ^TextPoisoned  # ptr24 bank byte of the pointer at CF:B846
+CF:B888 .loword(TextPlague)  # ptr24 low word to CF:B888, used by [$0022]
+CF:B88D ^TextPlague  # ptr24 bank byte of the pointer at CF:B888

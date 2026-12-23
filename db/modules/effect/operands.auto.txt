@@ -2,6 +2,6 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 D1:A790 .loword(TextCallBead)  # ptr24 low word to D1:A790, used by [$0022]
 D1:A795 ^TextCallBead  # ptr24 bank byte of the pointer at D1:A790
-D1:A847 .loword(data_C45836)  # xptr X holds the address, used as the index of D0:8139
+D1:A847 .loword(AnimBoyStronger)  # xptr X holds the address, used as the index of D0:8139
 D1:A84E .loword(TextStronger)  # ptr24 low word to D1:A84E, used by [$0022]
 D1:A853 ^TextStronger  # ptr24 bank byte of the pointer at D1:A84E
