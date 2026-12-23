@@ -63,4 +63,3 @@ CC:8619 head One step of a fade of the music. Runs once in a frame.
 CC:8619 head In: musicFadeStep; x16; D = 0; DB = a bank that shows the ports. Out: m16. Changes A, Y.
 CC:8619 head At the end of a fade-out all sound stops. The volume is then set to the number of the last command, not to 0: it
 CC:8619 head stays there until a pack is loaded or the volume is set again.
-CC:8646 eol first all but the voices of the owner $FF, then these too

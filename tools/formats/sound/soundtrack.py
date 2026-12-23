@@ -31,7 +31,7 @@ KEEP = 0xFF                                     # `play`: the track's own instru
 COMMANDS = {
     0xE0: ("detune", "w"), 0xE1: ("volume_env_rate", "u"), 0xE2: ("pan_env_rate", "u"), 0xE3: ("wave_env_rate", "u"),
     0xE4: ("pitch_env_rate", "u"), 0xE5: ("voice_search", "xux"), 0xE6: ("voice_own", ""), 0xE7: ("reset", ""),
-    0xE9: ("search_mode", "x"), 0xEA: ("release", ""), 0xEB: ("bend", ""), 0xEC: ("release_bend", ""),
+    0xE9: ("effect_voices", "x"), 0xEA: ("release", ""), 0xEB: ("bend", ""), 0xEC: ("release_bend", ""),
     0xED: ("level", "u"), 0xF0: ("end", ""), 0xF1: ("volume_scale", "xx"), 0xF2: ("volume", "u"),
     0xF3: ("priority", "u"), 0xF4: ("slur", ""), 0xF5: ("instrument", "i"), 0xF7: ("transpose", "w"),
     0xF9: ("restart", ""), 0xFA: ("tempo", "u"), 0xFB: ("pan", "s"), 0xFC: ("legato", ""),
