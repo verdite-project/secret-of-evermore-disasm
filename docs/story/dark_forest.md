@@ -1,6 +1,6 @@
 # Chessboard, Dark Forest, Gomi's Tower
 
-The way from Ivor Tower to Ebon Keep and back again. Before and after: [ivor_tower.md](ivor_tower.md).
+The way from Ivor Tower to Ebon Keep and back again. Before and after: [ivor_tower.md](ivor_tower.md); between the clearing and the tower: [ebon_keep.md](ebon_keep.md).
 
 | Map | Name | What |
 |---|---|---|
@@ -33,11 +33,11 @@ It has two gates, west to Ivor Tower and east to Ebon Keep, and two hatches. `Ch
 |---|---|
 | the bridge on the other side is missing: coming from Ivor Tower the east one, from Ebon Keep the west one | until `mungolaBeaten` |
 | the west hatch, to the stairs, is shut | until `footKnightBeaten` |
-| the east hatch, to the Energy Core, is shut | until `$225D.1` (the Professor has been met) |
+| the east hatch, to the Energy Core, is shut | until `metProfessor` |
 
-The gates also say which castle the players are at (`$22DD.6`). Chess pieces come to life all over the maze around the board (`KIND_SKULLCLAW_CHESS`).
+The gates also say which castle the players are at (`atEbonKeep`). Chess pieces come to life all over the maze around the board (`KIND_SKULLCLAW_CHESS`).
 
-**The Energy Core** belongs to a late part of the story. In the laboratory the Professor tells of it, and `Chessboard_ShowEastHatch` shows the hatch opening. Below are the core (`energyCoreSeen`, `energyCoreTaken`) and an
+**The Energy Core** belongs to a late part of the story. In the laboratory the Professor tells of it, and `Chessboard_ShowEastHatch` shows the hatch opening (`watchingEnergyCore`). Below are the core (`energyCoreSeen`, `energyCoreTaken`) and an
 alchemist who teaches **Force Field** (`ChessInside_TalkToAlchemist`). To players with the Oracle Bone he teaches **Stop** as well. That is decided at the first talk: `metChessAlchemist` is set, and who brings the bone later does not get it.
 
 ## The maze

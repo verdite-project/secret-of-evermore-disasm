@@ -120,7 +120,7 @@ The guard goes when it is free and everything else that was let out is dead. It 
 
 After rounds 1 to 5 a cleaning robot fetches the dead (`Arena_SendCleaningRobot`). If the players destroy it, a Death Spider comes before the next one: one for each robot destroyed, three at the most.
 
-The end sets `$22DC.3` once more and goes on in `Arena_CarltronIsSwitchedOff`.
+The end sets `mungolaBeaten` once more and goes on in `Arena_CarltronIsSwitchedOff`.
 
 ## Oddities and faults
 

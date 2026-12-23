@@ -90,7 +90,7 @@ Afterwards the people thank the two, on the square there is a hole, and the guar
 
 ## After the return
 
-With `$22DC.3` the statue is being built again. The palace is open: Horace rules (`Palace_TalkWithHorace`). He tells that Tiny now leads the Oglins in the pyramid (`horaceToldAboutTiny`) and teaches **Barrier**. When Tiny is
+With `mungolaBeaten` the statue is being built again. The palace is open: Horace rules (`Palace_TalkWithHorace`). He tells that Tiny now leads the Oglins in the pyramid (`horaceToldAboutTiny`) and teaches **Barrier**. When Tiny is
 beaten (`$22E3.5`) he has another text. At the gate a Call Bead can be found (`PalaceGate_FindCallBead`).
 
 ## The end

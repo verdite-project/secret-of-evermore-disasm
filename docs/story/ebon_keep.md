@@ -61,7 +61,7 @@ Ebon Keep and Ivor Tower use the same maps for their houses and for the dungeon.
 | 3 | all parts are there, the ship gets ready | `Workshop_BringLastParts`, `Workshop_Enter` |
 | 4 | the ship is launched | `TowerLanding_Enter` |
 
-- Stage 1 becomes 2 when the players come back to the workshop with `$22DC.3` set (the imposter is beaten): `Workshop_ShowShip`, then the scene on the roof.
+- Stage 1 becomes 2 when the players come back to the workshop with `mungolaBeaten` set (the imposter is beaten): `Workshop_ShowShip`, then the scene on the roof.
 - The parts are Gauge, Wheel and Diamond Eyes (`gaugeGiven`, `wheelGiven`, `diamondEyesGiven`). They can be brought one by one: `Workshop_GiveParts` takes what is there, `Workshop_PrintMissingParts` names the rest. With all three in the bag at stage 2 the scene of the last parts starts at the door.
 - `TowerLanding_LaunchShip`: farewell, a countdown from 11, smoke (`TowerLanding_ShowCloud`), and the ship goes up (`TowerLanding_RaiseShip`). It sets `shipArriving`; the next map is `OMNITOPIA_TUNNELS`, where it crashes. See [omnitopia.md](omnitopia.md).
 - He sells ingredients and offers to save at the end of every talk.
