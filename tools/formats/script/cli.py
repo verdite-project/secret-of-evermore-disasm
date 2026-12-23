@@ -111,7 +111,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=("extract", "build", "verify", "stats", "manifest"))
     ap.add_argument("--rom", default=os.path.join(ROOT, "baserom.sfc"))
-    ap.add_argument("--assets", default=os.path.join(ROOT, "assets", "script"))
+    ap.add_argument("--assets", default=os.path.join(os.environ.get("EVERMORE_ASSETS") or os.path.join(ROOT, "assets"), "script"))
     ap.add_argument("--build-dir", default=os.path.join(ROOT, "build", "script"))
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
