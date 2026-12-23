@@ -1,6 +1,5 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-CC:8658 head May the object Y be chosen, by targetFlags? 16-bit A and index, DB with low RAM and $7E. Out: C = 0: yes.
-CC:8658 head Clobbers A.
+CC:8658 head May the object Y be chosen, by targetFlags? 16-bit A and index, DB = $7E and $7E. Out: C = 0: yes. Clobbers A.
 CC:8719 head Puts the object Y, or the first one that can be chosen, into the list targetList. 16-bit A and index, DB = $7E.
 CC:8719 head Out: C = 1: there is none. Clobbers A, X, Y.
 CC:8735 head The next one after Y (Y = 0: the first). Out as above.

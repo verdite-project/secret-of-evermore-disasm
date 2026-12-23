@@ -23,8 +23,8 @@ CF:D5D2 head Program $10: the same or, 1:1, an attack in one of the four directi
 CF:D69B head With a full charge and by its attackChance: is a player within attackRange? Out: 7E:0002, 7E:0004 = way to him,
 CF:D69B head X = player, Y = the enemy again; if there is none the enemy stands and the caller's return address is dropped.
 CF:D69B head 16-bit A and index, DB = $7E. Clobbers A, 7E:0006.
-CF:D6CE head In: X = player, 7E:0006 = range. If he lives and is near, the return address is dropped, so that
-CF:D6CE head Turret_FindPlayer ends. 16-bit A and index, DB with low RAM. Clobbers A, 7E:0002-0004.
+CF:D6CE head In: X = player, Y = enemy, 7E:0006 = range. If he lives and is near, the return address is dropped, so that
+CF:D6CE head Turret_FindPlayer ends. 16-bit A and index, DB = $7E. Clobbers A, 7E:0002-0004.
 CF:D6FB head Program 8: stands and attacks in one of the four directions.
 CF:D708 head Program $1C: stands and attacks slantwise.
 CF:D715 head Program $E: attacks the controlled player in 8 directions; its walking animation runs else.
@@ -45,9 +45,9 @@ CF:D917 head No foe: stands for 20 to 147 frames, walks up, right, down or left 
 CF:D917 head back.
 CF:D94B head BEHAVIOUR_STAND for 20 to 147 frames, with the standing animation.
 CF:D965 head BEHAVIOUR_WANDER in one of the four straight directions for 30 to 93 frames.
-CF:D988 head If currentObject has a path: follows it and drops the caller's return address. Without one: the same without a
-CF:D988 head step, or back to the caller when it has been stopped for 20 rounds of its animation. 16-bit A and index, DB =
-CF:D988 head $7E. Clobbers A, X, Y, 7E:0002-0008, 7E:000E, 7E:0012-0016, 7E:004E-0056, levelArg, xArg, yArg.
+CF:D988 head In: Y = currentObject. If it has a path: follows it and drops the caller's return address. Without one: the same
+CF:D988 head without a step, or back to the caller when it has been stopped for 20 rounds of its animation. 16-bit A and
+CF:D988 head index, DB = $7E. Clobbers A, X, Y, 7E:0002-0008, 7E:000E, 7E:0012-0016, 7E:004E-0056, levelArg, xArg, yArg.
 CF:D9BB head The foe is known: backs off, attacks or approaches.
 CF:D9D1 head Can Y strike its foe from here? 16-bit A and index, DB = $7E. In: 7E:0002, 7E:0004 = way to it. Out: C = 0 =
 CF:D9D1 head yes. On the same level (or on a stair), not stopped by a wall that it slides along, height in 16 frames within

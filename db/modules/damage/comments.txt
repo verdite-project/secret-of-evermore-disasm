@@ -71,8 +71,8 @@ CF:C121 head In: A, Y as above; 16-bit A and index, DB = $7E. With number and hi
 CF:C121 head Clobbers A.
 CF:C132 head The same without number and animation. 16-bit A and index, DB = $7E. Clobbers A.
 CF:C143 head With number, without hit animation; Force Field and Shield do not help, the other exceptions hold. Out:
-CF:C143 head damageDone. 16-bit A and index, DB with low RAM. Clobbers A.
-CF:C16E head With number, without hit animation and exception. 16-bit A and index, DB with low RAM. Clobbers A.
+CF:C143 head damageDone. 16-bit A and index, DB = $7E. Clobbers A.
+CF:C16E head With number, without hit animation and exception. 16-bit A and index, DB = $7E. Clobbers A.
 CF:C17F head currentObject has hit Y: it becomes foe and target of Y. If Y is no player, both players take Y as their foe,
 CF:C17F head and all active objects of the same kind take the attacker as theirs. 16-bit A and index, DB = $7E. Keeps Y.
 CF:C17F head Clobbers A, X.

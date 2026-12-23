@@ -48,17 +48,18 @@ C0:85FA head (only for the queue).
 C0:8650 head Copies bytes to VRAM in rows. In: sourcePtr, vramArg = word address, X = bytes, 16-bit index. With the screen
 C0:8650 head off at once by DMA channel 1, else as a job of vramQueue for the next NMI (64 jobs, no test for a full queue;
 C0:8650 head the source must stay until then). Out: 16-bit A and index. Clobbers A, X, 7E:0012 (only for the queue).
-C0:86B2 head Vram_Copy with the value for VMAIN in Y ($80 rows, $81 columns of a tile map). The direct way needs a data bank
-C0:86B2 head that shows the PPU registers. 16-bit index, DB with the PPU registers. Clobbers A, X.
+C0:86B2 head Vram_Copy, with the same arguments, and the value for VMAIN in Y ($80 rows, $81 columns of a tile map). The
+C0:86B2 head direct way needs a data bank that shows the PPU registers. 16-bit index, DB with the PPU registers. Clobbers A,
+C0:86B2 head X.
 C0:870C head Decimal digits of a number. In: A = 0-65535, 16-bit A. Out: 7E:0002 and following = one byte per digit, highest
 C0:870C head first, then $FF; X = number of digits (1-5); 16-bit index. Clobbers A, Y.
-C0:8757 head Text of a 16-bit number at X (bank DB), with a minus sign when it is negative; for a negative number the caller
-C0:8757 head must have the same value in Y. Ends with 0; X = address of the 0. Nothing alive calls it. Clobbers A, X,
-C0:8757 head 7E:0012.
+C0:8757 head Writes the text of a number to X (bank DB), with a minus sign when it is negative. In: A = number, for a
+C0:8757 head negative one the same in Y; 16-bit A and index. Ends with 0; X = address of the 0. Nothing alive calls it.
+C0:8757 head Clobbers A, X, 7E:0012.
 C0:87CB head Text of the number in A with leading zeros at X. Nothing alive calls it. 16-bit A and index, DB with low RAM.
 C0:87CB head Clobbers A, X, 7E:0012.
-C0:8821 head Text of the 32-bit number 7E:0002: only the upper part and four padded digits of the lower. Nothing calls it.
-C0:8821 head 16-bit A and index, DB with low RAM. Clobbers A, X, 7E:0012.
+C0:8821 head Writes the text of the 32-bit number 7E:0002 to X: only the upper part and four padded digits of the lower.
+C0:8821 head Nothing calls it. 16-bit A and index, DB with low RAM. Clobbers A, X, 7E:0012.
 C0:8838 head Key repeat for menus. In: A = buttons to look at, flags set by its load, 16-bit A. While the buttons of
 C0:8838 head padRepeatMask stay down, gives A back only when padRepeatTimer runs out (padRepeatNext frames apart) and 0 in
 C0:8838 head between; with other buttons or none, notes them as the new mask, starts the timer with padRepeatFirst and gives

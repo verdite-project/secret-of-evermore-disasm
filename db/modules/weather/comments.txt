@@ -4,11 +4,10 @@ D1:BDC4 head VRAM $67F0. In: 16-bit A and index. Clobbers A, X, Y, 7E:0012-0014,
 D1:BE05 head A frame of the rain. Half of the drops at a time: they move and are put into the list of sprites;
 D1:BE05 head the other half is not seen in this frame. In: 16-bit A and index. Clobbers A, X, Y, 7E:0002,
 D1:BE05 head 7E:0012, sourcePtr, vramArg.
-D1:BE42 head Moves the y of 32 drops by 12 lines and by the way of the camera. In: DB $7E. 16-bit index, DB with low RAM.
-D1:BE42 head Clobbers A, X, Y.
+D1:BE42 head Moves the y of 32 drops by 12 lines and by the way of the camera. In: DB $7E. 16-bit index, DB = $7E. Clobbers
+D1:BE42 head A, X, Y.
 D1:BF56 head Moves their x by the wind and by the camera. Every 20 passes the wind goes one step to rainWindGoal; there it
-D1:BF56 head stays for a while, then the goal is 3 or 7 by chance. 16-bit A and index, DB with low RAM. Clobbers A, X, Y,
-D1:BF56 head 7E:0002.
+D1:BF56 head stays for a while, then the goal is 3 or 7 by chance. 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0002.
 D1:C0BA head Writes 32 sprites with the tile $7F into oamBuffer, as long as there is room; nothing with the screen off. In:
 D1:C0BA head 16-bit A and index. Clobbers A, X, Y, 7E:0002.
 D1:C11F head Loads the drop with the slant that fits the wind, if it is another one. 16-bit A and index. Clobbers A, X,

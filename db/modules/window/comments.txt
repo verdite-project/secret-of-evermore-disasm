@@ -33,8 +33,9 @@ CC:AFEB head A, X, Y, 7E:0002-000A.
 CC:AFFC head Fills a rectangle of textMap with the map word A: 7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows.
 CC:AFFC head The DMA reads the word from the result of the PPU multiplier (A * 1). In: 16-bit A and index, DB = $80. Clobbers
 CC:AFFC head A, X, Y, 7E:000A.
-CC:B05F head Draws the frame unless Window::state says that the window has none. Goes on in Window_DrawFrameRect. 16-bit A
-CC:B05F head and index, DB with the PPU registers. Clobbers A, X, Y, 7E:0012, sourcePtr, vramArg.
+CC:B05F head Draws the frame of the Window Y unless Window::state says that the window has none. Goes on in
+CC:B05F head Window_DrawFrameRect. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y, 7E:0012, sourcePtr,
+CC:B05F head vramArg.
 CC:B068 head Builds the frame around a rectangle (7E:0002 column, 7E:0004 row, 7E:0006 columns, 7E:0008 rows) in frameBuffer
 CC:B068 head and queues its four sides for VRAM. In: 16-bit A and index, DB = $80, 7E:008E = Window. Clobbers A, X, Y,
 CC:B068 head 7E:0012, sourcePtr, vramArg; Y = 7E:008E.
@@ -60,7 +61,7 @@ CC:B52C head with the PPU registers. Clobbers A, X, Y.
 CC:B55B head Puts the mark for more text into the lower right corner of the frame (none if the window has no frame). In: Y =
 CC:B55B head Window, 16-bit A and index, DB = $80. Clobbers A, X, 7E:0012, sourcePtr, vramArg.
 CC:B5A4 head Puts the plain frame tile back in its place. In and clobbers: as Window_ShowMoreMark.
-CC:B5ED head Window::state = 0. Nothing calls it. 16-bit A and index, DB with low RAM. Clobbers A.
+CC:B5ED head Window::state = 0 for the Window Y. Nothing calls it. 16-bit A and index, DB with low RAM. Clobbers A.
 CC:C436 head Called once a frame: shows the next text of the message queue in messageWindow, closes it after $78 frames, or
 CC:C436 head $3C when three or more texts wait. In: 16-bit A and index, DB with the PPU registers. Does nothing while the
 CC:C436 head queue is held (bit 15 of messageTimer). Clobbers A, X, Y, the scratch cells 7E:0002-005F.

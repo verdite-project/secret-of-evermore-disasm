@@ -1,6 +1,6 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 CE:DF85 head Out: X = free record of homings, carry set = none (X is then behind them; nobody looks). In: 16-bit A and index,
-CE:DF85 head DB with low RAM. Clobbers A.
+CE:DF85 head DB = $7E. Clobbers A.
 CE:DF9F head Takes the record X and sets its output to A. In: 16-bit A, DB $7E. The caller sets the factors. Clobbers A.
 CE:DFB2 head One step of a controller with three parts: the output changes by the error, by the sum of the errors and by its
 CE:DFB2 head change, each with a factor / 256. In: X = Homing with `value` and `goal` set, 16-bit A and index, DB $7E. Out:
@@ -26,10 +26,10 @@ D1:97E5 head $7E, 16-bit A and index. Clobbers A, X.
 D1:9823 head One step of the way to the target: Homing_Step turns `drift` toward 0, so that heading = targetAngle + drift
 D1:9823 head swings in to the target. In: Y = long slot, DB $7E, 16-bit A and index. Clobbers A, X, 7E:0002-0006,
 D1:9823 head 7E:0012-0015.
-D1:988F head Next target for a thing that flies; carry set = there is none. Nothing calls it. 16-bit A and index, DB with low
-D1:988F head RAM. Clobbers A, X, 7E:0002-0004, 7E:0012-0014.
-D1:98CF head The same without a new course. Out: X = target. Nothing calls it. 16-bit A and index, DB with low RAM. Clobbers
-D1:98CF head A.
+D1:988F head Next target for a thing that flies, slot Y; carry set = there is none. Nothing calls it. 16-bit A and index, DB
+D1:988F head = $7E. Clobbers A, X, 7E:0002-0004, 7E:0012-0014.
+D1:98CF head The same without a new course, for the slot Y. Out: X = target. Nothing calls it. 16-bit A and index, DB = $7E.
+D1:98CF head Clobbers A.
 D1:98E2 head Gives back the record at EffectSlot homing. In: Y = long slot, DB $7E, 16-bit A and index. Clobbers A, X.
 D1:98EE head A frame of all effects: each used slot runs commands until one says that the turn is over. In: 16-bit A and
 D1:98EE head index. Clobbers A, X, Y, currentObject, the scratch cells 7E:0002-006C.
@@ -75,7 +75,8 @@ D1:9ED6 head Command 19: takes the first target off the list and goes to another
 D1:9F07 head Command 39: puts the second target aside, so that the commands for all targets work on the first one.
 D1:9F1D head Command 40: brings it back.
 D1:9F33 head Command 14: MapFade_Start.
-D1:9F69 head A command that would set the wait; it is not in the table. 16-bit A and index, DB with low RAM. Clobbers A, X.
+D1:9F69 head A command that would set the wait of the slot Y; it is not in the table. 16-bit A and index, DB = $7E. Clobbers
+D1:9F69 head A, X.
 D1:9F7D head Command 20: waits `wait` + 1 frames; at once over while the screen is dark (screenBrightness 0-5).
 D1:9F9B head Command 50: an earthquake with its size and time.
 D1:9FC0 head Command 51.
@@ -120,7 +121,7 @@ D1:AC58 head Command 33: the palettes of the players among the targets do not fl
 D1:AC58 head the charge.
 D1:AC84 head Command 34: makes colorStates of both players anew from their lasting effects.
 D1:ACBD head In: Y = player + 6 * n. Adds the colour bit of the lasting effect n to 7E:0016. Out: Y + 6. 16-bit A and index,
-D1:ACBD head DB with low RAM. Clobbers A, X, 7E:0016.
+D1:ACBD head DB = $7E. Clobbers A, X, 7E:0016.
 D1:ACD8 head Command 30: takes the bad lasting effects from all targets; the parameter is not used.
 D1:ACDF head Command 29: gives all targets the lasting effect STATUS_*.
 D1:ACE3 head 7E:001A = 0: gives the status to each target of the slot, else takes it.

@@ -443,7 +443,7 @@ class Flow:
             elif not stack:
                 addr, _ = p.mem_address(ins)
                 if mode in ("a", "ax", "ay") and r["B"] == ENTRY["B"]:
-                    S.need_db.add(self.need_bank(off, ins.val))
+                    S.need_db.add(self.need_bank(off, ins.val, idx))
                 if addr is not None:
                     k = p.ram_key(addr)
                     if k is not None and k < 0x7E0000 + DP_CELLS and not idx and k >= 0x7E0000:
@@ -661,10 +661,11 @@ class Flow:
                     tg = [t for t in tb.entries if t is not None and self.p.kind[t] == 1]
         return tg
 
-    def need_bank(self, off, val):
-        """What an absolute operand asks of DB. The registers lie at $2100-43FF in the banks that show them; in bank 7E there is RAM."""
+    def need_bank(self, off, val, idx):
+        """What an absolute operand asks of DB. The registers lie at $2100-43FF in the banks that show them; in bank 7E there is RAM.
+        A small number with an index is a field: then the record says the bank, here the one that the analysis knows for DB."""
         b = self.bank(off)
-        if val < 0x2000:
+        if val < 0x2000 and not (idx and val < 0x200 and b in (0x7E, 0x7F)):
             return "low"
         return "io" if 0x2100 <= val < 0x4400 and b not in (0x7E, 0x7F) else b
 

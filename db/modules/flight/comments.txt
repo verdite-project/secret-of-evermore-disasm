@@ -153,7 +153,7 @@ C0:E061 head 5 bytes each: least x and y, greatest x and y in 8 pixels, number; 
 C0:E07F head Steps the tile animation of Flight_StartTileAnimation. Nothing calls it. 16-bit A and index. Clobbers A, X,
 C0:E07F head sourcePtr, vramArg.
 C0:E08D head X = place of a tile animation: loads its picture and counts its frame length down; then the next picture, at the
-C0:E08D head end of the list the first one. 16-bit A and index, DB with low RAM. Clobbers A, sourcePtr, vramArg.
+C0:E08D head end of the list the first one. 16-bit A and index, DB = $7E. Clobbers A, sourcePtr, vramArg.
 C0:E0D9 head Notes a tile animation in one of two places at 7E:67F1. In: sourcePtr = list: offset of the pictures, frame
 C0:E0D9 head lengths, 0. The part that would show it is never called. In: 16-bit A and index. Clobbers A, X, Y.
 C0:E141 head Copies two rows of $80 bytes into the high bytes of VRAM. Nothing that runs calls it. 16-bit index. Clobbers A,

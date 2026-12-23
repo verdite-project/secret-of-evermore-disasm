@@ -27,8 +27,8 @@ C0:9033 head +1 x, +2 y (signed); +3 word, number of the picture (SpriteTiles8 o
 C0:9033 head 
 C0:9033 head Parts outside the screen are left out, and all parts when OAM is full. A part whose picture is in no slot loads
 C0:9033 head it (Sprite_LoadSmallPicture, Sprite_LoadBigPicture) if uploadBudget allows; if not, it is missing in this frame.
-C0:9040 head Sprite_DrawFrame with the mask for the parts' own attributes in 7E:0007 (its bit 0 is cleared here), as
-C0:9040 head Sprite_DrawRequests has it from the upper byte of DrawRequest::attr.
+C0:9040 head Sprite_DrawFrame with the mask for the parts' own attributes in 7E:0007 (its bit 0 is cleared here; A does not
+C0:9040 head count), as Sprite_DrawRequests has it from the upper byte of DrawRequest::attr.
 C0:904A head A = parts of the frame, more than 0. In 8-bit A and index.
 C0:9479 head Tile bit 8 of the 96 slots for 16 x 16 pictures, bytes.
 C0:94D9 head Their tile numbers, bytes.

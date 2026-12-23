@@ -2,8 +2,8 @@
 CC:9DAF head Selects a font. In: X = its address in bank $C4 (layout: docs/formats/text.md), 16-bit A and index, DB = $80. Sets
 CC:9DAF head fontAddr, glyphWidths, glyphData, fontHeight, fontColumns, glyphBytes. Clobbers A, X.
 CC:9DE7 head Sets the 16 tabulators to x = 15, 31 ... 255. In: 16-bit index. Out: 16-bit A. Clobbers A, X.
-CC:9DFA head Text_Print letter by letter. Nothing calls it. 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y,
-CC:9DFA head the scratch cells 7E:0002-005F.
+CC:9DFA head Text_Print letter by letter; the same arguments. Nothing calls it. 16-bit A and index, DB with the PPU
+CC:9DFA head registers. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CC:9E03 head Prints a text into a window, line by line, and comes back at its end. In: Y = open Window, textPtr = text that
 CC:9E03 head ends with 0, 16-bit A and index, DB = $80. Out: Y = the Window again; the pen stands behind the last letter.
 CC:9E03 head Lets the game run a frame (CE:E41E) at pauses, when it waits for a button and, letter by letter, behind every
@@ -83,8 +83,8 @@ CC:A4EA head Code $96: letter by letter.
 CC:A4F4 head Code $97: all at once.
 CC:A4FE head Draws a letter at the pen and moves the pen; also a new line, a tabulator and a blank. A letter that does not fit
 CC:A4FE head into the window is not drawn. In and clobbers: as Text_PutChar.
-CC:A591 head Puts the pen at the left margin, one line below the upper edge. Nothing calls it. 16-bit A and index, DB with
-CC:A591 head low RAM. Clobbers A.
+CC:A591 head Puts the pen of the Window Y at the left margin, one line below the upper edge. Nothing calls it. 16-bit A and
+CC:A591 head index, DB with low RAM. Clobbers A.
 CC:A5A2 head Draws a letter of the font into the pixels of a window (7F, columns of 8 pixels, 2 bits a pixel) and queues the
 CC:A5A2 head columns it touched for VRAM. In: A = letter, xArg, yArg = place in the window, pixels, Y = Window, 16-bit A and index,
 CC:A5A2 head DB = $80. Out: A = 7E:0008 = width, Y as before. Letter in colour 1, shadow in colour 2 on the line below, one

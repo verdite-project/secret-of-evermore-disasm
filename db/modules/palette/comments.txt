@@ -3,14 +3,14 @@ D0:A7EB head Sprite palettes of $20 bytes: a word that is not read, then the col
 D0:A7EB head name them by the address in this bank. At offset $21A0 stands a list of 16 addresses of colour rows, one for
 D0:A7EB head each bit of Player::colorStates.
 D0:C9AB head A player's palette begins to flash with the colour rows of the bits A, one row after the other. In: X = player,
-D0:C9AB head 16-bit A, DB with low RAM. Clobbers A.
+D0:C9AB head 16-bit A, DB = $7E. Clobbers A.
 D0:C9B2 head Ends the bits A. When none is left, the palette of the player's kind goes back into boyColors or dogColors; the
-D0:C9B2 head caller sends it to CGRAM. In: X = player, 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0016.
+D0:C9B2 head caller sends it to CGRAM. In: X = player, 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0016.
 D0:C9FC head Every second frame: for each player with a bit set the palette of the kind, with the last two colours replaced
-D0:C9FC head by the next colour of the row, to CGRAM. In: 16-bit A and index, DB with the PPU registers. Clobbers A, X, Y,
-D0:C9FC head 7E:0012, 7E:0016-001A, sourcePtr, vramArg.
+D0:C9FC head by the next colour of the row, to CGRAM. In: 16-bit A and index, DB = $7E. Clobbers A, X, Y, 7E:0012,
+D0:C9FC head 7E:0016-001A, sourcePtr, vramArg.
 D0:CA9B head In: X = player with a bit set. Goes through a row of 16 colours up and down again, then on to the next bit that
-D0:CA9B head is set. 16-bit A and index, DB with low RAM. Clobbers A, Y, 7E:0016-0018.
+D0:CA9B head is set. 16-bit A and index, DB = $7E. Clobbers A, Y, 7E:0016-0018.
 D0:CBB3 head Colours of the background in a frame: another palette set when mapPaletteSet has changed, colour cycles, fade of
 D0:CBB3 head all backgrounds. In: 16-bit A and index, DB $80 or like it. Clobbers A, X, Y, 7E:0012-0014, 7E:002A-002C,
 D0:CBB3 head 7E:0030, sourcePtr, vramArg.
