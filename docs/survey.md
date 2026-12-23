@@ -17,11 +17,10 @@ The trace starts at the interrupt vectors and follows calls and branches. What i
 |---|---|---|
 | `db/seeds.txt` | hand | the vectors, tables of code addresses with the reason for their length, routines nothing calls, single constants that are addresses |
 | `db/modules/anim_data/trace.txt` | `tools/game/anim.py` | the addresses inside the animation programs |
-| `db/modules/effect/trace.txt` | `tools/game/effects.py` | the addresses inside the effect scripts |
 | `db/modules/item_data/trace.txt` | `tools/game/records.py` | the addresses in the records of weapons, items, formulas, kinds of actors, projectiles and the entries of the rings |
 | `db/modules/gfx/trace.txt`, `db/modules/maps/trace.txt` | hand | the lists of tiles and maps, one line for each |
 
-The three tools have `--check`. Each looks at every address it writes: whether it is an entry of the animation directory, a palette on its grid of 32 bytes, the start of a text, a picture. The two that follow byte code also check that the programs use up all
+The two tools have `--check`. Each looks at every address it writes: whether it is an entry of the animation directory, a palette on its grid of 32 bytes, the start of a text, a picture. The one that follows byte code also checks that the programs use up all
 bytes between their first and their last one, so a wrong length of a command does not go unseen. After one of them: `python tools/dis/trace.py`, then `python tools/dis/reloc.py`.
 
 Code is only in the upper halves of C0 and CC to D1. It is all tier 1: reached from a vector, a call, a declared table or a seed with its reason.
@@ -195,7 +194,7 @@ A map number, a tile number or a text number is no address and stays as it is wh
 | Language | Commands | Table | Programs | Tool |
 |---|---|---|---|---|
 | animations | 101 | D0:8000 (90:80EC, 90:80FC) | C7 to C9 | `tools/game/anim.py` |
-| effect scripts | 83 | D1:8000 (91:9755) | D1:8110-973D | `tools/game/effects.py` |
+| effect scripts | 83 | D1:8000 (91:9755) | D1:8110-973D | `tools/formats/effects/` |
 
 An animation command is a byte; bit 7 says that it is the last one of its frame. An effect command is a word, number * 2. Two entries of the first table, 101 and 102, lead to a routine that was never finished and to the table itself; no program uses them.
 One effect script, D1:8DC2-8E21, is started by nothing.

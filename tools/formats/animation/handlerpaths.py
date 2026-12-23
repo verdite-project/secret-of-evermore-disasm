@@ -34,11 +34,12 @@ def add(v, n):
 
 
 class Machine:
-    """rom; pointer: ("d", address) of the script pointer in low RAM, or ("y", offset) in the record; banks: banks whose code is followed by
-    JSR and JMP; follow: addresses that JSL and JML follow too."""
+    """rom; pointer: ("d", address) of the script pointer in low RAM, or ("y", offset) in the record; script_bank: bank from which `long,x`
+    reads the script. Places in the ROM: follow: routines that JSL and JML follow too; same: they come back with X = Y; keep: with the X they got."""
 
-    def __init__(self, rom, pointer, script_bank=None, follow=()):
-        self.rom, self.pointer, self.script_bank, self.follow = rom, pointer, script_bank, set(follow)
+    def __init__(self, rom, pointer, script_bank=None, follow=(), same=(), keep=()):
+        self.rom, self.pointer, self.script_bank = rom, pointer, script_bank
+        self.follow, self.same, self.keep = set(follow), set(same), set(keep)
 
     def number(self, at, size):
         a = at & 0x3FFFFF
@@ -93,7 +94,8 @@ class Machine:
                 if len(s.back) > 4:
                     raise HandlerError("%06X: calls too deep" % s.pc)
                 return [s._replace(pc=target, back=s.back + (after,))]
-            return [n._replace(a=None, X=None, c=None, z=None)]          # routines elsewhere keep the record in Y
+            at = target & 0x3FFFFF                                       # routines elsewhere leave Y as it is
+            return [n._replace(a=None, X=s.Y if at in self.same else s.X if at in self.keep else None, c=None, z=None)]
         if name in ("JML", "JMP"):
             target = arg if name == "JML" else s.pc & 0xFF0000 | arg
             if mode == "a" or mode == "al" and target & 0x3FFFFF in self.follow:
