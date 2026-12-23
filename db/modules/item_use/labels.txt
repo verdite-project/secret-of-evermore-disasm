@@ -1,0 +1,17 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+CE:8654 routine Bead_UseTwoWaves
+CE:86D8 routine Bead_Use
+CE:871F routine Bead_Use2
+CE:8766 routine Formula_UseOnFoes
+CE:87C0 routine Formula_UseOnFriends
+CE:881A routine Formula_UseLikeLevitate
+CE:8874 routine Formula_UseHardBall
+CE:890C routine Formula_UseFlash
+CE:89A4 routine Formula_UseFireball
+CE:8A3C routine Formula_UseCure
+CE:8A91 routine Formula_UseLance
+CE:8B37 routine Formula_UseFirePower
+CE:8BDD routine Formula_UseLightningStorm
+CE:8C6C routine Formula_UseNothing
+CE:8C6F routine Formula_UseSuperHeal
+CE:8CA7 routine Item_Use

@@ -1,0 +1,26 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D1:CB9A routine Lightning_Draw
+D1:CBB1 routine Lightning_NextPiece
+D1:CC15 routine Formula_ClearSet
+D1:CC25 routine Formula_IsKnown
+D1:CC3D table FormulaBitShifts
+D1:CC4D routine Formula_Bit5
+D1:CC4E routine Formula_Bit6
+D1:CC4F routine Formula_Bit7
+D1:CC53 routine Formula_Bit4
+D1:CC54 routine Formula_Bit3
+D1:CC55 routine Formula_Bit2
+D1:CC56 routine Formula_Bit1
+D1:CC57 routine Formula_Bit0
+D1:CC59 routine Formula_FindKnown
+D1:CC90 routine Formula_AddSet
+D1:CCAB routine Formula_PushSet
+D1:CCC3 routine Formula_RemoveSet
+D1:CCD8 routine Formula_Cast
+D1:CE2C data FormulaLevelText
+D1:CE38 routine Formula_CountCasts
+D1:CE91 routine Ingredient_TakeOne
+D1:CE9F routine Formula_GainByIngredient
+D1:CECF routine Formula_GainByAmount
+D1:CEE9 routine Formula_StartGoodAnim
+D1:CEFE routine Formula_StartBadAnim

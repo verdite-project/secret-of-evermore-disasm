@@ -1,0 +1,29 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+D1:CB9A head Draws a flash from xArg, yArg to 7E:003E, 7E:0040 (screen) of pieces that stray by chance around the way; the
+D1:CB9A head pieces are records of 7 bytes: sprite frame, step in x and y. 16-bit A and index. Clobbers A, X, Y,
+D1:CB9A head 7E:0002-0014, xArg, yArg, sourcePtr, vramArg.
+D1:CBB1 head Out: C = 0: the goal is less than 12 pixels away; else sourcePtr = frame at 7E:0002, 7E:0004, and xArg, yArg one
+D1:CBB1 head piece further.
+D1:CC15 head No formula is in the ring (setFormulas). 16-bit A and index, any DB. Clobbers A, X.
+D1:CC25 head In: A = number; 16-bit A and index, DB with low RAM. Out: bit 0 of A. Called by nothing. Clobbers X, 7E:0012,
+D1:CC25 head 7E:0014.
+D1:CC59 head In: A = n; 16-bit A and index, DB with low RAM. Out: C = 1: X = 2 * number of the n-th known formula; C = 0: he
+D1:CC59 head knows fewer. Clobbers A, Y, 7E:0012, 7E:0014.
+D1:CC90 head The formula X (2 * number) into a free place of setFormulas. 16-bit A and index. Out: C = 1: all nine are taken.
+D1:CC90 head Clobbers A, X, 7E:0012.
+D1:CCAB head Moves the places 0 to Y - 1 of setFormulas one up; place 0 becomes free. 16-bit A and index. Clobbers A, Y.
+D1:CCC3 head In: X = formula; 16-bit A and index. Out: C = 1: it is not there. Clobbers A, Y.
+D1:CCD8 head The boy casts the formula X (2 * number) with the effect slot Y, whose targets are chosen. 16-bit A and index,
+D1:CCD8 head any DB, currentObject = caster. Clobbers A, X, 7E:0002, 7E:0012, 7E:0042, sourcePtr, textPtr.
+D1:CCD8 head 
+D1:CCD8 head q = FormulaLevelPowers(level) * FormulaPowers / (targets + 1); power = 1/2 q + random 0..1/2 q, into Y + $2A.
+D1:CCD8 head The progress of the formula grows by FormulaLevelGains; at 100 the next level begins (9 is the highest) with a
+D1:CCD8 head message. The ingredients are taken.
+D1:CE38 head In: A = 2 * number; 16-bit A and index, any DB. Out: A = how often the ingredients suffice. Clobbers X,
+D1:CE38 head 7E:0002-0005, 7E:0012.
+D1:CE91 head In: X = ingredient; 16-bit A and index. Called by nothing.
+D1:CE9F head Every formula with the ingredient in Y gets progress. Called by nothing.
+D1:CECF head Progress of the formula Y: twice the pieces it takes. Called by nothing.
+D1:CEE9 head The one who casts (X) lifts his hand: his program begins anew, with the animation for formulas on friends.
+D1:CEE9 head 16-bit A and index, any DB. Keeps Y. Clobbers A, X.
+D1:CEFE head The same for formulas on foes.

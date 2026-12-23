@@ -2,17 +2,17 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 CC:88D6 .loword(data_C45732)  # ptrarg X of the call at CC:88D9
 CC:88E5 .loword(data_D0A92B)  # ptrarg A of the call at CC:88E8
-CC:89E7 .loword(data_CC8A1C)  # ptr24 low word to CC:89E7, used by [$0022]
-CC:89EC ^data_CC8A1C  # ptr24 bank byte of the pointer at CC:89E7
-CC:8A2D .loword(data_CC8BA3)  # ptr24 low word to CC:8A2D, used by [$0022]
-CC:8A32 ^data_CC8BA3  # ptr24 bank byte of the pointer at CC:8A2D
-CC:8A5E .loword(data_CC8B7A)  # ptr24 low word to CC:8A5E, used by [$0022]
-CC:8A63 ^data_CC8B7A  # ptr24 bank byte of the pointer at CC:8A5E
-CC:8A96 .loword(data_CC8B7F)  # ptr24 low word to CC:8A96, used by [$0022]
-CC:8A9B ^data_CC8B7F  # ptr24 bank byte of the pointer at CC:8A96
-CC:8AD0 .loword(data_CC8B88)  # ptr24 low word to CC:8AD0, used by [$0022]
-CC:8AD5 ^data_CC8B88  # ptr24 bank byte of the pointer at CC:8AD0
-CC:8B0A .loword(data_CC8B91)  # ptr24 low word to CC:8B0A, used by [$0022]
-CC:8B0F ^data_CC8B91  # ptr24 bank byte of the pointer at CC:8B0A
-CC:8B44 .loword(data_CC8B99)  # ptr24 low word to CC:8B44, used by [$0022]
-CC:8B49 ^data_CC8B99  # ptr24 bank byte of the pointer at CC:8B44
+CC:89E7 .loword(TargetAllText)  # ptr24 low word to CC:89E7, used by [$0022]
+CC:89EC ^TargetAllText  # ptr24 bank byte of the pointer at CC:89E7
+CC:8A2D .loword(TargetAllStatsText)  # ptr24 low word to CC:8A2D, used by [$0022]
+CC:8A32 ^TargetAllStatsText  # ptr24 bank byte of the pointer at CC:8A2D
+CC:8A5E .loword(TargetHitPointsText)  # ptr24 low word to CC:8A5E, used by [$0022]
+CC:8A63 ^TargetHitPointsText  # ptr24 bank byte of the pointer at CC:8A5E
+CC:8A96 .loword(TargetAttackText)  # ptr24 low word to CC:8A96, used by [$0022]
+CC:8A9B ^TargetAttackText  # ptr24 bank byte of the pointer at CC:8A96
+CC:8AD0 .loword(TargetDefenseText)  # ptr24 low word to CC:8AD0, used by [$0022]
+CC:8AD5 ^TargetDefenseText  # ptr24 bank byte of the pointer at CC:8AD0
+CC:8B0A .loword(TargetHitRateText)  # ptr24 low word to CC:8B0A, used by [$0022]
+CC:8B0F ^TargetHitRateText  # ptr24 bank byte of the pointer at CC:8B0A
+CC:8B44 .loword(TargetEvadeText)  # ptr24 low word to CC:8B44, used by [$0022]
+CC:8B49 ^TargetEvadeText  # ptr24 bank byte of the pointer at CC:8B44
