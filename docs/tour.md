@@ -31,6 +31,9 @@ This command makes a changed game, `build/x-mod/evermore.sfc`, from the copy. It
 
     python tools/build.py --build-dir build/x-mod --mod --assets build/edit
 
+Walks 3 to 6 begin with a new copy. The game takes its random numbers from everything that has happened since the start, so with an older change still in it the monsters would go other ways than
+the text says. For your own work the changes may stay together.
+
 You can play that file in any emulator. The walks use the emulator of the project, because it plays the same buttons each time and saves pictures (only Windows;
 `python tools/emu/setup.py` once). Walks 2 to 6 begin at a saved game. These commands make two of them: one in a clearing in the jungle, one on the
 path to the swamp.
@@ -164,6 +167,7 @@ and `WRDIVB`. During all this `Vector_Nmi` keeps away from the video RAM, becaus
 
 `assets/maps/map_25/map.txt` holds the line `palettes`: which seven sets of 16 colours the tiles use. Its second number is the ground. Give it the colours of the fourth:
 
+    rm -rf build/edit; cp -r assets build/edit
     sed -i 's/^palettes  144 32 /palettes  144 146 /' build/edit/maps/map_25/map.txt
     python tools/build.py --build-dir build/x-mod --mod --assets build/edit
     python tools/emu/run.py --rom build/x-mod/evermore.sfc --inputs inputs/tour_clearing.inp --sram build/clearing.srm --name village --shot-every 20
@@ -211,6 +215,7 @@ The program only **decides**; the animation **moves**. A frog hops because its w
 
 `assets/stats/kinds.txt` has a paragraph for each kind. Take the defence away from this one:
 
+    rm -rf build/edit; cp -r assets build/edit
     sed -i '/^record 99 /,/^$/ s/ defense=[0-9]*/ defense=0/' build/edit/stats/kinds.txt
     python tools/build.py --build-dir build/x-mod --mod --assets build/edit
     python tools/emu/run.py --rom build/x-mod/evermore.sfc --inputs inputs/tour_path.inp --sram build/path.srm --name frog --shot-every 20
@@ -242,6 +247,7 @@ The interpreter is only a few lines. `Task_Run` reads one byte at `scriptPtr`, d
 
 ### Change: something else in the gourd
 
+    rm -rf build/edit; cp -r assets build/edit
     sed -i '/^HiddenClearing_OpenCharmChest/,/^L6/ s/ITEM_CALL_BEAD/ITEM_CLAY/' build/edit/script/map_26.txt
     python tools/build.py --build-dir build/x-mod --mod --assets build/edit
     python tools/emu/run.py --rom build/x-mod/evermore.sfc --inputs inputs/tour_clearing.inp --sram build/clearing.srm --name gourd --shot-every 20
@@ -276,6 +282,7 @@ With one target the divisor is 2, with three it is 4. So the whole effect grows 
 
 ### Change: a stronger Flash
 
+    rm -rf build/edit; cp -r assets build/edit
     sed -i '/^formula 15 /,/^$/ s/ power=[0-9]*/ power=100/' build/edit/stats/formulas.txt
     python tools/build.py --build-dir build/x-mod --mod --assets build/edit
     python tools/emu/run.py --rom build/x-mod/evermore.sfc --inputs inputs/tour_path.inp --sram build/path.srm --name flash --shot-every 20
