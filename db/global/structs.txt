@@ -12,7 +12,7 @@ struct Object size=$8E
   $09 3 shadowFrame    # second picture, drawn on the ground whatever zPos is; 0 = none
   $0C 2 attr           # attribute bits added to each sprite: palette in bits 1-3 (sprite palette slot * 2)
   $0E 2 animCount      # calls of the animation since it started
-  $10 2 flags          # OF_*
+  $10 2 flags          # $0001 rests, $0004 side, $0020 led by a script, $0040 single animation runs, ...: docs/engine.md
   $12 2 flags2         # events and states of the last frames, see docs/engine.md
   $18 2 level          # $30: height level of the map cell under it, $40: on a stair between two levels
   $1A 2 xPos           # pixels on the map, middle of the feet
@@ -46,6 +46,42 @@ struct Object size=$8E
   $86 2 partList       # with drawKind 4: address of the list of parts
   $88 2 waitingTask    # script task that waits for the end of the animation, 0 = none
   $8A 2 waitingMask    # bits of that task to clear then
+end
+
+# What all objects of one kind have in common. 142 records behind the table at CE:B55A (a word for each kind); the ones of the
+# two players are copied to 7E:0A26 and 7E:0A70, where levels and equipment change them. X = Object::kind, `>$8E00xx,x`.
+struct ObjectKind size=$4A
+  $00 3 name           # text, 24-bit address
+  $03 2 program        # number of the behaviour, offset in the table CF:CBE0
+  $05 2 flags          # added to Object::flags
+  $07 2 traits         # $0001 takes a record for its parts (Object::partList), $0002-$0010 exceptions for hits and spells
+  $09 2 paletteA       # sprite palette, address in bank $90; 0 = the common one
+  $0B 2 paletteB       # second palette of a large monster, 0 = none
+  $0D 2 radius         # half the size for hits and touching, pixels; 0 = cannot be hit
+  $0F 2 maxHitPoints
+  $13 2 attackRange    # attacks when a player is nearer in x and y, pixels
+  $15 2 attackChance   # and with this chance / 256 each time
+  $19 2 attack
+  $1B 2 defense        # a quarter is subtracted from the attack
+  $1D 2 magicDefense
+  $1F 2 evade
+  $21 2 hitRate
+  $23 4 experience     # for the player who wins
+  $27 2 money
+  $29 1 otherDeathChance # chance / 128 of death2Anim
+  $2E 2 chargeSpeed    # added to Object::charge each frame
+  $30 2 attackType     # offset in the table CF:B6AE
+  $32 2 standAnim      # animation descriptors in bank $C4
+  $34 2 walkAnim
+  $36 2 runAnim
+  $38 2 attackAnim     # charge below $0400
+  $3A 2 attackAnim1    # below $0800
+  $3C 2 attackAnim2    # below $0C00
+  $3E 2 attackAnim3
+  $40 2 hitAnim
+  $42 2 deathAnim
+  $44 2 death2Anim
+  $48 2 dodgeAnim      # 0 = none
 end
 
 # The boy (7E:4E89) and the dog (7E:4F37): an Object with $20 more bytes.
