@@ -1,6 +1,6 @@
 # Structs of this module. Format: docs/database.md of the toolkit.
 
-# One weapon in the boy's hand, bank $C4 (Weapons); the three shells of the bazooka have one each. The animations are descriptors in
+# One weapon in the boy's hand, bank $C4 (Weapons); the three shots of the bazooka have one each. The animations are descriptors in
 # bank $C4 and go to boyKind.
 struct Weapon size=$24
   $00 2 attack         # added to that of his level
@@ -32,7 +32,7 @@ struct Armor size=$A
   $08 2 ringEntry      # 2 * number of its entry in the ring
 end
 
-# The dog of one age, bank $CF (DogShapes); goes to dogKind.
+# The dog of one era, bank $CF (DogShapes); goes to dogKind.
 struct DogShape size=$28
   $00 3 facePicture    # for the flying machine and other views, address of a picture
   $03 3 face           # Object::face

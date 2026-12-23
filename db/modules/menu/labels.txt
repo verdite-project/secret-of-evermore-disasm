@@ -18,13 +18,13 @@ CC:BC1A data CharmNames
 CC:BC42 routine TradeGoods_OpenScreen
 CC:BE1C data TradeGoodsTitle
 CC:BE28 routine TradeGoods_Run
-CC:BE9B routine TradeGoods_DrawPageMark
+CC:BE9B routine TradeGoods_DrawSign
 CC:BEB8 routine TradeGoods_DrawIcons
 CC:BF01 routine Charms_OpenScreen
 CC:C156 data CharmsTitle
 CC:C168 data CharmColumns
 CC:C16C routine Charms_Run
-CC:C2AA routine Charms_DrawPageMark
+CC:C2AA routine Charms_DrawSign
 CC:C2C7 routine Charms_DrawCursor
 CC:C2E9 data CharmCursorX
 CC:C30D data CharmCursorY

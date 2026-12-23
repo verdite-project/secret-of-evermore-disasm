@@ -5,7 +5,7 @@ CE:9297 head The entry "Equipment": the rings for what the owner wears instead o
 CE:9297 head of the routines of the action ring: 16-bit A and index, D = 0, DB with low RAM. Out: C = 0: the ring goes on; C
 CE:9297 head = 1: A for Ring_Run. Those that open a screen of their own do not return to the ring: they take the stack back
 CE:9297 head to where it was before (ringStack), show the screen, build the map again and end the menu.
-CE:92AE head Screen with the figures of the boy.
+CE:92AE head Screen with the stats of the boy.
 CE:939C head Screen with the levels of the weapons, by the class of the one in his hand.
 CE:9450 head Screen on which the behaviour of the partner is set.
 CE:95A6 head Screen of the known formulas.
@@ -23,12 +23,12 @@ CE:998C head Menus: number of rings, then their kinds. This one: actions, formul
 CE:998C head go from one ring to the next.
 CE:99D2 head The weapons he owns (WeaponFlagCells, WeaponFlagMasks) into weaponRing. 16-bit A and index, any DB. Clobbers A,
 CE:99D2 head X, Y, 7E:0012, 7E:0014.
-CE:9A2F head The shells of which he has one into shotRing. 16-bit A and index, any DB. Clobbers A, X.
+CE:9A2F head The shots of which he has one into shotRing. 16-bit A and index, any DB. Clobbers A, X.
 CE:9A86 head The actions of both players: formulas only when one is known, equipment only when there is some. 16-bit A and
 CE:9A86 head index. Clobbers A, X, Y.
 CE:9B3A head setFormulas into formulaRing. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
-CE:9B6F head The items there are, and the pouch when he has trade goods or charms. 16-bit A and index, DB with low RAM.
-CE:9B6F head Clobbers A, X, Y, 7E:0012, 7E:0042.
+CE:9B6F head The items there are, and the pouch when he has trade goods or charms. 16-bit A and index, DB with
+CE:9B6F head low RAM. Clobbers A, X, Y, 7E:0012-0014, 7E:0042.
 CE:9BC1 head shopGoods of a shop into goodsRing. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
 CE:9C68 head What he can sell. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012, 7E:0042.
 CE:9CA1 head At most 16 pieces.
@@ -38,7 +38,8 @@ CE:9DAE head Armour, helmets and arm guards of the boy or the collars of the dog
 CE:9DAE head what he wears. 16-bit A and index, DB with low RAM. Clobbers A, X, Y, 7E:0012.
 CE:9EBE head A shop that buys from the player: window of the money, coin, the ring. 16-bit A and index, D = 0. ringResult =
 CE:9EBE head $20 when there is nothing to sell. Clobbers all.
-CE:9FA8 head A shop that sells: kind of goods in shopKinds, goods in shopGoods, prices in shopPrices.
+CE:9FA8 head A shop that sells: kind of goods in shopKinds, goods in shopGoods, prices in shopPrices. 16-bit A
+CE:9FA8 head and index, D = 0. Goes on in Ring_RunShop. Clobbers all.
 CE:A091 head The menu ringMenuPtr around ringOwner, unless the screen is dark or one is open. Messages wait meanwhile. 16-bit A
 CE:A091 head and index. Clobbers all.
 CE:A0B3 head The whole ring menu; the game stands still until it ends. In: ringMenuPtr, ringOwner; 16-bit A and index, D = 0.
@@ -55,28 +56,31 @@ CE:A456 head Shows the attack of the weapon in his hand and of the chosen one.
 CE:A6CC head Shows how often the ingredients suffice.
 CE:A777 head By 2 * number of the formula.
 CE:AD43 head By 2 * number of the power.
-CE:AD67 head Ends the whole menu from any depth: the stack goes back to ringStack and it returns to the caller of Ring_Run.
-CE:AD67 head 16-bit A and index, D = 0. Clobbers A, X, Y.
-CE:ADBC head Draws until a button is pressed. 16-bit A and index, D = 0, DB with low RAM. Out: C = 0: the ring was turned; C
-CE:ADBC head = 1: A = RINGEXIT_NEXT (down), _PREVIOUS (up), _CHOSEN (B), _SWITCH (X; not in shops, and only when the other
-CE:ADBC head player is there and free), 0 = Y. With RINGFLAG_CONFIRM the first press of B only marks the thing (goodsPicked),
-CE:ADBC head the second one chooses it, and Y takes the mark away. Clobbers X, Y.
-CE:AE85 head One frame: objects, ring, sprites; the coin in shops. 16-bit A and index, D = 0, DB with low RAM. Clobbers A, X,
-CE:AE85 head Y.
-CE:AEBC head Palettes and animations of the pictures of the ring. 16-bit A and index, D = 0, DB with low RAM. Clobbers A, X,
-CE:AEBC head Y, 7E:0032.
+CE:AD67 head Ends the whole menu from any depth: the stack goes back to ringStack and it returns to the caller
+CE:AD67 head of Ring_Run. 16-bit A and index, D = 0. Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CE:ADBC head Draws until a button is pressed. 16-bit A and index, D = 0, DB with low RAM. Out: C = 0: the ring
+CE:ADBC head was turned; C = 1: A = RINGEXIT_NEXT (down), _PREVIOUS (up), _CHOSEN (B), _SWITCH (X; not in
+CE:ADBC head shops, and only when the other player is there and free), 0 = Y. With RINGFLAG_CONFIRM the first
+CE:ADBC head press of B only marks the thing (goodsPicked), the second one chooses it, and Y takes the mark
+CE:ADBC head away. Clobbers X, Y, the scratch cells 7E:0002-005F.
+CE:AE85 head One frame: objects, ring, sprites; the coin in shops. 16-bit A and index, D = 0, DB with low RAM.
+CE:AE85 head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CE:AEBC head Palettes and animations of the pictures of the ring. 16-bit A and index, D = 0, DB with low RAM.
+CE:AEBC head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
 CE:AEFD head The palettes alone. Called by nothing.
-CE:AF1E head To the thing before: ringAngle runs by 4 of 256 a frame to ringGoal; goes on while the button stays down. 16-bit
-CE:AF1E head A and index, D = 0, DB with low RAM. Clobbers A, X, Y, 7E:0012.
+CE:AF1E head To the thing before: ringAngle runs by 4 of 256 a frame to ringGoal; goes on while the button
+CE:AF1E head stays down. 16-bit A and index, D = 0, DB with low RAM. Clobbers A, X, Y, the scratch cells
+CE:AF1E head 7E:0002-005F.
 CE:AFF4 head To the thing behind.
 CE:B0CF head The ring comes from outside and turns, radius $FC to $2A.
 CE:B19B head One frame with a smaller radius before the next ring.
-CE:B1DA head The ring flies apart.
+CE:B1DA head The ring flies apart: radius +10 and angle +4 a frame until the radius is over 254; the game
+CE:B1DA head stands still, only the map goes on. 16-bit A and index, D = 0. Clobbers all.
 CE:B232 head Three frames with the radii $15, $2A, $2C.
-CE:B33D head The things of the ring around ringX, ringY by ringRadius and ringAngle, 3/4 as high as wide; a mark on what is
-CE:B33D head worn or held, the marked one blinks. 16-bit A and index, D = 0, DB with low RAM. Clobbers A, X, Y, 7E:0002-0012,
-CE:B33D head 7E:0032, sourcePtr.
-CE:B506 head Bits for the attribute of the mark, by 0, 3, 6, ... as the marks in PouchMarks.
-CE:B512 head Offset of the mark for each age (storyEra).
-CE:B520 head The frame at the lower end of the ring in which the chosen thing stands. 16-bit A and index, D = 0. Clobbers A,
-CE:B520 head X, Y, 7E:0002-0012, sourcePtr.
+CE:B33D head The things of the ring around ringX, ringY by ringRadius and ringAngle, 3/4 as high as wide; a
+CE:B33D head mark on what is worn or held, the marked one blinks. 16-bit A and index, D = 0, DB with low RAM.
+CE:B33D head Clobbers A, X, Y, the scratch cells 7E:0002-005F.
+CE:B506 head Bits for the attribute of the mark, by 0, 3, 6, ... as the marks in WornMarkPictures.
+CE:B512 head Offset of the mark for each era (storyEra).
+CE:B520 head The frame at the upper end of the ring in which the chosen thing stands. 16-bit A and index, D =
+CE:B520 head 0. Clobbers A, X, Y, 7E:0002-0018, sourcePtr.

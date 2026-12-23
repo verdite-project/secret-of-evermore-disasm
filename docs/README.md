@@ -74,5 +74,6 @@ How to build: [the README of the project](../README.md#build).
 |---|---|
 | [tour.md](tour.md) | How do I read this source, and how do I change something? |
 | [glossary.md](glossary.md) | What does this word mean here? |
+| [names.md](names.md) | Which word stands for which thing in names and comments? What does the comment above a routine say? |
 | [survey.md](survey.md) | What lies in each bank of the ROM? What does nothing read? Can code and data move? |
 | [sources.md](sources.md) | Which facts come from outside, and what confirms them? |

@@ -35,6 +35,7 @@ def parts(build):
     yield "animation-docs", [py, "tools/formats/animation/cli.py", "docs", "--check"]
     yield "script-docs", [py, "tools/formats/script/docs.py", "--check"]
     yield "script-names", [py, "tools/formats/script/test_names.py"]
+    yield "script-cells", [py, "tools/formats/script/cellnames.py"]
     yield "script-files", [py, "tools/formats/script/cli.py", "manifest", "--check"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

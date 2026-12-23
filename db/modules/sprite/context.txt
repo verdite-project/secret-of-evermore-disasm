@@ -1,4 +1,8 @@
 # Register contexts. Format: docs/database.md of the toolkit.
 C0:9602-C0:9622 Y=DrawRequest
 C0:9628-C0:9684 X=DrawRequest Y=DrawRequest
+C0:9691-C0:96A0 X=ptr
+C0:96A0-C0:96A9 Y=ptr
 C0:96BB-C0:96F8 X=DrawRequest Y=DrawRequest
+C0:975E-C0:A4AF Y=ptr
+C0:A518-C0:A879 Y=ptr

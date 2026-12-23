@@ -12,8 +12,9 @@ CC:CF18 head index, any DB. Out: X = task: runs, no owner, no caller, no events;
 CC:CF18 head arguments, the rest 0; scriptArguments = 0. Clobbers A, Y. With 20 tasks in use it goes on behind the array.
 CC:CFF4 head Tells the task X that something happened. In: A = bit of ScriptTask::events, 16-bit A and index. Out: A = all its
 CC:CFF4 head events. Clobbers nothing else.
-CC:CFFD head Gives every task of taskList one turn, in order. Called once a frame; does nothing when a command of a script has
-CC:CFFD head itself led here. In: 16-bit A and index, any DB. Clobbers A, X, Y, direct page $02-$32, currentTask, scriptPtr.
+CC:CFFD head Gives every task of taskList one turn, in order. Called once a frame; does nothing when a command
+CC:CFFD head of a script has itself led here. In: 16-bit A and index, any DB. Clobbers A, X, Y, currentTask,
+CC:CFFD head the scratch cells 7E:0002-005F.
 CC:D029 head What a task does in its turn, by ScriptTask::state. In: Y = currentTask = task, DB = $7E, 16-bit A and index; ends
 CC:D029 head with RTS. The first entry is never used, a stopped task is not in the list.
 CC:D037 head State 4: goes on when frameClock has reached ScriptTask::wait (32 bits). In and out: see TaskStates.
@@ -87,7 +88,7 @@ CC:D5AA head Command $7E: changes money. Parameters: divisor, purse to take from
 CC:D5AA head money * factor / divisor (24 bits, factor and divisor 8 bits), the old one keeps the remainder of the division, in
 CC:D5AA head units of the new purse. Clobbers as Script_Evaluate.
 CC:D6A7 head Command $30 ($31, $32): plays a sound effect. Parameter: byte, offset in Sound_ScriptEffects; a negative entry =
-CC:D6A7 head no sound. Its pitch is scriptEffectPitch, which is set back to 0.
+CC:D6A7 head no sound. Its pitch is soundPitch, which is set back to 0.
 CC:D6D6 head Command $33: loads a song and starts it. Parameter: byte, offset in Sound_ScriptSongs; a negative entry: only
 CC:D6D6 head silence. Gives the sound CPU commands $1A, $2A (volume of effects $A0) and $2C before; NMI and IRQ are off until it
 CC:D6D6 head is done.
@@ -192,7 +193,7 @@ CC:DE2E head Command $5E: last state if the flag is clear, else state 0.
 CC:DE67 head Another copy of Script_SetMapObject that nothing reaches.
 CC:DE77 head Command $5F: adds a word of the command to the state of a map object. Parameters: its number, word.
 CC:DE8F head Command $5A: gets the screen ready for a dialogue with portraits: holds and clears the message queue and waits until
-CC:DE8F head the status bar is out of the way. As Portrait_BeginTalk.
+CC:DE8F head the status bar is out of the way. As Portrait_StartTalk.
 CC:DE95 head Command $5B: ends it. As Portrait_EndTalk.
 CC:DE9B head Command $64: the large portrait of an object comes in at the left. As Portrait_Show with 1.
 CC:DEAB head Command $66: the left portrait leaves. As Portrait_Hide with 1.
@@ -216,14 +217,16 @@ CC:E00D head Command $43: puts an object at a place. Parameters: object, x and y
 CC:E00D head teleportLevel, which is set back to $FFFF; with $FFFF the level comes from the map. Nothing happens when bit 3 of
 CC:E00D head Object::flags is set (it is being removed).
 CC:E01D head In: currentObject, xArg, yArg. As Script_Teleport.
-CC:E040 head Command $B9: moves an object by some pixels at once. Parameters: object, distance in x and y. scriptMoved = 1, or 0
+CC:E040 head Command $B9: moves an object by some pixels at once. Parameters: object, distance in x and y. stepDone = 1, or 0
 CC:E040 head when something was in the way or the object is being removed.
 CC:E08E head Command $7A: stores a word. Parameters: address in 7E, value.
 CC:E09D head Command $7B: stores a byte. Parameters: address in 7E, value.
-CC:E0B0 head Command $78: starts an animation of an object. Parameters: object; animation (word: offset in the table at C4:3C92, or
-CC:E0B0 head with bit 15 offset from +$32 of the object's kind); mode (offset in ScriptAnimateModes). Objects without hit points
-CC:E0B0 head or being removed do not get one, unless animateDead is not 0 or it is a player; animateDead = 0. Object::charge =
-CC:E0B0 head $0400. Bits $2001 of Object::flags and $0300 of Object::flags2 are cleared, $40 of flags is set until its end.
+CC:E0B0 head Command $78: starts an animation of an object. Parameters: object; animation (word: offset in the
+CC:E0B0 head table at C4:3C92, or with bit 15 offset from +$32 of the object's kind); mode (offset in
+CC:E0B0 head ScriptAnimateModes). One that is being removed (OBJ_DEAD) gets none. One without hit points gets
+CC:E0B0 head none either, unless animateDead is not 0 or it is a player; animateDead = 0. Object::charge =
+CC:E0B0 head $0400. Bits $2001 of Object::flags and $0300 of Object::flags2 are cleared, $40 of flags is set
+CC:E0B0 head until its end. Clobbers as Script_Evaluate.
 CC:E100 head In: Y = object, A = Object::flags2 without the bits $0300, on the stack the animation, DB = $7E, 16-bit A and index.
 CC:E100 head All end in ScriptAnimate_Start.
 CC:E10C head Mode 8: starts the animation from its beginning even when it is the one that runs.
@@ -239,8 +242,8 @@ CC:E17A head starts with the text at C4:60AC. Then sets up the map again and sta
 CC:E1FD head Where the names are kept: address and bank, 3 bytes each.
 CC:E203 head Command $80: lets the message queue go on (Message_Resume).
 CC:E209 head Command $81: holds the message queue (Message_Hold).
-CC:E20F head Command $82: sets the layers of main and sub screen and the colour math to scriptTm, scriptTs, scriptCgadsub and
-CC:E20F head scriptCgwsel. Bit 0 of 7E:0B29 = bit 7 of 7E:22EA.
+CC:E20F head Command $82: sets the layers of main and sub screen and the colour math to screenTm, screenTs, screenCgadsub and
+CC:E20F head screenCgwsel. Bit 0 of 7E:0B29 = bit 7 of 7E:22EA.
 CC:E247 head Command $83: the same with the values of the map, mapTm to mapCgwsel.
 CC:E27B head Command $86: volume of the music, 0-$FF (musicVolume).
 CC:E295 head Command $87: volume of the sound effects, 0-$FF.
@@ -263,12 +266,13 @@ CC:E430 head command $BB; with damageDefended not 0 the number is made smaller b
 CC:E467 head Command $BB: the same with bits $18 only.
 CC:E486 head Command $93: the same with bit 8 only, also when bit $1000 of Object::flags is set.
 CC:E49D head Command $96: moves the camera and all objects by a number of 512 pixels in x and y. Parameters: two expressions.
-CC:E4B1 head Command $97: mixes colours with one colour, then adds to red, green and blue, and sends them to CGRAM. Parameters: red,
-CC:E4B1 head green, blue (-31 to 31), share of the one colour, that colour, first colour, number of colours. The source is the
-CC:E4B1 head copy of the colours at 7E:6187, the result goes to 7E:65F1. Clobbers $02-$14, $1C, $26-$32.
+CC:E4B1 head Command $97: mixes colours with one colour, then adds to red, green and blue, and sends them to
+CC:E4B1 head CGRAM. Parameters: red, green, blue (-31 to 31), share of the one colour, that colour, first
+CC:E4B1 head colour, number of colours. The source is the copy of the colours at 7E:6187, the result goes to
+CC:E4B1 head 7E:65F1. Clobbers the scratch cells 7E:0002-005F.
 CC:E5A1 head Command $98: makes the boy or the dog the one the player moves. Parameter: object.
 CC:E5B0 head Command $9F: opens the small window for the money (window5), with a picture of a coin beside it.
-CC:E628 head Command $A0: prints the money of the present purse (moneyPurse) in it.
+CC:E628 head Command $A0: prints the money of the present purse (purse) in it.
 CC:E65F head Command $A1: closes it.
 CC:E66F head Command $99: the flight over the world map (Flight_Run), then sets up the map again; the screen stays off. Parameters:
 CC:E66F head six expressions for flightMode and the cells flightStartX to flightAngleArg.
@@ -310,8 +314,9 @@ CC:E81B head comes from, x, y, z of the start, x and y of the goal, speed.
 CC:E85D head Command $B6: lets colours of a palette move round. Parameters: palette, first and last colour, frames for a step
 CC:E85D head (negative: the other way). Loads the palette before if cyclePalette is not 0.
 CC:E88A head Command $B7: ends the moving of colours in a palette. Parameter: palette. Loads it as $B6.
-CC:E899 head Loads colours into a palette. In: A = palette, 1-15 (0: nothing); cyclePalette = offset in the palettes at D0:A7CB, 0 =
-CC:E899 head nothing; DB = $7E, 16-bit A and index. Clobbers A, X, Y.
+CC:E899 head Loads colours into a palette. In: A = palette, 1-15 (0: nothing); cyclePalette = offset in the
+CC:E899 head palettes at D0:A7CB, 0 = nothing; DB = $7E, 16-bit A and index. Clobbers A, X, Y, 7E:0012,
+CC:E899 head sourcePtr, vramArg.
 CC:E8B1 head Command $AB: starts the game anew, as after switching on. Does not come back.
 CC:E8B5 head Command $06: stops the CPU. The scripts do not use it; the same for the next seven.
 CC:E8BC head Numbers without a command, and state 0 of a task: stops the CPU.
@@ -322,7 +327,8 @@ CC:E8BD head A, X, Y and direct page $02-$32, currentObject to yArg. docs/script
 # --- expressions
 CC:EA43 head Works out an expression. In: scriptPtr = its first operation, DB = $7E (for variables), any widths. Out: A = $02 =
 CC:EA43 head value, zero flag for it, 16-bit A and index; $04 = 0 for an unsigned value, $FFFF for a signed one; scriptPtr behind
-CC:EA43 head it. Clobbers X, Y, $04-$10, scriptLastOperation. docs/script.md explains the operations.
+CC:EA43 head it. Clobbers X, Y, $04-$10, scriptLastOperation; an operation that waits for
+CC:EA43 head the player (choice, shopBuy, shopSell) runs frames and clobbers the scratch cells 7E:0002-005F. docs/script.md explains the operations.
 CC:EA49 head Goes on with the expression: all handlers of ScriptOperations end here. Bit 7 of an operation says that it is the last.
 CC:EA62 head Operation 0, and end of an expression. Out: A = value. Ends with RTL.
 CC:EA65 head Operations $40-$4F: the numbers -16 to -1.
@@ -407,11 +413,12 @@ CC:F041 head A = the same, DB = $7E, 16-bit A and index; value so far in $02 and
 CC:F121 head Looks whether the player has entered one of the button sequences of ButtonSequences and calls its routine. Keeps the
 CC:F121 head last words of padHeld in buttonHistory, one more when they change. In: 16-bit A and index, any DB. Clobbers A, X, Y,
 CC:F121 head sourcePtr and what the routine clobbers.
-CC:F17C head Select was pressed: starts the script of engineEventScripts for it, once; without one, changes between boy and dog.
-CC:F17C head Nothing happens while the player's object belongs to a script (bit $20 of Object::flags). In: DB = $7E, 16-bit A and
-CC:F17C head index. Clobbers A, X, Y, sourcePtr, currentObject.
-CC:F1A7 head Makes the other one of boy and dog the one the player moves (controlledObject): gives back colours that were changed for
-CC:F1A7 head aiming, passes the walking record on, ends the walk of the new one. In: DB = $7E, 16-bit A and index. Clobbers A, X,
-CC:F1A7 head Y, sourcePtr, vramArg, currentObject, $4E.
+CC:F17C head Select was pressed: starts the script of engineEventScripts for it, once; without one, changes
+CC:F17C head between boy and dog. Nothing happens while the player's object belongs to a script (bit $20 of
+CC:F17C head Object::flags). In: DB = $7E, 16-bit A and index. Clobbers A, X, Y, currentObject, 7E:0012,
+CC:F17C head 7E:004E, sourcePtr, vramArg.
+CC:F1A7 head Makes the other one of boy and dog the one the player moves (controlledObject): gives back colours
+CC:F1A7 head that were changed for aiming, passes the walking record on, ends the walk of the new one. In: DB =
+CC:F1A7 head $7E, 16-bit A and index. Clobbers A, X, Y, currentObject, 7E:0012, 7E:004E, sourcePtr, vramArg.
 CC:F216 head Addresses in bank $8C of the button sequences, 0 ends the list.
 CC:F21A head A sequence: words of padHeld, the last one first, up to a 0; then the address of its routine less 1.

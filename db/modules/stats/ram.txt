@@ -2,14 +2,14 @@
 7E:0B47 2 chargeFlash           note=frames left of the flash for a new level of the charge
 7E:0B4B 2 chargeFlashOff        note=not 0: the palette does not follow the charge
 7E:1468 2 bazookaPower          note=his own attack + 18: with the bazooka it stands for the attack
-7E:2261 3 charmsWorn            note=CHARM_*, CHARM2_*, CHARM3_*
-7E:2345 3 shotCounts            note=number of each of the 3 shells of the bazooka
-7E:235F 1 scriptWeapon          note=boyWeapon for the scripts
-7E:2360 1 scriptWeaponClass     note=its WeaponKinds
-7E:23BF 2 noWeapon              note=script variable: not 0 = the boy has nothing in his hand
+7E:2261 3 charmsWorn            note=CHARM_*, CHARM2_*, CHARM3_*; the lowest two bits say who is away
+7E:2345 3 shotCounts            note=number of each of the 3 shots of the bazooka
+7E:235F 1 weaponHeld          note=boyWeapon for the scripts
+7E:2360 1 weaponKind     note=its WeaponKinds
+7E:23BF 2 noAttack              note=script variable: not 0 = the boy has nothing in his hand
 7E:23CD 2 boyPalette            note=script variable: palette of the boy instead of his own, 0 = none
 7E:23CF 2 dogPalette
 7E:23E5 2 boyKindAddress        note=script variables: address of the kinds in RAM
 7E:23E7 2 dogKindAddress
-7E:243D 2 charmGiven            note=script variable: 2 * number of a charm to put on, negative = none
-7E:243F 2 charmTaken
+7E:243D 2 charmWanted            note=script variable: 2 * number of a charm to put on, negative = none
+7E:243F 2 charmToTake

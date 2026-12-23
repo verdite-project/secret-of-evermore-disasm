@@ -7,7 +7,7 @@ CE:DFB2 head change, each with a factor / 256. In: X = Homing with `value` and `
 CE:DFB2 head Homing::output. lastError is never written, so that the third part adds to the first. Clobbers A.
 D1:8000 head Routines of the 83 commands of an effect script, by command * 2 (docs/formats/effects.md).
 D1:80A6 head The 53 effect scripts, by number * 2: 0 to 33 of formulas (which one: C4:5DDF), 34 to 49 of the powers of
-D1:80A6 head helpers (C4:5F57), 50 to 52 of items (C4:5A92). Monsters take theirs from the same list (C4:5F97).
+D1:80A6 head helpers (C4:5F57), 50 to 52 of items (C4:5A92). Enemies take theirs from the same list (C4:5F97).
 D1:973E head Starts an effect: the script number X / 2 in the slot Y. Caster, power and targets are filled in by the caller.
 D1:973E head In: 16-bit A and index. Clobbers A.
 D1:9750 head Runs one command. In: X = its address (EffectSlot::script), Y = slot, currentObject = caster, DB $7E, 16-bit A
@@ -72,7 +72,7 @@ D1:9F07 head Command 39: puts the second target aside, so that the commands for 
 D1:9F1D head Command 40: brings it back.
 D1:9F33 head Command 14: MapFade_Start.
 D1:9F69 head A command that would set the wait; it is not in the table.
-D1:9F7D head Command 20: waits `wait` + 1 frames; at once over while the screen is dark.
+D1:9F7D head Command 20: waits `wait` + 1 frames; at once over while the screen is dark (screenBrightness 0-5).
 D1:9F9B head Command 50: an earthquake with its size and time.
 D1:9FC0 head Command 51.
 D1:9FCF head Command 72: starts the script of engineEventScripts+4 for the first target, if there is one.
@@ -106,9 +106,9 @@ D1:A7CD head Command 78: the picture falls from the upper left onto all targets,
 D1:A841 head Command 65: animation and message for the boy.
 D1:A879 head Command 7: sets a swarm: how long, how many, and 26 values for the angles; waits while another one runs.
 D1:A8B5 head Command 48: draws it around the first target or the middle of the screen until its time is over.
-D1:A924 head Draws swarmCount pictures; the place of each is a sum of eight sines in x and in y whose angles go on from
-D1:A924 head picture to picture, and all of them from frame to frame. In: sourcePtr = picture, 16-bit A and index. Clobbers
-D1:A924 head A, X, Y, 7E:0002-0006.
+D1:A924 head Draws swarmCount pictures; the place of each is a sum of eight sines in x and in y whose angles go
+D1:A924 head on from picture to picture, and all of them from frame to frame. In: sourcePtr = picture, 16-bit A
+D1:A924 head and index. Clobbers A, X, Y, 7E:0002-0006, 7E:0012-0018.
 D1:AB11 head Command 67: notes the place of the caster for command 68.
 D1:AB40 head Command 68: 81 frames in which the picture goes in an arc from there to every target. In the middle of the way
 D1:AB40 head the next command follows for one time each, at the end for good.

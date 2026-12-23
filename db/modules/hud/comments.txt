@@ -1,17 +1,21 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-CF:8710 head New map: tiles and colours of the status bar, place of both boxes, map words of bars and hit points; it is shown
-CF:8710 head from now on. 16-bit A and index, D = 0. Clobbers A, X, Y.
-CF:87FE head Writes the frames and the hit points of the players that are there to the BG3 map; waits a frame for each box.
-CF:87FE head 16-bit A and index, any DB. Clobbers A, X, Y.
-CF:89A3 head Once a frame: draws or clears the status bar when statusBarFlags or the players that are there have changed,
-CF:89A3 head then the bar of the charge of each. 16-bit A and index, any DB. Clobbers A, X, Y.
-CF:8A72 head The bar of the player Y: below $400 the charge in per cent, at $400 100 % for 15 frames and then nothing, above
-CF:8A72 head it a bar for each level: the first one grows inside the frame of the next. A sound every 20 (14 above $800)
-CF:8A72 head frames while it rises. For the boy also five sounds when he has a quarter of his hit points or less, and not
-CF:8A72 head more than 50. 16-bit A and index, any DB. Clobbers A, X, Y.
+CF:8710 head New map: tiles and colours of the status bar, place of both boxes, map words of bars and hit
+CF:8710 head points; it is shown from now on. 16-bit A and index, D = 0. Clobbers A, X, Y, 7E:0012, sourcePtr,
+CF:8710 head vramArg.
+CF:87FE head Writes the frames and the hit points of the players that are there to the BG3 map; waits a frame
+CF:87FE head for each box. 16-bit A and index, any DB. Clobbers A, X, Y, 7E:0002-000A, 7E:000E, 7E:0012-0014,
+CF:87FE head sourcePtr, vramArg.
+CF:89A3 head Once a frame: draws or clears the status bar when statusBarFlags or the players that are there
+CF:89A3 head have changed, then the bar of the charge of each. 16-bit A and index, any DB. Clobbers A, X, Y,
+CF:89A3 head 7E:0002-000A, 7E:000E, 7E:0012-0014, 7E:001A, 7E:0042, 7E:004C, sourcePtr, vramArg.
+CF:8A72 head The bar of the player Y: below $400 the charge in per cent, at $400 100 % for 15 frames and then
+CF:8A72 head nothing, above it a bar for each level: the first one grows inside the frame of the next. A sound
+CF:8A72 head every 20 (14 above $800) frames while it rises. For the boy also five sounds when he has a quarter
+CF:8A72 head of his hit points or less, and not more than 50. 16-bit A and index, any DB. Clobbers A, X, Y,
+CF:8A72 head 7E:0002, 7E:000A, 7E:0012, 7E:001A, 7E:0042, 7E:004C, sourcePtr, vramArg.
 CF:9104 head Row of pixels of the end of the bar, by eighths.
-CF:9144 head In: X = player; 16-bit A and index, any DB. Hit points and highest value to the BG3 map, if the bar is shown and
-CF:9144 head he is there. Clobbers A, X, Y.
+CF:9144 head In: X = player; 16-bit A and index, any DB. Hit points and highest value to the BG3 map, if the
+CF:9144 head bar is shown and he is there. Clobbers A, X, Y, 7E:000E, 7E:0012-0014, sourcePtr, vramArg.
 D0:D61D head Sprite frames in bank $CC: ten digits in three sizes (0-9, 10-19, 20-29) and the word for a miss.
 D0:D65B head Pairs of words: routine, frames. A new number has the address 4 bytes before it, as HitNumber_StepAll goes on
 D0:D65B head first.
@@ -21,11 +25,12 @@ D0:D68F head This number's colour becomes the colour of all; those with another 
 D0:D6D2 head Mixes the colour toward white, over 16 frames; HitNumber_FadeBack takes it back.
 D0:D6EB head The digits go apart by a pixel every second frame and bounce.
 D0:D732 head The digits come together again; then the record is free.
-D0:D749 head In: Y = record. Draws the digits around the place of the object, straight into the sprite list. 16-bit A and
-D0:D749 head index. Clobbers A, X.
+D0:D749 head In: Y = record. Draws the digits around the place of the object, straight into the sprite list.
+D0:D749 head 16-bit A and index. Clobbers A, X, 7E:0002-0006, 7E:0012-0018, sourcePtr.
 D0:D7CB head 16-bit A and index, DB = $7E. Clobbers A, X.
-D0:D7DD head Once a frame: script of the four records, then the common colour (number 95 of CGRAM). 16-bit A and index, D =
-D0:D7DD head 0, DB = $80 or low RAM. Clobbers A, X, Y.
+D0:D7DD head Once a frame: script of the four records, then the common colour (number 95 of CGRAM). 16-bit A
+D0:D7DD head and index, D = 0, DB = $80 or low RAM. Clobbers A, X, Y, 7E:0012, 7E:0016-001C, sourcePtr,
+D0:D7DD head vramArg.
 D0:D858 head In: A = value, $FFFF = miss, Y = object, X = colour; 16-bit A and index. If a number of this colour jumps out of
 D0:D858 head it already and has not begun to fade, the value is added; else the next record. Digits: below 50 small, below
-D0:D858 head 150 middle, else large. Clobbers A, X, 7E:0002-0007, 7E:0012, 7E:0014.
+D0:D858 head 150 middle, else large. Clobbers A, X, Y, 7E:0002-0007, 7E:0012, 7E:0014.

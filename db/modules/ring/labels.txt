@@ -1,6 +1,18 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
 CE:8000 data RingEntryList
 CE:8144 data RingEntries
+CE:81E4 data RingEntrySword1
+CE:81EC data RingEntrySword2
+CE:81F4 data RingEntrySword3
+CE:81FC data RingEntrySword4
+CE:8204 data RingEntryAxe1
+CE:820C data RingEntryAxe2
+CE:8214 data RingEntryAxe3
+CE:821C data RingEntryAxe4
+CE:8224 data RingEntrySpear1
+CE:822C data RingEntrySpear2
+CE:8234 data RingEntrySpear3
+CE:823C data RingEntrySpear4
 CE:9297 routine Ring_OpenEquipment
 CE:92AE routine Ring_OpenBoyStatus
 CE:9325 routine Ring_OpenDogStatus

@@ -2,3 +2,4 @@
 7E:05AD 2 targetFlags           note=TARGET_*
 7E:05AF 2 lastTarget            note=object chosen last, 0 = all
 7E:0B71 2 targetList            note=address in 7E of the list to fill: words, 0 ends it
+7E:087A $10 targetArrowAnim      note=animation of the hand at the target, laid out as the first bytes of an Object

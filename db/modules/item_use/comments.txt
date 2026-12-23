@@ -7,7 +7,7 @@ CE:8654 head target, the ring is opened anew.
 CE:8654 head 
 CE:8654 head This one: the helper with effect $4A (Flare). One slot for each target.
 CE:86D8 head One slot for all targets; flags in BeadTargets, effect in BeadEffects.
-CE:871F head The same code again.
+CE:871F head The same code again, for all other helpers.
 CE:8766 head One slot for all targets; flags in FormulaTargets, effect in FormulaEffects.
 CE:87C0 head The same, begins to choose at the boy, with the other animation.
 CE:881A head The same with the flags of the formula Levitate for any formula. Called by nothing.
@@ -19,4 +19,7 @@ CE:8BDD head Called by nothing. Casts Lightning Storm; the second half, which wo
 CE:8BDD head Ring_CloseAndLeave does not come back.
 CE:8C6C head Called by nothing.
 CE:8C6F head On all friends without a choice of targets. Called by nothing.
-CE:8CA7 head An item of the list ItemTargets, ItemEffects, ItemPowers; one piece is taken. X = its number * 2.
+CE:8CA7 head An item of the list ItemTargets, ItemEffects, ItemPowers; one piece is taken. In: X = its number *
+CE:8CA7 head 2, A = buttons for Pad_UsePresses, 16-bit A and index. If no effect slot is free or the choice of
+CE:8CA7 head the target is given up: C = 1, A = 4. Else the ring closes (Ring_CloseAndLeave) and it does not
+CE:8CA7 head come back. Clobbers all.

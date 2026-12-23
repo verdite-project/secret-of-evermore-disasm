@@ -79,7 +79,7 @@ ends with level 98: its row 99 reads the two bytes behind the table; it stands a
 | | Where |
 |---|---|
 | Which monster stands where | event scripts: `spawn_tile` and `spawn` make one at once, `spawn_later` makes a generator, which lets monsters appear when its place comes near the screen. `s16[$2433] = n` before it: how many it makes, else one. [../script.md](../script.md) |
-| How long an effect lasts and what it adds | constants in the code, `db/modules/buff/`; table in [../alchemy.md](../alchemy.md) |
+| How long an effect lasts and what it adds | constants in the code, `db/modules/status/`; table in [../alchemy.md](../alchemy.md) |
 | Points for a weapon or a bite that kills | code, [../battle.md](../battle.md) |
 | Prices | the codec `tables` and the event scripts |
 | Texts and names | the menu texts from C4:60AE on |

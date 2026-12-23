@@ -52,8 +52,8 @@ CC:8328 head Changes Y.
 CC:8362 head Effect for each number that a script or an animation gives, $FFFF = none. The number is the offset of the word.
 CC:8442 head Song for each number that a script gives, $FFFF = none. The number is the offset of the word.
 CC:84D4 head Volume for a distance from the middle of the screen in units of 16 pixels.
-CC:8589 head Not used. Sets volume and pan of the effects of one owner by their place on the map.
-CC:8589 head In: A = owner, X, Y = place in pixels; m16 x16; D = 0. Out: m16. Changes A, X, Y.
+CC:8589 head Not used. Sets volume and pan of the effects of one owner by their place on the map. In: A =
+CC:8589 head owner, X, Y = place in pixels; m16 x16; D = 0. Out: m16. Changes A, X, Y, 7E:0002-0006.
 CC:858F eol middle of the screen
 CC:85B9 eol squares
 CC:85C3 eol 127 * 127

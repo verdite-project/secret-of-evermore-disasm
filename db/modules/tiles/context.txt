@@ -1,0 +1,10 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+CC:C9E2-CC:C9F1 Y=ptr
+CC:CA8A-CC:CA8D Y=ptr
+CC:CAA0-CC:CAA3 Y=ptr
+CC:CAB6-CC:CAB9 Y=ptr
+CC:CACD-CC:CAD0 Y=ptr
+CC:CB02-CC:CB05 Y=ptr
+CC:CB1B-CC:CB1E Y=ptr
+CC:CB36-CC:CB39 Y=ptr
+CC:CB55-CC:CB58 Y=ptr

@@ -1,0 +1,2 @@
+# Meaning of operands. Format: docs/database.md of the toolkit.
+CC:CE78 $7E0000+Task::self
