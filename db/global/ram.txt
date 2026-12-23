@@ -1,0 +1,93 @@
+# RAM symbols shared by every module. Format: docs/database.md of the toolkit. Records: db/global/structs.txt, design: docs/engine.md.
+# --- records
+7E:3DE5 $10A4 objects          of=Object note=30 objects of the map
+7E:4E89 $AE boy                of=Player
+7E:4F37 $AE dog                of=Player
+7E:3DDF 2 firstObject          note=objects that act, in a list by Object::next; 0 = none
+7E:3DE1 2 firstIdleObject      note=objects of the map that are switched off
+7E:3DE3 2 firstFreeObject      note=free records
+7E:28FC $62C tasks             of=Task note=20 script tasks
+7E:2F28 $2A taskList           note=addresses of the running tasks in order, 0 ends it
+7E:034D $2C messageWindow      of=Window note=window of the message queue
+7E:0379 $2C window1            of=Window
+7E:03A5 $2C window2            of=Window note=followed by more cells for lists, up to 7E:03DD
+7E:03DD $2C window3            of=Window
+7E:0409 $2C window4            of=Window
+7E:0435 $2C window5            of=Window note=followed by more cells for lists, up to 7E:046D
+7E:046D $2C window6            of=Window
+7E:0499 $2C window7            of=Window
+7E:051D 8 boyStatusBox         of=StatusBox
+7E:0561 8 dogStatusBox         of=StatusBox
+# --- who is who
+7E:004C 2 currentObject        note=object the object routines work on
+7E:0F3E 2 player1Object        note=object that belongs to pad 1
+7E:0F40 2 player2Object
+7E:0F42 2 controlledObject     note=boy or dog: the one the player moves
+7E:143A 2 secondCameraObject   note=the camera keeps this object in view too, 0 = none
+7E:1072 2 actingObjects        note=length of the list firstObject
+7E:1074 2 mapObjects           note=number of objects made
+# --- arguments
+7E:0044 2 levelArg             note=height level (Object::level) for the collision and placing routines
+7E:0046 2 xArg                 note=map position in pixels
+7E:0048 2 yArg
+7E:0050 2 cellAttrArg          note=attribute word that D0:9DE8 tests
+7E:005D 3 animCursor           note=next byte of the animation script that runs
+7E:0022 3 textPtr              note=text to print; target of the text builders
+7E:0026 3 sourcePtr            note=source of the copy and draw routines
+7E:002E 2 vramArg              note=VRAM word address or first colour for the queue routines
+7E:0036 3 packedPtr            note=source of Data_Unpack
+7E:003A 3 unpackPtr            note=target of Data_Unpack
+# --- frame
+7E:0100 2 frameCount           note=counted up by the NMI
+7E:0102 2 frameCountHigh
+7E:0106 2 screenBrightness     note=INIDISP, written by the NMI; bit 7 = screen off
+7E:0B83 2 brightnessGoal       note=bit 15: CE:E5FC moves screenBrightness to the low byte
+7E:0125 3 nmiHook              note=called at the end of each NMI
+7E:0128 3 nextNmiHook          note=the NMI takes it as nmiHook when it is not 0
+7E:012B 3 irqHook              note=called by the IRQ
+7E:0E6B 1 nmitimenValue        note=last value of NMITIMEN
+7E:0072 1 hdmaChannels         note=HDMAEN of the next frame
+7E:0133 8 randomState          note=four words; Random_Next returns the first
+7E:0F3A 2 vramLock             note=not 0: the NMI leaves VRAM and OAM alone
+7E:0F3C 2 cgramLock            note=not 0: the NMI leaves CGRAM alone
+# --- pad
+7E:0EC6 2 padHeld              note=buttons down
+7E:0104 2 padPressed           note=buttons gone down and not used yet; Pad_UsePresses clears them
+# --- queues of the NMI
+7E:013B 2 vramQueueTail        note=offset of the next job the NMI does
+7E:013D 2 vramQueueHead        note=offset of the next free place
+7E:013F $200 vramQueue         of=VramJob note=ring of 64
+7E:1170 2 tileQueueHead        note=offset of the next free place
+7E:1172 2 tileQueueTail
+7E:1174 $80 tileQueueWords     note=ring of 64 words for VRAM; addresses in tileQueueAddrs
+7E:11F4 $82 tileQueueAddrs     note=VRAM word address of each, bit 15 = empty; the last word is always empty
+7E:128E 2 cgramQueueHead
+7E:1290 2 cgramQueueTail
+7E:1292 $E0 cgramQueue         of=CgramJob note=ring of 32
+# --- scrolling, one word pair for each layer, written to the PPU by the NMI
+7E:010E 2 bg1ScrollX
+7E:0110 2 bg1ScrollY
+7E:0112 2 bg2ScrollX
+7E:0114 2 bg2ScrollY
+7E:0116 2 bg3ScrollX
+7E:0118 2 bg3ScrollY
+7E:011A 2 bg4ScrollX
+7E:011C 2 bg4ScrollY
+7E:0059 2 screenX              note=left edge of the screen on the map, pixels, with the earthquake
+7E:005B 2 screenY
+7E:00BF 2 cameraX              note=the same without the earthquake
+7E:00C1 2 cameraY
+7E:00C5 2 shakeX               note=added by the earthquake
+7E:00C7 2 shakeY
+# --- map
+7E:0ADB 2 mapNumber
+7E:008B 3 mapHeader            note=header of the map, see docs/scene.md
+7E:08EE 2 mapColumns           note=size in cells of 16 pixels
+7E:08F0 2 mapRows
+7E:0F46 2 mapRowBytes          note=2 * mapColumns
+7E:08F2 2 mapWidth             note=size in pixels
+7E:08F4 2 mapHeight
+7E:08F6 2 cameraMaxX           note=mapWidth - 256
+7E:08F8 2 cameraMaxY           note=mapHeight - 224
+7F:0000 $FA8 mapCells          note=a word for each cell: address in 7F of its MapBlock. The end depends on the size of the map (mapBlocks)
+7E:0FA8 2 mapBlocks            note=address in 7F of the first MapBlock, behind mapCells

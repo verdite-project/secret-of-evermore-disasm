@@ -42,56 +42,8 @@ code CC:A6E8-CC:A99D m8 x16 t1
 jumptable CC:A99D-CC:A9AF site=CC:A99A bank=8C m16 x16
 code CC:A9AF-CC:A9D7 m16 x16 t1
 jumptable CC:A9D7-CC:A9E9 site=CC:A9D4 bank=8C m16 x16
-code CC:A9E9-CC:AC11 m16 x16 t1
-code CC:AC16-CC:AC5E m16 x16 t1
-code CC:AC8A-CC:AF21 m16 x16 t1
-code CC:AF23-CC:B04F m16 x16 t1
-code CC:B05F-CC:B29E m16 x16 t1
-code CC:B3B7-CC:B3EB m8 x16 t1
-immptr CC:B3D1 CC:B3EB
-code CC:B3EB-CC:B41F m8 x16 t1
-immptr CC:B405 CC:B41F
-code CC:B41F-CC:B453 m8 x16 t1
-immptr CC:B439 CC:B453
-code CC:B453-CC:B488 m8 x16 t1
-immptr CC:B46D CC:B488
-code CC:B488-CC:B4C0 m8 x16 t1
-immptr CC:B4A2 CC:B4C0
-code CC:B4C0-CC:B4F8 m8 x16 t1
-immptr CC:B4DA CC:B4F8
-code CC:B4F8-CC:B52C m8 x16 t1
-immptr CC:B512 CC:B52C
-code CC:B52C-CC:B5ED m8 x16 t1
-immptr CC:B544 CC:B3B7
-code CC:B63B-CC:B819 m16 x16 t1
-code CC:B81D-CC:BBB0 m16 x16 t1
-code CC:BC42-CC:BE1C m16 x16 t1
-code CC:BE28-CC:C156 m16 x16 t1
-code CC:C16C-CC:C2E9 m16 x16 t1
-code CC:C331-CC:C3D0 m16 x16 t1
-code CC:C3F8-CC:C98F m16 x16 t1
-code CC:C98F-CC:C9C0 m8 x16 t1
-code CC:C9C0-CC:CA1A m8 x16 t1
-code CC:CA1A-CC:CA36 m8 x16 t1
-code CC:CA36-CC:CA54 m8 x16 t1
-code CC:CA54-CC:CA66 m16 x16 t1
-code CC:CA66-CC:CA78 m16 x16 t1
-code CC:CA78-CC:CA8A m16 x16 t1
-code CC:CA8A-CC:CAA0 m16 x16 t1
-code CC:CAA0-CC:CAB6 m16 x16 t1
-code CC:CAB6-CC:CACD m16 x16 t1
-code CC:CACD-CC:CB19 m16 x16 t1
-code CC:CB19-CC:CB34 m16 x16 t1
-code CC:CB34-CC:CB4D m16 x16 t1
-code CC:CB4D-CC:CB66 m16 x16 t1
-code CC:CB66-CC:CC0F m16 x16 t1
-code CC:CC0F-CC:CC24 m16 x16 t1
-code CC:CC24-CC:CC40 m16 x16 t1
-jumptable CC:CC40-CC:CC60 site=CC:CA33 bank=8C m16 x16
-jumptable CC:CC40-CC:CC60 site=CC:CA41 bank=8C m16 x16
-code CC:CC62-CC:CDAD m16 x16 t1
-code CC:CDAD-CC:CE2A m8 x16 t1
-code CC:CE2A-CC:D029 m16 x16 t1
+code CC:A9E9-CC:AB10 m16 x16 t1
+code CC:CE99-CC:D029 m16 x16 t1
 jumptable CC:D029-CC:D037 site=CC:D018 bank=8C m16 x16 call
 code CC:D037-CC:D082 m16 x16 t1
 code CC:D082-CC:D880 m8 x16 t1
@@ -102,8 +54,7 @@ jumptable CC:E100-CC:E10C site=CC:E0FD bank=8C m16 x16
 code CC:E10C-CC:E1FD m16 x16 t1
 code CC:E203-CC:E311 m16 x16 t1
 code CC:E357-CC:E37B m16 x16 t1
-code CC:E385-CC:E6B4 m16 x16 t1
-code CC:E6CF-CC:E6E6 m16 x16 t1
+code CC:E385-CC:E6E6 m16 x16 t1
 code CC:E6EA-CC:E6F8 m16 x16 t1
 jumptable CC:E6F8-CC:E730 site=CC:E6F5 bank=8C m16 x16
 code CC:E730-CC:E8BD m16 x16 t1

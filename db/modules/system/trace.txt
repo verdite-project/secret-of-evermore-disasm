@@ -1,0 +1,12 @@
+# Seeds and address constants of this module. Format: docs/database.md of the toolkit.
+anybank C0:8020-C0:8507      # vectors enter in bank 00; each handler jumps to its next instruction in bank 80 at once
+ptrimm C0:8515 bank=80       # stored in irqHook: the RTL of Nmi_ClearHook
+# code that nothing reaches: whole routines, each with its own RTL
+seed 80:8523 m16 x16 t2
+seed 80:85ED m16 x16 t2
+seed 80:85F6 m16 x16 t2
+seed 80:8757 m16 x16 t2
+seed 80:87CB m16 x16 t2
+seed 80:8821 m16 x16 t2
+seed 80:8BA0 m16 x16 t2 entry
+ptrimm C0:8D2D bank=C4  # window fill tile of the menus

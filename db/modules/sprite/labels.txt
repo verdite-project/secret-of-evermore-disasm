@@ -1,0 +1,22 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C0:8DB2 data ByteFF
+C0:8DB3 data OffScreenOam
+C0:8DB5 routine Sprite_ReserveSlots
+C0:8E52 routine Sprite_FreeReservedSlots
+C0:8E9A routine Sprite_Reset
+C0:8F85 routine Sprite_RecycleSlots
+C0:8F8C entry Sprite_RecycleSlotsNow
+C0:8FEE routine Sprite_FinishList
+C0:9033 routine Sprite_DrawFrame
+C0:9040 routine Sprite_DrawFrameWithMask
+C0:904A entry Sprite_DrawFrameParts
+C0:9479 data BigSlotAttr
+C0:94D9 data BigSlotTile
+C0:9539 data BigSlotVram
+C0:95F9 routine Sprite_InsertRequestBehind
+C0:960A routine Sprite_InsertRequest
+C0:9618 entry Sprite_InsertRequestAtDepth
+C0:9685 routine Sprite_ResetRequests
+C0:96BB routine Sprite_DrawRequests
+C0:96FE routine Sprite_LoadBigPicture
+C0:A4B5 routine Sprite_LoadSmallPicture

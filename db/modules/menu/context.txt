@@ -1,0 +1,12 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+CC:B863-CC:B9A7 X=LetterGrid
+CC:B9A7-CC:B9CD Y=Window
+CC:B9D0-CC:B9D8 Y=Window
+CC:B9EB-CC:BA1C X=Window
+CC:BA1D-CC:BA48 Y=Window
+CC:BA48-CC:BAAB X=LetterGrid
+CC:BAAB-CC:BB23 Y=LetterGrid
+CC:BB29-CC:BB72 Y=LetterGrid
+CC:C0FB-CC:C0FF X=ptr
+CC:C34A-CC:C34E X=ptr
+CC:C3A0-CC:C3A4 X=ptr
