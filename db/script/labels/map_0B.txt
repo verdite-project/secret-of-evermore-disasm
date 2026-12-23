@@ -1,0 +1,35 @@
+# Names of the scripts in map_0B.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D6:D072  PalaceCourt_LoseAir
+D6:D127  PalaceCourt_SwimUnderWater
+D6:D19D  PalaceCourt_ComeOutOfPool
+
+; A leftover: it works only with testMode, and with it all the other scripts of the pool.
+D6:D226  PalaceCourt_Dive
+D6:D2A7  PalaceCourt_LeavePool
+D6:D2C1  PalaceCourt_StepOnPoolEdge
+D6:D2FC  PalaceCourt_StepIntoPool1
+D6:D301  PalaceCourt_StepIntoPool2
+D6:D306  PalaceCourt_FindGold
+D6:D31B  PalaceCourt_MoveRipples
+D6:D34C  PalaceCourt_FindVinegar1
+D6:D36A  PalaceCourt_FindVinegar2
+D6:D388  PalaceCourt_FindWater1
+D6:D3A6  PalaceCourt_FindWater2
+D6:D3C4  PalaceCourt_FindWater3
+D6:D3E2  PalaceCourt_FindRoot1
+D6:D400  PalaceCourt_FindRoot2
+D6:D41A  PalaceCourt_FindBone1
+D6:D438  PalaceCourt_FindBone2
+D6:D452  PalaceCourt_FindLimestone
+D6:D470  PalaceCourt_GoToPalace
+D6:D478  PalaceCourt_GoToPalaceGate
+D6:D482  PalaceCourt_TalkToCaretaker
+D6:D4C9  PalaceCourt_TalkToCaretakersWife
+D6:D4EC  PalaceCourt_JumpToPad1
+D6:D50A  PalaceCourt_JumpToPad2
+D6:D528  PalaceCourt_JumpToPad3
+
+; The dog has fallen into this world alone.
+D6:D545  PalaceCourt_LandDog
+D6:D5C8  PalaceCourt_Enter

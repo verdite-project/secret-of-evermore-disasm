@@ -1,0 +1,23 @@
+# Names of the scripts in map_09.txt: <ROM address> <Place_VerbNoun>. Lines with ; stand above the script in the file, lines with # only here.
+# docs/script.md, "Names". `python tools/formats/script/cli.py name <list>` adds and changes lines.
+D7:AF91  Ceremony_FadeOut
+D7:AFB0  Ceremony_WatchStatueWake
+D7:B4CD  Ceremony_KillHelpers
+D7:B4E6  Ceremony_DefeatAegis
+D7:BB05  Ceremony_ThrowEnergyCore
+D7:BB4E  Ceremony_DefeatHelper1
+D7:BB60  Ceremony_DefeatHelper2
+D7:BB72  Ceremony_DefeatHelper3
+D7:BB84  Ceremony_ShowFace
+D7:BBB6  Ceremony_CloseStatue
+D7:BC58  Ceremony_OpenStatue
+
+; More faces the more health Aegis has.
+D7:BCFF  Ceremony_ChooseFace
+D7:BD35  Ceremony_ShootSparks
+D7:BD67  Ceremony_SpawnHelpers
+D7:BE45  Ceremony_RunAegis
+D7:BEA8  Ceremony_Enter
+D7:BF48  Ceremony_BlockLeftWay
+D7:BF7A  Ceremony_BlockRightWay
+D7:BFAC  Ceremony_BlockLowerWay
