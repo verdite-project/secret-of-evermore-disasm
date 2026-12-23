@@ -33,7 +33,7 @@ $23ED s16 scrollMaxX
 $23EF s16 scrollMaxY
 $2409 s16 shakeWidth      # of shake, pixels to each side
 $240B s16 shakeHeight
-$2429 s16 stepArea        # step-on area the players are in, -1 = none
+$2429 s16 stepArea        # last area to step on: place of its script in the table, -1 = none
 $242B s16 cameraGoalX     # where the camera goes, -1 = with the player
 $242D s16 cameraGoalY
 $242F s16 cameraSpeed     # 1/16 pixel a frame

@@ -18,7 +18,7 @@ CC:D029 head What a task does in its turn, by ScriptTask::state. In: Y = current
 CC:D029 head with RTS. The first entry is never used, a stopped task is not in the list.
 CC:D037 head State 4: goes on when frameClock has reached ScriptTask::wait (32 bits). In and out: see TaskStates.
 CC:D04A head State 6: goes on when one of the events in ScriptTask::wait has come, and takes these out of ScriptTask::events.
-CC:D05C head State 8: goes on when the players' step-on area is another one than when the wait began.
+CC:D05C head State 8: goes on when stepArea is another one than when the wait began: another area to step on was reached.
 CC:D065 head State $C: goes on when the camera stands still: cameraX and cameraY (low bytes) are the same as a frame ago. Keeps
 CC:D065 head them in ScriptTask::wait.
 CC:D086 head State $A: goes on when the map object of ScriptTask::wait shows the state it should have.
@@ -39,7 +39,7 @@ CC:D220 head Command $3B ($39): sleeps as many frames as the expression says; 0 
 CC:D220 head ScriptTask::wait = frameClock + frames - 1.
 CC:D224 head End of the sleeping commands. In: A = frames, else as ScriptCommands.
 CC:D244 head Command $2E: waits for something. Parameter: an object (value from $2000): until its walk, if it was started by this
-CC:D244 head task, or until its animation is over; 1: until the step-on area changes; 2: until the camera stands; $100 + n: until
+CC:D244 head task, or until its animation is over; 1: until stepArea changes; 2: until the camera stands; $100 + n: until
 CC:D244 head map object n shows its state. If there is nothing to wait for the task goes on in the next frame. Carry clear.
 CC:D2E1 head Command $00: ends the script. Takes the task out of taskList, or puts the task that called it back in its place; the
 CC:D2E1 head next in the list has its turn in this frame. Sets scriptPtr+1 = 0. Carry clear.

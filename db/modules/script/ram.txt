@@ -28,7 +28,7 @@
 7E:23D9 2 animateDead          note=not 0: the next Script_Animate also takes objects without hit points
 7E:23DB 2 teleportLevel        note=height level for the next Script_Teleport, negative = as the map says
 7E:23E3 2 scriptMoved          note=1 when Script_StepBy could move the object
-7E:2429 2 stepArea             note=number of the step-on area the players are in, negative = none
+7E:2429 2 stepArea             note=last step-on area the player reached: offset of its script in ScriptTable, negative = none
 # --- shops and money
 7E:0AC6 $C money               note=four purses of 3 bytes
 7E:0B95 $30 shopGoods          note=goods of a shop, a byte each, $FF ends the list

@@ -49,7 +49,7 @@ variables, `flagT` and `varT` in the temporary ones (2 bytes each), `flagL` and 
 | 2B | `free_object who` | who:object |  | gives it back to its own behaviour (bit 5 off), ends what the scripts told it |
 | 2C | `stop_objects which` | which:byte |  | the same as stop_object: 1 the boy, 2 the dog, 8 the object of this script; or a sum of them |
 | 2D | `free_objects which` | which:byte |  | the same as free_object: 1 the boy, 2 the dog, 8 the object of this script; or a sum of them |
-| 2E | `wait_for who` | who:object | later | an object: until its walk or its animation is over. 1: until the player has left the step-on area; 2: until the camera stands still; $100 + n: until map object n shows its state |
+| 2E | `wait_for who` | who:object | later | an object: until its walk or its animation is over. 1: until another area to step on has been reached; 2: until the camera stands still; $100 + n: until map object n shows its state |
 | 30 | `play_sound sound` | sound:byte |  | plays a sound effect |
 | 31 | `play_sound#31 sound` | sound:byte |  | the same handler as $30. Not used |
 | 32 | `play_sound#32 sound` | sound:byte |  | the same handler as $30. Not used |

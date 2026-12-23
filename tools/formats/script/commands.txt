@@ -69,7 +69,7 @@
 2B          free_object           who:object                                                                | gives it back to its own behaviour (bit 5 off), ends what the scripts told it
 2C          stop_objects          which:byte                                                                | the same as stop_object: 1 the boy, 2 the dog, 8 the object of this script; or a sum of them
 2D          free_objects          which:byte                                                                | the same as free_object: 1 the boy, 2 the dog, 8 the object of this script; or a sum of them
-2E          wait_for              who:object                                                  ; turn        | an object: until its walk or its animation is over. 1: until the player has left the step-on area; 2: until the camera stands still; $100 + n: until map object n shows its state
+2E          wait_for              who:object                                                  ; turn        | an object: until its walk or its animation is over. 1: until another area to step on has been reached; 2: until the camera stands still; $100 + n: until map object n shows its state
 2F          -                                                                                 ; none        |
 30          play_sound            sound:byte                                                                | plays a sound effect
 31,32       play_sound            sound:byte                                                  ; twin        | the same handler as $30. Not used

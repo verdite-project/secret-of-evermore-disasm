@@ -26,7 +26,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 
 import scriptlang as L        # noqa: E402
-import scriptplan                 # noqa: E402
+import scriptplan as plan    # noqa: E402
 import scriptrom as S         # noqa: E402
 import scriptfiles as T       # noqa: E402
 
