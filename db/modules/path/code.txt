@@ -1,0 +1,44 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code CF:9821-CF:9867 m16 x16 t1
+jumptable CF:9867-CF:9877 site=CF:985E bank=8F m16 x16
+code CF:9877-CF:9926 m16 x16 t1
+code CF:9937-CF:9A54 m16 x16 t1
+code CF:9A54-CF:9A8F m8 x16 t1
+code CF:9A8F-CF:9AAE m8 x16 t1
+code CF:9AAE-CF:9ABB m8 x16 t1
+code CF:9ABB-CF:9B66 m8 x16 t1
+code CF:9B66-CF:9BE8 m8 x16 t1
+code CF:9BE8-CF:9C12 m8 x16 t1
+code CF:9C12-CF:9C86 m8 x16 t1
+code CF:9C86-CF:9CDA m8 x16 t1
+code CF:9CDA-CF:9D20 m16 x16 t1
+code CF:9D20-CF:9D8C m8 x16 t1
+code CF:9DA6-CF:9EA3 m16 x16 t1
+code CF:9EA3-CF:9EB5 m8 x16 t1
+code CF:9EB5-CF:9EC3 m16 x16 t1
+code CF:9EC3-CF:9EFF m16 x16 t1
+code CF:9EFF-CF:9F0F m8 x16 t1
+code CF:9F0F-CF:A3D2 m8 x8 t1
+code CF:A3D4-CF:A3D8 m16 x16 t1
+jumptable CF:A3D8-CF:A3E8 site=CF:9F46 bank=8F m16 x16
+jumptable CF:A3E8-CF:A3F8 site=CF:9ECA bank=8F m8 x16
+code CF:A458-CF:A4B9 m8 x16 t1
+jumptable CF:A4B9-CF:A4C9 site=CF:A45E bank=8F m8 x16
+code CF:A4C9-CF:A5B5 m16 x16 t1
+code CF:A5B5-CF:A5FE m8 x16 t1
+code CF:A5FE-CF:A6A8 m16 x16 t1
+code CF:A710-CF:A74A m16 x16 t1
+code CF:A74A-CF:A90C m8 x16 t1
+code CF:A914-CF:A963 m16 x16 t1
+code CF:A963-CF:A9D9 m8 x16 t1
+code CF:AA05-CF:AA51 m16 x16 t1
+code CF:AA51-CF:AA82 m8 x16 t1
+code CF:AA82-CF:AB69 m16 x16 t1
+code CF:AB69-CF:ABED m8 x16 t1

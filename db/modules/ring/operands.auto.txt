@@ -1,0 +1,12 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+CE:9F0B .loword(data_C456EA)  # xptr X holds the address, used as the index of D0:817B
+CE:9F15 .loword(data_C456E6)  # xptr X holds the address, used as the index of D0:817B
+CE:9FF4 .loword(data_C456EA)  # xptr X holds the address, used as the index of D0:817B
+CE:9FFE .loword(data_C456E6)  # xptr X holds the address, used as the index of D0:817B
+CE:A6FE .loword(data_CEA774)  # ptr24 low word to CE:A6FE, used by [$0026]
+CE:A703 ^data_CEA774  # ptr24 bank byte of the pointer at CE:A6FE
+CE:A7F0 .loword(data_CEA870)  # ptr24 low word to CE:A7F0, used by [$0026]
+CE:A7F5 ^data_CEA870  # ptr24 bank byte of the pointer at CE:A7F0
+CE:B54B .loword(data_CC32C9)  # ptr24 low word to CE:B54B, used by [$0026]
+CE:B550 ^data_CC32C9  # ptr24 bank byte of the pointer at CE:B54B

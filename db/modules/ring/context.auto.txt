@@ -1,0 +1,20 @@
+# Register contexts derived by tools/dis/reloc.py -- do not edit; generated from the code map.
+# Hand-written context.txt in this directory always wins over these lines.
+# D=frame-$0D: direct page is the routine's stack frame (D = S at routine entry - $0D).
+CE:9297-CE:93D8 D=$0000
+CE:93E0-CE:9404 D=$0000
+CE:940C-CE:96A7 D=$0000
+CE:990A-CE:9920 D=$0000
+CE:99D2-CE:99D7 D=$0000
+CE:99D7-CE:9A2E D=$0000 DB=$7E
+CE:9A2E-CE:9A34 D=$0000
+CE:9A34-CE:9A85 D=$0000 DB=$7E
+CE:9A85-CE:A0B3 D=$0000
+CE:A0B3-CE:A356 D=$0000
+CE:A359-CE:A444 D=$0000
+CE:A456-CE:A774 D=$0000
+CE:A7BF-CE:A870 D=$0000
+CE:A885-CE:AD43 D=$0000
+CE:AD67-CE:AEFD D=$0000
+CE:AF1E-CE:B506 D=$0000
+CE:B520-CE:B55A D=$0000

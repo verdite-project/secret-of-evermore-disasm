@@ -15,17 +15,79 @@ C9:0000-CA:0000  unsorted  unsorted/bank_c9.s
 CA:0000-CB:0000  unsorted  unsorted/bank_ca.s
 CB:0000-CC:0000  unsorted  unsorted/bank_cb.s
 CC:0000-CC:8000  unsorted  unsorted/bank_cc_lo.s
-CC:8000-CD:0000  unsorted  unsorted/bank_cc_hi.s  run=8C
+CC:8000-CC:8658  unsorted  unsorted/bank_cc_8000.s  run=8C
+CC:8658-CC:8BCD  target  target/target.s  run=8C
+CC:8BCD-CC:988D  stats  stats/growth_tables.s  run=8C
+CC:988D-CC:9DAF  mapload  map/unpack.s  run=8C
+CC:9DAF-CC:AB10  text  text/text_draw.s  run=8C
+CC:AB10-CC:CE99  unsorted  unsorted/bank_cc_ab10.s  run=8C
+CC:CE99-CC:F220  unsorted  unsorted/bank_cc_ce99.s  run=8C
+CC:F220-CD:0000  unsorted  unsorted/bank_cc_f220.s  run=8C
 CD:0000-CD:8000  unsorted  unsorted/bank_cd_lo.s
-CD:8000-CE:0000  unsorted  unsorted/bank_cd_hi.s  run=8D
+CD:8000-CD:82F0  menu_setup  menu/name_entry.s  run=8D
+CD:82F0-CD:896C  menu_setup  menu/actions.s  run=8D
+CD:896C-CD:9B2A  menu_status  menu/weapon_levels.s  run=8D
+CD:9B2A-CD:9DB4  menu_setup  menu/window_prefs.s  run=8D
+CD:9DB4-CD:A0E9  menu_setup  menu/control_prefs.s  run=8D
+CD:A0E9-CD:B1D2  menu_status  menu/status.s  run=8D
+CD:B1D2-CD:B7D6  save  save/sram.s  run=8D
+CD:B7D6-CD:BF71  menu_alchemy  menu/alchemy_setup.s  run=8D
+CD:BF71-CD:C905  menu_alchemy  menu/alchemy_lists.s  run=8D
+CD:C905-CD:E0A5  save  save/slot_screens.s  run=8D
+CD:E0A5-CE:0000  unsorted  unsorted/bank_cd_e0a5.s  run=8D
 CE:0000-CE:8000  unsorted  unsorted/bank_ce_lo.s
-CE:8000-CF:0000  unsorted  unsorted/bank_ce_hi.s  run=8E
+CE:8000-CE:8654  ring  ring/names.s  run=8E
+CE:8654-CE:8D05  item_use  item/use_on_target.s  run=8E
+CE:8D05-CE:9297  shop  shop/trade.s  run=8E
+CE:9297-CE:990A  ring  ring/open_menus.s  run=8E
+CE:990A-CE:A0B3  ring  ring/contents.s  run=8E
+CE:A0B3-CE:B55A  ring  ring/ring.s  run=8E
+CE:B55A-CE:DF85  actor  actor/kinds.s  run=8E
+CE:DF85-CE:E08B  effect  effect/homing.s  run=8E
+CE:E08B-CE:E632  main  main/main_loop.s  run=8E
+CE:E632-CF:0000  unsorted  unsorted/bank_ce_e632.s  run=8E
 CF:0000-CF:8000  unsorted  unsorted/bank_cf_lo.s
-CF:8000-D0:0000  unsorted  unsorted/bank_cf_hi.s  run=8F
+CF:8000-CF:8710  stats  stats/experience.s  run=8F
+CF:8710-CF:9210  hud  hud/status_bars.s  run=8F
+CF:9210-CF:973E  stats  stats/equipment.s  run=8F
+CF:973E-CF:9821  stats  stats/attack_level.s  run=8F
+CF:9821-CF:ABED  path  actor/path.s  run=8F
+CF:ABED-CF:AFAE  walk  actor/walk.s  run=8F
+CF:AFAE-CF:B5E6  actor  actor/actor_list.s  run=8F
+CF:B5E6-CF:C1BB  damage  battle/damage.s  run=8F
+CF:C1BB-CF:C40F  damage  battle/apply_damage.s  run=8F
+CF:C40F-CF:C61E  actor  actor/activate.s  run=8F
+CF:C61E-CF:CC1E  actor  actor/sprites.s  run=8F
+CF:CC1E-CF:D05E  player  player/control.s  run=8F
+CF:D05E-CF:D2DA  companion  ai/companion.s  run=8F
+CF:D2DA-CF:DC34  enemy  ai/enemy.s  run=8F
+CF:DC34-CF:DF4F  enemy  ai/generators.s  run=8F
+CF:DF4F-D0:0000  unsorted  unsorted/bank_cf_df4f.s  run=8F
 D0:0000-D0:8000  unsorted  unsorted/bank_d0_lo.s
-D0:8000-D1:0000  unsorted  unsorted/bank_d0_hi.s  run=90
+D0:8000-D0:8E80  animation  actor/animation.s  run=90
+D0:8E80-D0:9379  mapload  map/load.s  run=90
+D0:9379-D0:9A81  scroll  map/scroll.s  run=90
+D0:9A81-D0:9E93  scroll  map/parallax.s  run=90
+D0:9E93-D0:A0B2  scroll  map/camera.s  run=90
+D0:A0B2-D0:A320  maptiles  map/animated_tiles.s  run=90
+D0:A320-D0:A7EB  maptiles  map/objects.s  run=90
+D0:A7EB-D0:C9AB  palette  palette/palettes.s  run=90
+D0:C9AB-D0:CBB3  palette  palette/ailments.s  run=90
+D0:CBB3-D0:D61D  palette  palette/slots.s  run=90
+D0:D61D-D0:DB9E  hud  hud/damage_numbers.s  run=90
+D0:DB9E-D0:E081  projectile  battle/projectiles.s  run=90
+D0:E081-D1:0000  unsorted  unsorted/bank_d0_e081.s  run=90
 D1:0000-D1:8000  unsorted  unsorted/bank_d1_lo.s
-D1:8000-D2:0000  unsorted  unsorted/bank_d1_hi.s  run=91
+D1:8000-D1:973E  effect  effect/scripts.s  run=91
+D1:973E-D1:AD17  effect  effect/slots.s  run=91
+D1:AD17-D1:AE31  power  battle/formula_power.s  run=91
+D1:AE31-D1:BDC4  buff  battle/buffs.s  run=91
+D1:BDC4-D1:C179  weather  effect/particles.s  run=91
+D1:C179-D1:C5AE  weather  effect/waves.s  run=91
+D1:C5AE-D1:C73F  effect  effect/impact.s  run=91
+D1:C73F-D1:CB9A  weather  effect/light.s  run=91
+D1:CB9A-D1:CF13  alchemy  item/alchemy.s  run=91
+D1:CF13-D2:0000  unsorted  unsorted/bank_d1_cf13.s  run=91
 D2:0000-D3:0000  unsorted  unsorted/bank_d2.s
 D3:0000-D4:0000  unsorted  unsorted/bank_d3.s
 D4:0000-D5:0000  unsorted  unsorted/bank_d4.s

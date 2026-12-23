@@ -1,0 +1,24 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code CC:988D-CC:98A1 m16 x16 t1
+jumptable CC:98A1-CC:98B1 site=CC:989E bank=8C m16 x16
+code CC:98B1-CC:9A46 m16 x16 t1
+jumptable CC:9A66-CC:9A76 site=CC:9951 bank=8C m16 x16
+code CC:9A76-CC:9AB8 m16 x16 t1
+jumptable CC:9AB8-CC:9ACA site=CC:996B bank=8C m16 x16
+code CC:9ACA-CC:9B12 m16 x16 t1
+jumptable CC:9B12-CC:9B22 site=CC:991F bank=8C m16 x16
+code CC:9B22-CC:9CF7 m16 x16 t1
+jumptable CC:9CF7-CC:9D37 site=CC:9BD8 bank=8C m16 x16
+code CC:9D37-CC:9D5B m16 x16 t1
+jumptable CC:9D5B-CC:9D6B site=CC:9BF0 bank=8C m16 x16
+code CC:9D6B-CC:9D9F m16 x16 t1
+jumptable CC:9D9F-CC:9DAF site=CC:9CBD bank=8C m16 x16
+jumptable CC:9D9F-CC:9DAF site=CC:9CE8 bank=8C m16 x16
+code D0:8E80-D0:9379 m16 x16 t1

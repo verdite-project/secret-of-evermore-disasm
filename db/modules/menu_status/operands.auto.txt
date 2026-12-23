@@ -1,0 +1,110 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+CD:8C26 .loword(data_CD8DF8)  # ptr24 low word to CD:8C26, used by [$0022]
+CD:8C2B ^data_CD8DF8  # ptr24 bank byte of the pointer at CD:8C26
+CD:8C40 .loword(data_C460FD)  # ptr24 low word to CD:8C40, used by [$0022]
+CD:8C45 ^data_C460FD  # ptr24 bank byte of the pointer at CD:8C40
+CD:8CB0 .loword(data_C460D0)  # ptr24 low word to CD:8CB0, used by [$0022]
+CD:8CB5 ^data_C460D0  # ptr24 bank byte of the pointer at CD:8CB0
+CD:8D20 .loword(data_C460E0)  # ptr24 low word to CD:8D20, used by [$0022]
+CD:8D25 ^data_C460E0  # ptr24 bank byte of the pointer at CD:8D20
+CD:8D90 .loword(data_C460EF)  # ptr24 low word to CD:8D90, used by [$0022]
+CD:8D95 ^data_C460EF  # ptr24 bank byte of the pointer at CD:8D90
+CD:8DFF .loword(data_CD8FD1)  # ptr24 low word to CD:8DFF, used by [$0022]
+CD:8E04 ^data_CD8FD1  # ptr24 bank byte of the pointer at CD:8DFF
+CD:8E19 .loword(data_C4610A)  # ptr24 low word to CD:8E19, used by [$0022]
+CD:8E1E ^data_C4610A  # ptr24 bank byte of the pointer at CD:8E19
+CD:8E89 .loword(data_C46118)  # ptr24 low word to CD:8E89, used by [$0022]
+CD:8E8E ^data_C46118  # ptr24 bank byte of the pointer at CD:8E89
+CD:8EF9 .loword(data_C46123)  # ptr24 low word to CD:8EF9, used by [$0022]
+CD:8EFE ^data_C46123  # ptr24 bank byte of the pointer at CD:8EF9
+CD:8F69 .loword(data_C46131)  # ptr24 low word to CD:8F69, used by [$0022]
+CD:8F6E ^data_C46131  # ptr24 bank byte of the pointer at CD:8F69
+CD:8FD6 .loword(data_CD91A8)  # ptr24 low word to CD:8FD6, used by [$0022]
+CD:8FDB ^data_CD91A8  # ptr24 bank byte of the pointer at CD:8FD6
+CD:8FF0 .loword(data_C4613E)  # ptr24 low word to CD:8FF0, used by [$0022]
+CD:8FF5 ^data_C4613E  # ptr24 bank byte of the pointer at CD:8FF0
+CD:9060 .loword(data_C46149)  # ptr24 low word to CD:9060, used by [$0022]
+CD:9065 ^data_C46149  # ptr24 bank byte of the pointer at CD:9060
+CD:90D0 .loword(data_C46156)  # ptr24 low word to CD:90D0, used by [$0022]
+CD:90D5 ^data_C46156  # ptr24 bank byte of the pointer at CD:90D0
+CD:9140 .loword(data_C4615C)  # ptr24 low word to CD:9140, used by [$0022]
+CD:9145 ^data_C4615C  # ptr24 bank byte of the pointer at CD:9140
+CD:946D .loword(data_CC3AD2)  # ptr24 low word to CD:946D, used by [$0026]
+CD:9472 ^data_CC3AD2  # ptr24 bank byte of the pointer at CD:946D
+CD:948A .loword(data_CC3995)  # ptr24 low word to CD:948A, used by [$0026]
+CD:948F ^data_CC3995  # ptr24 bank byte of the pointer at CD:948A
+CD:9746 .loword(data_C45992)  # xptr X holds the address, used as the index of D0:817B
+CD:9758 .loword(data_CC3AF6)  # ptr24 low word to CD:9758, used by [$0026]
+CD:975D ^data_CC3AF6  # ptr24 bank byte of the pointer at CD:9758
+CD:9775 .loword(data_CC3995)  # ptr24 low word to CD:9775, used by [$0026]
+CD:977A ^data_CC3995  # ptr24 bank byte of the pointer at CD:9775
+CD:9A32 .loword(data_C45996)  # xptr X holds the address, used as the index of D0:817B
+CD:9A44 .loword(data_CC3B33)  # ptr24 low word to CD:9A44, used by [$0026]
+CD:9A49 ^data_CC3B33  # ptr24 bank byte of the pointer at CD:9A44
+CD:9A61 .loword(data_CC3995)  # ptr24 low word to CD:9A61, used by [$0026]
+CD:9A66 ^data_CC3995  # ptr24 bank byte of the pointer at CD:9A61
+CD:A2B3 .loword(data_CDA69B)  # ptr24 low word to CD:A2B3, used by [$0022]
+CD:A2BB ^data_CDA69B  # ptr24 bank byte of the pointer at CD:A2B3
+CD:A2C7 .loword(data_CDA6A3)  # ptr24 low word to CD:A2C7, used by [$0022]
+CD:A2CC ^data_CDA6A3  # ptr24 bank byte of the pointer at CD:A2C7
+CD:A2DC .loword(data_CDA6A7)  # ptr24 low word to CD:A2DC, used by [$0022]
+CD:A2E1 ^data_CDA6A7  # ptr24 bank byte of the pointer at CD:A2DC
+CD:A2F1 .loword(data_CDA6AE)  # ptr24 low word to CD:A2F1, used by [$0022]
+CD:A2F6 ^data_CDA6AE  # ptr24 bank byte of the pointer at CD:A2F1
+CD:A306 .loword(data_CDA6B3)  # ptr24 low word to CD:A306, used by [$0022]
+CD:A30B ^data_CDA6B3  # ptr24 bank byte of the pointer at CD:A306
+CD:A485 .loword(data_CDA491)  # ptr24 low word to CD:A485, used by [$0022]
+CD:A48A ^data_CDA491  # ptr24 bank byte of the pointer at CD:A485
+CD:A4D7 .loword(data_CDA6E6)  # ptr24 low word to CD:A4D7, used by [$0022]
+CD:A4DC ^data_CDA6E6  # ptr24 bank byte of the pointer at CD:A4D7
+CD:A575 .loword(data_CDA6BB)  # ptr24 low word to CD:A575, used by [$0022]
+CD:A57A ^data_CDA6BB  # ptr24 bank byte of the pointer at CD:A575
+CD:A58A .loword(data_CDA6CA)  # ptr24 low word to CD:A58A, used by [$0022]
+CD:A58F ^data_CDA6CA  # ptr24 bank byte of the pointer at CD:A58A
+CD:A59F .loword(data_CDA6DB)  # ptr24 low word to CD:A59F, used by [$0022]
+CD:A5A4 ^data_CDA6DB  # ptr24 bank byte of the pointer at CD:A59F
+CD:A5B4 .loword(data_CDA6D2)  # ptr24 low word to CD:A5B4, used by [$0022]
+CD:A5B9 ^data_CDA6D2  # ptr24 bank byte of the pointer at CD:A5B4
+CD:A5C9 .loword(data_CDA6C3)  # ptr24 low word to CD:A5C9, used by [$0022]
+CD:A5CE ^data_CDA6C3  # ptr24 bank byte of the pointer at CD:A5C9
+CD:A743 .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:A765 .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:A787 .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:A7A9 .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:A7CB .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:A85B .loword(data_C456E2)  # xptr X holds the address, used as the index of D0:817B
+CD:AB5E .loword(data_CDAF71)  # ptr24 low word to CD:AB5E, used by [$0022]
+CD:AB66 ^data_CDAF71  # ptr24 bank byte of the pointer at CD:AB5E
+CD:AB72 .loword(data_CDAF79)  # ptr24 low word to CD:AB72, used by [$0022]
+CD:AB77 ^data_CDAF79  # ptr24 bank byte of the pointer at CD:AB72
+CD:AB87 .loword(data_CDAF7D)  # ptr24 low word to CD:AB87, used by [$0022]
+CD:AB8C ^data_CDAF7D  # ptr24 bank byte of the pointer at CD:AB87
+CD:AB9C .loword(data_CDAF84)  # ptr24 low word to CD:AB9C, used by [$0022]
+CD:ABA1 ^data_CDAF84  # ptr24 bank byte of the pointer at CD:AB9C
+CD:ABB1 .loword(data_CDAF89)  # ptr24 low word to CD:ABB1, used by [$0022]
+CD:ABB6 ^data_CDAF89  # ptr24 bank byte of the pointer at CD:ABB1
+CD:AD30 .loword(data_CDAD3C)  # ptr24 low word to CD:AD30, used by [$0022]
+CD:AD35 ^data_CDAD3C  # ptr24 bank byte of the pointer at CD:AD30
+CD:AD82 .loword(data_CDAFCA)  # ptr24 low word to CD:AD82, used by [$0022]
+CD:AD87 ^data_CDAFCA  # ptr24 bank byte of the pointer at CD:AD82
+CD:ADE0 .loword(data_CDAFBC)  # ptr24 low word to CD:ADE0, used by [$0022]
+CD:ADE5 ^data_CDAFBC  # ptr24 bank byte of the pointer at CD:ADE0
+CD:AE4B .loword(data_CDAF91)  # ptr24 low word to CD:AE4B, used by [$0022]
+CD:AE50 ^data_CDAF91  # ptr24 bank byte of the pointer at CD:AE4B
+CD:AE60 .loword(data_CDAFA0)  # ptr24 low word to CD:AE60, used by [$0022]
+CD:AE65 ^data_CDAFA0  # ptr24 bank byte of the pointer at CD:AE60
+CD:AE75 .loword(data_CDAFB1)  # ptr24 low word to CD:AE75, used by [$0022]
+CD:AE7A ^data_CDAFB1  # ptr24 bank byte of the pointer at CD:AE75
+CD:AE8A .loword(data_CDAFA8)  # ptr24 low word to CD:AE8A, used by [$0022]
+CD:AE8F ^data_CDAFA8  # ptr24 bank byte of the pointer at CD:AE8A
+CD:AE9F .loword(data_CDAF99)  # ptr24 low word to CD:AE9F, used by [$0022]
+CD:AEA4 ^data_CDAF99  # ptr24 bank byte of the pointer at CD:AE9F
+CD:B01D .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:B03F .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:B061 .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:B083 .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:B0A5 .loword(data_C456DE)  # xptr X holds the address, used as the index of D0:817B
+CD:B0CD .loword(data_C456E2)  # xptr X holds the address, used as the index of D0:817B
+CD:B1B5 .loword(data_CC39B4)  # ptr24 low word to CD:B1B5, used by [$0026]
+CD:B1BA ^data_CC39B4  # ptr24 bank byte of the pointer at CD:B1B5
